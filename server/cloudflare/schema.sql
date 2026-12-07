@@ -16,3 +16,5 @@ CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT DEFAULT '');
 CREATE TABLE IF NOT EXISTS lectures (id TEXT PRIMARY KEY, grp TEXT DEFAULT '', ord INTEGER DEFAULT 0, title TEXT DEFAULT '', sub TEXT DEFAULT '', kind TEXT DEFAULT '', date TEXT DEFAULT '', icon TEXT DEFAULT '', body TEXT DEFAULT '', updated TEXT DEFAULT '', hidden TEXT DEFAULT '');
 CREATE INDEX IF NOT EXISTS lectures_grp ON lectures(grp, ord);
 CREATE TABLE IF NOT EXISTS lecimgs (lid TEXT NOT NULL, n INTEGER NOT NULL, mime TEXT DEFAULT 'image/png', data TEXT DEFAULT '', PRIMARY KEY (lid, n));
+-- 배경 음악(2026-12-08): 소리 파일을 512KB 조각으로. 크기·판은 kv 'bgm' = {size,chunk,mime,v,n}
+CREATE TABLE IF NOT EXISTS bgm (n INTEGER PRIMARY KEY, data BLOB);

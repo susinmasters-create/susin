@@ -85,8 +85,8 @@ applyLook();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" href="app.js?v=2ed509338d" as="script">
-<link rel="stylesheet" href="app.css?v=d78016f777">
+<link rel="preload" href="app.js?v=914aabaa3b" as="script">
+<link rel="stylesheet" href="app.css?v=b612f40c1d">
 </head>
 <body>
 <!-- 앱 시작 화면(2026-11-14): 설치한 앱으로 열 때만, 한 번 켤 때 한 번 — 아침 상 사진 + 「수신록」 도장, 첫 화면을 그리면 곧 사라짐(splashOff — 드라이브를 기다리지 않음). 휴대폰이 먼저 띄우는 시작 화면은 manifest 바탕색 #f7a929 + 아이콘 -->
@@ -105,6 +105,7 @@ applyLook();
   <div class="top">
     <div class="brand" onclick="go('today')" title="오늘 화면으로" role="link">수신록<small>修身錄 · 사범의 아침</small></div>
     <div class="topright"><div class="stkcol"><div class="streak" id="streak"></div><div class="pomomini" id="pomomini" hidden></div></div>
+    <button class="bgmbtn" id="bgmbtn" onclick="bgmToggle()" title="배경 음악 틀기" aria-label="배경 음악" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.6 12z"/></svg><i class="bgmeq" aria-hidden="true"><b></b><b></b><b></b></i></button>
     <button class="hdrdrawer" id="hdrdrawer" onclick="go('drawer')" title="서랍 — 쓴 글 모두 보기·원고·휴지통" aria-label="서랍"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h15v15h-15zM4.5 12h15M10 8.2h4M10 15.8h4"/></svg></button>
     <button class="vsbtn" id="vsbtn" onclick="vsPop(event)" title="보기 크기 — 화면을 크게·작게" aria-label="보기 크기 바꾸기"><svg class="vsico" viewBox="0 0 30 22" aria-hidden="true"><text x="1" y="18.5" font-size="11" font-weight="700" textLength="10" lengthAdjust="spacingAndGlyphs">가</text><text x="12" y="19" font-size="17.5" font-weight="800" textLength="17" lengthAdjust="spacingAndGlyphs">가</text></svg></button>
     <button class="gearbtn" id="gearbtn" onclick="gearToggle()" title="설정 (한 번 더 누르면 하던 화면으로)" aria-label="설정"></button></div>
@@ -119,8 +120,8 @@ addEventListener("DOMContentLoaded",function(){ var d=new Date(document.lastModi
 <div class="toast" id="toast"></div>
 
 <script src="plans.js"></script>
-<script>const APP_BUILD="c260fc5ae8"; const APP_VER="0.36";   // 판 번호: 배포할 때마다 도구/판올리기.py 가 0.1씩 올림 (1.9 다음은 2.0) — 손으로 고치지 말 것</script>
-<script src="app.js?v=2ed509338d"></script>
+<script>const APP_BUILD="bac7b2047a"; const APP_VER="0.37";   // 판 번호: 배포할 때마다 도구/판올리기.py 가 0.1씩 올림 (1.9 다음은 2.0) — 손으로 고치지 말 것</script>
+<script src="app.js?v=914aabaa3b"></script>
 <script>
 /* 앱 안 브라우저(카카오톡·네이버·인스타그램 등) 안내 (2026-10-30): 여기서는 설치·구글 로그인이 막히고 저장 공간이 지워지기 쉬움
    ① 카카오톡이면 「외부 브라우저로 열기」(kakaotalk://web/openExternal)로 한 번 저절로 넘김 ② 그래도 남아 있거나 다른 앱이면 화면 가득 안내 */

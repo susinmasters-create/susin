@@ -40,6 +40,7 @@ export default {
     const org = req.headers.get("Origin") || "";
     if (!okOrigin(org, env)) return deny();
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsOf(org) });
+    if ((req.method === "GET" || req.method === "HEAD") && new URL(req.url).pathname === "/bgm") return bgm(req, env, ctx, org);   // 배경 음악(2026-12-08) — 앱 주소에서 온 것만
     if (req.method !== "POST") return deny();
     const out1 = o => out(o, org);
     let q = {}; try { q = JSON.parse(await req.text() || "{}"); } catch (_) { return out1({ ok: false, error: "요청을 읽지 못했습니다" }); }
@@ -237,4 +238,35 @@ async function lecImg(env, a, me) {   // 강의록 속 그림 한 장(노션에�
   if (!lecOk(me)) throw new E(LEC_NO, { lec: false });
   const r = await env.DB.prepare("SELECT mime, data FROM lecimgs WHERE lid=? AND n=?").bind(clean(a.id, 64), Number(a.n) | 0).first();
   if (!r) throw new E("그림이 없어요"); return { mime: r.mime, data: r.data };
+}
+
+// ── 배경 음악(2026-12-08 팀장님 「수신록을 열면 배경 음악」): 앱이 <audio crossorigin>으로 조금씩(Range) 받아 감
+// 소리 파일은 D1 bgm 표에 512KB씩(BLOB), 크기·조각·종류·판은 kv 'bgm'. 공개 저장소에는 두지 않음. 조각은 Cloudflare 캐시에 30일
+let BGM_META = null, BGM_AT = 0;
+async function bgmMeta(env) {
+  if (BGM_META && Date.now() - BGM_AT < 300000) return BGM_META;
+  const r = await env.DB.prepare("SELECT v FROM kv WHERE k='bgm'").first();
+  BGM_META = r ? JSON.parse(r.v) : null; BGM_AT = Date.now(); return BGM_META;
+}
+async function bgmChunk(env, ctx, meta, k) {
+  const ck = new Request("https://bgm.cache/" + meta.v + "/" + k), cache = caches.default;
+  const hit = await cache.match(ck); if (hit) return new Uint8Array(await hit.arrayBuffer());
+  const r = await env.DB.prepare("SELECT data FROM bgm WHERE n=?").bind(k).first();
+  if (!r) return null; const d = r.data;
+  const u8 = d instanceof ArrayBuffer ? new Uint8Array(d) : ArrayBuffer.isView(d) ? new Uint8Array(d.buffer, d.byteOffset, d.byteLength) : Uint8Array.from(d);
+  ctx.waitUntil(cache.put(ck, new Response(u8, { headers: { "Cache-Control": "max-age=2592000" } })));
+  return u8;
+}
+async function bgm(req, env, ctx, org) {
+  const H = { "Access-Control-Allow-Origin": org, "Vary": "Origin", "Access-Control-Expose-Headers": "Content-Range, Content-Length, Accept-Ranges", "Accept-Ranges": "bytes", "X-Robots-Tag": "noindex" };
+  if (!rate("bgm:" + (req.headers.get("CF-Connecting-IP") || ""), 240)) return new Response("", { status: 429, headers: H });
+  const meta = await bgmMeta(env); if (!meta) return new Response("", { status: 404, headers: H });
+  const size = meta.size, C = meta.chunk, m = /bytes=(\d*)-(\d*)/.exec(req.headers.get("Range") || "");
+  let s = 0, e = size - 1;
+  if (m) { if (m[1] === "") s = Math.max(0, size - Number(m[2] || 0)); else { s = Number(m[1]); if (m[2] !== "") e = Math.min(Number(m[2]), size - 1); } }
+  if (!(s >= 0 && s < size && e >= s)) return new Response("", { status: 416, headers: { ...H, "Content-Range": "bytes */" + size } });
+  const k = Math.floor(s / C); e = Math.min(e, (k + 1) * C - 1);
+  const buf = await bgmChunk(env, ctx, meta, k); if (!buf) return new Response("", { status: 404, headers: H });
+  const part = buf.subarray(s - k * C, e - k * C + 1);
+  return new Response(req.method === "HEAD" ? null : part, { status: 206, headers: { ...H, "Content-Type": meta.mime || "audio/mp4", "Content-Length": String(part.length), "Content-Range": `bytes ${s}-${e}/${size}`, "Cache-Control": "private, max-age=86400" } });
 }
