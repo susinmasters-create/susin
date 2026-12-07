@@ -29,7 +29,7 @@ function doPost(e){
     if(!F[fn]) return out_({ok:false,error:"모르는 요청: "+fn});
     if(!PUBLIC[fn]&&!me) return out_({ok:false,auth:false,error:"구글 연결이 필요해요"});
     // 쓰는 요청은 한 번에 하나씩(줄 번호가 밀려 남의 줄을 지우거나 덮지 않게 — 보안 점검 2026-12-07)
-    let lock=null; if(WRITE_[fn]){ lock=LockService.getScriptLock(); if(!lock.tryLock(15000)) return out_({ok:false,error:"잠시 뒤 다시 해 주세요(바빠요)"}); }
+    let lock=null; if(WRITE_[fn]){ lock=LockService.getScriptLock(); if(!lock.tryLock(15000)) return out_({ok:false,error:"잠시 뒤 다시 해 주세요(바빠요)"}); PV_=null; MEMO_={}; LOCKED_=true; }   // 잠금 뒤에는 시트를 바로 읽음(기다리는 사이 바뀐 줄 번호를 쓰지 않게 — 점검 2026-12-08)
     try{ return out_({ok:true,result:F[fn](a,me)}); }finally{ try{ if(Object.keys(TOUCHED_).length){ SpreadsheetApp.flush(); bumpTouched_(); } }catch(_){} if(lock) lock.releaseLock(); }
   }catch(err){ return out_({ok:false,error:String(err&&err.message||err)}); }
 }
@@ -47,12 +47,12 @@ function book_(){ const P=PropertiesService.getScriptProperties(); let id=P.getP
   return ss; }
 let BOOK_=null; function bk_(){ return BOOK_||(BOOK_=book_()); }
 // ── 빠르게(2026-12-07 「게시판 불러오는 시간이 너무 느려」): 시트 내용을 캐시에 기억하고, 그 시트에 쓸 때만 판(bv:시트)을 바꿔 다시 읽음
-let PV_=null, MEMO_={}; const TOUCHED_={};
+let PV_=null, MEMO_={}, LOCKED_=false; const TOUCHED_={};
 const props_=()=>PV_||(PV_=PropertiesService.getScriptProperties().getProperties());
 function cget_(k){ const c=CacheService.getScriptCache(), h=c.get(k); if(!h) return null; const n=+h; if(!n) return null; const ks=[]; for(let i=0;i<n;i++) ks.push(k+":"+i); const m=c.getAll(ks); let s=""; for(const x of ks){ if(m[x]==null) return null; s+=m[x]; } return s; }
-function cput_(k,s){ const c=CacheService.getScriptCache(), Z=90000, n=Math.ceil(s.length/Z)||1; if(n>9) return; const o={}; for(let i=0;i<n;i++) o[k+":"+i]=s.slice(i*Z,(i+1)*Z); o[k]=String(n); try{ c.putAll(o,21600); }catch(_){} }
+function cput_(k,s){ const c=CacheService.getScriptCache(), Z=30000, n=Math.ceil(s.length/Z)||1; if(n>24) return;   /* 캐시 한 칸은 100KB(바이트) — 한글 3바이트라 3만 자씩 */ const o={}; for(let i=0;i<n;i++) o[k+":"+i]=s.slice(i*Z,(i+1)*Z); o[k]=String(n); try{ c.putAll(o,21600); }catch(_){} }
 function rowsRead_(n){ const sh=bk_().getSheetByName(n), v=sh.getDataRange().getValues(), H=v.shift(); return v.map((r,i)=>{ const o={_row:i+2}; H.forEach((h,j)=>{ if(h) o[h]=r[j] instanceof Date?(h==="date"?Utilities.formatDate(r[j],"Asia/Seoul","yyyy-MM-dd"):r[j].toISOString()):String(r[j]==null?"":r[j]); }); return o; }); }
-function rows_(n){ if(MEMO_[n]) return MEMO_[n]; const k="rows2:"+n+":"+(props_()["bv:"+n]||"0");
+function rows_(n){ if(MEMO_[n]) return MEMO_[n]; if(LOCKED_) return MEMO_[n]=rowsRead_(n); const k="rows2:"+n+":"+(props_()["bv:"+n]||"0");
   if(!TOUCHED_[n]){ const hit=cget_(k); if(hit){ try{ return MEMO_[n]=JSON.parse(hit); }catch(_){} } }
   const L=rowsRead_(n); if(!TOUCHED_[n]) cput_(k,JSON.stringify(L)); return MEMO_[n]=L; }
 function touch_(n){ delete MEMO_[n]; TOUCHED_[n]=true; }
@@ -106,13 +106,15 @@ function upsert_(a,me){ if(!me.nick) throw new Error("먼저 별명을 정해 �
   const L=rows_("posts"), p=L.find(x=>x.uid===me.uid&&x.wid===wid); if(p){ set_("posts",p._row,o); return {pid:p.pid}; }
   if(L.filter(x=>x.uid===me.uid&&String(x.created).slice(0,10)===now.slice(0,10)).length>=60) throw new Error("오늘은 더 올릴 수 없어요");
   const pid=Utilities.getUuid().slice(0,12); put_("posts",Object.assign({pid,created:now,hidden:""},o)); return {pid}; }
-function remove_(a,me){ const p=rows_("posts").find(x=>x.uid===me.uid&&(x.wid===a.wid||x.pid===a.pid)); if(!p) return {gone:true}; delRow_("posts",p._row); return {gone:true}; }
+function remove_(a,me){ const p=rows_("posts").find(x=>x.uid===me.uid&&(x.wid===a.wid||x.pid===a.pid)); if(!p) return {gone:true};
+  if(p.hidden){ set_("posts",p._row,{body:" ",title:""}); return {gone:true}; }   /* 관리자가 가린 글은 줄을 남겨 가림을 이어 감(다시 올려도 풀리지 않게) */
+  delRow_("posts",p._row); return {gone:true}; }
 function live_(pid){ return rows_("posts").some(p=>p.pid===pid&&!p.hidden); }
 function react_(a,me){ if(!REACTS_.includes(a.r)) throw new Error("모르는 격려"); const pid=clean_(a.pid,20); if(!live_(pid)) throw new Error("없는 글이에요");
   const R=rows_("reacts"), x=R.find(q=>q.pid===pid&&q.uid===me.uid&&q.r===a.r); if(x){ delRow_("reacts",x._row); return {on:false}; }
   put_("reacts",{pid,uid:me.uid,r:a.r,at:new Date().toISOString()}); return {on:true}; }
 function cmView_(L,au,me,RO){ return L.slice().sort((x,y)=>String(x.at).localeCompare(String(y.at))).slice(-60).map(c=>({cid:c.cid,nick:c.nick,role:RO[c.uid]||"",text:c.text,at:c.at,author:!!(au&&c.uid===au),demo:String(c.uid).indexOf("demo-")===0,mine:!!(me&&c.uid===me.uid)})); }
-function comments_(a,me){ const RO=roles_(), post=rows_("posts").find(p=>p.pid===a.pid), au=post?post.uid:""; return cmView_(rows_("comments").filter(c=>c.pid===a.pid&&!c.hidden),au,me,RO); }
+function comments_(a,me){ const RO=roles_(), post=rows_("posts").find(p=>p.pid===a.pid), au=post?post.uid:""; if(!post||(post.hidden&&!(me&&me.admin))) return []; return cmView_(rows_("comments").filter(c=>c.pid===a.pid&&!c.hidden),au,me,RO); }
 function comment_(a,me){ if(!me.nick) throw new Error("먼저 별명을 정해 주세요"); const text=clean_(a.text,MAX_COMMENT_).trim(); if(!text) throw new Error("빈 댓글이에요");
   const pid=clean_(a.pid,20); if(!live_(pid)) throw new Error("없는 글이에요");
   if(rows_("comments").filter(c=>c.uid===me.uid&&String(c.at).slice(0,10)===new Date().toISOString().slice(0,10)).length>=150) throw new Error("오늘은 댓글을 더 달 수 없어요");

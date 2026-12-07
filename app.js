@@ -3930,7 +3930,7 @@ shelf(){
   ${bar}
   <div id="shelves">
   <p class="label book">읽는 중 ${reading.length>1?`<small class="hint" style="display:inline">· 여러 권을 같이 읽을 때는 「이 책 펴기」로 기준 책을 바꿉니다</small>`:""}</p>${readingHtml}
-  <p class="label">다 읽은 책 <small class="hint" style="display:inline">· 책등을 누르면 열립니다. 두께는 쪽수, 별은 별점 · 칸이 넘치면 옆으로 밀거나 ‹ › 를 누르세요</small></p>${doneHtml}
+  <p class="label">다 읽은 책 <small class="hint" style="display:inline">· 책등을 누르면 열립니다. 두께는 쪽수, 별은 별점 · 칸이 넘치면 옆으로 밀거나 ‹ ›를 누르세요</small></p>${doneHtml}
   </div>`;
 },
 room(){ return roomPage(); },
@@ -4299,7 +4299,7 @@ function weekCard(){ const t=today(), d0=new Date(t+"T00:00"), back=(d0.getDay()
   return `<section class="sheet tweek" aria-label="이번 주의 아침"><p class="label">이번 주의 아침</p>
     <div class="wkrow">${days.map(k=>{ const dd=new Date(k+"T00:00"), on=act(k), fut=k>t, rest=!isReadDay(k)&&!on;
       return `<span class="wkd ${on?"on":""} ${k===t?"now":""} ${fut?"fut":""} ${rest?"rest":""}" title="${dd.getMonth()+1}월 ${dd.getDate()}일${on?" — 아침을 열었습니다":fut?"":rest?" — 쉬는 날":""}"><i>${WEEK[dd.getDay()]}</i><b>${on?tickSvg(true):k===t?"오늘":rest?"쉼":""}</b></span>`; }).join("")}</div>
-    <p class="wkn">이번 주 <b>${n}</b>번의 아침${n>=5?" — 잘하고 계세요":n?"":" — 새 주가 열렸어요. 오늘이 첫 칸이에요"}</p>
+    <p class="wkn">${n?`이번 주 <b>${n}</b>번의 아침${n>=5?" — 잘하고 계세요":""}`:"새 주가 열렸어요 — 오늘이 이번 주 첫 아침이에요"}</p>
     ${n?"":`<div class="row" style="margin-top:10px">${GEN?`<button class="btn small" onclick="thxFocus()">오늘 감사 쓰기</button>`:`<button class="btn small" onclick="rtGoBible()">${ICO.book}말씀 펴기</button>`}</div>`}</section>`; }
 // 오늘의 한 줄 (2026-10-31 팀장님: 「그날그날 랜덤으로 한 문장」 — 날씨·위치는 쓰지 않음)
 // AI(서버 coWrite mode dayline)가 날마다 다른 주제로 한 문장 + 어울리는 그림 하나를 고름 → 이 기기에 그날 하루 기억. AI가 없으면 날짜로 고른 손글씨 문장과 그림
@@ -6661,7 +6661,7 @@ function reviewLib(){ const all=rlBooks(), q=RL_Q.trim().toLowerCase(), list=all
   const sel=S.books.find(b=>b.id===RL_SEL)||null, todo=S.books.filter(b=>b.status==="완료"&&!rlHas(b));
   const groups=cats.map(c=>({name:libCatName(c),num:libCatNum(c),items:list.filter(b=>(bookCat(b)||"미정")===c).sort(libByAuthor)}));
   RL_LOC={}; groups.forEach((g,i)=>g.items.forEach((b,j)=>RL_LOC[b.id]=`서가 ${libBay(i)} · ${j+1}번째${g.num?" · "+g.num:""}`));   // 열람 카드의 자리(사서: 서가 기호·몇 번째)
-  return `<section class="sheet rlibwrap"><div class="rlhead"><div><p class="label book" style="margin:0">독후감 서가</p><p class="sub" style="margin:2px 0 0">다 읽은 책의 독후감이 분류마다 꽂힙니다 · ${all.length}권${tipHtml("책장의 책 정보에서 쓴 독후감(한 줄·본문)이 여기에 모입니다. 책등 두께는 독후감 길이, 별은 별점입니다. 분류는 책장에서 정한 분류를 따릅니다. 칸이 넘치면 옆으로 밀거나 ‹ › 를 누르세요.")}</p></div>${all.length>6?`<input class="rlq" placeholder="서가에서 찾기 (제목·지은이·한 줄)" value="${esc(RL_Q)}" oninput="RL_Q=this.value;clearTimeout(window._rlq);window._rlq=setTimeout(()=>{ const p=this.selectionStart; rlPaint(); const i=document.querySelector('.rlq'); if(i){ i.focus(); i.setSelectionRange(p,p); } },220)">`:""}</div>
+  return `<section class="sheet rlibwrap"><div class="rlhead"><div><p class="label book" style="margin:0">독후감 서가</p><p class="sub" style="margin:2px 0 0">다 읽은 책의 독후감이 분류마다 꽂힙니다 · ${all.length}권${tipHtml("책장의 책 정보에서 쓴 독후감(한 줄·본문)이 여기에 모입니다. 책등 두께는 독후감 길이, 별은 별점입니다. 분류는 책장에서 정한 분류를 따릅니다. 칸이 넘치면 옆으로 밀거나 ‹ ›를 누르세요.")}</p></div>${all.length>6?`<input class="rlq" placeholder="서가에서 찾기 (제목·지은이·한 줄)" value="${esc(RL_Q)}" oninput="RL_Q=this.value;clearTimeout(window._rlq);window._rlq=setTimeout(()=>{ const p=this.selectionStart; rlPaint(); const i=document.querySelector('.rlq'); if(i){ i.focus(); i.setSelectionRange(p,p); } },220)">`:""}</div>
     ${todo.length?`<div class="rtodo"><span class="muted">독후감을 기다리는 책</span>${todo.slice(0,8).map(b=>`<button class="btn small" onclick="rlWrite('${b.id}')" title="『${esc(b.title)}』 독후감 쓰기">${ICO.pen}${esc(b.title.length>16?b.title.slice(0,16)+"…":b.title)}</button>`).join("")}${todo.length>8?`<span class="muted">외 ${todo.length-8}권</span>`:""}</div>`:""}
     <div class="rlgrid"><div class="rlmain">${libCase({id:"rlib",crown:"독후감 서가 · LIBRARY",groups,item:rlSpine,order:"지은이 가나다순",emptyName:q?"찾은 책 없음":"빈 서가",empty:q?"찾는 말에 맞는 독후감이 없습니다.":"다 읽은 책에 독후감을 쓰면 여기에 한 권씩 꽂힙니다."})}</div>
     <div class="rlside" id="rlside">${rlCard(sel)}</div></div></section>`; }
@@ -10004,7 +10004,7 @@ async function brecPaint(){ const R=await brecLoad(), box=$("#brecbody"); if(!bo
   if(!L.length){ box.textContent="추천 책을 준비하고 있어요."; return; }
   box.classList.remove("muted");
   REC_LIST=L; const cm=recCovMap();
-  box.innerHTML=`<p class="sub" style="margin:0 0 8px">${V.m}월의 인성 「${esc(V.v)}」과 함께 읽으면 좋은 책이에요. 오른쪽 표지를 누르면 「읽는 중」으로 꽂혀요.</p><div class="brecl">${L.map((b,i)=>{ const k=recKey(b.title), st=recState(b), cv=(/^https:\/\//.test(b.cover||"")?b.cover:"")||cm[k]||"";
+  box.innerHTML=`<p class="sub" style="margin:0 0 8px">${V.m}월의 인성 「${esc(V.v)}」${jp(V.v,"과","와")} 함께 읽으면 좋은 책이에요. 오른쪽 표지를 누르면 「읽는 중」으로 꽂혀요.</p><div class="brecl">${L.map((b,i)=>{ const k=recKey(b.title), st=recState(b), cv=(/^https:\/\//.test(b.cover||"")?b.cover:"")||cm[k]||"";
     return `<article class="brecb"><div class="brecm"><span class="brk ${b.kind==="신간"?"new":""}">${esc(b.kind||"")}</span><b class="myeongjo">『${esc(b.title)}』</b><span class="bra">${esc([b.author,b.pub,b.year].filter(Boolean).join(" · "))}</span><p>${esc(b.why||"")}</p><div class="row" style="gap:6px;flex-wrap:wrap">${/^https:\/\/(www\.)?millie\.co\.kr\//.test(b.millie||"")?`<a class="btn small ghost" href="${esc(b.millie)}" target="_blank" rel="noopener" title="밀리의 서재에서 이 책 열기">밀리의 서재 ↗</a>`:""}<a class="btn small ghost" href="https://search.kyobobook.co.kr/search?keyword=${encodeURIComponent(b.title+" "+(b.author||""))}" target="_blank" rel="noopener">교보문고 ↗</a><a class="btn small ghost" href="https://www.yes24.com/Product/Search?query=${encodeURIComponent(b.title)}" target="_blank" rel="noopener">예스24 ↗</a></div></div>
       <button type="button" class="brcov ${cv?"hasimg":""} ${st}" data-k="${esc(k)}" onclick="recPick(${i})" title="${st==="reading"?"읽는 중인 책 — 눌러서 열기":st==="done"?"다 읽은 책":"누르면 「읽는 중」으로 꽂아요"}"><span class="brcimg"><img src="${esc(cv)}" alt="" loading="lazy"><span class="brct">${esc(b.title)}</span></span><span class="brcl">${st==="reading"?"✓ 읽는 중":st==="done"?"✓ 다 읽음":"＋ 읽는 중으로"}</span></button></article>`; }).join("")}</div>`; setTimeout(recCovFill,50); }
 // 감사일기 탭(일기장) 안의 그날 감사 세 가지 — 오늘 화면 카드와 같은 칸(그날의 「감사일기」 글)
@@ -10225,7 +10225,7 @@ const BRD_ROLES=["대사범","원우","예비원우"];   /* 회원 등급 — �
 let BRDA={tab:"members"};
 const brdAdmin=()=>!!BRD.me?.admin;
 // 관리자가 할 수 있는 일 — 관리자에게만 보임(관리자가 아닌 분께는 관리 이야기를 아예 꺼내지 않음, 팀장님 2026-12-07)
-const BRD_ADM_CAN=[["person","회원 등급 정하기","이름 옆 작은 표지(대사범·원우·예비원우)를 정하고 바꿔요"],["chat","신고 살피기","「알리기」로 들어온 글·댓글과 까닭을 보고, 글을 가려요"],["lock","글 가리기·풀기","펼친 글 아래 「가리기(관리)」로 게시판에서 감추고, 「가린 글」에서 다시 보이게 해요"],["pen","댓글 지우기","어느 글의 댓글이든 「지우기(관리)」로 지울 수 있어요"]];
+const BRD_ADM_CAN=[["person","회원 등급 정하기","이름 옆 작은 등급 표지를 정하고 바꿔요 — 대사범·원우·예비원우"],["chat","신고 살피기","「알리기」로 들어온 글·댓글과 까닭을 보고, 글을 가려요"],["lock","글 가리기·풀기","펼친 글 아래 「가리기(관리)」로 게시판에서 감추고, 「가린 글」에서 다시 보이게 해요"],["pen","댓글 지우기","어느 글의 댓글이든 「지우기(관리)」로 지울 수 있어요"]];
 const brdAdmCanHtml=()=>`<ul class="badmcan">${BRD_ADM_CAN.map(([ic,t,d])=>`<li>${SI(ic)}<span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul>`;
 const BRD_ADM_HI="seojae-gen.admHello";
 function brdAdminHello(){ if(!brdAdmin()) return; try{ if(localStorage.getItem(BRD_ADM_HI)) return; localStorage.setItem(BRD_ADM_HI,"1"); }catch(_){ return; }
@@ -10233,7 +10233,7 @@ function brdAdminHello(){ if(!brdAdmin()) return; try{ if(localStorage.getItem(B
   ov.innerHTML=`<article class="newscard brdadm" role="dialog" aria-modal="true" aria-labelledby="bahi"><div class="manhead"><div><p class="newsk">함께 · 관리자</p><h3 class="mant" id="bahi">관리자로 들어오셨어요</h3><p class="mansub">이 구글 계정은 「함께」 게시판 관리자예요. 다른 분들께는 이 안내도, 관리 단추도 보이지 않아요.</p></div><button type="button" class="rtx" data-x aria-label="닫기">✕</button></div>
     <p class="bside-k" style="margin:4px 0 6px">관리자로 할 수 있는 일</p>${brdAdmCanHtml()}<p class="hint">게시판 위쪽 별명 옆 「관리」 단추로 언제든 열 수 있어요.</p>
     <div class="manacts"><button type="button" class="btn ghost" data-x>닫기</button><button type="button" class="btn ink" data-go>관리 열기</button></div></article>`;
-  document.body.appendChild(ov); const close=()=>ov.remove();
+  document.body.appendChild(ov); const close=()=>{ ov.remove(); removeEventListener("keydown",kk,true); }, kk=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } }; addEventListener("keydown",kk,true);
   ov.onclick=e=>{ if(e.target.closest("[data-go]")){ close(); return brdAdminOpen("members"); } if(e.target===ov||e.target.closest("[data-x]")) close(); }; }
 function brdAdminOpen(t){ if(t) BRDA.tab=t; $("#brdadmin")?.remove(); const ov=document.createElement("div"); ov.id="brdadmin"; ov.className="newsview brdjoinv";
   ov.innerHTML=`<article class="newscard brdadm" role="dialog" aria-modal="true" aria-labelledby="bah"><div class="manhead"><div><p class="newsk">함께 · 관리자</p><h3 class="mant" id="bah">게시판 관리</h3><p class="mansub">관리자로 들어와 있어요 — 이 창은 관리자에게만 보여요.</p></div><button type="button" class="rtx" data-x aria-label="닫기">✕</button></div>
