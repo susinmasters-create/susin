@@ -7,14 +7,29 @@ import sys, os, re, json, html, datetime
 MEET = {1: "2026.04.12", 2: "2026.06.14", 3: "2026.08.23", 4: "2026.10.11", 5: "2026.12.06"}
 TEACHER = ""   # 강의하신 분 이름은 공개 저장소에 두지 않음 — 노트 폴더의 _teacher.txt 에서 읽음(main)
 COLORS = {"gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"}
+# 강의록끼리 잇기(2026-12-08 팀장님 「링크는 노션이 아니라 게시판에 올라간 내용끼리」): 노션 멘션·링크가 가리키는 페이지가
+# 이번에 올리는 강의록이면 <span class="lx-ref" data-lec="그 강의록 id"> — 앱이 눌렀을 때 그 강의록을 엶. 강의록이 아니면 이동 없는 글자
+LEC_IDS = {}   # 강의록 id → 제목(멘션에 글자가 없을 때 씀)
+HEX = re.compile(r"([0-9a-f]{8})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{4})-?([0-9a-f]{12})")
+def ref_open(url, text=""):
+    url = url or ""; m = HEX.search(url); pid = "".join(m.groups()) if m else ""
+    if pid in LEC_IDS: return f'<span class="lx-ref" data-lec="{pid}">', (text or LEC_IDS[pid])
+    g = re.search(r"제\s*(\d)\s*차\s*모임", text or "")
+    if pid and g: return f'<span class="lx-ref" data-grp="{int(g.group(1)):02d}">', text   # 모임 페이지 → 강의록 목록의 그 모임
+    if re.match(r"^https://[^\s\"<>]+$", url) and not re.search(r"notion\.(so|com)|notion\.site", url):
+        return f'<a class="lx-ext" href="{html.escape(url)}">', text   # 바깥 기사·자료 → 새 창
+    return '<span class="lx-ref lx-off">', text
+MDLINK = re.compile(r"(?<!\\)\[([^\]\n]*)\]\((?:<([^>\n]+)>|([^)\s]+))\)")
 
 def unesc(s):   # 노션의 \~ \_ \* \[ 같은 글자 지킴 표시 풀기
     return re.sub(r"\\([\\`*_{}\[\]()#+\-.!~|<>])", r"\1", s)
 
-TOK = re.compile(r'(<b>|</b>|<strong>|</strong>|<i>|</i>|<em>|</em>|<u>|</u>|<s>|</s>|<br\s*/?>|<span color="[a-z_]+">|</span>|<mention [^>]*>|</mention>|<code>|</code>|\*\*|`)')
+TOK = re.compile(r'(<b>|</b>|<strong>|</strong>|<i>|</i>|<em>|</em>|<u>|</u>|<s>|</s>|<br\s*/?>|<span color="[a-z_]+">|</span>|<mention[a-z-]*(?:\s[^>]*)?/>|<mention[a-z-]*(?:\s[^>]*)?>|</mention[a-z-]*>|<lxlink [^>]*>|</lxlink>|<code>|</code>|\*\*|`)')
 def inline(s):
+    s = MDLINK.sub(lambda m: f'<lxlink url="{html.escape(m.group(2) or m.group(3))}">{m.group(1)}</lxlink>', s)   # [글](주소) → 이음 표시(unesc 전에)
     s = unesc(s)
     out, bold, code = [], False, False
+    CLOSE = []
     for t in TOK.split(s):
         if not t: continue
         if t in ("<b>", "<strong>"): out.append("<b>")
@@ -27,8 +42,16 @@ def inline(s):
             c = re.search(r'"([a-z_]+)"', t).group(1); base = c.replace("_background", "")
             out.append(f'<span class="lx-t-{base}{"-bg" if "background" in c else ""}">' if base in COLORS else "<span>")
         elif t == "</span>": out.append("</span>")
-        elif t.startswith("<mention"): out.append('<span class="lx-ref">')
-        elif t == "</mention>": out.append("</span>")
+        elif re.match(r"<mention-(date|user|reminder)", t):   # 날짜·사람 멘션은 글자만
+            d = re.search(r'(?:start|name)="([^"]*)"', t); out.append(html.escape(d.group(1) if d else "", quote=False) if t.endswith("/>") else "<span>")
+        elif t.startswith("<mention") or t.startswith("<lxlink"):
+            u = re.search(r'url="([^"]*)"', t); uu = html.unescape(u.group(1)) if u else ""
+            k = s.find(">", s.find(t)) + 1; nxt = s[k:k + 120].split("</")[0]   # 멘션 안 글자(모임 번호 읽기용)
+            op, tx = ref_open(uu, "" if t.endswith("/>") else nxt)
+            CLOSE.append("</a>" if op.startswith("<a") else "</span>")
+            if t.endswith("/>"): out.append(op + html.escape(tx or "", quote=False) + CLOSE.pop())   # 글자 없는 멘션 = 강의록 제목
+            else: out.append(op)
+        elif t.startswith("</mention") or t == "</lxlink>": out.append(CLOSE.pop() if CLOSE else "</span>")
         elif t == "<code>": out.append("<code>")
         elif t == "</code>": out.append("</code>")
         elif t == "**": out.append("</b>" if bold else "<b>"); bold = not bold
@@ -83,6 +106,13 @@ def blocks(lines, imgs):
             src = re.search(r'source="([^"]*)"', t); cap = " ".join(x.strip() for x in lines[i + 1:e] if x.strip()) if e > i else ""
             n = len(imgs); imgs.append({"src": src.group(1) if src else "", "cap": unesc(cap)})
             o.append(f'<figure class="lx-fig lx-img-{n}"><span class="lx-ph">그림</span>' + (f"<figcaption>{inline(cap)}</figcaption>" if cap else "") + "</figure>")
+            i = e + 1; continue
+        pg = re.match(r'<page url="([^"]*)"', t)
+        if pg:
+            flush(); e = i if "</page>" in t else until("page", i)
+            ttl = " ".join(x.strip() for x in lines[i + 1:e] if x.strip()) if e > i else re.sub(r"<[^>]+>", "", t)
+            op, tx = ref_open(pg.group(1), unesc(ttl))
+            if 'data-lec="' in op: o.append(f'<p class="lx-sub">{op}{html.escape(tx, quote=False)}</span></p>')
             i = e + 1; continue
         if t.startswith(("<file", "<pdf", "<video", "<audio", "<embed", "<page ", "<page>")):
             flush(); tag = re.match(r"<([a-z]+)", t).group(1)
@@ -144,6 +174,10 @@ def main(folder):
     if os.path.exists(tp): TEACHER = open(tp, encoding="utf-8").read().strip()
     rows, report = [], []
     files = sorted(f for f in os.listdir(folder) if re.match(r"^\d\d_[0-9a-f]{32}(__[0-9a-f]{32})*\.md$", f))
+    for f in files:   # 먼저 강의록 id·제목을 다 모음(앞 노트가 뒤 노트를 가리켜도 이어지게)
+        t0 = open(os.path.join(folder, f), encoding="utf-8").readline().removeprefix("TITLE:").strip()
+        LEC_IDS[f[:-3].split("__")[-1].split("_")[-1]] = meta(t0, 0, False)["title"] or t0
+    links = {"in": 0, "out": 0}
     for k, f in enumerate(files):
         txt = open(os.path.join(folder, f), encoding="utf-8").read().split("\n")
         title = txt[0].removeprefix("TITLE:").strip(); icon = txt[1].removeprefix("ICON:").strip() if len(txt) > 1 else ""
@@ -155,7 +189,8 @@ def main(folder):
             if par: M["grp"], M["date"] = par[0]["grp"], par[0]["date"]
             if M["kind"] == "노트": M["kind"] = "보충"
         r = {"id": pid, "ord": seq * 10 + (1 if "__" in f else 0), "icon": icon, "body": body, "updated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), **M}
-        rows.append(r); report.append(f"{f[:2]} {M['grp'][:9]} [{M['kind']}] {M['title'][:30]} | {M['sub'][:30]} | {len(body)}자 · 그림 {len(imgs)}")
+        nin, nout = body.count('data-lec="') + body.count('data-grp="'), body.count("lx-off"); links["in"] += nin; links["out"] += nout; links["ext"] = links.get("ext", 0) + body.count('class="lx-ext"')
+        rows.append(r); report.append(f"{f[:2]} {M['grp'][:9]} [{M['kind']}] {M['title'][:30]} | {M['sub'][:30]} | {len(body)}자 · 그림 {len(imgs)} · 잇기 {nin}" + (f" (이어지지 않음 {nout})" if nout else ""))
         r["_imgs"] = imgs
     out = []
     for r in rows:
@@ -164,5 +199,6 @@ def main(folder):
     json.dump(out, sys.stdout, ensure_ascii=False)
     json.dump({r["id"]: r["_imgs"] for r in rows}, open(os.path.join(folder, "_imgs.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print("\n".join(report), file=sys.stderr)
+    print(f"강의록끼리 잇기 {links['in']}곳 · 바깥 자료 링크 {links.get('ext',0)}곳 · 이어지지 않아 글자로만 둔 곳 {links['out']}곳", file=sys.stderr)
 
 if __name__ == "__main__": main(sys.argv[1])

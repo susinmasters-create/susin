@@ -10041,14 +10041,19 @@ const QT_ORIG="■ 말씀 — 마음에 머문 한 구절 (몇 절인지도)\n\n
 // ───────── 이달의 추천 책(도서 탭): books-rec.json — 달마다 신간 1·스테디셀러 1 이상 ─────────
 let BREC=null;
 async function brecLoad(){ if(BREC) return BREC; try{ const r=await fetch("books-rec.json"); BREC=r.ok?await r.json():{}; }catch(_){ BREC={}; } return BREC; }
-function brecHtml(){ setTimeout(brecPaint,0); return `<section class="sheet tape brec" id="brec"><p class="label book">이달의 추천 책</p><div id="brecbody" class="muted">불러오는 중…</div></section>`; }
+// 접고 펴기(2026-12-08 팀장님 「모바일에서 자리를 많이 차지함」) — 이 기기 기억 seojae-gen.brecOpen, 처음은 휴대폰 접힘·PC 펼침. 접혀도 표지는 작게 보임
+const BREC_K="seojae-gen.brecOpen";
+const brecIsOpen=()=>{ try{ const v=localStorage.getItem(BREC_K); if(v==="1") return true; if(v==="0") return false; }catch(_){} return !matchMedia("(max-width:700px)").matches; };
+function brecToggle(d){ try{ localStorage.setItem(BREC_K,d.open?"1":"0"); }catch(_){} }
+function brecHtml(){ setTimeout(brecPaint,0); return `<details class="sheet tape brec" id="brec" ${brecIsOpen()?"open":""} ontoggle="brecToggle(this)"><summary class="brecsum"><span class="label book">이달의 추천 책</span><span class="brecmini" id="brecmini" aria-hidden="true"></span><span class="brecchev" aria-hidden="true">▾</span></summary><div id="brecbody" class="muted">불러오는 중…</div></details>`; }
 async function brecPaint(){ const R=await brecLoad(), box=$("#brecbody"); if(!box) return; const ym=today().slice(0,7), V=vmVirtue(today()); let L=R[ym];
   if(!Array.isArray(L)||!L.length){ const ks=Object.keys(R).filter(k=>k<=ym).sort(); L=ks.length?R[ks[ks.length-1]]:[]; }
   if(!L.length){ box.textContent="추천 책을 준비하고 있어요."; return; }
   box.classList.remove("muted");
+  { const mm=$("#brecmini"), cm0=recCovMap(); if(mm) mm.innerHTML=L.map(b=>{ const c=(/^https:\/\//.test(b.cover||"")?b.cover:"")||cm0[recKey(b.title)]||""; return c?`<img src="${esc(c)}" alt="" loading="lazy">`:`<i>${esc(String(b.title).slice(0,6))}</i>`; }).join("")+`<small>${L.length}권</small>`; }
   REC_LIST=L; const cm=recCovMap();
   box.innerHTML=`<p class="sub" style="margin:0 0 8px">${V.m}월의 인성 「${esc(V.v)}」${jp(V.v,"과","와")} 함께 읽으면 좋은 책이에요. 오른쪽 표지를 누르면 「읽는 중」으로 꽂혀요.</p><div class="brecl">${L.map((b,i)=>{ const k=recKey(b.title), st=recState(b), cv=(/^https:\/\//.test(b.cover||"")?b.cover:"")||cm[k]||"";
-    return `<article class="brecb"><div class="brecm"><span class="brk ${b.kind==="신간"?"new":""}">${esc(b.kind||"")}</span><b class="myeongjo">『${esc(b.title)}』</b><span class="bra">${esc([b.author,b.pub,b.year].filter(Boolean).join(" · "))}</span><p>${esc(b.why||"")}</p><div class="row" style="gap:6px;flex-wrap:wrap">${/^https:\/\/(www\.)?millie\.co\.kr\//.test(b.millie||"")?`<a class="btn small ghost" href="${esc(b.millie)}" target="_blank" rel="noopener" title="밀리의 서재에서 이 책 열기">밀리의 서재 ↗</a>`:""}<a class="btn small ghost" href="https://search.kyobobook.co.kr/search?keyword=${encodeURIComponent(b.title+" "+(b.author||""))}" target="_blank" rel="noopener">교보문고 ↗</a><a class="btn small ghost" href="https://www.yes24.com/Product/Search?query=${encodeURIComponent(b.title)}" target="_blank" rel="noopener">예스24 ↗</a></div></div>
+    return `<article class="brecb"><div class="brecm"><span class="brk ${b.kind==="신간"?"new":""}">${esc(b.kind||"")}</span><b class="myeongjo">『${esc(b.title)}』</b><span class="bra">${esc([b.author,b.pub,b.year].filter(Boolean).join(" · "))}</span><p>${esc(b.why||"")}</p><div class="row" style="gap:6px;flex-wrap:wrap">${/^https:\/\/(www\.)?millie\.co\.kr\//.test(b.millie||"")?`<a class="btn small ghost" href="${esc(b.millie)}" target="_blank" rel="noopener" title="밀리의 서재에서 이 책 열기">밀리의 서재 ↗</a>`:""}<a class="btn small ghost" href="https://search.kyobobook.co.kr/search?keyword=${encodeURIComponent(b.title+" "+(b.author||""))}" target="_blank" rel="noopener">교보문고 ↗</a><a class="btn small ghost" href="https://www.yes24.com/Product/Search?query=${encodeURIComponent(b.title)}" target="_blank" rel="noopener">예스24 ↗</a><a class="btn small ghost" href="https://www.aladin.co.kr/search/wsearchresult.aspx?SearchTarget=All&SearchWord=${encodeURIComponent(b.isbn||(b.title+" "+(b.author||"")))}" target="_blank" rel="noopener">알라딘 ↗</a></div></div>
       <button type="button" class="brcov ${cv?"hasimg":""} ${st}" data-k="${esc(k)}" onclick="recPick(${i})" title="${st==="reading"?"읽는 중인 책 — 눌러서 열기":st==="done"?"다 읽은 책":"누르면 「읽는 중」으로 꽂아요"}"><span class="brcimg"><img src="${esc(cv)}" alt="" loading="lazy"><span class="brct">${esc(b.title)}</span></span><span class="brcl">${st==="reading"?"✓ 읽는 중":st==="done"?"✓ 다 읽음":"＋ 읽는 중으로"}</span></button></article>`; }).join("")}</div>`; setTimeout(recCovFill,50); }
 // 감사일기 탭(일기장) 안의 그날 감사 세 가지 — 오늘 화면 카드와 같은 칸(그날의 「감사일기」 글)
 function thxDiaryHtml(d){ const w=thxOf(d), L=thxItems(w);
@@ -10226,9 +10231,16 @@ const rdText=p=>String(p.tag||"").split("|")[1]||"";
 const bkCovHtml=(b,cls)=>b.img?`<img class="${cls}" src="${esc(b.img)}" alt="" loading="lazy">`:`<span class="${cls} blank">${esc(String(b.title||"").slice(0,14))}</span>`;
 function brdReadersHtml(b){ return b.readers.length?`<ul class="bkreaders">${b.readers.map(p=>`<li>${brdBadge(p.nick,p.role,"sm")}<span class="bkbar" role="img" aria-label="${esc(p.nick)} ${rdPct(p)}% 읽음"><i style="width:${rdPct(p)}%"></i></span><small>${rdPct(p)}%</small></li>`).join("")}</ul>`:`<p class="muted bknone">지금 읽는 원우는 없어요</p>`; }
 function brdBookCardHtml(b){ return `<li class="bkcard"><button type="button" class="bkcovbtn" data-book="${esc(b.key)}" title="이 책의 독후감 보기">${bkCovHtml(b,"bkcov")}${(()=>{ const nc=b.reviews.concat(b.readers).reduce((a,p)=>a+(+p.nc||0),0); return b.reviews.length||nc?`<span class="bkbadges">${b.reviews.length?`<span class="bkrvn" title="독후감 ${b.reviews.length}편" aria-label="독후감 ${b.reviews.length}편">${SI("book")}<i class="bkbl">독후감 </i>${b.reviews.length}</span>`:""}${nc?`<span class="bkrvn cheer" title="응원글 ${nc}개" aria-label="응원글 ${nc}개">${SI("heart")}<i class="bkbl">응원글 </i>${nc}</span>`:""}</span>`:""; })()}</button>
-    <div class="bkinfo"><button type="button" class="bktitle" data-book="${esc(b.key)}">${esc(b.title||"")}</button>${b.author?`<small class="bkau">${esc(b.author)}</small>`:""}${brdReadersHtml(b)}</div></li>`; }
+    <div class="bkinfo"><button type="button" class="bktitle" data-book="${esc(b.key)}">${esc(b.title||"")}</button>${b.author?`<small class="bkau">${esc(b.author)}</small>`:""}${brdReadersHtml(b)}<div class="bkmine-row sm">${bkMineBtn(b)}</div></div></li>`; }
+// 다른 원우가 읽는 책을 내 책장에(2026-12-08 팀장님) — 같은 제목이 이미 있으면 그 책을 엶
+const myBookOf=b=>S.books.find(x=>!x.trashed&&recKey(x.title)===recKey(b.title));
+function bkMineBtn(b){ const m=myBookOf(b); return m?`<button type="button" class="btn small ghost bkmine on" data-mybook="${esc(b.key)}">${SI("book")}${m.status==="완료"?"다 읽은 책 · 내 서고":"내 책장에 있어요"}</button>`:`<button type="button" class="btn small ink bkmine" data-mybook="${esc(b.key)}">＋ 내 책장에 꽂기</button>`; }
+async function bkAddMine(key){ const b=brdBooks().find(x=>x.key===key); if(!b) return; const m=myBookOf(b); if(m){ go("shelf"); return setTimeout(()=>openBook(m.id),200); }
+  const h=GAS?await recFind({title:b.title,author:(b.author||"").split(/[,·]/)[0]}):null, cov=(/^https?:/.test(b.img||"")?b.img:"")||(h&&/^https?:/.test(h.cover||"")?h.cover:"");
+  const nb={id:uid(),title:b.title,authors:h?.authors?.length?h.authors:(b.author?[b.author]:[]),publisher:h?.publisher||"",isbn:String(h?.isbn||"").split(" ").pop()||"",cover:String(cov).replace(/^http:/,"https:"),page:0,total:+(h?.pages||0)||0,status:"읽는 중",started:today(),...(h?.description?{description:h.description}:{})};
+  S.books.push(nb); if(!S.books.some(x=>x.id===S.settings.currentBook&&bkOpenNow(x))) S.settings.currentBook=nb.id; save(); toast(`『${b.title}』을 내 책장(읽는 중)에 꽂았어요`); brdPaint(); }
 function brdBookView(b){ return `<div class="bkview"><button type="button" class="linkbtn bkback" data-bookback>‹ 책 목록</button>
-  <div class="bkhero">${bkCovHtml(b,"bkcov lg")}<div class="bkinfo"><h3>${esc(b.title||"")}</h3>${b.author?`<small class="bkau">${esc(b.author)}</small>`:""}<p class="bksub">${b.readers.length?`지금 ${b.readers.length}분이 읽고 있어요`:"지금 읽는 원우는 없어요"}</p>${brdReadersHtml(b)}</div></div>
+  <div class="bkhero">${bkCovHtml(b,"bkcov lg")}<div class="bkinfo"><h3>${esc(b.title||"")}</h3>${b.author?`<small class="bkau">${esc(b.author)}</small>`:""}<p class="bksub">${b.readers.length?`지금 ${b.readers.length}분이 읽고 있어요`:"지금 읽는 원우는 없어요"}</p>${brdReadersHtml(b)}<div class="bkmine-row">${bkMineBtn(b)}</div></div></div>
   <h4 class="bksech">독후감 <small>${b.reviews.length}편</small></h4>${b.reviews.length?brdDaysHtml(b.reviews):`<p class="muted bknone">아직 이 책의 독후감이 없어요. 다 읽고 첫 독후감을 남겨 보세요.</p>`}</div>`; }
 function brdErrHtml(){ return BRD_ERR&&brdJoined()?`<div class="brderr" role="alert"><p>${SI("bolt")}<span>내 글을 게시판에 올리지 못했어요 — ${esc(BRD_ERR)}</span></p><button type="button" class="btn small" onclick="BRD_ERR='';brdPaint();brdSync()">다시 올리기</button></div>`:""; }
 function brdListHtml(){ return brdErrHtml()+brdListHtml0(); }
@@ -10270,16 +10282,25 @@ async function lecLoad(force){ if(LEC.busy) return; if(LEC.items&&!force&&Date.n
   catch(err){ LEC.err=err.message||"강의록을 불러오지 못했어요"; if(/대사범·원우/.test(LEC.err)){ try{ localStorage.setItem(LEC_K,""); }catch(_){} if(BRD.me) BRD.me.lec=false; } }
   LEC.busy=false; lecPaint(); }
 // 허용한 것만 남기기 — 서버 내용이라도 화면에 그대로 넣지 않음
-const LEC_TAGS=new Set("P BR H2 H3 H4 UL OL LI B STRONG I EM U S DEL BLOCKQUOTE HR TABLE THEAD TBODY TR TH TD DIV SPAN ASIDE DETAILS SUMMARY CODE MARK SUP SUB FIGURE FIGCAPTION SECTION SMALL".split(" "));
+const LEC_TAGS=new Set("A P BR H2 H3 H4 UL OL LI B STRONG I EM U S DEL BLOCKQUOTE HR TABLE THEAD TBODY TR TH TD DIV SPAN ASIDE DETAILS SUMMARY CODE MARK SUP SUB FIGURE FIGCAPTION SECTION SMALL".split(" "));
 function lecSafe(html){ const d=new DOMParser().parseFromString(`<div>${html}</div>`,"text/html"), root=d.body.firstChild;
   (function walk(n){ for(const c of [...n.childNodes]){ if(c.nodeType===3) continue; if(c.nodeType!==1){ c.remove(); continue; }
       if(!LEC_TAGS.has(c.tagName)){ if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|svg|SVG|MATH|TEMPLATE|LINK|META|FORM|INPUT|BUTTON|IMG|VIDEO|AUDIO)$/.test(c.tagName)){ c.remove(); continue; } walk(c); c.replaceWith(...c.childNodes); continue; }
-      for(const a of [...c.attributes]){ const ok=(a.name==="class"&&/^(lx-[a-z0-9-]+\s*)+$/.test(a.value))||((a.name==="colspan"||a.name==="rowspan")&&/^\d{1,2}$/.test(a.value))||(a.name==="open"&&c.tagName==="DETAILS"); if(!ok) c.removeAttribute(a.name); }
+      for(const a of [...c.attributes]){ const ok=(a.name==="class"&&/^(lx-[a-z0-9-]+\s*)+$/.test(a.value))||(a.name==="data-lec"&&c.tagName==="SPAN"&&/^[0-9a-f]{32}$/.test(a.value))||(a.name==="data-grp"&&c.tagName==="SPAN"&&/^\d{2}$/.test(a.value))||(a.name==="href"&&c.tagName==="A"&&/^https:\/\/[^\s"'<>]+$/.test(a.value)&&!/notion\.(so|com|site)/.test(a.value))||((a.name==="colspan"||a.name==="rowspan")&&/^\d{1,2}$/.test(a.value))||(a.name==="open"&&c.tagName==="DETAILS"); if(!ok) c.removeAttribute(a.name); }
       walk(c); } })(root);
+  root.querySelectorAll("span[data-lec],span[data-grp]").forEach(x=>{ x.setAttribute("role","link"); x.setAttribute("tabindex","0"); x.title=x.dataset.grp?"강의록 목록에서 이 모임 보기":"이 강의록 열기"; });
+  root.querySelectorAll("a").forEach(x=>{ if(!x.getAttribute("href")){ x.replaceWith(...x.childNodes); return; } x.target="_blank"; x.rel="noopener noreferrer"; x.className="lx-ext"; x.title="바깥 자료 — 새 창으로 열려요"; });   // 바깥 기사·자료는 새 창   // 강의록끼리 잇기 — 누르면 그 강의록(2026-12-08)
   return root.innerHTML; }
-async function lecOpen(id){ const L=LEC.items||[], i=L.findIndex(x=>x.id===id), it=L[i]; if(!it) return;
+// 강의록 안 링크로 옮겨 간 자취 — 「뒤로」는 앞 강의록으로, 다 돌아오면 목록으로
+let LEC_BACK=[];
+// 모임 페이지 링크 → 읽기 창을 닫고 강의록 목록의 그 모임을 펼침
+function lecGoGrp(n){ const g=(LEC.items||[]).map(x=>x.grp).find(k=>String(k).startsWith(n)); if(!g) return; LEC.grp=g; LEC_BACK=[]; history.back();
+  setTimeout(()=>{ lecPaint(); const d=document.querySelector(`.lecgrp[data-grp="${CSS.escape(g)}"]`); if(d){ d.open=true; d.scrollIntoView({block:"start",behavior:"smooth"}); } },300); }
+function lecGoRef(id){ const cur=$(".lecview")?.dataset.id; if(!id||id===cur) return; if(!(LEC.items||[]).some(x=>x.id===id)) return toast("이 강의록은 아직 게시판에 없어요");
+  if(cur) LEC_BACK.push(cur); ovPush(); lecOpen(id,true); }
+async function lecOpen(id,keep){ if(!keep) LEC_BACK=[]; const L=LEC.items||[], i=L.findIndex(x=>x.id===id), it=L[i]; if(!it) return;
   document.querySelector(".lecview")?.remove();
-  const v=document.createElement("div"); v.className="lecview"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label",it.title);
+  const v=document.createElement("div"); v.className="lecview"; v.dataset.id=id; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label",it.title);
   const nav=(j,lab)=>L[j]?`<button type="button" class="lecnav" data-go="${esc(L[j].id)}"><small>${lab}</small><b>${esc(L[j].title)}</b></button>`:`<span></span>`;
   v.innerHTML=`<div class="lecbar"><button type="button" class="lecx brdback" aria-label="뒤로" title="뒤로 — 목록으로"><b aria-hidden="true">‹</b>뒤로</button><span class="lecbt">${esc(lecGrpName(it.grp))}</span></div>
     <article class="lecpaper"><header class="lechd"><span class="lecchip ${LEC_KIND(it.kind)}">${esc(it.kind||"노트")}</span><h2>${esc(it.title)}</h2>${it.sub?`<p class="lechs">${esc(it.sub)}</p>`:""}<p class="lecmeta">${esc(lecGrpName(it.grp))} · 약 ${Math.max(1,Math.round((it.n||0)/1400))}분 읽기</p></header>
@@ -10289,7 +10310,8 @@ async function lecOpen(id){ const L=LEC.items||[], i=L.findIndex(x=>x.id===id), 
   const close=()=>{ v.remove(); document.documentElement.classList.remove("lecopen"); document.removeEventListener("keydown",key); }; v._close=close;
   const key=e=>{ if(e.key==="Escape") close(); };
   document.addEventListener("keydown",key);
-  v.onclick=e=>{ if(e.target.closest(".lecx")) return history.back(); const g=e.target.closest("[data-go]"); if(g){ close(); lecOpen(g.dataset.go); } };
+  v.onclick=e=>{ if(e.target.closest(".lecx")) return history.back(); const r=e.target.closest("#lecbody [data-lec]"); if(r){ e.preventDefault(); return lecGoRef(r.dataset.lec); } const gr=e.target.closest("#lecbody [data-grp]"); if(gr){ e.preventDefault(); return lecGoGrp(gr.dataset.grp); } const g=e.target.closest("[data-go]"); if(g){ close(); lecOpen(g.dataset.go,true); } };
+  v.addEventListener("keydown",e=>{ const r=e.target.closest?.("#lecbody [data-lec],#lecbody [data-grp]"); if(r&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); r.dataset.lec?lecGoRef(r.dataset.lec):lecGoGrp(r.dataset.grp); } });
   v.querySelector(".lecx").focus();
   if(!LEC.body[id]){ try{ const r=await brdCall("lecture",{id}); LEC.body[id]=r.body||""; const b=v.querySelector("#lecbody"); if(b&&v.isConnected) b.innerHTML=lecSafe(LEC.body[id])||`<p class="muted">본문이 비어 있어요.</p>`; }
     catch(err){ const b=v.querySelector("#lecbody"); if(b) b.innerHTML=`<p class="lecnote">${esc(err.message)}</p>`; } }
@@ -10315,7 +10337,8 @@ var BRD_HIST=[];
 function brdStep(){ if($(".leczoom")) return "zoom"; if($(".lecview")) return "lec"; if(tab!=="board"||typeof BRD==="undefined") return null;
   if(BRD.open&&document.querySelector(`.brow[data-pid="${CSS.escape(BRD.open)}"]`)) return "post"; if(BRD.book) return "book"; if(BRD_HIST.length) return "tab"; return null; }
 function brdStepBack(){ const k=brdStep(); if(!k) return false;
-  if(k==="zoom"||k==="lec"){ const el=$(k==="zoom"?".leczoom":".lecview"); if(el&&el._close) el._close(); else el?.remove(); return true; }
+  if(k==="lec"&&LEC_BACK.length){ lecOpen(LEC_BACK.pop(),true); return true; }   // 강의록 안 링크로 왔으면 앞 강의록으로
+  if(k==="zoom"||k==="lec"){ const el=$(k==="zoom"?".leczoom":".lecview"); if(el&&el._close) el._close(); else el?.remove(); if(k==="lec") LEC_BACK=[]; return true; }
   if(k==="post"){ const pid=BRD.open; BRD.open=""; const row=document.querySelector(`.brow[data-pid="${CSS.escape(pid)}"]`), p=brdFind(pid); if(row&&p) row.outerHTML=brdRowHtml(p); else brdPaint(); return true; }
   if(k==="book"){ BRD.book=""; BRD.open=""; brdPaint(); return true; }
   brdTab(BRD_HIST.pop(),true); return true; }
@@ -10331,7 +10354,7 @@ function brdStepBack(){ const k=brdStep(); if(!k) return false;
     const sel=ev==="copy"||ev==="cut"?(getSelection()?.anchorNode?.parentElement||t):t; if(sel.closest(SEL)&&!field(sel)){ e.preventDefault(); if(ev==="copy"||ev==="cut") toast("게시판 글은 밖으로 옮길 수 없어요"); } },true)); })();
 function brdAsideHtml(){ const V=vmVirtue(today());
   return `<aside class="brdside"><section class="bside-card"><p class="bside-k">${V.m}월의 인성</p><b class="bside-v">${esc(V.v)}</b><span class="bside-id">${esc(V.id)} ${esc(V.hj)}</span><p class="bside-mean">${esc(V.mean)}</p><button type="button" class="btn small ink" onclick="go('write',{track:'bible'})">오늘의 묵상 쓰기</button><button type="button" class="btn small ghost" onclick="go('today');setTimeout(thxFocus,300)">감사 세 가지 쓰기</button></section>
-    <section class="bside-card"><p class="bside-k">함께하는 약속</p><ul class="bside-rules"><li>${SI("heart")}<span>고치기보다 <b>격려</b>를 먼저 건네요</span></li><li>${SI("lock")}<span><b>비밀</b>로 둔 글·책은 나만 보고, 게시판에 오르지 않아요</span></li><li>${SI("person")}<span>보이는 건 <b>별명</b>뿐이에요 · 수련생·학부모 이름은 <b>이니셜</b>로</span></li><li>${SI("chat")}<span>불편한 글은 펼친 뒤 <b>알리기</b>로 살펴요</span></li></ul></section>${S.settings.hideDemo?"":`<section class="bside-card"><p class="bside-k">베타 본보기</p><p class="bside-mean">가상 원우 <b>모소·대나무·수신</b>의 글은 쓰는 법을 보여 드리는 본보기예요. 설정 → 「함께(게시판)」에서 숨길 수 있어요.</p></section>`}</aside>`; }
+    <section class="bside-card"><p class="bside-k">함께하는 약속</p><ul class="bside-rules"><li>${SI("heart")}<span>고치기보다 <b>격려</b>를 먼저 건네요</span></li><li>${SI("lock")}<span><b>비밀</b>로 둔 글·책은 나만 보고, 게시판에 오르지 않아요</span></li><li>${SI("person")}<span>보이는 건 <b>별명</b>뿐이에요 · 수련생·학부모 이름은 <b>이니셜</b>로</span></li><li>${SI("chat")}<span>불편한 글은 펼친 뒤 <b>알리기</b>로 살펴요</span></li></ul></section></aside>`; }
 // 빠르게(2026-12-07 「불러오는 시간이 너무 느려」): 지난번에 본 게시판을 이 기기에 두었다가 먼저 그리고 뒤에서 새로 받음 · 책읽기는 한 번에(kind book) · 댓글도 함께(cm)
 const BRD_CACHE=k=>"seojae-gen.brdCache."+k;
 function brdCacheGet(){ try{ const o=JSON.parse(localStorage.getItem(BRD_CACHE(BRD.board+(BRD.mine?".mine":"")))||"null"); return o&&Array.isArray(o.posts)?o:null; }catch(_){ return null; } }
@@ -10381,6 +10404,7 @@ const brdFind=pid=>BRD.posts.find(x=>x.pid===pid)||BRD.reading.find(x=>x.pid===p
 document.addEventListener("click",async e=>{ const brd=e.target.closest(".brd"); if(!brd) return;
   const bk=e.target.closest("[data-book]"); if(bk){ if(BRD.book!==bk.dataset.book) ovPush(); BRD.book=bk.dataset.book; BRD.open=""; brdPaint(); $("#brdlist")?.scrollIntoView({block:"start",behavior:"smooth"}); return; }
   if(e.target.closest("[data-bookback]")){ BRD.book=""; BRD.open=""; brdPaint(); return; }
+  const mb=e.target.closest("[data-mybook]"); if(mb){ e.preventDefault(); bkAddMine(mb.dataset.mybook); return; }
   const row=e.target.closest(".brow"); if(!row) return; const pid=row.dataset.pid, p=brdFind(pid); if(!p) return;
   if(e.target.closest("[data-open]")){ if(!BRD.open) ovPush(); BRD.open=BRD.open===pid?"":pid; row.outerHTML=brdRowHtml(p); if(BRD.open){ const nr=$(`.brow[data-pid="${CSS.escape(pid)}"]`); brdCmts(pid,nr.querySelector(".bcmts")); } return; }
   const rx=e.target.closest("[data-r]"); if(rx){ if(!brdJoined()) return brdJoinOpen(); const r=rx.dataset.r, on=!(p.my||[]).includes(r), my0=p.my, re0=p.re;
@@ -10401,7 +10425,7 @@ async function brdCmtSend(e,pid){ e.preventDefault(); const f=e.target, i=f.quer
 function brdSection(){ const j=brdJoined(); return `<section class="sheet tape c compact"><p class="label">함께(게시판)</p>
   <p class="sub">${!BOARD_GW()?"게시판 서버를 준비하고 있어요.":j?`「<b>${esc(S.settings.brd)}</b>」${jp(S.settings.brd,"으로","로")} 함께하고 있어요.`:"아직 함께하지 않았어요 — 함께하기 전에는 아무 글도 올라가지 않아요."}</p>
   ${BOARD_GW()?`<div class="row" style="gap:6px"><button type="button" class="btn small ${j?"":"ink"}" onclick="brdJoinOpen()">${j?"별명 바꾸기·그만두기":"함께하기"}</button><button type="button" class="btn small ghost" onclick="go('board')">게시판 보기</button></div>`:""}
-  ${BOARD_GW()?`<label class="setcheck" style="display:flex;gap:8px;align-items:flex-start;margin:10px 0 4px"><input type="checkbox" ${S.settings.hideDemo?"checked":""} onchange="S.settings.hideDemo=this.checked||undefined;if(!this.checked)delete S.settings.hideDemo;save();BRD.posts=[];BRD.reading=[];toast(this.checked?'베타 본보기 글을 숨겼어요':'베타 본보기 글을 다시 보여요')"><span><b>베타 본보기 글 숨기기</b><br><small class="muted">가상 원우 「모소」·「대나무」·「수신」이 쓰는 법을 보여 드리려고 남긴 글·댓글을 게시판에서 감춰요.</small></span></label>`:""}
+  
   <p class="hint">게시판은 묵상·감사일기·책읽기 세 곳이에요. 묵상은 글마다 「🔒 비밀글」, 감사는 그날 「🔒 오늘 감사는 비밀」, 책은 책마다 「🔒 비밀」로 뺄 수 있어요. 오늘 일기·글방 원고·큐티·끄적이기·AI 대화는 가지 않아요.</p></section>`; }
 // 설정의 「관리자」 갈래 — 이 기기에서 관리자로 확인된 계정에만(게시판 목록이 알려 줌, seojae-gen.isAdmin). 설정을 열 때 조용히 다시 확인
 const brdAdminKnown=()=>{ if(!brdJoined()) return false; try{ return localStorage.getItem("seojae-gen.isAdmin")==="1"; }catch(_){ return false; } };

@@ -3983,3 +3983,32 @@ html.lecopen{overflow:hidden}
 .brd .brdlist :is(input,textarea),.lecview :is(input,textarea){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .brd .brdlist img,.lecview img,.leczoom img{-webkit-user-drag:none}
 @media print{.brd,.lecview,.leczoom{display:none!important}}
+/* 강의록끼리 잇기(2026-12-08): 누르면 그 강의록이 열리는 글자 · 강의록 밖을 가리키던 글자는 보통 글로 */
+.lecbody .lx-ref[data-lec]{cursor:pointer;color:var(--bible);border-bottom:1px solid color-mix(in srgb,var(--bible) 45%,transparent);border-radius:2px;padding:0 1px}
+.lecbody .lx-ref[data-lec]::after{content:"↗";font-size:.78em;margin-left:2px;opacity:.7}
+.lecbody .lx-ref[data-lec]:hover{background:color-mix(in srgb,var(--bible) 10%,transparent)}
+.lecbody .lx-ref[data-lec]:focus-visible{outline:2px solid var(--bible);outline-offset:2px}
+.lecbody .lx-ref.lx-off{color:inherit;border-bottom:0}
+.lecbody .lx-ref[data-grp]{cursor:pointer;color:var(--bible);border-bottom:1px dashed color-mix(in srgb,var(--bible) 45%,transparent)}
+.lecbody a.lx-ext{color:var(--book,#0e7c7b);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.lecbody a.lx-ext::after{content:" ↗";font-size:.8em}
+.lecbody .lx-sub{margin:.4em 0;padding:8px 12px;border-radius:10px;background:var(--fill)}
+/* 이달의 추천 책 접고 펴기 */
+details.brec>summary.brecsum{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:40px}
+details.brec>summary.brecsum::-webkit-details-marker{display:none}
+details.brec>summary .label{margin:0}
+.brecmini{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+.brecmini img{width:22px;height:32px;object-fit:cover;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.brecmini i{font-style:normal;font-size:10px;padding:2px 4px;border-radius:3px;background:var(--fill);color:var(--ink-soft)}
+.brecmini small{font-family:var(--ui-font);font-size:12px;color:var(--faint);margin-left:2px}
+details.brec[open] .brecmini{display:none}
+.brecchev{flex:none;font-size:13px;color:var(--faint);transition:transform .15s}
+details.brec[open] .brecchev{transform:rotate(180deg);margin-left:auto}
+details.brec:not([open]){padding-bottom:10px!important}
+/* 다른 원우가 읽는 책을 내 책장에 */
+.bkmine-row{margin-top:10px}
+.bkmine-row .bkmine{min-height:36px}
+.bkmine-row .bkmine .si{width:14px;height:14px;margin-right:4px}
+.bkmine-row.sm{margin-top:8px}
+.bkmine-row.sm .bkmine{min-height:32px;font-size:13px;padding:4px 12px}
+.bkmine.on{color:var(--ink-soft)}
