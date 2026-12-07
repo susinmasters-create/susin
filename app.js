@@ -9990,7 +9990,7 @@ const SI=(n,c="")=>`<svg class="si ${c}" viewBox="0 0 24 24" aria-hidden="true">
 // 서버: server/Code.js(앱스 스크립트 + 구글 시트, susin.masters 계정) — 배포하면 BOARD_URL 에 /exec 주소. 이 맥 시험은 시험/mock_server.py 의 /board
 // 함께 보는 글 = 감사일기·묵상·큐티·글방 글 가운데 「🔒 비밀글」이 아닌 것. 일기장 손글씨·끄적이기·AI 대화·설정은 보내지 않음.
 // 처음 「함께하기」(별명·안내 동의) 전에는 아무것도 올리지 않음 — 동의는 기록 파일 설정 S.settings.brd(별명), 새 글 기본은 S.settings.brdDef("open"|"secret")
-const BOARD_URL="";
+const BOARD_URL="https://script.google.com/macros/s/AKfycbyvsAD-PdQO02tjTGAk3C-EoTvAbTmmAsoCbRWP6VEOvl1mhh6XGB8Hmo9gzKJKb97vhA/exec";
 const BOARD_GW=()=>IS_LOCAL&&location.protocol!=="file:"?"board":BOARD_URL;
 const BRD_PUB="seojae-gen.brdPub";   // 이 기기에서 올린 글: {글 번호: 그때 updated}
 const brdJoined=()=>!!(GEN&&S?.settings?.brd);
