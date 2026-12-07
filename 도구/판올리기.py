@@ -6,7 +6,8 @@ subprocess.run(["python3", "../도구/판올리기.py", "--fp", "."], capture_ou
 s = open("index.html", encoding="utf-8").read()
 m = re.search(r'const APP_BUILD="([^"]*)"; const APP_VER="([\d.]+)"', s)
 old_v = m.group(2); a, b = old_v.split("."); b = int(b) + 1
-new_v = f"{int(a)+1}.0" if b >= 10 else f"{a}.{b}"
+# 0.x(시험 중)는 0.10·0.11…로 이어 감 — 「1.0」은 팀장님이 정식판이라 하실 때 손으로
+new_v = f"{a}.{b}" if int(a) == 0 else (f"{int(a)+1}.0" if b >= 10 else f"{a}.{b}")
 h = hashlib.sha1((open("app.js","rb").read() + open("app.css","rb").read() + str(time.time()).encode())).hexdigest()[:10]
 s = s.replace(m.group(0), f'const APP_BUILD="{h}"; const APP_VER="{new_v}"')
 open("index.html", "w", encoding="utf-8").write(s)
