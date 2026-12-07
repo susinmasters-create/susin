@@ -3439,7 +3439,6 @@ img.brdart{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow)}
 .appfoot .af-warm,.brand,.calfold>summary,.calhead .t,.catlabel,.cmtsum h5,.dateline .w,.field>span,.flow b,.label,.mant,.mocover .moc-rib span,.mocover .moc-w,.newst,.nowtag,.pomofloat .pml,.pomoin .pph,.pomomini .pml,.qk-h,.qtstamp,.restcard .big,.roomtop h2,.rtstamp,.rtt,.sbbig,.sbseed,.sealtext .ttl,.sendto-wrap>.k,.setrow>.k,.step .num,.streak,.suhead,.tg-line,.wkline{font-family:var(--ui-font)!important;letter-spacing:-.01em}
 .calfold>summary{font-size:15px!important;font-weight:700}.calhead .t{font-size:17px!important;font-weight:700}.newst,.mant{font-weight:700}
 /* 감사일기장: 왼쪽 = 날짜·감사·일기(쓰는 것), 오른쪽 = 날씨·기분·스티커·읽은 책·쓴 글 (팀장님 2026-12-07) */
-.pg.r .dmood{margin-top:0}
 .ddeco{margin-bottom:6px}
 .ddiary .crayon{min-height:9em}
 /* 인성 묵상 카드 제목 크게(팀장님 2026-12-07) */
