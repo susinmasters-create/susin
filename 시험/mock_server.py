@@ -165,6 +165,7 @@ def b_call(req):
         au = next((p["uid"] for p in B["posts"] if p["pid"] == a.get("pid")), "")
         return {"ok": True, "result": [{"cid": c["cid"], "nick": c["nick"], "role": B["users"].get(c["uid"], {}).get("role", ""), "text": c["text"], "at": c["at"], "author": c["uid"] == au, "demo": c["uid"].startswith("demo-"), "mine": bool(me and c["uid"] == me["uid"])} for c in B["comments"] if c["pid"] == a.get("pid")]}
     if fn == "comment":
+        if not me["nick"]: return {"ok": False, "error": "먼저 별명을 정해 주세요"}   # 진짜 서버(comment_)와 같게
         t = str(a.get("text", "")).strip()[:500]
         if not t: return {"ok": False, "error": "빈 댓글이에요"}
         c = {"cid": uuid.uuid4().hex[:12], "pid": a.get("pid"), "uid": me["uid"], "nick": me["nick"], "text": t, "at": b_now()}; B["comments"].append(c); return {"ok": True, "result": {"cid": c["cid"]}}
