@@ -64,9 +64,11 @@ const GQ_QUESTIONS=["오늘 아침 내 마음의 날씨는 어떤가요?","요�
 const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 자기를 아끼고 사랑할 줄 아는 사람만이 남도 사랑하고 이롭게 할 수 있다.","나를 믿고 소중히 아끼는 마음이에요."],["주도성","솔선수범","率先垂範","남보다 앞장서서 행동하여 모범을 보임.","시키기 전에 스스로 먼저 하는 힘이에요."],["용기","외유내강","外柔內剛","겉은 부드러우나 속마음은 단단한 심성.","두려워도 한 번 더 해 보는 마음이에요."],["열정","칠전팔기","七顚八起","실패를 거듭하여도 굴하지 않고 다시 일어섬.","넘어져도 다시 일어나 온 힘을 다하는 마음이에요."],["예의","선례후학","先禮後學","먼저 예의를 배우고 나중에 학문을 배운다.","바른 말과 행동으로 상대를 존중하는 것이에요."],["감사","음수사원","飮水思源","물을 마실 때 그 근원을 생각한다 — 받은 은혜를 잊지 않음.","고마움을 알고 말과 행동으로 전하는 것이에요."],["인내","고진감래","苦盡甘來","고생 끝에 낙이 온다.","힘들어도 참고 끝까지 해내는 힘이에요."],["극기","자승자강","自勝者强","남을 이기는 자는 힘이 있고, 자신을 이기는 자가 진정 강하다.(노자 도덕경)","어제의 나를 이기는 진짜 강한 힘이에요."],["정의","행즉사의","行則思義","행동할 때는 그것이 옳은지를 먼저 생각한다.","옳은 것을 먼저 생각하고 행동하는 것이에요."],["정직","정정당당","正正堂堂","숨기거나 속이지 않아 바르고 떳떳함.","보는 사람이 없어도 바르게 행동하는 것이에요."],["봉사","상애상조","相愛相助","서로 사랑하고 서로 도움. 봉사는 여기서 시작된다.","바라는 것 없이 먼저 돕는 마음이에요."],["사랑","애인여기","愛人如己","남을 내 몸처럼 사랑한다.","마음을 표현해 서로를 아끼는 것이에요."]],"홍익":[["긍지·자부심","우공이산","愚公移山","굳센 의지로 밀고 나가면 산도 옮길 수 있다.","노력한 나를 자랑스럽게 여기는 마음이에요."],["도덕성","대의명분","大義名分","사람으로서 마땅히 지켜야 할 바른 도리.","모두를 위해 지켜야 할 바른 도리예요."],["배려","역지사지","易地思之","다른 사람의 입장에서 생각한다.","다른 사람의 입장에서 생각하는 마음이에요."],["책임감","언행일치","言行一致","말과 행동이 하나가 된다.","말한 것을 끝까지 지키고 해내는 것이에요."],["존경","존사애제","尊師愛弟","스승을 공경하고 제자를 사랑한다.","스승과 친구의 좋은 점을 높이는 마음이에요."],["겸손·겸양","겸양지덕","謙讓之德","자신을 낮추고 남을 존중하는 미덕.","나를 낮추고 남을 높이는 마음이에요."],["용서","서이해지","恕而解之","상대를 이해하고 미움을 품지 않으며, 용서로 마음의 매듭을 푼다.","실수를 이해하고 마음의 매듭을 푸는 것이에요."],["우정","붕우유신","朋友有信","친구 사이에는 믿음이 있어야 한다.","친구와 서로 아끼며 함께 크는 마음이에요."],["정의","사불범정","邪不犯正","그릇된 것은 바름을 이기지 못한다.","모두에게 옳은 쪽을 함께 고르는 것이에요."],["정직","무신불립","無信不立","믿음이 없으면 설 수 없다 — 참말이 믿음을 만든다.","서로 믿을 수 있게 참말을 하는 것이에요."],["공평","아심여칭","我心如秤","내 마음은 저울과 같아 어느 쪽으로도 치우치지 않는다.","어느 쪽으로도 치우치지 않는 마음이에요."],["협동","십시일반","十匙一飯","열 사람이 한 숟가락씩 보태면 한 사람의 밥이 된다 — 작은 힘도 모으면 큰 도움이 됨.","여럿이 힘을 모아 함께 해내는 것이에요."]]};
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
- {id:"2026-12-08",date:"2026년 12월 8일",title:"수신록에 잔잔한 피아노가 흘러요",items:[
-  ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 피아노가 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
-  ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 멈춰 두면 다음에 열 때도 조용히 있어요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
+ {id:"2026-12-08",date:"2026년 12월 8일",title:"수신록에 잔잔한 음악이 흘러요",items:[
+  ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 피아노와 첼로가 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
+  ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰 두면 다음에 열 때도 조용히 있어요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
+  ["🎻","피아노 다음엔 첼로","피아노 모음이 끝나면 첼로로 연주하는 클래식 모음이 이어지고, 그다음엔 다시 피아노로 돌아와요.",""],
+  ["🔄","새 판은 저절로","수신록이 새로 올라가면 쓰던 글을 먼저 간직하고 저절로 새 판으로 다시 열려요.",""],
   ["📜","강의록에 5차 모임 수신록 ⑧","소유정 원우의 수신록 「기도를 문에 붙이고, 그릇을 키우는 길」이 강의록에 더해졌어요.",""]]},
  {id:"2026-12-07f",date:"2026년 12월 7일",title:"게시판이 더 단단하고 간편해졌어요",items:[
   ["🔒","게시판 글은 「함께」 원우만 봐요","게시판의 글과 댓글은 이제 구글로 이어 별명을 정한 원우에게만 보여요. 앱 밖에서나 다른 누리집에서는 받아 갈 수 없고, 앱 안에서도 글·강의록은 복사하거나 길게 눌러 저장하거나 인쇄할 수 없어요.",""],
@@ -880,18 +882,27 @@ function writingUnsaved(){
   const w=editId&&S.writings.find(x=>x.id===editId), title=tiEl?.dataset.auto==="1"?(w?.title||""):(tiEl?.value||"");   // 인성 묵상의 저절로 넣은 제목(그날의 말)은 「고친 것」으로 치지 않음
   return w?(w.body!==body||(w.title||"")!==title.trim()||(sum!=null&&(w.summary||"")!==sum.trim())):!!((body.trim()&&body!==$("#wbody")?.defaultValue)||title.trim());
 }
-function tryReload(){
-  if(!NEW_BUILD) return;
-  if(writingUnsaved()){                                    // 쓰는 중이면 간직한 뒤로 미룹니다
-    if(!UPDATE_NOTICED){ UPDATE_NOTICED=true; toast("새 버전이 나왔습니다. 지금 쓰는 글을 간직하면 자동으로 새로 고칩니다"); }
-    return;
-  }
-  if(tab==="write"||READVIEW||$(".bookview")){                // 글을 열어 두었거나 읽기(강단) 모드·책 미리보기 중이면, 그 화면을 나갈 때까지 미룹니다 (주일 강단에서 화면이 바뀌지 않게)
-    if(!UPDATE_NOTICED){ UPDATE_NOTICED=true; toast("새 버전이 나왔습니다. 글 화면을 나가면 새로 고칩니다"); }
-    return;
-  }
-  if(saveT||SAVING||PENDING||SYNCING) return setTimeout(tryReload,1500);   // 저장·노션 보내기가 끝날 때까지 기다립니다
-  try{ if(sessionStorage.getItem("seojae-gen.reloadedFor")===NEW_BUILD) return; sessionStorage.setItem("seojae-gen.reloadedFor",NEW_BUILD); }catch(_){}
+// 2026-12-08 팀장님 「새로 올라가면 강제로 리셋」: 쓰는 중이어도 기다리지 않음 — 손가락이 멈추면(4초) 쓰던 글을 간직·임시 보관하고 저장이 끝나면(최대 10초)
+// 이 기기에 둔 앱 파일(캐시)을 지우고 새 판으로 다시 엶. 같은 판으로 세 번까지만(누리집에 새 판이 늦게 퍼질 때 끝없이 돌지 않게)
+let RELOADING=false, LAST_INPUT=0;
+addEventListener("input",()=>{ LAST_INPUT=Date.now(); },true);
+addEventListener("keydown",()=>{ LAST_INPUT=Date.now(); },true);
+async function tryReload(){
+  if(!NEW_BUILD||RELOADING) return;
+  if(Date.now()-LAST_INPUT<4000) return setTimeout(tryReload,1500);   // 글자를 치는 중이면 손이 멈출 때까지만
+  let n=0; const GK="seojae-gen.reloadedFor";
+  try{ const g=JSON.parse(sessionStorage.getItem(GK)||"{}"); if(g.b===NEW_BUILD) n=g.n|0; }catch(_){}
+  if(n>=3) return;
+  RELOADING=true;
+  try{ nmAuto(); }catch(_){} try{ if(SCRIV_EDIT&&$("#scta")) scrivAuto(true); }catch(_){} try{ autoKeepNow(); }catch(_){}
+  try{ if(THX_TM){ clearTimeout(THX_TM); THX_TM=null; thxSave(); } }catch(_){}
+  try{ saveDraft(); draftCloud(); }catch(_){} try{ flushSave(); }catch(_){}
+  try{ bgmSavePos(); }catch(_){}
+  toast("새 판이 나와 다시 열어요 — 쓰던 글은 간직했어요");
+  const t0=Date.now(); while((saveT||SAVING||PENDING||SYNCING)&&Date.now()-t0<10000) await new Promise(r=>setTimeout(r,400));
+  try{ sessionStorage.setItem(GK,JSON.stringify({b:NEW_BUILD,n:n+1})); }catch(_){}
+  try{ if(window.caches) for(const k of await caches.keys()) if(/^seojae-gen/.test(k)) await caches.delete(k); }catch(_){}   // 옛 앱 파일을 남기지 않음(새 파일은 열면서 다시 받아 둠)
+  try{ const rg=await navigator.serviceWorker?.getRegistration(); if(rg) await Promise.race([rg.update(),new Promise(r=>setTimeout(r,1500))]); }catch(_){}
   location.replace(location.pathname+"?v="+NEW_BUILD);    // ?v= 를 붙여 예전 화면이 남아 있지 않게
 }
 if(/[?&]v=/.test(location.search)) history.replaceState(null,"",location.pathname+location.hash);
@@ -902,8 +913,9 @@ document.addEventListener("visibilitychange",()=>{
 });
 addEventListener("online",()=>{ SYNC_AT=0; SYNC_PUSH=0; syncCheck(); });
 addEventListener("pagehide",()=>{ try{ nmAuto(); }catch(_){} autoKeepNow(); saveDraft(); draftCloud(); flushSave(); });
-addEventListener("beforeunload",e=>{ if(writingUnsaved()){ saveDraft(); e.preventDefault(); e.returnValue=""; } });
-setInterval(checkUpdate,5*60*1000);
+addEventListener("beforeunload",e=>{ if(RELOADING) return; if(writingUnsaved()){ saveDraft(); e.preventDefault(); e.returnValue=""; } });
+setInterval(checkUpdate,2*60*1000);   // 2026-12-08 5분 → 2분
+setTimeout(checkUpdate,4000);   // 열자마자도 한 번(느린 인터넷에 이 기기 판으로 먼저 열렸을 때)
 
 // ───────── 다른 기기 기록 저절로 받기 (2026-11-06) ─────────
 // 화면을 내렸다 올릴 때만 물으면, 창을 켜 둔 컴퓨터는 다른 기기의 글을 영영 받지 못함 → 켜 둔 동안 판 번호만 가볍게 물어 다르면 받습니다.
@@ -10531,17 +10543,24 @@ invReady().then(()=>load()).then(()=>{ ensurePlan(); ensureMs(); try{ qtTplMigra
 /* ── 배경 음악(2026-12-08 팀장님 「수신록을 열면 배경 음악 — 페이드 인, 들었던 자리부터, 끝나면 처음부터 반복, 위에 은은한 재생 단추」)
    소리 파일은 게시판 일꾼 BOARD_GW()+"/bgm"(D1에 조각, Range로 조금씩) — 공개 저장소에는 두지 않음. 소리를 키우고 줄이는 것은 Web Audio(아이폰은 audio.volume이 안 먹음)
    브라우저는 사람이 화면을 한 번 누르기 전엔 소리를 막으니, 막히면 첫 누름에 시작(bgmArm). 머리 줄 단추로 멈추면 이 기기에 기억(seojae-gen.bgm="off") — 다시 누르면 다시 켜짐
-   다른 소리(말씀 듣기·찬송가·CCM)가 나는 동안은 잠시 멈췄다가(bgmHold) 끝나면 다시 서서히 */
+   다른 소리(말씀 듣기·찬송가·CCM)가 나는 동안은 잠시 멈췄다가(bgmHold) 끝나면 다시 서서히
+   곡은 차례로(BGM_TRACKS — 1 피아노 → 2 첼로 → 다시 1), 기억은 {t: 몇 번째 곡, p: 초}(예전 숫자만 있으면 1곡). 곡을 더하면 일꾼 kv 'bgm3'…·조각 번호 2000…으로 올리고 여기에 더할 것 */
+const BGM_TRACKS=[1,2];
+let BGM_TI=0, BGM_SEEK=0;
 const BGM_V="1", BGM_K="seojae-gen.bgm", BGM_PK="seojae-gen.bgmPos", BGM_VOL=0.55, BGM_FADE=4;
 let BGM=null, BGM_AC=null, BGM_G=null, BGM_PLAY=false, BGM_BUSY=false, BGM_WAIT=false, BGM_T=0;
 const BGM_HOLD=new Set();
 const bgmWant=()=>{ try{ return localStorage.getItem(BGM_K)!=="off"; }catch(_){ return true; } };
-function bgmSrc(){ let u=""; try{ u=BOARD_GW(); }catch(_){} return u?u+"/bgm?v="+BGM_V:""; }
-function bgmSavePos(){ try{ if(BGM&&BGM.currentTime>1) localStorage.setItem(BGM_PK,String(Math.floor(BGM.currentTime))); }catch(_){} }
+function bgmSrc(ti){ let u=""; try{ u=BOARD_GW(); }catch(_){} const t=BGM_TRACKS[ti||0]||1; return u?u+"/bgm?v="+BGM_V+(t>1?"&t="+t:""):""; }
+function bgmSavePos(p){ try{ if(BGM&&(p!=null||BGM.currentTime>1)) localStorage.setItem(BGM_PK,JSON.stringify({t:BGM_TI,p:p!=null?p:Math.floor(BGM.currentTime)})); }catch(_){} }
+function bgmLoadPos(){ let v=null; try{ v=localStorage.getItem(BGM_PK); }catch(_){} if(!v) return; let o=null; try{ o=JSON.parse(v); }catch(_){}
+  if(typeof o==="number") o={t:0,p:o}; if(!o||typeof o!=="object") return; BGM_TI=(o.t|0)>=0&&(o.t|0)<BGM_TRACKS.length?o.t|0:0; BGM_SEEK=+o.p||0; }
 function bgmEl(){
-  if(BGM) return BGM; const src=bgmSrc(); if(!src) return null;
-  const a=new Audio(); a.crossOrigin="anonymous"; a.preload="metadata"; a.loop=true;
-  a.addEventListener("loadedmetadata",()=>{ let p=0; try{ p=+(localStorage.getItem(BGM_PK)||0); }catch(_){} if(p>1&&isFinite(a.duration)&&p<a.duration-3) try{ a.currentTime=p; }catch(_){} },{once:true});
+  if(BGM) return BGM; bgmLoadPos(); const src=bgmSrc(BGM_TI); if(!src) return null;
+  const a=new Audio(); a.crossOrigin="anonymous"; a.preload="metadata"; a.loop=BGM_TRACKS.length<2;
+  a.addEventListener("loadedmetadata",()=>{ const p=BGM_SEEK; BGM_SEEK=0; if(p>1&&isFinite(a.duration)&&p<a.duration-3) try{ a.currentTime=p; }catch(_){} });
+  a.addEventListener("ended",()=>{ if(BGM!==a) return; BGM_TI=(BGM_TI+1)%BGM_TRACKS.length; BGM_SEEK=0; bgmSavePos(0); a.src=bgmSrc(BGM_TI);   // 다음 곡(마지막 곡 뒤엔 처음 곡)
+    if(BGM_PLAY) a.play().catch(()=>{ BGM_PLAY=false; bgmPaint(); if(bgmWant()) bgmArm(); }); });
   a.addEventListener("timeupdate",()=>{ const n=Date.now(); if(n-BGM_T>4000){ BGM_T=n; bgmSavePos(); } });
   a.addEventListener("error",()=>{ if(BGM!==a) return; BGM_PLAY=false; BGM=null; try{ BGM_AC&&BGM_AC.close(); }catch(_){} BGM_AC=null; BGM_G=null; bgmPaint(); });   // 못 받았으면 버리고 다음에 새로
   a.src=src; BGM=a; return a;

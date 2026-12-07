@@ -241,14 +241,15 @@ async function lecImg(env, a, me) {   // 강의록 속 그림 한 장(노션에�
 }
 
 // ── 배경 음악(2026-12-08 팀장님 「수신록을 열면 배경 음악」): 앱이 <audio crossorigin>으로 조금씩(Range) 받아 감
-// 소리 파일은 D1 bgm 표에 512KB씩(BLOB), 크기·조각·종류·판은 kv 'bgm'. 공개 저장소에는 두지 않음. 조각은 Cloudflare 캐시에 30일
-let BGM_META = null, BGM_AT = 0;
-async function bgmMeta(env) {
-  if (BGM_META && Date.now() - BGM_AT < 300000) return BGM_META;
-  const r = await env.DB.prepare("SELECT v FROM kv WHERE k='bgm'").first();
-  BGM_META = r ? JSON.parse(r.v) : null; BGM_AT = Date.now(); return BGM_META;
+// 소리 파일은 D1 bgm 표에 512KB씩(BLOB), 크기·조각·종류·판·시작 번호(base)는 kv 'bgm'(1곡)·'bgm2'(2곡, 조각 1000번부터). 공개 저장소에는 두지 않음. 조각은 Cloudflare 캐시에 30일
+const BGM_META = new Map();
+async function bgmMeta(env, key) {
+  const c = BGM_META.get(key); if (c && Date.now() - c.at < 300000) return c.m;
+  const r = await env.DB.prepare("SELECT v FROM kv WHERE k=?").bind(key).first();
+  const m = r ? JSON.parse(r.v) : null; BGM_META.set(key, { m, at: Date.now() }); return m;
 }
 async function bgmChunk(env, ctx, meta, k) {
+  k += meta.base || 0;
   const ck = new Request("https://bgm.cache/" + meta.v + "/" + k), cache = caches.default;
   const hit = await cache.match(ck); if (hit) return new Uint8Array(await hit.arrayBuffer());
   const r = await env.DB.prepare("SELECT data FROM bgm WHERE n=?").bind(k).first();
@@ -260,7 +261,8 @@ async function bgmChunk(env, ctx, meta, k) {
 async function bgm(req, env, ctx, org) {
   const H = { "Access-Control-Allow-Origin": org, "Vary": "Origin", "Access-Control-Expose-Headers": "Content-Range, Content-Length, Accept-Ranges", "Accept-Ranges": "bytes", "X-Robots-Tag": "noindex" };
   if (!rate("bgm:" + (req.headers.get("CF-Connecting-IP") || ""), 240)) return new Response("", { status: 429, headers: H });
-  const meta = await bgmMeta(env); if (!meta) return new Response("", { status: 404, headers: H });
+  const t = Number(new URL(req.url).searchParams.get("t") || 1) | 0, key = t > 1 && t < 10 ? "bgm" + t : "bgm";
+  const meta = await bgmMeta(env, key); if (!meta) return new Response("", { status: 404, headers: H });
   const size = meta.size, C = meta.chunk, m = /bytes=(\d*)-(\d*)/.exec(req.headers.get("Range") || "");
   let s = 0, e = size - 1;
   if (m) { if (m[1] === "") s = Math.max(0, size - Number(m[2] || 0)); else { s = Number(m[1]); if (m[2] !== "") e = Math.min(Number(m[2]), size - 1); } }
