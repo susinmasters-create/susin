@@ -306,8 +306,8 @@ const PUB_GW="https://script.google.com/macros/s/AKfycbxRPmEN9s2BMkKZ4nQuEzCqalg
 // 큐티(기독교 메뉴)는 아침 서재 공개 창구를 그대로 씀 — 공개판 초대 암호를 넣은 분만(창구가 암호를 확인). 큐티 = 아침 서재 「묵상」과 같은 내용(팀장님 2026-12-07)
 const XN_GW=new Set(["dailyBible","dailyLL","suGuide","llGuide","llMonth","suYt","musicFind"]);
 async function gwCall(fn,args){
-  if(!GW_ON&&!(XN_GW.has(fn)&&invCode())) throw new Error(XN_GW.has(fn)?"큐티 본문은 아침 서재 초대 암호를 넣은 분만 볼 수 있어요 — 설정 → 아침 → 「기독교 메뉴」에서 넣어 주세요":"이 기능은 아직 준비 중이에요");
-  const r=await fetch(PUB_GW,{method:"POST",body:JSON.stringify({fn,args,inv:invCode()}),signal:AbortSignal.timeout?AbortSignal.timeout(60000):undefined});
+  if(!GW_ON&&!XN_GW.has(fn)) throw new Error("이 기능은 아직 준비 중이에요");   /* 큐티 자료는 공개 창구가 수신록 통로(app:"susin")로 암호 없이 줌 — 2026-12-07 팀장님 */
+  const r=await fetch(PUB_GW,{method:"POST",body:JSON.stringify({fn,args,inv:invCode(),...(GEN?{app:"susin"}:{})}),signal:AbortSignal.timeout?AbortSignal.timeout(60000):undefined});
   let j; try{ j=await r.json(); }catch(_){ throw new Error("매일성경 창구가 알아볼 수 없는 답을 보냈습니다 ("+r.status+")"); }
   if(j.gone){ try{ localStorage.removeItem(INV_KEY); }catch(_){} throw new Error("초대 암호가 바뀌었습니다 — 앱을 다시 열어 새 초대 암호를 넣어 주세요"); }   // 암호를 바꾼 뒤(2026-11-23): 다음에 열 때 암호 문이 다시 뜸
   if(!j.ok) throw new Error(j.error||"매일성경 창구가 답하지 않습니다"); return j.result;
@@ -2826,7 +2826,7 @@ addEventListener("popstate",e=>{ const st=e.state, ov=sjOverlay();
   if(Date.now()-BACK_WARN<2500){ history.back(); return; }   // 한 번 더 → 앱을 나감
   BACK_WARN=Date.now(); toast("뒤로 한 번 더 누르면 앱을 나갑니다"); try{ history.pushState(SJ_CUR||{sj:++SJ,tab,o:{}},""); }catch(_){} });
 let TRACK_PICK=false;   // 메뉴(묵상/글쓰기)로 갈래를 정해 들어왔는가
-function goInner(t,o){ if(t==="write"&&o.qt&&GEN&&!invCode()) setTimeout(xnInv,400); if(t==="write"&&o.qt){ const qw=live().find(x=>x.track==="bible"&&x.type==="큐티"&&x.date===(o.date||today())); o=qw?{edit:qw.id}:{new:true,track:"bible",type:"큐티",date:o.date}; } if(t==="write"&&tab!=="write") SU_OPEN=false; TRACK_PICK=!!o.track; if(editId&&FRESH[editId]!=null&&o.edit!==editId) dropFresh(editId); if(SCRIV_EDIT){ if($("#scta")) scrivAuto(true); SCRIV_EDIT=null; } if(NEW_BUILD&&t!=="write") setTimeout(tryReload,800); if(RF){ RF=null; $("#rfcard")?.remove(); } if(t!=="write"){ if(AI_MODE!=="research") aiClose(); keepAwake(false); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }   // 미뤄 둔 새 버전은 글 화면을 나갈 때 · 다듬기 상자·AI 창 닫기
+function goInner(t,o){ if(t==="write"&&o.qt){ const qw=live().find(x=>x.track==="bible"&&x.type==="큐티"&&x.date===(o.date||today())); o=qw?{edit:qw.id}:{new:true,track:"bible",type:"큐티",date:o.date}; } if(t==="write"&&tab!=="write") SU_OPEN=false; TRACK_PICK=!!o.track; if(editId&&FRESH[editId]!=null&&o.edit!==editId) dropFresh(editId); if(SCRIV_EDIT){ if($("#scta")) scrivAuto(true); SCRIV_EDIT=null; } if(NEW_BUILD&&t!=="write") setTimeout(tryReload,800); if(RF){ RF=null; $("#rfcard")?.remove(); } if(t!=="write"){ if(AI_MODE!=="research") aiClose(); keepAwake(false); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }   // 미뤄 둔 새 버전은 글 화면을 나갈 때 · 다듬기 상자·AI 창 닫기
   if(t==="write"&&!o.edit&&!o.fromNote&&!o.fromWriting&&!o.new){   // 쓰기로 들어오면 오늘 쓴 글이 있을 때 그 글을 이어서 (묵상 먼저). 새로 쓰려면 「새 글」
     const tr=o.track||track, ws=live().filter(w=>w.date===(o.date||today())&&w.track===tr&&!(GEN&&(w.type===THX_T||w.type==="큐티")));   /* 일반판: 감사일기는 오늘 화면 카드에서 — 묵상 탭은 묵상으로 */ const w=ws.find(x=>x.type==="묵상")||ws[0]; if(w){ o=Object.assign({},o,{edit:w.id}); } }
   { const ew=o.edit&&S.writings.find(x=>x.id===o.edit); if(ew&&ew.trashed){ t="drawer"; o={sub:"trash"}; setTimeout(()=>toast("휴지통에 있는 글입니다. 「되살리기」를 누른 뒤 열 수 있습니다"),100); } }
@@ -9972,7 +9972,7 @@ function xnSection(){ const on=XN(); return `<section class="sheet tape c compac
   <p class="sub">켜면 위 메뉴 끝에 <b>성경읽기</b>(성경 통독표)와 <b>큐티</b>(매일성경 본문으로 쓰는 말씀 묵상)가 작게 나와요. 휴대폰과 컴퓨터가 함께 따라가요.</p>
   <div class="row" style="gap:6px"><button type="button" class="btn small ${on?"":"ink"}" onclick="xnSet(${!on})">${on?"기독교 메뉴 끄기":"기독교 메뉴 켜기"}</button></div>
   ${on?`<details class="more" style="margin-top:10px"><summary>성경 통독 방법</summary>${planSettings()}</details>`:""}
-  ${on?`<div class="row" style="gap:6px;margin-top:10px;align-items:center"><span class="sub" style="margin:0">아침 서재 초대 암호: <b>${invCode()?"넣음":"아직"}</b></span><button type="button" class="btn small" onclick="xnInv()">${invCode()?"다시 넣기":"초대 암호 넣기"}</button></div><p class="hint">큐티 본문·해설·묵상 길잡이는 아침 서재와 같은 자료라 초대 암호가 있어야 보여요.</p>`:""}<p class="hint">꺼도 쓴 큐티 글은 서랍에 그대로 남아요.</p></section>`; }
+  ${on?`<p class="hint">큐티 본문·해설·묵상 길잡이는 아침 서재와 같은 자료로 날마다 이어져요.</p>`:""}<p class="hint">꺼도 쓴 큐티 글은 서랍에 그대로 남아요.</p></section>`; }
 const QT_ORIG="■ 말씀 — 마음에 머문 한 구절 (몇 절인지도)\n\n■ 하나님 — 이 말씀에서 하나님은 무엇을 하시나요?\n\n■ 응답 — 받은 은혜 앞에서 오늘 나의 한 걸음\n\n■ 기도 — 받은 말씀을 한 줄로, 떠오르는 한 사람의 이름도 함께\n";
 
 // ───────── 이달의 추천 책(도서 탭): books-rec.json — 달마다 신간 1·스테디셀러 1 이상 ─────────
