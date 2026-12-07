@@ -3428,15 +3428,15 @@ function diaryPage(){
     ${stkLayer("diary:"+d)}
     <div class="pg l"><div class="dfolio">${pn*2-1}</div>
       <div class="dhead"><span class="dd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")}</span><span class="dwrow"><span class="dw">${x.getFullYear()} · ${WEEK[x.getDay()]}요일</span>${(()=>{ const ic=[...dPick("weather",e.weather),...dPick("mood",e.mood)]; return ic.length?`<span class="dhico">${ic.map(k=>`<span title="${esc(DICO[k]?.[0]||"")}">${dIco(k)}</span>`).join("")}</span>`:""; })()}</span></div>
-      <div class="dmood">${[["weather",WEATHER,"날씨"],["mood",MOODS,"기분"]].map(([k,L,n])=>{ const P=dPick(k,e[k]); return `<div class="dmrow">${L.map(x=>dIcoBtn(k,x,P.includes(x))).join("")}<span class="dslots" title="${n} 두 개까지 — 한 번 더 누르면 빠집니다" aria-label="${n} ${P.length}/2">${[0,1].map(i=>P[i]?`<i class="on" style="--c:${DICO[P[i]]?.[1]||"var(--sepia)"}">${dIco(P[i])}</i>`:`<i></i>`).join("")}</span></div>`; }).join("")}</div>
       ${GEN?`<div class="dsec dthx"><p class="dl">${DW}의 감사</p>${thxDiaryHtml(d)}</div>`:`<div class="dsec"><p class="dl">${DW} 읽은 말씀</p>${bible}</div>`}
-      <div class="dsec"><p class="dl">${DW} 읽은 책</p>${books||`<p class="muted">${L.read&&!L.bible?"":"아직 없어요"+tipHtml("「책장」에서 「여기까지 읽음」을 남기면 여기에 차곡차곡 쌓여요.")}</p>`}</div>
-      ${notes.length?`<div class="dsec dqs"><p class="dl">밑줄</p>${notes.map(n=>`<div class="dquote" onclick="dSlipNotes('${d}')" title="눌러서 이날 밑줄을 모두 펼쳐 봅니다">${esc(n.text)}<div class="muted">${esc(noteSrc(n))}</div></div>`).join("")}<button type="button" class="dw-more" hidden onclick="dSlipNotes('${d}')"></button></div>`:""}
+      <div class="dsec ddiary"><p class="dl cr">${DW} 일기</p>
+        <div class="crayon"><div class="dline dedit" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="${DW} 일기" data-ph="${d===today()?"오늘 하루는 어땠나요? 마음에 남은 장면 하나, 편하게 적어 보세요. 한 줄이어도 충분해요.":"그날의 마음을 떠올리며 한 줄 적어 보세요."}" oninput="dInput(this)" onkeydown="dKey(event)" onpaste="dPaste(event)">${dHtmlChars(dParse(e.line||""))}</div></div></div>
     </div>
     <div class="pg r">
-      <div class="dsec" style="margin-top:0"><p class="dl cr">${DW} 일기</p>
-        ${dDecoBar()}
-        <div class="crayon"><div class="dline dedit" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="${DW} 일기" data-ph="${d===today()?"오늘 하루는 어땠나요? 마음에 남은 장면 하나, 편하게 적어 보세요. 한 줄이어도 충분해요.":"그날의 마음을 떠올리며 한 줄 적어 보세요."}" oninput="dInput(this)" onkeydown="dKey(event)" onpaste="dPaste(event)">${dHtmlChars(dParse(e.line||""))}</div></div></div>
+      <div class="dmood">${[["weather",WEATHER,"날씨"],["mood",MOODS,"기분"]].map(([k,L,n])=>{ const P=dPick(k,e[k]); return `<div class="dmrow">${L.map(x=>dIcoBtn(k,x,P.includes(x))).join("")}<span class="dslots" title="${n} 두 개까지 — 한 번 더 누르면 빠집니다" aria-label="${n} ${P.length}/2">${[0,1].map(i=>P[i]?`<i class="on" style="--c:${DICO[P[i]]?.[1]||"var(--sepia)"}">${dIco(P[i])}</i>`:`<i></i>`).join("")}</span></div>`; }).join("")}</div>
+      <div class="dsec ddeco" style="margin-top:0">${dDecoBar()}</div>
+      <div class="dsec"><p class="dl">${DW} 읽은 책</p>${books||`<p class="muted">${L.read&&!L.bible?"":"아직 없어요"+tipHtml("「책장」에서 「여기까지 읽음」을 남기면 여기에 차곡차곡 쌓여요.")}</p>`}</div>
+      ${notes.length?`<div class="dsec dqs"><p class="dl">밑줄</p>${notes.map(n=>`<div class="dquote" onclick="dSlipNotes('${d}')" title="눌러서 이날 밑줄을 모두 펼쳐 봅니다">${esc(n.text)}<div class="muted">${esc(noteSrc(n))}</div></div>`).join("")}<button type="button" class="dw-more" hidden onclick="dSlipNotes('${d}')"></button></div>`:""}
       <div class="dsec"><p class="dl">${DW} 쓴 글</p>
         ${ws.length?`<div class="dwlist">${ws.map((w,i)=>`<button type="button" class="dw-slip ${w.track}" style="--rot:${[-.6,.5,-.3,.7][i%4]}deg" onclick="dSlip('${w.id}')" title="눌러서 이 글을 펼쳐 봅니다"><span class="k">[${esc(wTag(w))}]${w.passage?" "+esc(w.passage):""}</span><b>${esc(w.title||"(제목 없음)")}</b>${dHlHtml(w)}</button>`).join("")}<button type="button" class="dw-more" hidden onclick="dSlipList('${d}')"></button></div>`
           :`<p class="muted">아직 없어요${tipHtml("「묵상」이나 「글방」에서 글을 쓰면 여기에 쪽지처럼 끼워져요.")}</p>`}</div>
