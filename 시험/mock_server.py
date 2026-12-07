@@ -105,6 +105,19 @@ MUSIC_N = {}
 import uuid, datetime
 B = {"users": {}, "posts": [], "reacts": [], "comments": [], "reports": []}
 def b_now(): return datetime.datetime.utcnow().isoformat() + "Z"
+DEMO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "demo.json"), encoding="utf-8"))   # 가상 원우 셋의 본보기(서버 Code.js 의 DEMO_ 와 같은 내용)
+def b_demo():
+    now = datetime.datetime.now(); NK = dict(DEMO["users"])
+    def at(ago, h):
+        d = (now - datetime.timedelta(days=ago)).strftime("%Y-%m-%d"); return d, d + "T%02d:00:00+09:00" % h
+    for k, n in DEMO["users"]: B["users"]["demo-" + k] = {"nick": n, "role": "가상 원우"}
+    for i, o in enumerate(DEMO["posts"]):
+        d, t = at(o["ago"], o["h"])
+        B["posts"].append({"pid": "demop%d" % i, "uid": "demo-" + o["u"], "nick": NK[o["u"]], "wid": "demo%d" % i, "kind": o["kind"], "title": o.get("title", ""), "body": o["body"], "date": d, "tag": o.get("tag", ""), "img": "", "created": t, "updated": t})
+    for i, c in enumerate(DEMO["comments"]):
+        d, t = at(c["ago"], c["h"]); B["comments"].append({"cid": "democ%d" % i, "pid": "demop%d" % c["p"], "uid": "demo-" + c["u"], "nick": NK[c["u"]], "text": c["text"], "at": t})
+    for pi, u, r in DEMO["reacts"]: B["reacts"].append({"pid": "demop%d" % pi, "uid": "demo-" + u, "r": r})
+b_demo()
 def b_call(req):
     fn = req.get("fn"); a = (req.get("args") or [{}])[0] or {}; tok = req.get("tok") or ""
     me = None
@@ -121,12 +134,14 @@ def b_call(req):
             if p["uid"] == me["uid"]: p["nick"] = nick
         return {"ok": True, "result": {"nick": nick, "admin": me["admin"]}}
     if fn == "list":
-        P = [p for p in B["posts"] if not p.get("hidden") and (not a.get("kind") or p["kind"] == a["kind"]) and (not a.get("mine") or (me and p["uid"] == me["uid"]))]
-        P.sort(key=lambda p: p["created"], reverse=True)
-        if a.get("before"): P = [p for p in P if p["created"] < a["before"]]
+        K = ["thanks", "med", "review", "reading"]; by = "updated" if a.get("sort") == "updated" else "created"
+        hid = bool(a.get("hidden") and me and me["admin"])
+        P = [p for p in B["posts"] if bool(p.get("hidden")) == hid and p["kind"] in K and (not a.get("kind") or p["kind"] == a["kind"]) and (not a.get("mine") or (me and p["uid"] == me["uid"]))]
+        P.sort(key=lambda p: p[by], reverse=True)
+        if a.get("before"): P = [p for p in P if p[by] < a["before"]]
         lim = min(int(a.get("limit") or 20), 50); page = P[:lim]
         def view(p):
-            return {k: p[k] for k in ("pid", "nick", "kind", "title", "body", "date", "tag", "created", "updated")} | {"role": B["users"].get(p["uid"], {}).get("role", ""), "mine": bool(me and p["uid"] == me["uid"]),
+            return {k: p[k] for k in ("pid", "nick", "kind", "title", "body", "date", "tag", "created", "updated")} | {"img": p.get("img", ""), "demo": p["uid"].startswith("demo-"), "hidden": p.get("hidden", "") if hid else ""} | {"role": B["users"].get(p["uid"], {}).get("role", ""), "mine": bool(me and p["uid"] == me["uid"]),
                 "re": {r: sum(1 for x in B["reacts"] if x["pid"] == p["pid"] and x["r"] == r) for r in R},
                 "my": [x["r"] for x in B["reacts"] if me and x["pid"] == p["pid"] and x["uid"] == me["uid"]],
                 "nc": sum(1 for c in B["comments"] if c["pid"] == p["pid"])}
@@ -134,7 +149,8 @@ def b_call(req):
     if fn == "upsert":
         if not me["nick"]: return {"ok": False, "error": "먼저 별명을 정해 주세요"}
         if not str(a.get("body", "")).strip(): return {"ok": False, "error": "빈 글은 올리지 않아요"}
-        o = {"uid": me["uid"], "nick": me["nick"], "wid": a.get("wid"), "kind": a.get("kind", ""), "title": a.get("title", "")[:120], "body": a.get("body", "")[:6000], "date": a.get("date", ""), "tag": a.get("tag", ""), "updated": b_now()}
+        if a.get("kind") not in ("thanks", "med", "review", "reading"): return {"ok": False, "error": "이 갈래는 게시판에 올리지 않아요"}
+        o = {"uid": me["uid"], "nick": me["nick"], "wid": a.get("wid"), "kind": a.get("kind", ""), "title": a.get("title", "")[:120], "body": a.get("body", "")[:6000], "date": a.get("date", ""), "tag": a.get("tag", ""), "img": a.get("img", "") if str(a.get("img", "")).startswith("https://") else "", "updated": b_now()}
         for p in B["posts"]:
             if p["uid"] == me["uid"] and p["wid"] == o["wid"]: p.update(o); return {"ok": True, "result": {"pid": p["pid"]}}
         o.update({"pid": uuid.uuid4().hex[:12], "created": b_now()}); B["posts"].append(o); return {"ok": True, "result": {"pid": o["pid"]}}
@@ -145,7 +161,8 @@ def b_call(req):
         if x: B["reacts"].remove(x[0]); return {"ok": True, "result": {"on": False}}
         B["reacts"].append({"pid": a.get("pid"), "uid": me["uid"], "r": a.get("r")}); return {"ok": True, "result": {"on": True}}
     if fn == "comments":
-        return {"ok": True, "result": [{"cid": c["cid"], "nick": c["nick"], "text": c["text"], "at": c["at"], "mine": bool(me and c["uid"] == me["uid"])} for c in B["comments"] if c["pid"] == a.get("pid")]}
+        au = next((p["uid"] for p in B["posts"] if p["pid"] == a.get("pid")), "")
+        return {"ok": True, "result": [{"cid": c["cid"], "nick": c["nick"], "role": B["users"].get(c["uid"], {}).get("role", ""), "text": c["text"], "at": c["at"], "author": c["uid"] == au, "demo": c["uid"].startswith("demo-"), "mine": bool(me and c["uid"] == me["uid"])} for c in B["comments"] if c["pid"] == a.get("pid")]}
     if fn == "comment":
         t = str(a.get("text", "")).strip()[:500]
         if not t: return {"ok": False, "error": "빈 댓글이에요"}
@@ -156,7 +173,27 @@ def b_call(req):
         for k, u in B["users"].items():
             if u["nick"] == a.get("nick"): u["role"] = str(a.get("role", ""))[:12]; return {"ok": True, "result": {"ok": True}}
         return {"ok": False, "error": "그 별명을 찾지 못했어요"}
+    if fn == "leave":
+        B["posts"] = [p for p in B["posts"] if p["uid"] != me["uid"]]; B["comments"] = [c for c in B["comments"] if c["uid"] != me["uid"]]; B["reacts"] = [x for x in B["reacts"] if x["uid"] != me["uid"]]
+        if a.get("forget"): B["users"].pop(me["uid"], None)
+        return {"ok": True, "result": {"gone": True}}
     if fn == "report":
-        B["reports"].append(a); return {"ok": True, "result": {"ok": True}}
+        B["reports"].append({"at": b_now(), "uid": me["uid"], "pid": a.get("pid", ""), "cid": a.get("cid", ""), "why": str(a.get("why", ""))[:300]}); return {"ok": True, "result": {"ok": True}}
+    if fn == "hide":
+        if not me["admin"]: return {"ok": False, "error": "관리자만 할 수 있어요"}
+        for p in B["posts"]:
+            if p["pid"] == a.get("pid"): p["hidden"] = "" if a.get("on") is False else "관리자"
+        return {"ok": True, "result": {"ok": True}}
+    if fn == "members":
+        if not me["admin"]: return {"ok": False, "error": "관리자만 볼 수 있어요"}
+        L = [{"nick": u["nick"], "role": u.get("role", ""), "email": k + "@test", "admin": k == "local-a", "demo": k.startswith("demo-"), "at": "", "posts": sum(1 for p in B["posts"] if p["uid"] == k)} for k, u in B["users"].items()]
+        L.sort(key=lambda x: (not x["admin"], x["nick"])); return {"ok": True, "result": L}
+    if fn == "reports":
+        if not me["admin"]: return {"ok": False, "error": "관리자만 볼 수 있어요"}
+        out = []
+        for r in reversed(B["reports"][-100:]):
+            p = next((x for x in B["posts"] if x["pid"] == r["pid"]), None); c = next((x for x in B["comments"] if r["cid"] and x["cid"] == r["cid"]), None)
+            out.append({"at": r["at"], "why": r["why"], "pid": r["pid"], "cid": r["cid"], "nick": (c or p or {}).get("nick", ""), "text": (c["text"] if c else (p["body"] if p else "(지워진 글)"))[:200], "hidden": (p or {}).get("hidden", ""), "gone": not p})
+        return {"ok": True, "result": out}
     return {"ok": False, "error": "모르는 요청"}
 http.server.ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()

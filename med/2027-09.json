@@ -40,12 +40,13 @@
    "옳은 것을 알면서도 힘이 없어서, 혹은 용기가 없어서 지키지 못한 적은 언제였나요?"
   ],
   "act": "오늘 수업 시작할 때 「힘없는 정의는 무력하고, 정의 없는 힘은 폭력이다」를 함께 외치고, 배운 힘을 어디에 써야 하는지 수련생 한두 명에게 말해 보게 하세요.",
-  "img": "",
-  "imgCap": "",
+  "img": "Blaise Pascal Versailles.JPG",
+  "imgCap": "블레즈 파스칼 초상(1690년 무렵, 프랑수아 2세 케넬의 그림을 옮긴 사본, 베르사유 궁전)",
   "ref": [
    "https://www.gutenberg.org/ebooks/18269",
    "https://harpers.org/2007/09/pascal-on-the-rapport-between-justice-and-force",
-   "https://fr.wikiquote.org/wiki/Blaise_Pascal"
+   "https://fr.wikiquote.org/wiki/Blaise_Pascal",
+   "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles.JPG"
   ]
  },
  {
@@ -164,11 +165,12 @@
    "잘못된 것에 맞설 때 나는 뒤에서 불평하는 쪽인가요, 이름을 걸고 정중하게 말하는 쪽인가요?"
   ],
   "act": "도장이나 협회 안에서 부당하다고 느껴 온 일 하나를 골라, 불평 대신 정중한 건의서나 제안으로 정리해 보세요.",
-  "img": "",
-  "imgCap": "",
+  "img": "Susan B Anthony portrait, circa 1898.jpg",
+  "imgCap": "수전 B. 앤서니, 1898년 무렵",
   "ref": [
    "https://en.wikiquote.org/wiki/Susan_B._Anthony",
-   "https://en.wikipedia.org/wiki/Susan_B._Anthony"
+   "https://en.wikipedia.org/wiki/Susan_B._Anthony",
+   "https://commons.wikimedia.org/wiki/File:Susan_B_Anthony_portrait,_circa_1898.jpg"
   ]
  },
  {
@@ -188,12 +190,13 @@
    "내가 끝까지 「안 된다」고 지켜야 할 도장의 원칙은 무엇인가요?"
   ],
   "act": "오늘 우리 도장이 어떤 일이 있어도 지킬 원칙 세 가지를 짧게 적어 사범들과 나누고, 눈에 잘 보이는 곳에 붙여 두세요.",
-  "img": "",
-  "imgCap": "",
+  "img": "송상현 문집.jpg",
+  "imgCap": "송상현의 문집",
   "ref": [
    "https://db.itkc.or.kr/dir/node?dataId=ITKC_MP_0392A_0110_010_0070",
    "https://db.itkc.or.kr/dir/node?dataId=ITKC_BT_0392A_0110_010_0070",
-   "https://db.itkc.or.kr/dir/node?dataId=ITKC_BT_1300A_0160_010_0010"
+   "https://db.itkc.or.kr/dir/node?dataId=ITKC_BT_1300A_0160_010_0010",
+   "https://commons.wikimedia.org/wiki/File:송상현_문집.jpg"
   ]
  },
  {
@@ -248,27 +251,25 @@
  },
  {
   "d": "2027-09-11",
-  "q": "누구도 이웃의 발목에 사슬을 채우고서, 끝내 그 사슬의 다른 끝이 자기 목에 감겨 있음을 발견하지 않을 수는 없습니다.",
-  "o": "No man can put a chain about the ankle of his fellow man without at last finding the other end fastened about his own neck.",
-  "ol": "영어",
-  "who": "프레더릭 더글러스",
-  "whoEn": "Frederick Douglass",
-  "whoInfo": "1818년 무렵~1895 · 노예로 태어나 탈출한 미국의 노예제 폐지 운동가·연설가·저술가",
-  "src": "워싱턴 D.C. 링컨 홀 시민권 집회 연설, 1883년 10월 22일",
-  "cat": "정치·역사",
-  "story": "더글러스는 메릴랜드에서 노예로 태어났어요. 어린 시절 주인집 안주인이 글을 가르쳐 주다가 주인이 막자, 그는 동네 아이들에게 몰래 글을 배웠습니다. 1838년 북부로 탈출한 그는 1845년 자서전을 펴내 노예제의 실상을 알렸고, 이름난 연설가가 되었어요. 1883년 10월 미국 연방대법원이 숙박업소와 극장 등에서 인종 차별을 금지한 1875년 민권법을 무효로 판결하자, 그는 일주일 뒤 워싱턴의 집회에서 이 말을 했습니다.",
-  "link": "남에게 채운 불의의 사슬은 결국 나 자신을 묶어요. 정의는 남을 위한 일이면서, 나와 우리 공동체를 지키는 일입니다.",
+  "q": "임금께서는 누가 그 일에 알맞은지를 물으셨지, 신의 원수가 누구인지를 물으신 것이 아닙니다.",
+  "o": "君問可，非問臣之讎也。",
+  "ol": "한문",
+  "who": "기황양",
+  "whoEn": "Qi Huangyang (祁黃羊, 祁奚)",
+  "whoInfo": "기원전 6세기 · 춘추시대 진(晉)나라의 대부",
+  "src": "『여씨춘추』 맹춘기 「거사(去私)」",
+  "cat": "동양고전",
+  "story": "『여씨춘추』 「거사(사사로움을 버림)」 편은 「하늘은 사사로이 덮지 않고, 땅은 사사로이 싣지 않으며, 해와 달은 사사로이 비추지 않는다」는 말로 시작해요. 진나라 평공이 「남양 고을에 수령이 없는데 누가 좋겠소?」 하고 묻자 기황양은 해호를 추천했습니다. 평공이 「해호는 그대의 원수가 아니오?」 하고 놀라자 그는 이렇게 대답했고, 나라 사람들이 그 인사를 좋게 여겼어요. 얼마 뒤 평공이 군대를 맡을 사람을 묻자 그는 자기 아들 오(午)를 추천하며 「임금께서는 알맞은 사람을 물으셨지, 신의 아들을 물으신 것이 아닙니다」라고 했습니다.",
+  "link": "정의로운 판단은 「누가 내 편인가」가 아니라 「누가 알맞은가」를 묻는 데서 시작돼요. 미운 사람이라고 깎아내리지 않고, 가까운 사람이라고 피하지도 않는 것이 공평함입니다.",
   "ask": [
-   "도장에서 누군가를 무시하거나 차별하는 작은 습관이, 결국 우리 도장 전체의 분위기를 묶고 있지는 않나요?",
-   "내가 남에게 씌운 꼬리표(「저 아이는 원래 그래」)가 나의 지도 자체를 가두고 있지는 않나요?"
+   "수련생 반장이나 시범단을 뽑을 때, 나와 잘 맞는 아이와 그렇지 않은 아이를 같은 기준으로 보고 있나요?",
+   "나와 사이가 나쁜 동료나 학부모의 좋은 점을 인정하고 말할 수 있나요?"
   ],
-  "act": "오늘 수련생 한 명에게 붙여 두었던 부정적인 꼬리표를 하나 떠올리고, 그 아이의 다른 좋은 점을 찾아 수업 중에 칭찬해 보세요.",
-  "img": "Frederick Douglass (circa 1879).jpg",
-  "imgCap": "프레더릭 더글러스, 1879년 무렵(사진 조지 켄들 워런)",
+  "act": "이번 주에 역할(시범, 구령, 정리 담당)을 맡길 때 기준을 먼저 수련생들 앞에서 말하고, 그 기준대로만 뽑아 보세요.",
+  "img": "",
+  "imgCap": "",
   "ref": [
-   "https://en.wikiquote.org/wiki/Frederick_Douglass",
-   "https://en.wikipedia.org/wiki/Civil_Rights_Cases",
-   "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg"
+   "https://zh.wikisource.org/wiki/呂氏春秋注/孟春紀"
   ]
  },
  {
@@ -386,12 +387,13 @@
    "수련생과 학부모를 대할 때, 나와 잘 맞는 사람과 그렇지 않은 사람을 다르게 대하고 있지는 않나요?"
   ],
   "act": "연휴 마지막 날, 평소 덜 연락하던 친척이나 동료 한 사람에게 먼저 안부를 건네 보세요. 도장으로 돌아가면 늘 떨어져 앉는 수련생들을 섞어 짝을 지어 주세요.",
-  "img": "",
-  "imgCap": "",
+  "img": "Tangpyeongbi.jpg",
+  "imgCap": "성균관 앞 탕평비(사진 Motoko C. K., CC0)",
   "ref": [
    "https://db.itkc.or.kr/dir/node?dataId=ITKC_BT_0576A_0020_010_0160",
    "https://db.itkc.or.kr/dir/node?dataId=ITKC_BT_0576A_0020_010_1330",
-   "https://ko.wikipedia.org/wiki/탕평비"
+   "https://ko.wikipedia.org/wiki/탕평비",
+   "https://commons.wikimedia.org/wiki/File:Tangpyeongbi.jpg"
   ]
  },
  {

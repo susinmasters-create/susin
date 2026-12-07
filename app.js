@@ -5,7 +5,7 @@ const GEN=true;
 const GW_ON=false;
 // 마음 돌아보기 틀(일반판): 짧게 = 마음 챙김 네 칸(숨 → 느낌 → 생각 → 다짐), 천천히 = 일곱 칸
 const GQ_SHORT="■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 비추어 보기 — 이달의 인성 앞에서 나의 수련·지도·삶은?\n\n■ 수련생에게 — 오늘 누구에게 어떻게 건넬까\n\n■ 다짐 — 오늘 해 볼 한 가지\n";
-const GQ_SLOW="■ 숨 고르기 — 세 번 천천히, 지금 마음의 날씨\n\n■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 이야기에서 — 그 사람의 삶에서 본 것\n\n■ 비추어 보기 — 이달의 인성 앞에서 나의 수련·지도·삶은?\n\n■ 수련생에게 — 오늘 누구에게 어떻게 건넬까\n\n■ 다짐 — 오늘 해 볼 한 가지\n\n■ 감사 — 오늘 고마운 한 사람\n";
+const GQ_SLOW="■ 숨과 몸 — 세 번 천천히, 오늘 내가 닦을 동작 하나(기본동작·품새)\n\n■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 이야기에서 — 그 사람의 삶에서 본 것\n\n■ 비추어 보기 — 이달의 인성 앞에서 나의 수련·지도·삶은?\n\n■ 수련생에게 — 오늘 누구에게 어떻게 건넬까\n\n■ 다짐 — 오늘 해 볼 한 가지\n\n■ 뿌리 — 아직 보이지 않지만 오늘 땅속에서 자란 것\n";
 // ── 일반판 자료: 오늘의 글귀(옛사람의 말을 쉬운 말로 옮김 — 저작권이 끝난 옛글만) · 오늘의 질문 · 24절기 · 새 소식 · 팁
 const GQ_QUOTES=[
  ["배우고 때때로 익히면 또한 기쁘지 아니한가.","공자, 『논어』"],
@@ -62,7 +62,7 @@ const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
  {id:"2026-12-07",date:"2026년 12월 7일",title:"수신록을 시작해요",items:[
-  ["✦","이달의 인성 묵상","「묵상」에 들어가면 나라차 인성 2년 계획의 이달 덕목과 오늘의 말(명언·원문·이야기·묵상 질문)이 기다려요.",""],
+  ["✦","이달의 인성 묵상","「묵상」에 들어가면 인성덕목 2년 계획(짝수 해 홍익·홀수 해 극기)의 이달 덕목과 오늘의 말(명언·원문·이야기·묵상 질문)이 기다려요.",""],
   ["♡","감사일기","오늘 화면과 「감사일기」 탭에서 고마운 일 세 가지를 적어요. 쓰는 대로 저절로 간직돼요.",""],
   ["▤","도서·글방","이달의 추천 책, 읽는 책과 밑줄, 수신록·지도 일지 원고까지 한곳에서 써요.",""]]}];
 const GEN_TIPS=[
@@ -78,6 +78,7 @@ const GEN_TIPS=[
  ["단축키","⌘","되돌리기는 ⌘Z","글 칸 어디서나 ⌘Z(윈도는 Ctrl+Z)로 되돌리고, ⇧⌘Z로 다시 할 수 있어요.","",""],
  ["감사","↗","이어 쓴 날이 쌓여요","감사를 하루라도 적으면 「n일째」가 올라가요. 빠뜨린 날이 있어도 괜찮아요. 오늘 다시 시작하면 돼요.","",""],
  ["기록","◌","이 기기에만 쓴다면 백업 파일을","「이 기기에서만」으로 쓰시면 글이 이 브라우저에만 있어요. 설정 → 기록 지키기에서 가끔 「백업 파일 받기」를 눌러 두거나, 구글로 이어 두세요.","",""],
+ ["함께","◌","수련생 이름은 이니셜로","「함께」 게시판에 보이는 글에는 수련생·학부모 이름 대신 이니셜을 써 주세요. 지도 일지처럼 아이 이야기가 많은 글은 처음부터 비밀글이고, 다른 글도 「🔒 비밀글」로 두면 나만 봐요.","글 위쪽 「🔒 비밀글」을 눌러 보세요.",""],
  ["AI","✦","AI 도우미는 내 열쇠로","설정 → 쓰기 → 「AI 열쇠」에 제미나이나 클로드 열쇠를 넣으면, 글을 다듬거나 다른 표현을 찾을 때 AI가 도와요. 열쇠는 이 기기에만 있고, 일기는 AI로 보내지 않아요.","",""]];
 
 // ───────── 잉크 선 아이콘: 이모지 대신 종이에 펜으로 그린 듯한 작은 그림 ─────────
@@ -304,7 +305,7 @@ const drvConf=()=>{ const m=aiMode(), k=aiKeys(); return {notion:false,kakao:tru
 // 공개판 전용 창구(구글 앱스 스크립트, 4gospel — 개인 기록과 무관): 브라우저가 직접 닿지 못하는 성서유니온 「매일성경」을 대신 받아 줌. 로그인 없이 날짜만 보냄
 const PUB_GW="https://script.google.com/macros/s/AKfycbxRPmEN9s2BMkKZ4nQuEzCqalgn_SBqEztJT7b5Af5dXJdmOBsmmgUMlfpbxbB8DIYAAQ/exec", GW_FN=new Set(["suYt","bookSuggest","dailyBible","dailyLL","llGuide","suGuide","llMonth","musicFind","searchBooks","bookDetail"]);   // 찬송가·CCM 찾기도 창구가 함께(창구의 유튜브 열쇠, 찾은 곡은 모두가 함께 기억)
 // 큐티(기독교 메뉴)는 아침 서재 공개 창구를 그대로 씀 — 공개판 초대 암호를 넣은 분만(창구가 암호를 확인). 큐티 = 아침 서재 「묵상」과 같은 내용(팀장님 2026-12-07)
-const XN_GW=new Set(["dailyBible","dailyLL","suGuide","llGuide","llMonth","suYt","musicFind"]);
+const XN_GW=new Set(["dailyBible","dailyLL","suGuide","llGuide","llMonth","suYt","musicFind","searchBooks","bookSuggest","bookDetail"]);   /* 책 찾기(표지·목차)도 수신록 통로로 — 2026-12-07 팀장님 */
 async function gwCall(fn,args){
   if(!GW_ON&&!XN_GW.has(fn)) throw new Error("이 기능은 아직 준비 중이에요");   /* 큐티 자료는 공개 창구가 수신록 통로(app:"susin")로 암호 없이 줌 — 2026-12-07 팀장님 */
   const r=await fetch(PUB_GW,{method:"POST",body:JSON.stringify({fn,args,inv:invCode(),...(GEN?{app:"susin"}:{})}),signal:AbortSignal.timeout?AbortSignal.timeout(60000):undefined});
@@ -544,7 +545,7 @@ function genConnectView(){
   return `<section class="sheet" style="max-width:600px;margin:20px auto;text-align:center">
     <img class="wlmascot" src="icon.svg" alt="" width="96" height="96">
     <h2 style="margin:6px 0 4px">수신록</h2>
-    <p class="sub" style="margin:0 0 18px">사범의 아침 — 이달의 인성 묵상, 감사일기, 독서와 글쓰기</p>
+    <p class="sub" style="margin:0 0 18px">사범의 아침 — 몸을 닦고 도를 잇는 하루 한 쪽<br>인성 묵상 · 감사일기 · 독서와 글쓰기</p>
     ${(()=>{ const E=installEnv(); if(!E.mobile||isApp()||E.inapp) return ""; return `<div class="startcard instfirst" style="text-align:left;margin-bottom:12px"><span class="startbadge">먼저 해 주세요</span>
       <p class="sub" style="margin-top:4px"><b>홈 화면에 앱으로 설치한 뒤, 생긴 「수신록」 아이콘으로 열어 시작하세요.</b>${E.ios?" 아이폰은 사파리와 설치한 앱의 저장 공간이 달라서, 설치한 앱에서 시작해야 글이 한곳에 모여요.":" 바탕화면 아이콘으로 바로 열리고, 앱처럼 화면 가득 쓸 수 있어요."}</p>
       ${E.android?`<button class="btn ink startbtn" onclick="installApp()">앱 설치하기</button><p class="hint" style="margin:4px 0 0">단추가 반응하지 않으면 아래 순서대로 해 주세요.</p>`:""}${instHow(instCur(E))}</div>`; })()}
@@ -1415,7 +1416,7 @@ function setGroups(){ const R=S.reminder||{}, rOn=!!(R.on&&R.clock!==false), p=S
      {k:"manual",ic:"❧",t:"사용 설명서",st:"",sum:"간단 매뉴얼 · 상세 매뉴얼 — 웹으로 보기 · PDF 받기",body:manualSection()},
      ...(isAdmin()&&!GEN?[{k:"studio",ic:"▤",t:"관리 스튜디오",st:"",sum:"관리자만 — 방문 기기·기능 사용·판 번호를 한눈에",body:`<section class="sheet tape c compact"><p class="label">관리 스튜디오</p><p class="sub">공개판을 쓰는 기기들이 보낸 익명 합계를 유튜브 스튜디오처럼 한눈에 봅니다. 관리자(${ST_ADMIN})로 이은 때만 보입니다.</p><div class="row" style="margin-top:8px"><button class="btn ink" onclick="studioOpen()">관리 스튜디오 열기</button></div></section>`}]:[])]},
    {id:"morning",t:"아침",ic:"☀︎",acc:"var(--bible)",rows:[
-     ...(GEN?[{k:"qttpl",ic:"❧",t:"묵상 틀",st:"",sum:({short:"짧게 — 오늘의 말·비추어 보기·수련생에게·다짐",slow:"천천히 — 일곱 칸",none:"틀 없이 — 빈 종이로"})[qtMode()],body:genTplSection()},{k:"brd",ic:"◎",t:"함께(게시판)",st:brdJoined()?"ok":"off",pill:brdJoined()?"함께하는 중":"아직",sum:brdJoined()?`「${esc(S.settings.brd)}」 · 새 글 기본 ${S.settings.brdDef==="secret"?"비밀글":"함께 보기"}`:"함께하기 전에는 아무 글도 올라가지 않아요",body:brdSection()},{k:"xn",ic:"✝",t:"기독교 메뉴",st:XN()?"ok":"off",pill:XN()?"켜짐":"꺼짐",sum:XN()?"위 메뉴에 성경읽기·큐티":"꺼짐 — 켜면 성경읽기·큐티가 위 메뉴에",body:xnSection()},{k:"thx",ic:"♡",t:"감사일기",st:"",sum:`${thxStreak()?`${thxStreak()}일째 이어 쓰는 중`:"오늘 화면 맨 위에서 세 가지"} · 모두 ${thxAll().length}날`,body:thxSection()}]:[
+     ...(GEN?[{k:"qttpl",ic:"❧",t:"묵상 틀",st:"",sum:({short:"짧게 — 오늘의 말·비추어 보기·수련생에게·다짐",slow:"천천히 — 일곱 칸",none:"틀 없이 — 빈 종이로"})[qtMode()],body:genTplSection()},{k:"brd",ic:"◎",t:"함께(게시판)",st:brdJoined()?"ok":"off",pill:brdJoined()?"함께하는 중":"아직",sum:brdJoined()?`「${esc(S.settings.brd)}」으로 함께하는 중`:"함께하기 전에는 아무 글도 올라가지 않아요",body:brdSection()},{k:"xn",ic:"✝",t:"기독교 메뉴",st:XN()?"ok":"off",pill:XN()?"켜짐":"꺼짐",sum:XN()?"위 메뉴에 성경읽기·큐티":"꺼짐 — 켜면 성경읽기·큐티가 위 메뉴에",body:xnSection()},{k:"thx",ic:"♡",t:"감사일기",st:"",sum:`${thxStreak()?`${thxStreak()}일째 이어 쓰는 중`:"오늘 화면 맨 위에서 세 가지"} · 모두 ${thxAll().length}날`,body:thxSection()}]:[
      {k:"qtbook",ic:"❧",t:"묵상지",st:"ok",pill:qbN(),sum:`${esc(qbN())} · ${esc(QB[qbK()].org)} — 묵상 화면이 늘 이 묵상지로 열립니다`,body:qtBookSection()},
      {k:"plan",ic:"✚",t:"성경 통독",st:"",sum:`${esc(cur.name)}${plansAlso().length?` + ${plansAlso().map(x=>esc(planName(x.id))).join(" + ")}`:""} · ${p.mode==="date"?"달력대로":"이어 읽기"} · ${(p.day||0)+1}일째`,body:planSettings()},
      {k:"devo",ic:"❦",t:"오늘의 묵상 자료",st:"",sum:`${esc(QB[qbK()].n)} 따라 · 해설은 수신록 길잡이`,body:devoSection()},
@@ -3734,7 +3735,7 @@ today(){
     ${tgClockHtml()}
   </header>
   <div class="tgpomo" id="tgpomo" ${TG_POMO?"":"hidden"}><section class="sheet pomocard" id="pomocard" data-sz="${innerWidth<=700?92:128}">${TG_POMO?pomoCardHtml(innerWidth<=700?92:128):""}</section></div>
-  <div class="troute">${(()=>{ const L=S.log[t]||{}; const PC=plansAlso().length?planDoneCount():null, items=GEN?[["감사일기",thxDone(t)||!!(S.diary?.[t]?.line||"").trim(),"thxFocus()","오늘의 감사로"],["묵상",tw.some(w=>w.track==="bible"&&w.type!==THX_T&&!wEmpty(w)),"go('write',{track:'bible'})","묵상 쓰기로"],["책 읽기",!!(L.book||Object.keys(L.books||{}).length),"go('shelf')","책장으로"],...(XN()?[["큐티",tw.some(w=>w.type==="큐티"&&!wEmpty(w)),"go('write',{track:'bible',qt:1})","큐티 쓰기로"]]:[])]:[[PC&&PC.n&&PC.n<PC.all?`성경 읽기 ${PC.n}/${PC.all}`:"성경 읽기",PC?PC.n===PC.all:!!(L.read||(L.bible||[]).length),"rtGoBible()","오늘의 말씀으로"],["묵상",tw.some(w=>w.track==="bible"&&!wEmpty(w)),"go('write',{track:'bible'})","묵상 쓰기로"],["책 읽기",!!(L.book||Object.keys(L.books||{}).length),"go('shelf')","책장으로"],["일기",!!(S.diary?.[t]?.line||"").trim(),"diaryDate=today();go('diary')","오늘 일기로"]];
+  <div class="troute">${(()=>{ const L=S.log[t]||{}; const PC=plansAlso().length?planDoneCount():null, items=GEN?[["감사일기",thxDone(t)||!!(S.diary?.[t]?.line||"").trim(),"thxFocus()","오늘의 감사로"],["묵상",tw.some(w=>w.track==="bible"&&w.type!==THX_T&&w.type!=="큐티"&&!wEmpty(w)),"go('write',{track:'bible'})","묵상 쓰기로"],["책 읽기",!!(L.book||Object.keys(L.books||{}).length),"go('shelf')","책장으로"],...(XN()?[["큐티",tw.some(w=>w.type==="큐티"&&!wEmpty(w)),"go('write',{track:'bible',qt:1})","큐티 쓰기로"]]:[])]:[[PC&&PC.n&&PC.n<PC.all?`성경 읽기 ${PC.n}/${PC.all}`:"성경 읽기",PC?PC.n===PC.all:!!(L.read||(L.bible||[]).length),"rtGoBible()","오늘의 말씀으로"],["묵상",tw.some(w=>w.track==="bible"&&!wEmpty(w)),"go('write',{track:'bible'})","묵상 쓰기로"],["책 읽기",!!(L.book||Object.keys(L.books||{}).length),"go('shelf')","책장으로"],["일기",!!(S.diary?.[t]?.line||"").trim(),"diaryDate=today();go('diary')","오늘 일기로"]];
       return `<span class="routine">${items.map(([n,on,fn,dest])=>`<button type="button" class="${on?"on":""}" onclick="${fn}" title="${on?"오늘 했습니다":"아직입니다"} — 누르면 ${dest}" aria-label="${n} ${on?"했음":"아직"} — ${dest} 가기">${tickSvg(on)}${n}<span class="rt-go" aria-hidden="true">›</span></button>`).join("")}</span>`; })()}</div>
   <div class="grid tgrid1">
     ${GEN?vmTodayHtml()+thxCard():todayBibleCard()}
@@ -4907,10 +4908,10 @@ function tplIn(body){ const tl=tplLineSet(); return String(body||"").split("\n")
 function tplPaint(){ const b=$("#wbody"); if(!b) return; const on=tplIn(b.value); document.querySelectorAll(".tplbtn").forEach(x=>{ const t=on?"틀 빼기":"틀 넣기"; if(x.textContent!==t) x.textContent=t; }); }
 function tplRemove(){ const b=$("#wbody"); if(!b) return; const tl=tplLineSet(), out=b.value.split("\n").filter(l=>!tl.has(l.trim())&&!tplish(l,tl)).join("\n").replace(/\n{3,}/g,"\n\n").replace(/^\s*\n/,"").replace(/\s+$/,""), kept=!!out.trim();
   tInsert(b,kept?out+"\n":"",0,b.value.length); if(!kept){ b.selectionStart=b.selectionEnd=0; } tplPaint(); toast(`틀을 뺐습니다${kept?" — 쓴 글은 그대로입니다":""} (${undoHint()})`); }
-function qtModeHtml(){ const m=qtMode(), L=GEN?[["short","짧게","바쁜 날 네 칸 — 오늘의 말·비추어 보기·수련생에게·다짐. 한 칸만 써도 충분해요"],["slow","천천히","여유 있는 날 일곱 칸 — 숨 고르기·오늘의 말·이야기에서·비추어 보기·수련생에게·다짐·감사"],["none","틀 없이","빈 종이로 시작해요 — 필요하면 「틀 넣기」로 언제든"]]:[["short","짧게","바쁜 날 네 칸 — 말씀·하나님·응답·기도. 한 칸만 써도 오늘 묵상이에요"],["slow","천천히","여유 있는 날 일곱 칸 — 본문·관찰·하나님·깨달음·적용·기도·나눔 씨앗"],["none","틀 없이","빈 종이로 시작해요 — 필요하면 「틀 넣기」로 언제든"]], cur=(L.find(x=>x[0]===m)||L[0])[1];   // 지금 틀 하나만 보이고 고를 때 펼침(2026-11-30 팀장님 「제목과 글쓰기 사이에 버튼이 너무 많아」)
+function qtModeHtml(){ const m=qtMode(), L=GEN?[["short","짧게","바쁜 날 네 칸 — 오늘의 말·비추어 보기·수련생에게·다짐. 한 칸만 써도 충분해요"],["slow","천천히","여유 있는 날 일곱 칸 — 숨과 몸·오늘의 말·이야기에서·비추어 보기·수련생에게·다짐·뿌리"],["none","틀 없이","빈 종이로 시작해요 — 필요하면 「틀 넣기」로 언제든"]]:[["short","짧게","바쁜 날 네 칸 — 말씀·하나님·응답·기도. 한 칸만 써도 오늘 묵상이에요"],["slow","천천히","여유 있는 날 일곱 칸 — 본문·관찰·하나님·깨달음·적용·기도·나눔 씨앗"],["none","틀 없이","빈 종이로 시작해요 — 필요하면 「틀 넣기」로 언제든"]], cur=(L.find(x=>x[0]===m)||L[0])[1];   // 지금 틀 하나만 보이고 고를 때 펼침(2026-11-30 팀장님 「제목과 글쓰기 사이에 버튼이 너무 많아」)
   return `<details class="tgrp qttplsel"><summary class="btn small" title="묵상 틀 고르기">${cur==="틀 없이"?cur:"틀: "+cur} ▾</summary><div class="tgmenu" role="group" aria-label="묵상 틀">${L.map(([k,n,d])=>`<button type="button" class="qtopt ${m===k?"on":""}" aria-pressed="${m===k}" onclick="tgClose();qtModeSet('${k}')"><b>${n}</b><small>${d}</small></button>`).join("")}<p class="hint" style="margin:2px 0 0">${GEN?"잘 쓰려고 애쓰지 않아도 돼요. 떠오르는 대로 한 줄이면 충분해요.":"응답은 내 힘으로 해낼 숙제가 아니라, 받은 은혜에 드리는 작은 응답이에요."} 틀을 바꿔도 쓴 글은 비슷한 칸으로 옮겨 드려요.</p></div></details>`; }
 // 틀 바꾸기(2026-11-23 팀장님 「틀을 골라도 변화가 없다」): 끝이 잘린 틀 제목 줄도 틀로 보고, 쓴 글은 비슷한 칸 밑으로 옮겨 틀만 바꿈
-const QT_SLOT=h=>GEN?(/오늘의 말|글귀/.test(h)?"word":/숨/.test(h)?"obs":/이야기|바라보기/.test(h)?"god":/수련생|느낌/.test(h)?"feel":/비추어|생각|깨달음/.test(h)?"insight":/다짐/.test(h)?"resp":/감사|나에게/.test(h)?"pray":"other"):/씨앗/.test(h)?"seed":/본문|말씀/.test(h)?"word":/관찰/.test(h)?"obs":/깨달음|해석/.test(h)?"insight":/하나님/.test(h)?"god":/적용|응답/.test(h)?"resp":/기도/.test(h)?"pray":"other";
+const QT_SLOT=h=>GEN?(/오늘의 말|글귀/.test(h)?"word":/숨/.test(h)?"obs":/이야기|바라보기/.test(h)?"god":/수련생|느낌/.test(h)?"feel":/비추어|생각|깨달음/.test(h)?"insight":/다짐/.test(h)?"resp":/뿌리|감사|나에게/.test(h)?"pray":"other"):/씨앗/.test(h)?"seed":/본문|말씀/.test(h)?"word":/관찰/.test(h)?"obs":/깨달음|해석/.test(h)?"insight":/하나님/.test(h)?"god":/적용|응답/.test(h)?"resp":/기도/.test(h)?"pray":"other";
 const QT_TO={short:{word:"word",obs:"word",god:"god",insight:"god",resp:"resp",pray:"pray",seed:"pray"},slow:{word:"word",obs:"obs",god:"god",insight:"insight",resp:"resp",pray:"pray",seed:"seed"}};
 function tplish(l,all){ const x=String(l).trim(); return !!x&&x.startsWith("■")&&(all.has(x)||x.length>=4&&[...all].some(y=>y.startsWith("■")&&y.startsWith(x))); }   // 틀 줄이거나, 끝이 잘린 틀 제목 줄
 function qtRebuild(v,k){ const all=new Set([...tplLineSet(),...[QT_SHORT,QT_SLOW,...QT_PREV].join("\n").split("\n").map(x=>x.trim()).filter(Boolean)]), B={pre:[]}, order=[]; let cur="pre";
@@ -5327,7 +5328,7 @@ function reviewBox(b){
   return `${bookNotesHtml(b.id,true)}<div class="reviewbox" style="margin-top:12px"><p class="label book" style="font-size:19px">독후감 ${b.reviewNotion?.page?`<a class="nstate ok" href="${esc(safeUrl(b.reviewNotion.url)||"#")}" target="_blank" style="text-decoration:none;margin-left:8px"><i></i>노션 독서 노트에 보관됨</a>`:""}</p>
     <input id="rv-one" style="font-family:var(--memo-font);font-weight:500" placeholder="이 책을 한 줄로" value="${esc(b.oneLine||"")}" oninput="reviewKick('${b.id}')">
     <textarea id="rv-text" oninput="reviewKick('${b.id}')" placeholder="읽고 난 뒤 남는 것 — 기억하고 싶은 문장, 내 삶에 가져올 것, 아쉬운 점…" style="margin-top:8px">${esc(b.review||"")}</textarea>
-    <div class="row" style="margin-top:8px"><button class="btn small ink" onclick="saveReview('${b.id}')" title="독후감은 치는 대로 저절로 간직됩니다 — 이 단추는 노션 독서 노트로 보냅니다">노션 독서 노트로 보내기</button><button class="btn small ghost" onclick="reviewKick('${b.id}',true);REVIEW_OPEN=null;openBook('${b.id}')">접기</button><small class="muted" id="rvstate"></small></div></div>`;
+    <div class="row" style="margin-top:8px"><button class="btn small ink" onclick="saveReview('${b.id}')" title="독후감은 치는 대로 저절로 간직됩니다 — 이 단추는 노션 독서 노트로 보냅니다">노션 독서 노트로 보내기</button><button class="btn small ghost" onclick="reviewKick('${b.id}',true);REVIEW_OPEN=null;openBook('${b.id}')">접기</button>${bkSecBtn(b)}<small class="muted" id="rvstate"></small></div></div>`;
 }
 // 독후감은 치는 대로 이 기기·구글에 저절로 간직 (노션 독서 노트에는 단추를 눌렀을 때만)
 let RV_T=0; function reviewKick(id,now){ clearTimeout(RV_T); const run=()=>{ const b=S.books.find(x=>x.id===id), o=$("#rv-one"), t=$("#rv-text"); if(!b||!o||!t) return; const one=o.value.trim(), rv=t.value.trim(); if(one===(b.oneLine||"")&&rv===(b.review||"")) return; b.oneLine=one; b.review=rv; b.reviewAt=new Date().toISOString(); save(); const st=$("#rvstate"); if(st) st.textContent="✓ 간직됨 "+new Date().toTimeString().slice(0,5); }; if(now) run(); else RV_T=setTimeout(run,1200); }
@@ -5474,7 +5475,7 @@ function openBook(id){
     ${b.oneLine&&REVIEW_OPEN!==b.id?`<p style="font:500 15.5px/1.6 var(--memo-font);color:var(--sepia);margin:8px 0 0">“${esc(b.oneLine)}”</p>`:""}
     ${b.review&&REVIEW_OPEN!==b.id?`<details class="more"><summary>독후감 ${b.reviewNotion?.page?`<a class="nstate ok" href="${esc(safeUrl(b.reviewNotion.url)||"#")}" target="_blank" style="text-decoration:none;margin-left:6px"><i></i>노션 독서 노트</a>`:""}</summary><p class="sub pre" style="margin:6px 0">${esc(b.review)}</p><button class="btn small" onclick="REVIEW_OPEN='${b.id}';openBook('${b.id}')">고치기</button></details>`:""}
     ${REVIEW_OPEN===b.id?reviewBox(b):""}
-    <div class="row" style="margin-top:12px"><button class="btn ink small" onclick="saveBook('${b.id}')">간직</button>${b.status==="완료"&&REVIEW_OPEN!==b.id&&!b.review?`<button class="btn small" onclick="REVIEW_OPEN='${b.id}';openBook('${b.id}')">${ICO.pen}독후감 쓰기</button>`:""}
+    <div class="row" style="margin-top:12px"><button class="btn ink small" onclick="saveBook('${b.id}')">간직</button>${bkSecBtn(b)}${b.status==="완료"&&REVIEW_OPEN!==b.id&&!b.review?`<button class="btn small" onclick="REVIEW_OPEN='${b.id}';openBook('${b.id}')">${ICO.pen}독후감 쓰기</button>`:""}
       ${b.id!==S.settings.currentBook&&b.status!=="완료"?`<button class="btn small" onclick="pickBook('${b.id}')">지금 읽는 책으로</button>`:""}
       ${b.status!=="완료"?`<button class="btn small" onclick="finishBook('${b.id}')">다 읽었습니다</button>`:`<button class="btn small" onclick="reopenBook('${b.id}')">다시 읽기</button>`}
       ${storeLinks(b.title)}
@@ -6053,8 +6054,8 @@ const GENRES={
 };
 // 수신록판(2026-12-07): 원고 성격 맨 앞에 「수신록」(수신제도후학회 발표 원고)·「지도 일지」, 자기계발서는 지도 철학·도장 경영 쪽으로
 if(GEN){ const all={...GENRES}; Object.keys(GENRES).forEach(k=>delete GENRES[k]);
-  GENRES.susin={...all.essay,ic:"🎋",n:"수신록",d:"나를 닦은 기록 — 흔들림·배움·바름을 꼭지마다 (수신제도후학회 발표 원고)",type:"에세이",tpl:"■ 장면 — 언제, 어디서, 무슨 일이 있었나\n\n■ 흔들림 — 그때 내 마음과 판단\n\n■ 배움 — 무엇을 깨달았나 (스승·책·수련생에게서)\n\n■ 바름 — 다시 세운 다짐과 오늘의 실천\n"}; delete GENRES.susin.tplFrom; delete GENRES.susin.oldTpl;
-  GENRES.coach={...all.free,ic:"🥋",n:"지도 일지",d:"수련 시간·수련생 관찰·지도 방법을 날마다 짧게",item:"일지",tpl:"■ 오늘의 수련 — 반·인원·주제\n\n■ 눈에 띈 수련생 — 무엇을 보았나\n\n■ 잘된 지도 · 아쉬운 지도\n\n■ 내일 바꿔 볼 한 가지\n"};
+  GENRES.susin={...all.essay,ic:"竹",n:"수신록",d:"나를 닦은 기록 — 흔들림·배움·바름, 그리고 후학에게 (수신제도후학회 발표 원고)",type:"에세이",tpl:"■ 장면 — 언제, 어디서, 무슨 일이 있었나\n\n■ 흔들림 — 그때 내 마음과 판단\n\n■ 배움 — 무엇을 깨달았나 (스승·책·수련생에게서)\n\n■ 바름 — 다시 세운 다짐과 오늘의 실천\n\n■ 후학에게 — 이 배움을 누구에게 어떻게 물려줄까\n"}; delete GENRES.susin.tplFrom; delete GENRES.susin.oldTpl;
+  GENRES.coach={...all.free,ic:"🥋",n:"지도 일지",d:"수련 시간·수련생 관찰·안전·학부모 소통을 날마다 짧게 (기본은 비밀글)",item:"일지",tpl:"■ 오늘의 수련 — 반·인원·주제\n\n■ 눈에 띈 수련생 — 무엇을 보았나 (이름은 이니셜로)\n\n■ 안전·몸 상태 — 다친 곳, 무리한 수련생\n\n■ 잘된 지도 · 아쉬운 지도\n\n■ 학부모께 전할 말\n\n■ 내일 바꿔 볼 한 가지\n"};
   Object.assign(GENRES,all); GENRES.selfhelp={...GENRES.selfhelp,d:"지도 철학·도장 경영·수련의 원리를 사례와 함께 — 독자를 돕는 책"}; GENRES.essay={...GENRES.essay,d:"도장과 삶의 한 장면에서 길어 올린 짧은 글"}; }
 // 웹소설 연재: 소설 원고에 연재 설정(m.exportOpts.serial)을 켜면 단위가 「화」 — 화당 분량(공백 포함)·연재 요일·비축분·화 복사
 const SERIAL=m=>m?.genre==="novel"&&m.exportOpts?.serial?.on?m.exportOpts.serial:null;
@@ -9878,13 +9879,13 @@ function thxBack(){ const t=today(), L=thxAll().filter(w=>w.date<t); if(!L.lengt
   for(const [n,lab] of [[365,"한 해 전 오늘"],[30,"한 달 전 오늘"],[7,"한 주 전 오늘"]]){ const d=new Date(t+"T12:00"); d.setDate(d.getDate()-n); const w=L.find(x=>x.date===dkey(d)); if(w){ hit={w,lab}; break; } }
   if(!hit){ const old=L.filter(w=>daysBetween(w.date,t)>=3); if(!old.length) return null; const w=pick(old,1,t+"thx")[0]; hit={w,lab:`${+w.date.slice(5,7)}월 ${+w.date.slice(8,10)}일`}; }
   const it=thxItems(hit.w).filter(x=>x.trim()); return it.length?{lab:hit.lab,txt:pick(it,1,t)[0].replace(/\s+/g," "),id:hit.w.id}:null; }
-const THX_PH=["고마웠던 일 하나 — 아주 작아도 좋아요","고마운 사람이나 순간","오늘의 나에게 고마운 것"];
+const THX_PH=["고마웠던 일 하나 — 아주 작아도 좋아요","오늘 고마운 사람 — 수련생·학부모·동료·가족","오늘의 나에게 고마운 것"];
 function thxCard(){ const t=today(), w=thxOf(t), L=thxItems(w), n=thxStreak(), back=thxBack();
   return `<section class="sheet tape thxcard" id="thxcard" data-d="${t}"><div class="thxhead"><p class="label bible">오늘의 감사 세 가지</p><span class="thxchip" id="thxchip" ${n?"":"hidden"}>${SI("flame","fill")}${n}일째</span></div>
     <ol class="thxlist">${[0,1,2].map(i=>`<li><input id="thx${i+1}" value="${esc(String(L[i]||"").replace(/\s*\n\s*/g," "))}" placeholder="${THX_PH[i]}" maxlength="300" enterkeyhint="${i<2?"next":"done"}" aria-label="감사 ${["하나","둘","셋"][i]}" oninput="thxInput()" onblur="thxSave()" onkeydown="thxKey(event,${i+1})"></li>`).join("")}</ol>
     <p class="hint thxst" id="thxst">${w&&thxDone(t)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요"}</p>
     ${back?`<div class="thxback"><span class="thxbk">${esc(back.lab)}의 감사</span><p>${esc(back.txt)}</p></div>`:""}
-    <div class="row thxacts"><button type="button" class="btn small" onclick="thxAllOpen()">감사 모아 보기</button>${w?`<button type="button" class="btn small ghost" onclick="go('write',{edit:'${w.id}'})" title="세 칸보다 길게 쓰고 싶을 때">길게 쓰기</button>${brdSecBtn(w)}`:""}</div></section>`; }
+    <div class="row thxacts"><button type="button" class="btn small" onclick="thxAllOpen()">감사 모아 보기</button>${w?`<button type="button" class="btn small ghost" onclick="go('write',{edit:'${w.id}'})" title="세 칸보다 길게 쓰고 싶을 때">길게 쓰기</button>`:""}</div>${thxSecHtml(t)}</section>`; }
 let THX_TM=null;
 function thxInput(){ clearTimeout(THX_TM); const st=$("#thxst"); if(st) st.textContent="쓰는 중…"; THX_TM=setTimeout(thxSave,700); }
 function thxKey(e,i){ if(e.key!=="Enter"||e.isComposing) return; e.preventDefault(); const nx=$("#thx"+(i+1)); if(nx) nx.focus(); else { e.target.blur(); thxSave(); } }
@@ -9894,6 +9895,10 @@ function thxSave(){ clearTimeout(THX_TM); const ins=[1,2,3].map(i=>$("#thx"+i));
   else { const keep=thxItems(w), nb=thxBody(L.map((x,i)=>x.trim()===String(keep[i]||"").replace(/\s*\n\s*/g," ").trim()?keep[i]:x)); if(nb===w.body){ const st=$("#thxst"); if(st) st.textContent=thxDone(d)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요"; return; } w.body=nb; w.updated=now; if(thxDone(d)&&d===today()) mark("write"); }
   save(); statHit("save"); const st=$("#thxst"); if(st) st.textContent=thxDone(d)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요";
   const c=$("#thxchip"), n=thxStreak(); if(c){ c.hidden=!n; c.innerHTML=`${SI("flame","fill")}${n}일째`; } }
+// 감사 비밀: 그날 감사만 게시판에서 뺌(체크) — 아직 감사 글이 없으면 빈 감사 글을 만들어 표시를 붙여 둠(빈 글은 어디에도 세지 않음)
+function thxSecHtml(d){ const w=thxOf(d), on=!!w&&wSecret(w); return `<label class="thxsec ${on?"on":""}"><input type="checkbox" ${on?"checked":""} onchange="thxSecSet(this.checked,'${d}')">${SI("lock")}<span>${d===today()?"오늘":"이날"} 감사는 비밀 <small>— 게시판에 올리지 않아요</small></span></label>`; }
+function thxSecSet(on,d){ let w=thxOf(d); if(!w){ w={id:uid(),date:d,track:"bible",type:THX_T,title:d===today()?"오늘의 감사":"감사일기",body:thxBody(["","",""]),updated:new Date().toISOString()}; S.writings.push(w); }
+  metaSet(w.id,"sec",on?"1":"0"); save(); document.querySelectorAll(".thxsec").forEach(l=>{ l.classList.toggle("on",on); const c=l.querySelector("input"); if(c) c.checked=on; }); toast(on?"🔒 이날 감사는 나만 봐요":"이날 감사가 「함께」 게시판에 보여요"); brdKick(); }
 function thxFocus(){ const e=$("#thx1"); if(!e) return; $("#thxcard")?.scrollIntoView({block:"center",behavior:"smooth"}); const L=[1,2,3].map(i=>$("#thx"+i)); (L.find(x=>!x.value.trim())||L[0]).focus({preventScroll:true}); }
 function thxAllOpen(){ $("#thxview")?.remove(); const L=thxAll(), cnt=L.reduce((a,w)=>a+thxItems(w).filter(x=>x.trim()).length,0); const ov=document.createElement("div"); ov.id="thxview"; ov.className="newsview thxview";
   ov.innerHTML=`<article class="newscard thxall" role="dialog" aria-modal="true" aria-labelledby="thxh"><div class="manhead"><div><p class="newsk">감사일기</p><h3 class="mant" id="thxh">감사 모아 보기</h3><p class="mansub">${L.length?`모두 ${L.length}날 · 감사 ${cnt}가지${thxStreak()?` · ${thxStreak()}일째 이어 쓰는 중`:""}`:"아직 적은 감사가 없어요. 오늘 화면 맨 위에서 시작해 보세요."}</p></div><button type="button" class="rtx" data-x aria-label="닫기" title="닫기 (Esc)">✕</button></div>
@@ -9906,7 +9911,7 @@ function thxSection(){ const n=thxStreak(), L=thxAll(); return `<section class="
   <p class="sub">오늘 화면 맨 위 「오늘의 감사 세 가지」에 적으면 그날의 감사일기로 저절로 간직돼요. ${n?`지금 <b>${n}일째</b> 이어 쓰고 있어요.`:""} 모두 <b>${L.length}날</b>의 감사가 있어요.</p>
   <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn small" onclick="thxAllOpen()">감사 모아 보기</button><button type="button" class="btn small ghost" onclick="go('today');setTimeout(thxFocus,300)">오늘 감사 쓰기</button></div>
   <p class="hint">감사는 서랍·달력에도 「감사」 꼬리표로 모여요. 한 주 전·한 달 전·한 해 전 같은 날의 감사는 오늘 카드 아래에 다시 떠올라요.</p></section>`; }
-function genTplSection(){ const m=qtMode(), L=[["short","짧게","오늘의 말·비추어 보기·수련생에게·다짐 — 바쁜 날 네 칸"],["slow","천천히","숨 고르기·오늘의 말·이야기에서·비추어 보기·수련생에게·다짐·감사 — 여유 있는 날"],["none","틀 없이","빈 종이로 시작해요"]];
+function genTplSection(){ const m=qtMode(), L=[["short","짧게","오늘의 말·비추어 보기·수련생에게·다짐 — 바쁜 날 네 칸"],["slow","천천히","숨과 몸·오늘의 말·이야기에서·비추어 보기·수련생에게·다짐·뿌리 — 여유 있는 날"],["none","틀 없이","빈 종이로 시작해요"]];
   return `<section class="sheet tape c compact"><p class="label">묵상 틀</p><p class="sub">새 묵상(마음 돌아보기)을 열 때 들어갈 틀이에요. 모든 기기에 같게 따라가요.</p><div class="usegrid">${L.map(([k,n,d])=>`<button type="button" class="useopt ${m===k?"on":""}" aria-pressed="${m===k}" onclick="qtModeSet('${k}');render()"><span class="ut"><b>${n}</b><small>${d}</small></span><span class="uc" aria-hidden="true">${m===k?"✓":""}</span></button>`).join("")}</div></section>`; }
 
 // 24절기·계절 인사(교회 절기 대신): 절기 날엔 이름, 그 밖엔 「○○ 무렵」
@@ -9919,14 +9924,14 @@ function genCal(dk){ dk=dk||today(); const m=+dk.slice(5,7), day=+dk.slice(8,10)
 function genWelcome(){ $("#wlview")?.remove(); const ov=document.createElement("div"); ov.id="wlview"; ov.className="newsview wlview";
   const it=(ic,b,s)=>`<div class="wlit"><span class="wlic" aria-hidden="true">${ic}</span><div class="wltx"><b>${b}</b><span>${s}</span></div></div>`;
   ov.innerHTML=`<article class="newscard wlcard" role="dialog" aria-modal="true" aria-labelledby="wlh"><img class="wlmascot" src="icon.svg" alt="" width="88" height="88" aria-hidden="true"><p class="newsk">처음 오셨군요</p><h3 class="newst" id="wlh">수신록에 오신 것을 환영해요</h3>
-  <p class="wlsub">이달의 인성 묵상, 감사 세 가지, 그리고 수신록·지도 일지 글쓰기 — 사범님의 아침 수신(修身)을 돕는 기록장이에요.</p>
+  <p class="wlsub">이달의 인성 묵상, 감사 세 가지, 그리고 수신록·지도 일지 글쓰기 — 사범님의 아침 수신(修身)을 돕는 기록장이에요. 모소대나무가 땅속에서 뿌리를 내리듯, 하루 한 쪽이 쌓이면 어느 날 쑥 자란 나를 만나요.</p>
   <div class="wlbox">${it(SI("spark"),"인성 묵상","「묵상」에서 이달의 인성과 오늘의 말로 하루를 열어요")}${it(SI("heart"),"감사일기","고마웠던 일 세 가지를 날마다")}${it(SI("book"),"도서·글방","이달의 추천 책, 수신록·지도 일지 원고까지")}</div>
   <div class="newsacts"><button type="button" class="btn ghost" data-q>간단 안내 읽기</button><button type="button" class="btn ink newsok" data-x>시작하기</button></div><p class="newsfoot">안내는 설정 맨 앞 「도움 → 사용 설명서」에서 언제든 다시 볼 수 있어요.</p></article>`;
   document.body.appendChild(ov); const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } };
   ov.onclick=e=>{ if(e.target.closest("[data-q]")){ close(); return genGuideOpen(true); } if(e.target===ov||e.target.closest("[data-x]")) close(); }; addEventListener("keydown",k,true);
   setTimeout(()=>{ ov.querySelector(".newsok")?.focus({preventScroll:true}); const c=ov.querySelector(".newscard"); if(c) c.scrollTop=0; },50); }
 const GEN_GUIDE=`<h4>하루 한 바퀴</h4><ol class="steps"><li><b>묵상</b> — 「묵상」에서 이달의 인성 덕목과 오늘의 말(명언·원문·이야기·묵상 질문)을 읽고, 틀(짧게·천천히·틀 없이)을 따라 적어요.</li><li><b>감사일기</b> — 오늘 화면 맨 위나 「감사일기」 탭에 고마운 일 세 가지. 쓰는 대로 저절로 간직돼요.</li><li><b>도서</b> — 이달의 추천 책을 보고, 읽는 책을 꽂아 쪽수와 밑줄을 남겨요.</li><li><b>글방</b> — 수신록·지도 일지·에세이 원고를 꼭지마다 써요.</li></ol>
-  <h4>메뉴 한눈에</h4><ul class="steps"><li><b>오늘</b> — 이달의 인성·감사·할 일 줄·읽는 책·집중 시간</li><li><b>묵상</b> — 이달의 인성과 오늘의 말, 묵상 노트</li><li><b>도서</b> — 이달의 추천 책·읽는 책·밑줄·독후감</li><li><b>감사일기</b> — 하루 한 쪽, 감사 세 가지와 일기</li><li><b>서랍</b> — 쓴 글을 모두 모아 보는 곳(달력·찾기·휴지통)</li><li><b>글방</b> — 원고(에세이·소설·시·자기계발서·논문)를 부·장·꼭지로</li><li><b>＋</b> — 어디서든 한 줄 메모(끄적이기)</li><li><b>✝ 성경읽기·큐티</b> — 설정 → 아침 → 「기독교 메뉴」를 켠 분만</li></ul>
+  <h4>메뉴 한눈에</h4><ul class="steps"><li><b>오늘</b> — 이달의 인성·감사·할 일 줄·읽는 책·집중 시간</li><li><b>묵상</b> — 이달의 인성과 오늘의 말, 묵상 노트</li><li><b>도서</b> — 이달의 추천 책·읽는 책·밑줄·독후감</li><li><b>감사일기</b> — 하루 한 쪽, 감사 세 가지와 일기</li><li><b>서랍</b> — 쓴 글을 모두 모아 보는 곳(달력·찾기·휴지통)</li><li><b>글방</b> — 원고(수신록·지도 일지·에세이·자기계발서·소설·시·논문)를 부·장·꼭지로</li><li><b>＋</b> — 어디서든 한 줄 메모(끄적이기)</li><li><b>✝ 성경읽기·큐티</b> — 설정 → 아침 → 「기독교 메뉴」를 켠 분만</li></ul>
   <h4>기록 지키기</h4><ul class="steps"><li><b>구글로 시작</b>했다면 글은 내 구글 드라이브 「수신록」 폴더에 간직돼요(이 앱이 만든 파일만 볼 수 있는 권한).</li><li><b>이 기기에서만</b> 쓴다면 글은 이 브라우저에만 있어요. 설정 → 기록 지키기에서 가끔 「백업 파일 받기」를 눌러 두세요.</li><li>일기는 AI로 보내지 않아요.</li></ul>`;
 function genGuideOpen(first){ $("#manview")?.remove(); const ov=document.createElement("div"); ov.id="manview"; ov.className="newsview manview";
   ov.innerHTML=`<article class="newscard genguide" role="dialog" aria-modal="true" aria-labelledby="manh"><div class="manhead"><div><p class="newsk" id="manh">${first?"처음 오셨군요":"간단 안내"}</p><h3 class="mant">수신록 간단 안내</h3><p class="mansub">3분이면 다 읽어요.</p></div><button type="button" class="rtx" data-x aria-label="닫기" title="닫기 (Esc)">✕</button></div>
@@ -9986,123 +9991,221 @@ async function brecPaint(){ const R=await brecLoad(), box=$("#brecbody"); if(!bo
   box.innerHTML=`<p class="sub" style="margin:0 0 8px">${V.m}월의 인성 「${esc(V.v)}」과 함께 읽으면 좋은 책이에요.</p><div class="brecl">${L.map(b=>`<article class="brecb"><span class="brk ${b.kind==="신간"?"new":""}">${esc(b.kind||"")}</span><b class="myeongjo">『${esc(b.title)}』</b><span class="bra">${esc([b.author,b.pub,b.year].filter(Boolean).join(" · "))}</span><p>${esc(b.why||"")}</p><div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn small ghost" href="https://search.kyobobook.co.kr/search?keyword=${encodeURIComponent(b.title+" "+(b.author||""))}" target="_blank" rel="noopener">교보문고 ↗</a><a class="btn small ghost" href="https://www.yes24.com/Product/Search?query=${encodeURIComponent(b.title)}" target="_blank" rel="noopener">예스24 ↗</a></div></article>`).join("")}</div>`; }
 // 감사일기 탭(일기장) 안의 그날 감사 세 가지 — 오늘 화면 카드와 같은 칸(그날의 「감사일기」 글)
 function thxDiaryHtml(d){ const w=thxOf(d), L=thxItems(w);
-  return `<div id="thxcard" class="thxdiary" data-d="${d}"><ol class="thxlist">${[0,1,2].map(i=>`<li><input id="thx${i+1}" value="${esc(String(L[i]||"").replace(/\s*\n\s*/g," "))}" placeholder="${THX_PH[i]}" maxlength="300" enterkeyhint="${i<2?"next":"done"}" aria-label="감사 ${["하나","둘","셋"][i]}" oninput="thxInput()" onblur="thxSave()" onkeydown="thxKey(event,${i+1})"></li>`).join("")}</ol><p class="hint thxst" id="thxst">${thxDone(d)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요"}</p></div>`; }
+  return `<div id="thxcard" class="thxdiary" data-d="${d}"><ol class="thxlist">${[0,1,2].map(i=>`<li><input id="thx${i+1}" value="${esc(String(L[i]||"").replace(/\s*\n\s*/g," "))}" placeholder="${THX_PH[i]}" maxlength="300" enterkeyhint="${i<2?"next":"done"}" aria-label="감사 ${["하나","둘","셋"][i]}" oninput="thxInput()" onblur="thxSave()" onkeydown="thxKey(event,${i+1})"></li>`).join("")}</ol><p class="hint thxst" id="thxst">${thxDone(d)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요"}</p>${thxSecHtml(d)}</div>`; }
 // 선 그림(SF 심볼 결, 2026-12-07 「아이폰처럼 세련되게」) — 이모지 대신
 const SI_P={flame:"M12 3.2c.6 3 4.6 4.9 4.6 9.3a4.6 4.6 0 0 1-9.2 0c0-2 1-3.5 2.3-4.5.1 1.5.8 2.5 1.8 3 .2-2.7-.2-5.2.5-7.8z",heart:"M12 19.6s-7-4.4-7-9.5a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 5.1-7 9.5-7 9.5z",bolt:"M13.2 3 5.8 13.2h5.6l-.9 7.8 7.7-10.4h-5.8z",with:"M8.5 10.5a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM15.8 10.5a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8zM3.8 18.5c.4-3.2 2.3-5 4.7-5s4.3 1.8 4.7 5M13.6 13.8c.7-.3 1.4-.5 2.2-.5 2.1 0 3.8 1.6 4.2 4.6",spark:"M12 3.5l1.7 5.3 5.3 1.7-5.3 1.7L12 17.5l-1.7-5.3L5 10.5l5.3-1.7z",pen:"M4.2 19.8l1.1-4.1L16.4 4.6a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L8.3 18.7l-4.1 1.1zM14.4 6.6l3 3",book:"M12 6.2c-2.2-1.6-5.2-1.9-8.3-1.1v13.4c3.1-.8 6.1-.5 8.3 1.1 2.2-1.6 5.2-1.9 8.3-1.1V5.1c-3.1-.8-6.1-.5-8.3 1.1zM12 6.2v13.4",chat:"M5 5.5h14a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1H10l-4.5 3.5V16H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z",lock:"M7.5 11V8.2a4.5 4.5 0 0 1 9 0V11M6.5 11h11v9h-11z",globe:"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c2.3 2.5 3.5 5.3 3.5 8.5s-1.2 6-3.5 8.5M12 3.5C9.7 6 8.5 8.8 8.5 12s1.2 6 3.5 8.5",cross:"M12 4v16M7.5 8.8h9",person:"M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c.6-4 3.3-6 7-6s6.4 2 7 6",bamboo:"M10 21V3M7.8 7.6h4.4M7.8 13.6h4.4M10 9.5c2.2-2.4 5.3-3.3 8.5-2.6-1.6 2.7-4.5 3.8-8.5 2.6zM10 15c-1.9-1.8-4.4-2.4-7-1.8 1.4 2.2 3.8 3 7 1.8z"};
 const SI=(n,c="")=>`<svg class="si ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${SI_P[n]||""}"/></svg>`;
 // ───────── 「함께」 게시판(2026-12-07 팀장님 「비밀글로 하지 않은 글은 함께 볼 수 있는 게시판 — 커뮤니티, 서로 격려」) ─────────
 // 서버: server/Code.js(앱스 스크립트 + 구글 시트, susin.masters 계정) — 배포하면 BOARD_URL 에 /exec 주소. 이 맥 시험은 시험/mock_server.py 의 /board
-// 함께 보는 글 = 감사일기·묵상·큐티·글방 글 가운데 「🔒 비밀글」이 아닌 것. 일기장 손글씨·끄적이기·AI 대화·설정은 보내지 않음.
-// 처음 「함께하기」(별명·안내 동의) 전에는 아무것도 올리지 않음 — 동의는 기록 파일 설정 S.settings.brd(별명), 새 글 기본은 S.settings.brdDef("open"|"secret")
+// 함께 보는 것 = 묵상·감사일기(비밀 체크 뺀 것) + 책읽기(지금 읽는 책·진도·독후감, 책마다 비밀). 글방·큐티는 안 감(2026-12-07 팀장님). 일기장 손글씨·끄적이기·AI 대화·설정은 보내지 않음.
+// 처음 「함께하기」(별명·안내 동의) 전에는 아무것도 올리지 않음 — 별명은 기록 파일 설정 S.settings.brd. 오늘 일기는 늘 비밀, 감사·묵상·글방 글은 비밀 체크한 것만 빼고 함께 보기, 지도 일지(원고 성격 coach)는 기본 비밀(아이 이야기라서, 전문가 검토 2026-12-07)
 const BOARD_URL="https://script.google.com/macros/s/AKfycbyvsAD-PdQO02tjTGAk3C-EoTvAbTmmAsoCbRWP6VEOvl1mhh6XGB8Hmo9gzKJKb97vhA/exec";
 const BOARD_GW=()=>IS_LOCAL&&location.protocol!=="file:"?"board":BOARD_URL;
 const BRD_PUB="seojae-gen.brdPub";   // 이 기기에서 올린 글: {글 번호: 그때 updated}
 const brdJoined=()=>!!(GEN&&S?.settings?.brd);
 const brdOn=()=>brdJoined()&&!!BOARD_GW();
-const wSecret=w=>{ const v=w?.meta?.sec; return v==="1"?true:v==="0"?false:S?.settings?.brdDef==="secret"; };
-const BRD_KIND={thanks:["감사일기","heart"],med:["묵상","spark"],qt:["큐티","cross"],write:["글방","pen"]};
+const wSecret=w=>{ const v=w?.meta?.sec; if(v==="1") return true; if(v==="0") return false; try{ return wMs(w)?.genre==="coach"; }catch(_){ return false; } };   /* 오늘 일기(S.diary)는 늘 비밀(게시판에 안 감) · 감사·묵상·글방 글은 비밀로 체크한 것만 빼고 함께 보기(팀장님 2026-12-07) */
+const BRD_KIND={med:["묵상","spark"],thanks:["감사일기","heart"],review:["독후감","book"],reading:["읽는 중","book"]};
+const BRD_BOARDS=[["med","묵상","spark"],["thanks","감사일기","heart"],["book","책읽기","book"]];   /* 게시판 순서 — 팀장님 2026-12-07 「묵상, 감사일기, 책읽기 순」. 글방·큐티는 게시판에 오르지 않음 */
 const brdKindOf=w=>w.type===THX_T?"thanks":w.type==="큐티"?"qt":w.track==="bible"?"med":"write";
-const brdEligible=w=>!!w&&!w.trashed&&!wEmpty(w)&&!wSecret(w);
+const brdShareable=w=>!!w&&["thanks","med"].includes(brdKindOf(w));
+const brdEligible=w=>brdShareable(w)&&!w.trashed&&!wEmpty(w)&&!wSecret(w);
+// 책: 지금 읽는 책과 진도, 다 읽은 책의 독후감 — 책마다 「🔒 비밀」(b.sec)이면 둘 다 게시판에 오르지 않음
+const bkSecret=b=>b?.sec==="1";
+const bkReadingOk=b=>!!b&&b.status==="읽는 중"&&!bkSecret(b)&&!!String(b.title||"").trim();
+const bkReviewOk=b=>!!b&&!bkSecret(b)&&!!(String(b.review||"").trim()||String(b.oneLine||"").trim());
+function bkPct(b){ const t=+b.total||0, p=+b.page||0; return b.unit==="pct"?Math.max(0,Math.min(100,Math.round(p))):t?Math.max(0,Math.min(100,Math.round(p/t*100))):0; }
+function bkProgText(b){ return b.unit==="pct"?`${bkPct(b)}%`:b.total?`${b.page||0} / ${b.total}쪽`:`${b.page||0}쪽`; }
+const bkCover=b=>/^https:\/\//.test(b?.cover||"")?String(b.cover).slice(0,400):"";
+const brdSig=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36);
 async function brdTok(ask){ if(IS_LOCAL){ try{ return localStorage.getItem("seojae-gen.testTok")||"local-a"; }catch(_){ return "local-a"; } } if(!DRV) return ""; try{ return await drvToken(!!ask); }catch(_){ return ""; } }
 async function brdCall(fn,a,o={}){ const url=BOARD_GW(); if(!url) throw new Error("게시판 서버를 준비하고 있어요");
-  const tok=o.anon?"":await brdTok(o.ask); const r=await fetch(url,{method:"POST",body:JSON.stringify({fn,args:[a||{}],tok}),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined});
+  const tok=o.anon?"":await brdTok(o.ask); if(!o.anon&&!tok&&fn!=="list"&&fn!=="comments") throw new Error("구글에 다시 이어 주세요 (설정 → 기록 지키기 → 구글 드라이브)");
+  const r=await fetch(url,{method:"POST",body:JSON.stringify({fn,args:[a||{}],tok}),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined});
   let j; try{ j=await r.json(); }catch(_){ throw new Error("게시판이 알아볼 수 없는 답을 보냈어요 ("+r.status+")"); } if(!j.ok) throw new Error(j.error||"게시판이 답하지 않아요"); return j.result; }
 const brdPub=()=>{ try{ return JSON.parse(localStorage.getItem(BRD_PUB)||"{}")||{}; }catch(_){ return {}; } };
 const brdPubSave=p=>{ try{ localStorage.setItem(BRD_PUB,JSON.stringify(p)); }catch(_){} };
 function brdPlain(b){ return stripMemo?stripMemo(String(b||"")):String(b||""); }
 function brdPayload(w){ const k=brdKindOf(w), V=k==="med"?vmVirtue(w.date||today()):null;
-  return {wid:w.id,kind:k,title:k==="thanks"?"":String(w.title||"").slice(0,120),body:brdPlain(w.body).replace(/\[\^\^?[^\]]*\]/g,"").slice(0,6000),date:w.date||"",tag:V?`${V.m}월의 인성 · ${V.v}`:k==="write"?(wMs(w)?.title||""):""}; }
-// 간직할 때마다(4초 뒤) 바뀐 글만 올리고, 비밀글·휴지통·지운 글은 내림 — 한 번에 20편까지, 남으면 다음에
-let BRD_T=null, BRD_BUSY=false;
-function brdKick(){ if(!brdOn()) return; clearTimeout(BRD_T); BRD_T=setTimeout(brdSync,4000); }
-async function brdSync(){ if(!brdOn()||BRD_BUSY||!READY) return; BRD_BUSY=true; const pub=brdPub(); let n=0;
-  try{ for(const w of S.writings){ if(n>=20) break; const ok=brdEligible(w), was=pub[w.id];
-      if(ok&&was!==w.updated){ await brdCall("upsert",brdPayload(w)); pub[w.id]=w.updated||"1"; n++; }
-      else if(!ok&&was){ await brdCall("remove",{wid:w.id}); delete pub[w.id]; n++; } }
-    for(const wid of Object.keys(pub)){ if(n>=20) break; if(!S.writings.some(w=>w.id===wid)){ await brdCall("remove",{wid}); delete pub[wid]; n++; } }
-  }catch(_){ }finally{ brdPubSave(pub); BRD_BUSY=false; }
+  return {wid:w.id,kind:k,title:k==="thanks"?"":String(w.title||"").slice(0,120),body:brdPlain(w.body).replace(/\[\^\^?[^\]]*\]/g,"").slice(0,6000),date:w.date||"",tag:V?`${V.m}월의 인성 · ${V.v}`:""}; }
+const bkAuthor=b=>(b.authors||[]).join(", ").slice(0,60);
+function bkReadPayload(b){ return {wid:"rd-"+b.id,kind:"reading",title:String(b.title).slice(0,120),body:bkAuthor(b)||"지은이 모름",date:today(),tag:`${bkPct(b)}|${bkProgText(b)}`.slice(0,60),img:bkCover(b)}; }
+function bkRevPayload(b){ const one=String(b.oneLine||"").trim(), rv=String(b.review||"").trim();
+  return {wid:"bk-"+b.id,kind:"review",title:String(b.title).slice(0,120),body:(one&&rv?one+"\n\n"+rv:one||rv).slice(0,6000),date:String(b.reviewAt||"").slice(0,10)||b.finished||today(),tag:bkAuthor(b),img:bkCover(b)}; }
+// 올릴 것 목록: {게시판 칸 번호: {sig, payload}}
+function brdWant(){ const m=new Map();
+  for(const w of S.writings) if(brdEligible(w)) m.set(w.id,{sig:w.updated||"1",p:()=>brdPayload(w)});
+  for(const b of S.books||[]){ if(b.trashed) continue;
+    if(bkReadingOk(b)) m.set("rd-"+b.id,{sig:"r"+brdSig(bkProgText(b)+"|"+b.title+"|"+bkCover(b)+"|"+bkAuthor(b)),p:()=>bkReadPayload(b)});
+    if(bkReviewOk(b)) m.set("bk-"+b.id,{sig:"v"+brdSig(b.title+"|"+b.oneLine+"|"+b.review+"|"+bkCover(b)),p:()=>bkRevPayload(b)}); }
+  return m; }
+// 간직한 뒤 잠시 쉬면(20초) 바뀐 것만 올리고, 비밀·휴지통·지운 것·다 읽은 책의 진도는 내림 — 한 번에 20개까지, 남으면 다음에
+let BRD_T=null, BRD_BUSY=false, BRD_ERR="";
+function brdKick(now){ if(!brdOn()) return; clearTimeout(BRD_T); BRD_T=setTimeout(brdSync,now?600:20000); }
+async function brdSync(){ if(!brdOn()||BRD_BUSY||!READY) return; BRD_BUSY=true; const pub=brdPub(), want=brdWant(); let n=0; BRD_ERR="";
+  try{ for(const [k,x] of want){ if(n>=20) break; if(pub[k]!==x.sig){ await brdCall("upsert",x.p()); pub[k]=x.sig; n++; } }
+    for(const k of Object.keys(pub)){ if(n>=20) break; if(!want.has(k)){ await brdCall("remove",{wid:k}); delete pub[k]; n++; } }
+  }catch(err){ BRD_ERR=err.message; }finally{ brdPubSave(pub); BRD_BUSY=false; }
   if(n>=20) BRD_T=setTimeout(brdSync,15000); else if(tab==="board"&&n) brdLoad(true); }
-// 글마다 「🔒 비밀글 / 🌐 함께 보기」
-function brdSecBtn(w){ if(!GEN||!w) return ""; const sec=wSecret(w); return `<button type="button" class="btn small ghost brdsec ${sec?"on":""}" onclick="brdSecToggle('${w.id}')" title="${sec?"나만 보는 글이에요 — 누르면 「함께」 게시판에 보여요":"「함께」 게시판에 보이는 글이에요 — 누르면 나만 보는 비밀글"}">${sec?SI("lock")+"비밀글":SI("globe")+"함께 보기"}</button>`; }
+addEventListener("pagehide",()=>{ if(BRD_T){ clearTimeout(BRD_T); BRD_T=null; brdSync(); } });
+// 글마다 「🔒 비밀글 / 🌐 함께 보기」 — 묵상·감사만(글방·큐티는 게시판에 가지 않으니 단추도 없음)
+function brdSecBtn(w){ if(!GEN||!brdShareable(w)) return ""; const sec=wSecret(w); return `<button type="button" class="btn small ghost brdsec ${sec?"on":""}" onclick="brdSecToggle(${jsArg(w.id)})" title="${sec?"나만 보는 글이에요 — 누르면 「함께」 게시판에 보여요":"「함께」 게시판에 보이는 글이에요 — 누르면 나만 보는 비밀글"}">${sec?SI("lock")+"비밀글":SI("globe")+"함께 보기"}</button>`; }
 function brdSecToggle(wid){ const w=S.writings.find(x=>x.id===wid); if(!w) return; const sec=!wSecret(w); metaSet(wid,"sec",sec?"1":"0"); save();
-  document.querySelectorAll(`.brdsec[onclick*="${wid}"]`).forEach(b=>b.outerHTML=brdSecBtn(w));
-  toast(sec?"🔒 비밀글 — 나만 봐요":brdJoined()?"🌐 「함께」 게시판에 보여요":"🌐 함께 보기로 바꿨어요 — 「함께」 탭에서 함께하기를 하면 보여요"); brdKick(); }
+  document.querySelectorAll(".brdsec").forEach(b=>{ if((b.getAttribute("onclick")||"").includes(wid)) b.outerHTML=brdSecBtn(w); });
+  toast(sec?"🔒 비밀글 — 나만 봐요":brdJoined()?"🌐 「함께」 게시판에 보여요":"🌐 함께 보기로 바꿨어요 — 「함께」 탭에서 함께하기를 하면 보여요"); brdKick(true); }
+function bkSecBtn(b){ if(!GEN||!b) return ""; const s=bkSecret(b); return `<button type="button" class="btn small ghost brdsec ${s?"on":""}" onclick="bkSecToggle(${jsArg(b.id)})" title="${s?"이 책의 진도·독후감은 나만 봐요 — 누르면 「함께」 책읽기에 보여요":"이 책의 진도·독후감이 「함께」 책읽기에 보여요 — 누르면 비밀"}">${s?SI("lock")+"비밀":SI("globe")+"함께 보기"}</button>`; }
+function bkSecToggle(id){ const b=S.books.find(x=>x.id===id); if(!b) return; if(bkSecret(b)) delete b.sec; else b.sec="1"; save();
+  document.querySelectorAll(".brdsec").forEach(x=>{ if((x.getAttribute("onclick")||"").includes(id)) x.outerHTML=bkSecBtn(b); });
+  toast(bkSecret(b)?"🔒 이 책은 비밀 — 진도·독후감을 나만 봐요":"🌐 이 책의 진도·독후감이 「함께」 책읽기에 보여요"); brdKick(true); }
 
-// 함께하기(처음 한 번): 별명 · 새 글 기본 · 지난 글 비밀로 · 안내 동의
+// 함께하기(처음 한 번): 별명 · 안내 동의
 function brdJoinOpen(){ $("#brdjoin")?.remove(); const ov=document.createElement("div"); ov.id="brdjoin"; ov.className="newsview brdjoinv"; const can=IS_LOCAL||!!DRV, cur=S.settings.brd||"";
-  ov.innerHTML=`<article class="newscard brdjoin" role="dialog" aria-modal="true" aria-labelledby="bjh"><div class="manhead"><div><p class="newsk">함께</p><h3 class="mant" id="bjh">${cur?"함께하기 설정":"함께 걷는 아침에 오신 것을 환영해요"}</h3><p class="mansub">서로의 묵상과 감사를 읽고 격려를 건네는 곳이에요.</p></div><button type="button" class="rtx" data-x aria-label="닫기">✕</button></div>
+  ov.innerHTML=`<article class="newscard brdjoin" role="dialog" aria-modal="true" aria-labelledby="bjh"><div class="manhead"><div><p class="newsk">함께</p><h3 class="mant" id="bjh">${cur?"함께하기 설정":"함께 걷는 아침에 오신 것을 환영해요"}</h3><p class="mansub">서로의 묵상·감사·책읽기를 보고 격려를 건네는 곳이에요.</p></div><button type="button" class="rtx" data-x aria-label="닫기">✕</button></div>
     ${can?`<label class="field"><span>게시판에 보일 별명</span><input id="bjnick" maxlength="16" value="${esc(cur)}" placeholder="예: 분당 김사범 · 새벽발차기"></label>
-    <div class="field"><span>새로 쓰는 글</span><div class="usegrid"><button type="button" class="useopt ${S.settings.brdDef!=="secret"?"on":""}" data-def="open"><span class="ut"><b>🌐 함께 보기</b><small>비밀글로 바꾸지 않은 글은 게시판에 보여요</small></span></button><button type="button" class="useopt ${S.settings.brdDef==="secret"?"on":""}" data-def="secret"><span class="ut"><b>🔒 비밀글</b><small>나누고 싶은 글만 「함께 보기」로 바꿔요</small></span></button></div></div>
-    ${cur?"":`<label class="row" style="gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" id="bjold" style="width:auto;margin-top:4px"><span class="sub" style="margin:0">지금까지 쓴 글은 모두 비밀글로 두기</span></label>`}
-    <div class="brdnote"><b>함께 보이는 것</b> 감사일기·묵상·큐티·글방 글(비밀글 빼고), 별명 · <b>보이지 않는 것</b> 일기장 손글씨·끄적이기·AI 대화·메일 주소. 글마다 위쪽 「🌐 함께 보기 / 🔒 비밀글」로 언제든 바꿀 수 있고, 바꾸면 게시판에서도 곧 내려가요.</div>
+<div class="brdnote"><b>묵상</b>은 함께 보여요 — 글 위쪽 「🔒 비밀글」을 누르면 그 글은 내려가요.<br><b>오늘의 감사</b>도 함께 보여요 — 그날 「🔒 오늘 감사는 비밀」에 체크하면 올라가지 않아요. <b>오늘 일기</b>는 언제나 나만 봐요.<br><b>책읽기</b>는 지금 읽는 책과 진도, 독후감이 보여요 — 책마다 「🔒 비밀」로 뺄 수 있어요.<br>글방 원고·큐티·끄적이기·AI 대화·메일 주소는 가지 않아요. 게시판에 보이는 이름은 <b>별명</b>뿐이에요.</div>
     <p class="hint" id="bjmsg" style="min-height:1.3em"></p>
     <div class="manacts">${cur?`<button type="button" class="btn ghost" data-leave>함께하기 그만두기</button>`:""}<button type="button" class="btn ink" data-go>${cur?"저장":"동의하고 함께하기"}</button></div>`
     :`<p class="sub">함께하려면 구글로 이어야 해요. 글쓴이를 확인해 서로 안심하고 격려를 나누기 위해서예요(게시판에는 별명만 보여요).</p>${G_READY?`<div class="manacts"><button type="button" class="btn ink" onclick="drvStart(this)">구글로 잇기</button></div>`:`<p class="hint">구글 연결은 곧 열려요.</p>`}`}</article>`;
-  document.body.appendChild(ov); let def=S.settings.brdDef==="secret"?"secret":"open";
+  document.body.appendChild(ov);
   const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } }; addEventListener("keydown",k,true);
-  ov.onclick=async e=>{ const d=e.target.closest("[data-def]"); if(d){ def=d.dataset.def; ov.querySelectorAll("[data-def]").forEach(b=>b.classList.toggle("on",b===d)); return; }
-    if(e.target.closest("[data-leave]")){ if(!confirm("함께하기를 그만둘까요?\n\n게시판에 올라간 내 글을 모두 내리고, 앞으로는 올리지 않아요. 글은 내 기록에 그대로 남아요.")) return; await brdLeave(); return close(); }
+  ov.onclick=async e=>{
+    if(e.target.closest("[data-leave]")){ if(!confirm("함께하기를 그만둘까요?\n\n게시판에 올라간 내 글·댓글·격려를 모두 지우고, 앞으로는 올리지 않아요. 글은 내 기록에 그대로 남아요.")) return; if(await brdLeave()) close(); return; }
     if(e.target.closest("[data-go]")){ const nick=ov.querySelector("#bjnick").value.trim(), msg=ov.querySelector("#bjmsg"); if(nick.length<2){ msg.textContent="별명은 두 글자 이상으로 지어 주세요"; return; }
       msg.textContent="함께하는 중…"; try{ await brdCall("join",{nick},{ask:true}); }catch(err){ msg.textContent=err.message; return; }
-      if(ov.querySelector("#bjold")?.checked) S.writings.forEach(w=>{ if(!w.meta?.sec) metaSet(w.id,"sec","1"); });
-      S.settings.brd=nick; S.settings.brdDef=def; save(); close(); toast(`「${nick}」${jp(nick,"으로","로")} 함께해요`); brdKick(); if(tab==="board") brdLoad(true); else render(); return; }
+      S.settings.brd=nick; save(); close(); toast(`「${nick}」${jp(nick,"으로","로")} 함께해요`); brdKick(true); if(tab==="board") brdLoad(true); else render(); return; }
     if(e.target===ov||e.target.closest("[data-x]")) close(); };
   setTimeout(()=>ov.querySelector("#bjnick")?.focus(),60); }
-async function brdLeave(){ const pub=brdPub(); for(const wid of Object.keys(pub)){ try{ await brdCall("remove",{wid}); delete pub[wid]; }catch(_){} }
-  try{ const L=await brdCall("list",{mine:true,limit:50}); for(const p of L.posts||[]) await brdCall("remove",{pid:p.pid}); }catch(_){}
-  brdPubSave(pub); S.settings.brd=""; save(); render(); toast("함께하기를 그만두었어요 — 내 글을 게시판에서 내렸어요"); }
+async function brdLeave(){ try{ await brdCall("leave",{forget:true},{ask:true}); }catch(err){ toast("게시판에서 내리지 못했어요 — "+err.message); return false; }
+  brdPubSave({}); S.settings.brd=""; save(); render(); toast("함께하기를 그만두었어요 — 내 글·댓글을 게시판에서 지웠어요"); return true; }
 
-// 게시판 화면
-let BRD={kind:"",mine:false,posts:[],more:false,me:null,busy:false,err:""};
-const BRD_RX=[["cheer","bolt","힘내요"],["thanks","heart","고마워요"],["with","with","함께해요"]];
+// ───────── 게시판 화면: 묵상 · 감사일기 · 책읽기 — 날짜별 줄(별명 배지 + 글 첫머리) → 누르면 전체·격려·댓글 ─────────
+const BRD_BK="seojae-gen.brdBoard";
+let BRD={board:(()=>{ try{ const v=localStorage.getItem(BRD_BK); return BRD_BOARDS.some(x=>x[0]===v)?v:"med"; }catch(_){ return "med"; } })(),mine:false,posts:[],reading:[],more:false,me:null,busy:false,err:"",open:"",book:""};
+const BRD_RX=[["cheer","bolt","힘내요"],["thanks","heart","고마워요"],["with","spark","배웠어요"]];   /* 키 with 는 서버와 맞춰 그대로 */
 const brdHue=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%360;
 function brdWhen(iso){ const t=new Date(iso), m=Math.round((Date.now()-t)/6e4); if(isNaN(m)) return ""; if(m<1) return "방금"; if(m<60) return m+"분 전"; if(m<1440) return Math.round(m/60)+"시간 전"; if(m<10080) return Math.round(m/1440)+"일 전"; return `${t.getMonth()+1}월 ${t.getDate()}일`; }
+const brdBadge=(nick,role,cls="")=>`<span class="bbadge ${cls}" style="--h:${brdHue(nick)}"><span class="bbi" aria-hidden="true">${esc(String(nick||"?").slice(0,1))}</span><span class="bbn">${esc(nick||"")}</span>${role?`<i class="bbr">${esc(role)}</i>`:""}</span>`;
+function brdDayLabel(d){ if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return "날짜 없음"; const t=today(), y=dkey(new Date(new Date(t+"T12:00:00").getTime()-864e5)), dt=new Date(d+"T12:00:00"), wd="일월화수목금토"[dt.getDay()];
+  return `${d===t?"오늘 · ":d===y?"어제 · ":""}${dt.getMonth()+1}월 ${dt.getDate()}일 (${wd})${d.slice(0,4)!==t.slice(0,4)?` · ${d.slice(0,4)}`:""}`; }
+const brdDateOf=p=>/^\d{4}-\d{2}-\d{2}$/.test(p.date||"")?p.date:String(p.created||"").slice(0,10);
 function brdBodyHtml(p){ const b=String(p.body||"");
   if(p.kind==="thanks"){ const L=thxItems({body:b}).filter(x=>x.trim()); return `<ol class="bthx">${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`; }
   return b.split("\n").map(l=>/^■\s*/.test(l)?`<b class="bh">${esc(l.replace(/^■\s*/,"").replace(/\s+—.*$/,""))}</b>`:esc(l)).join("<br>").replace(/(<br>){3,}/g,"<br><br>"); }
-function brdPostHtml(p){ const [kn,ki]=BRD_KIND[p.kind]||["글","✎"];
-  return `<article class="bpost k-${esc(p.kind)}" data-pid="${esc(p.pid)}"><header class="bphead"><span class="bav" style="--h:${brdHue(p.nick)}" aria-hidden="true">${esc(String(p.nick||"?").slice(0,1))}</span><div class="bpwho"><b>${esc(p.nick||"")}${p.role?` <span class="brole">${esc(p.role)}</span>`:""}</b><small><span class="bkind k-${esc(p.kind)}">${SI(ki)}${kn}</span> · ${esc(brdWhen(p.created))}${p.date?` · ${esc(+p.date.slice(5,7)+"월 "+(+p.date.slice(8,10))+"일의 글")}`:""}</small></div>${p.tag?`<span class="btag">${esc(p.tag)}</span>`:""}</header>
-    ${p.title?`<h3 class="bptitle">${esc(p.title)}</h3>`:""}<div class="bpbody clamp">${brdBodyHtml(p)}</div><button type="button" class="bpmore" data-more hidden>더 읽기 ›</button>
-    <footer class="bpfoot"><div class="brxs">${BRD_RX.map(([r,ic,n])=>`<button type="button" class="brx ${(p.my||[]).includes(r)?"on":""}" data-r="${r}" aria-pressed="${(p.my||[]).includes(r)}" title="${n}">${SI(ic)}<span class="brxn">${n}</span>${p.re?.[r]?`<b>${p.re[r]}</b>`:""}</button>`).join("")}</div></footer><div class="bpcm"><button type="button" class="bcm" data-cm title="댓글 보기·남기기">${SI("chat")}${p.nc?`댓글 ${p.nc}`:"댓글"} · 남기기</button>${p.mine?`<span class="bmine">내 글</span>`:`<button type="button" class="bprep" data-report title="불편한 글 알리기" aria-label="불편한 글 알리기">⋯</button>`}</div>
-    <div class="bcmts" hidden></div></article>`; }
-function boardHtml(){ setTimeout(()=>brdLoad(!BRD.posts.length),0); const on=!!BOARD_GW(), j=brdJoined();
-  return `<section class="brd"><header class="brdhead"><img class="brdmascot" src="icon.svg" alt="" width="64" height="64" aria-hidden="true"><div class="brdht"><p class="brdk">함께 걷는 아침</p><h2>함께</h2><p class="sub">원우들의 묵상과 감사를 읽고, 격려를 건네요.</p></div>${on?(j?`<button type="button" class="brdme" onclick="brdJoinOpen()" title="별명·기본 설정"><span class="bav sm" style="--h:${brdHue(S.settings.brd)}" aria-hidden="true">${esc(String(S.settings.brd).slice(0,1))}</span>${esc(S.settings.brd)}</button>`:`<button type="button" class="btn ink small" onclick="brdJoinOpen()">함께하기</button>`):""}</header>
-    ${!on?`<div class="brdempty"><img class="brdart" src="icon.svg" alt="" width="84" height="84" aria-hidden="true"><p><b>게시판을 준비하고 있어요</b><br>서버가 열리면 이곳에서 서로의 글을 함께 볼 수 있어요.</p></div>`
-    :`${j?"":`<div class="brdinvite"><p><b>함께하면</b> 비밀글이 아닌 내 감사·묵상이 이곳에 보이고, 다른 분들의 글에 격려를 남길 수 있어요.</p><button type="button" class="btn small ink" onclick="brdJoinOpen()">함께하기</button></div>`}
-    <div class="brdtabs" role="tablist">${[["","전체"],["med","묵상"],["thanks","감사일기"],["write","글방"],["qt","큐티"]].filter(([k])=>k!=="qt"||XN()).map(([k,n])=>`<button type="button" role="tab" class="pill ${!BRD.mine&&BRD.kind===k?"on":""}" onclick="BRD.kind='${k}';BRD.mine=false;brdLoad(true)">${n}</button>`).join("")}${j?`<button type="button" role="tab" class="pill ${BRD.mine?"on":""}" onclick="BRD.mine=true;BRD.kind='';brdLoad(true)">내 글</button>`:""}</div>
-    <div class="brdcols"><div class="brdfeed"><div id="brdlist" class="brdlist" aria-live="polite">${BRD.posts.length?BRD.posts.map(brdPostHtml).join(""):`<p class="muted brdload">불러오는 중…</p>`}</div>
-    <div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn small ghost" id="brdmore" onclick="brdLoad(false)" ${BRD.more?"":"hidden"}>더 보기</button></div></div>${brdAsideHtml()}</div>`}</section>`; }
+function brdExcerpt(p){ let b=String(p.body||""); if(p.kind==="thanks") b=thxItems({body:b}).filter(x=>x.trim()).join(" · "); else b=b.split("\n").filter(l=>l.trim()&&!/^■/.test(l.trim())).join(" ");
+  b=b.replace(/\s+/g," ").trim(); if(p.kind==="med"&&p.title&&!/^\d{4}/.test(p.title)) b=p.title+" — "+b; return b||p.title||"…"; }
+const brdRxSum=p=>BRD_RX.reduce((a,[r])=>a+(p.re?.[r]||0),0);
+function brdRowHtml(p){ const open=BRD.open===p.pid, rx=brdRxSum(p);
+  return `<li class="brow k-${esc(p.kind)} ${open?"open":""}" data-pid="${esc(p.pid)}"><button type="button" class="browbtn" data-open aria-expanded="${open}">${brdBadge(p.nick,p.role)}<span class="bex">${esc(brdExcerpt(p))}</span><span class="bmeta">${rx?`<span>${SI("heart")}${rx}</span>`:""}${p.nc?`<span>${SI("chat")}${p.nc}</span>`:""}</span></button>${open?brdOpenHtml(p):""}</li>`; }
+function brdRxHtml(p){ return BRD_RX.map(([r,ic,n])=>`<button type="button" class="brx ${(p.my||[]).includes(r)?"on":""}" data-r="${r}" aria-pressed="${(p.my||[]).includes(r)}" title="${n}">${SI(ic)}<span class="brxn">${n}</span>${p.re?.[r]?`<b>${p.re[r]}</b>`:""}</button>`).join(""); }
+function brdOpenHtml(p){ const [kn,ki]=Object.hasOwn(BRD_KIND,p.kind)?BRD_KIND[p.kind]:["글","pen"];
+  return `<div class="bopen"><p class="bometa"><span class="bkind k-${esc(p.kind)}">${SI(ki)}${kn}</span> · ${esc(brdWhen(p.created))}${p.updated&&p.updated!==p.created&&String(p.updated).slice(0,16)!==String(p.created).slice(0,16)?" · 고침":""}${p.tag?` · <span class="btag">${esc(p.tag)}</span>`:""}</p>
+    ${p.kind==="review"?`<div class="borev">${p.img?`<img class="bocov" src="${esc(p.img)}" alt="" loading="lazy">`:""}<div><b class="bptitle">『${esc(p.title||"")}』</b>${p.tag?`<small>${esc(p.tag)}</small>`:""}</div></div>`:p.title&&p.kind!=="thanks"?`<h3 class="bptitle">${esc(p.title)}</h3>`:""}
+    <div class="bpbody">${brdBodyHtml(p)}</div>
+    <div class="brxs">${brdRxHtml(p)}</div>
+    <div class="bcmts"><p class="muted">댓글을 불러오는 중…</p></div>
+    <div class="bofoot">${p.mine?`<span class="bmine">내 글</span>`:`<button type="button" class="bprep" data-report title="불편한 글 알리기">알리기</button>`}${brdAdmin()?`<button type="button" class="bprep" data-ahide title="관리자: 이 글을 게시판에서 가립니다">가리기(관리)</button>`:""}<button type="button" class="linkbtn" data-open>접기 ▴</button></div></div>`; }
+function brdDaysHtml(L){ const g=new Map(); for(const p of L){ const d=brdDateOf(p); if(!g.has(d)) g.set(d,[]); g.get(d).push(p); }
+  return [...g.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([d,R])=>`<section class="bday"><h4 class="bdayh">${esc(brdDayLabel(d))}<small>${R.length}편</small></h4><ul class="brows">${R.map(brdRowHtml).join("")}</ul></section>`).join(""); }
+// 책읽기: 같은 책끼리 묶음(제목·지은이) — 표지 옆에 읽는 원우 배지 + 오른쪽 가로 막대(얼마나 읽었나)
+const bkKey=p=>String(p.title||"").normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase();
+function brdBooks(){ const m=new Map(); const add=(p,f)=>{ const k=bkKey(p); if(!k) return; if(!m.has(k)) m.set(k,{key:k,title:p.title,author:p.kind==="reading"?p.body:p.tag,img:"",readers:[],reviews:[],last:""}); const b=m.get(k); if(!b.img&&p.img) b.img=p.img; if(!b.img){ const c=bkCovMap()[k]; if(c) b.img=c; } if(!b.author) b.author=p.kind==="reading"?p.body:p.tag; b[f].push(p); const t=String(p.updated||p.created||""); if(t>b.last) b.last=t; };
+  BRD.reading.forEach(p=>add(p,"readers")); BRD.posts.forEach(p=>add(p,"reviews"));
+  return [...m.values()].sort((a,b)=>b.readers.length-a.readers.length||b.last.localeCompare(a.last)); }
+const rdPct=p=>{ const n=parseInt(String(p.tag||"").split("|")[0],10); return isNaN(n)?0:Math.max(0,Math.min(100,n)); };
+const rdText=p=>String(p.tag||"").split("|")[1]||"";
+const bkCovHtml=(b,cls)=>b.img?`<img class="${cls}" src="${esc(b.img)}" alt="" loading="lazy">`:`<span class="${cls} blank">${esc(String(b.title||"").slice(0,14))}</span>`;
+function brdReadersHtml(b){ return b.readers.length?`<ul class="bkreaders">${b.readers.map(p=>`<li>${brdBadge(p.nick,p.role,"sm")}<span class="bkbar" role="img" aria-label="${esc(p.nick)} ${rdPct(p)}% 읽음"><i style="width:${rdPct(p)}%"></i></span><small>${rdPct(p)}%</small></li>`).join("")}</ul>`:`<p class="muted bknone">지금 읽는 원우는 없어요</p>`; }
+function brdBookCardHtml(b){ return `<li class="bkcard"><button type="button" class="bkcovbtn" data-book="${esc(b.key)}" title="이 책의 독후감 보기">${bkCovHtml(b,"bkcov")}${b.reviews.length?`<span class="bkrvn">${SI("chat")}독후감 ${b.reviews.length}</span>`:""}</button>
+    <div class="bkinfo"><button type="button" class="bktitle" data-book="${esc(b.key)}">${esc(b.title||"")}</button>${b.author?`<small class="bkau">${esc(b.author)}</small>`:""}${brdReadersHtml(b)}</div></li>`; }
+function brdBookView(b){ return `<div class="bkview"><button type="button" class="linkbtn bkback" data-bookback>‹ 책 목록</button>
+  <div class="bkhero">${bkCovHtml(b,"bkcov lg")}<div class="bkinfo"><h3>${esc(b.title||"")}</h3>${b.author?`<small class="bkau">${esc(b.author)}</small>`:""}<p class="bksub">${b.readers.length?`지금 ${b.readers.length}분이 읽고 있어요`:"지금 읽는 원우는 없어요"}</p>${brdReadersHtml(b)}</div></div>
+  <h4 class="bksech">독후감 <small>${b.reviews.length}편</small></h4>${b.reviews.length?brdDaysHtml(b.reviews):`<p class="muted bknone">아직 이 책의 독후감이 없어요. 다 읽고 첫 독후감을 남겨 보세요.</p>`}</div>`; }
+function brdListHtml(){
+  if(BRD.err&&!BRD.posts.length&&!BRD.reading.length) return `<div class="brdempty"><p>${esc(BRD.err)}</p><button type="button" class="btn small" onclick="brdLoad(true)">다시 해 보기</button></div>`;
+  if(BRD.board==="book"){ const L=brdBooks(); if(BRD.book){ const b=L.find(x=>x.key===BRD.book); if(b) return brdBookView(b); BRD.book=""; }
+    return L.length?`<p class="bkhint">표지를 누르면 그 책의 독후감과 댓글이 보여요.</p><ul class="bkshelf">${L.map(brdBookCardHtml).join("")}</ul>`:brdEmptyHtml("아직 함께 읽는 책이 없어요","읽고 있는 책의 진도를 적거나, 다 읽은 책의 독후감을 남겨 보세요."); }
+  return BRD.posts.length?brdDaysHtml(BRD.posts):brdEmptyHtml(BRD.mine?"아직 함께 보이는 내 글이 없어요":"아직 함께 나눈 글이 없어요",BRD.board==="med"?"오늘의 묵상을 처음으로 나눠 보세요.":"오늘의 감사 세 가지를 처음으로 나눠 보세요."); }
+const brdEmptyHtml=(t,s)=>`<div class="brdempty"><img class="brdart" src="icon.svg" alt="" width="84" height="84" aria-hidden="true"><p><b>${t}</b><br>${s}</p></div>`;
+function brdTab(k){ if(!BRD_BOARDS.some(x=>x[0]===k)) return; BRD.board=k; BRD.posts=[]; BRD.reading=[]; BRD.open=""; BRD.book=""; BRD.more=false; try{ localStorage.setItem(BRD_BK,k); }catch(_){} render(); }
+function boardHtml(){ setTimeout(()=>brdLoad(!BRD.posts.length&&!BRD.reading.length),0); const on=!!BOARD_GW(), j=brdJoined();
+  return `<section class="brd"><header class="brdhead"><img class="brdmascot" src="icon.svg" alt="" width="64" height="64" aria-hidden="true"><div class="brdht"><p class="brdk">함께 걷는 아침</p><h2>함께</h2><p class="sub">원우들의 묵상·감사·책읽기를 보고, 격려를 건네요.</p>${on&&j?`<button type="button" class="brdme" onclick="brdJoinOpen()" title="별명·설정 바꾸기">${brdBadge(S.settings.brd,"","sm")}<span class="brdmet">별명·설정</span></button>`:""}${on&&j&&brdAdmin()?`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()">${SI("lock")}관리</button>`:""}</div></header>
+    ${!on?brdEmptyHtml("게시판을 준비하고 있어요","서버가 열리면 이곳에서 서로의 글을 함께 볼 수 있어요.")
+    :`${j?"":`<div class="brdinvite"><p><b>함께하면</b> 내 묵상·감사·책읽기가 이곳에 보이고(비밀로 한 것은 빼고), 다른 분들의 글에 격려와 댓글을 남길 수 있어요.</p><button type="button" class="btn small ink" onclick="brdJoinOpen()">함께하기</button></div>`}
+    <div class="brdboards">${BRD_BOARDS.map(([k,n,ic])=>`<button type="button" class="bbtab ${BRD.board===k?"on":""}" aria-pressed="${BRD.board===k}" onclick="brdTab('${k}')">${SI(ic)}<span>${n}</span></button>`).join("")}</div>
+    ${j&&BRD.board!=="book"?`<div class="brdsub"><button type="button" class="pill ${BRD.mine?"":"on"}" aria-pressed="${!BRD.mine}" onclick="BRD.mine=false;BRD.open='';brdLoad(true)">모두</button><button type="button" class="pill ${BRD.mine?"on":""}" aria-pressed="${BRD.mine}" onclick="BRD.mine=true;BRD.open='';brdLoad(true)">내 글</button></div>`:""}
+    <div class="brdcols"><div class="brdfeed"><div id="brdlist" class="brdlist" aria-live="polite">${BRD.posts.length||BRD.reading.length?brdListHtml():`<p class="muted brdload">불러오는 중…</p>`}</div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn small ghost" id="brdmore" onclick="brdLoad(false)" ${BRD.more&&!BRD.book?"":"hidden"}>더 보기</button></div></div>${brdAsideHtml()}</div>`}</section>`; }
 function brdAsideHtml(){ const V=vmVirtue(today());
   return `<aside class="brdside"><section class="bside-card"><p class="bside-k">${V.m}월의 인성</p><b class="bside-v">${esc(V.v)}</b><span class="bside-id">${esc(V.id)} ${esc(V.hj)}</span><p class="bside-mean">${esc(V.mean)}</p><button type="button" class="btn small ink" onclick="go('write',{track:'bible'})">오늘의 묵상 쓰기</button><button type="button" class="btn small ghost" onclick="go('today');setTimeout(thxFocus,300)">감사 세 가지 쓰기</button></section>
-    <section class="bside-card"><p class="bside-k">함께하는 약속</p><ul class="bside-rules"><li>${SI("heart")}<span>고치기보다 <b>격려</b>를 먼저 건네요</span></li><li>${SI("lock")}<span><b>비밀글</b>은 나만 보고, 게시판에 오르지 않아요</span></li><li>${SI("person")}<span>보이는 건 <b>별명</b>뿐이에요</span></li><li>${SI("chat")}<span>불편한 글은 <b>⋯ → 알리기</b>로 살펴요</span></li></ul></section></aside>`; }
-async function brdLoad(fresh){ if(!BOARD_GW()||BRD.busy) return; BRD.busy=true; const box=$("#brdlist");
-  try{ const before=fresh?"":(BRD.posts[BRD.posts.length-1]?.created||""); const r=await brdCall("list",{kind:BRD.kind,mine:BRD.mine,before,limit:20},{anon:!brdJoined()});
-    BRD.posts=fresh?r.posts:[...BRD.posts,...r.posts]; BRD.more=!!r.more; BRD.me=r.me; BRD.err=""; }
+    <section class="bside-card"><p class="bside-k">함께하는 약속</p><ul class="bside-rules"><li>${SI("heart")}<span>고치기보다 <b>격려</b>를 먼저 건네요</span></li><li>${SI("lock")}<span><b>비밀</b>로 둔 글·책은 나만 보고, 게시판에 오르지 않아요</span></li><li>${SI("person")}<span>보이는 건 <b>별명</b>뿐이에요 · 수련생·학부모 이름은 <b>이니셜</b>로</span></li><li>${SI("chat")}<span>불편한 글은 펼친 뒤 <b>알리기</b>로 살펴요</span></li></ul></section>${S.settings.hideDemo?"":`<section class="bside-card"><p class="bside-k">베타 본보기</p><p class="bside-mean">가상 원우 <b>모소·대나무·수신</b>의 글은 쓰는 법을 보여 드리는 본보기예요. 설정 → 「함께(게시판)」에서 숨길 수 있어요.</p></section>`}</aside>`; }
+async function brdLoad(fresh){ if(!BOARD_GW()||BRD.busy) return; BRD.busy=true; const bk=BRD.board==="book";
+  try{ const anon=!brdJoined(), last=BRD.posts[BRD.posts.length-1], before=fresh?"":(last?.created||"");
+    const r=await brdCall("list",{kind:bk?"review":BRD.board,mine:bk?false:BRD.mine,before,limit:bk?60:30},{anon});
+    if(bk&&fresh){ const q=await brdCall("list",{kind:"reading",sort:"updated",limit:60},{anon}); BRD.reading=q.posts||[]; }
+    const keep=p=>!(S.settings.hideDemo&&p.demo); if(bk&&fresh) BRD.reading=BRD.reading.filter(keep);
+    BRD.posts=(fresh?r.posts:[...BRD.posts,...r.posts]).filter(keep); BRD.more=!!r.more; BRD.me=r.me; BRD.err=""; }
   catch(e){ BRD.err=e.message; }finally{ BRD.busy=false; }
-  const b=$("#brdlist"); if(!b) return;
-  b.innerHTML=BRD.err&&!BRD.posts.length?`<div class="brdempty"><p>${esc(BRD.err)}</p><button type="button" class="btn small" onclick="brdLoad(true)">다시 해 보기</button></div>`
-    :BRD.posts.length?BRD.posts.map(brdPostHtml).join(""):`<div class="brdempty"><img class="brdart" src="icon.svg" alt="" width="84" height="84" aria-hidden="true"><p><b>${BRD.mine?"아직 함께 보이는 내 글이 없어요":"아직 함께 나눈 글이 없어요"}</b><br>오늘의 감사나 묵상을 처음으로 나눠 보세요.</p></div>`;
-  const m=$("#brdmore"); if(m) m.hidden=!BRD.more; brdClampMark(); }
-function brdClampMark(){ document.querySelectorAll(".bpost .bpbody.clamp").forEach(el=>{ const btn=el.parentElement.querySelector("[data-more]"); if(btn) btn.hidden=el.scrollHeight<=el.clientHeight+4; }); }
-document.addEventListener("click",async e=>{ const post=e.target.closest(".bpost"); if(!post||!post.closest(".brd")) return; const pid=post.dataset.pid, p=BRD.posts.find(x=>x.pid===pid); if(!p) return;
-  if(e.target.closest("[data-more]")){ post.querySelector(".bpbody").classList.remove("clamp"); e.target.closest("[data-more]").hidden=true; return; }
-  const rx=e.target.closest("[data-r]"); if(rx){ if(!brdJoined()) return brdJoinOpen(); const r=rx.dataset.r, on=!(p.my||[]).includes(r);
-    p.my=on?[...(p.my||[]),r]:(p.my||[]).filter(x=>x!==r); p.re={...(p.re||{}),[r]:Math.max(0,(p.re?.[r]||0)+(on?1:-1))}; post.outerHTML=brdPostHtml(p); brdClampMark();
-    try{ await brdCall("react",{pid,r}); }catch(err){ toast(err.message); } return; }
-  if(e.target.closest("[data-cm]")){ const box=post.querySelector(".bcmts"); if(!box.hidden){ box.hidden=true; return; } box.hidden=false; box.innerHTML=`<p class="muted">불러오는 중…</p>`; brdCmts(pid,box); return; }
-  if(e.target.closest("[data-report]")){ if(!brdJoined()) return brdJoinOpen(); const why=await askText("불편한 글 알리기 — 어떤 점이 불편하셨나요? 관리자에게만 갑니다","",{ok:"알리기"}); if(why==null) return; try{ await brdCall("report",{pid,why}); toast("알려 주셔서 고마워요 — 관리자가 살펴볼게요"); }catch(err){ toast(err.message); } return; }
-  const del=e.target.closest("[data-cdel]"); if(del){ if(!confirm("이 댓글을 지울까요?")) return; try{ await brdCall("uncomment",{cid:del.dataset.cdel}); p.nc=Math.max(0,(p.nc||1)-1); brdCmts(pid,post.querySelector(".bcmts")); }catch(err){ toast(err.message); } return; }
+  brdPaint(); }
+// 표지가 없는 책은 책 찾기로 표지를 찾아 이 기기에 기억(seojae-gen.bkcov) — 한 번에 6권까지
+const BK_COV="seojae-gen.bkcov"; let BK_COV_BUSY=false;
+const bkCovMap=()=>{ try{ return JSON.parse(localStorage.getItem(BK_COV)||"{}")||{}; }catch(_){ return {}; } };
+async function bkCovFill(){ if(BK_COV_BUSY||BRD.board!=="book") return; const m=bkCovMap(), need=brdBooks().filter(b=>!b.img&&!(b.key in m)).slice(0,6); if(!need.length) return; BK_COV_BUSY=true;
+  try{ for(const b of need){ let url=""; try{ const r=await apiGet("/api/books",{q:b.title+(b.author?" "+b.author.split(/[,·]/)[0]:"")}); const hit=(r.results||[]).find(x=>/^https:\/\//.test(x.cover||""))||(r.results||[])[0]; url=hit&&/^https?:\/\//.test(hit.cover||"")?String(hit.cover).replace(/^http:/,"https:"):""; }catch(_){ break; } m[b.key]=url; }
+    try{ localStorage.setItem(BK_COV,JSON.stringify(m)); }catch(_){} }finally{ BK_COV_BUSY=false; } if(BRD.board==="book") brdPaint(); }
+function brdPaint(){ const b=$("#brdlist"); if(!b) return; const ht=$(".brdht"); if(ht&&brdJoined()&&brdAdmin()&&!ht.querySelector(".brdadmbtn")) ht.insertAdjacentHTML("beforeend",`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()">${SI("lock")}관리</button>`); b.innerHTML=brdListHtml(); if(BRD.board==="book") setTimeout(bkCovFill,50); const m=$("#brdmore"); if(m) m.hidden=!BRD.more||!!BRD.book;
+  const o=BRD.open&&b.querySelector(`.brow[data-pid="${CSS.escape(BRD.open)}"] .bcmts`); if(o) brdCmts(BRD.open,o); }
+const brdFind=pid=>BRD.posts.find(x=>x.pid===pid)||BRD.reading.find(x=>x.pid===pid);
+document.addEventListener("click",async e=>{ const brd=e.target.closest(".brd"); if(!brd) return;
+  const bk=e.target.closest("[data-book]"); if(bk){ BRD.book=bk.dataset.book; BRD.open=""; brdPaint(); $("#brdlist")?.scrollIntoView({block:"start",behavior:"smooth"}); return; }
+  if(e.target.closest("[data-bookback]")){ BRD.book=""; BRD.open=""; brdPaint(); return; }
+  const row=e.target.closest(".brow"); if(!row) return; const pid=row.dataset.pid, p=brdFind(pid); if(!p) return;
+  if(e.target.closest("[data-open]")){ BRD.open=BRD.open===pid?"":pid; row.outerHTML=brdRowHtml(p); if(BRD.open){ const nr=$(`.brow[data-pid="${CSS.escape(pid)}"]`); brdCmts(pid,nr.querySelector(".bcmts")); } return; }
+  const rx=e.target.closest("[data-r]"); if(rx){ if(!brdJoined()) return brdJoinOpen(); const r=rx.dataset.r, on=!(p.my||[]).includes(r), my0=p.my, re0=p.re;
+    p.my=on?[...(p.my||[]),r]:(p.my||[]).filter(x=>x!==r); p.re={...(p.re||{}),[r]:Math.max(0,(p.re?.[r]||0)+(on?1:-1))}; const box=row.querySelector(".brxs"); if(box) box.innerHTML=brdRxHtml(p);
+    try{ await brdCall("react",{pid,r},{ask:true}); }catch(err){ p.my=my0; p.re=re0; if(box) box.innerHTML=brdRxHtml(p); toast(err.message); } return; }
+  if(e.target.closest("[data-report]")){ if(!brdJoined()) return brdJoinOpen(); const why=await askText("불편한 글 알리기 — 어떤 점이 불편하셨나요? 관리자에게만 갑니다","",{ok:"알리기"}); if(why==null) return; try{ await brdCall("report",{pid,why},{ask:true}); toast("알려 주셔서 고마워요 — 관리자가 살펴볼게요"); }catch(err){ toast(err.message); } return; }
+  if(e.target.closest("[data-ahide]")){ if(!confirm("이 글을 게시판에서 가릴까요?\n\n글쓴이의 기록에는 그대로 남고, 관리 → 「가린 글」에서 풀 수 있어요.")) return; try{ await brdCall("hide",{pid,on:true},{ask:true}); BRD.posts=BRD.posts.filter(x=>x.pid!==pid); BRD.open=""; brdPaint(); toast("글을 가렸어요"); }catch(err){ toast(err.message); } return; }
+  const del=e.target.closest("[data-cdel]"); if(del){ if(!confirm("이 댓글을 지울까요?")) return; try{ await brdCall("uncomment",{cid:del.dataset.cdel},{ask:true}); p.nc=Math.max(0,(p.nc||1)-1); brdCmts(pid,row.querySelector(".bcmts")); }catch(err){ toast(err.message); } return; }
 });
-async function brdCmts(pid,box){ let L=[]; try{ L=await brdCall("comments",{pid},{anon:!brdJoined()}); }catch(err){ box.innerHTML=`<p class="muted">${esc(err.message)}</p>`; return; }
-  box.innerHTML=`${L.length?`<ul class="bclist">${L.map(c=>`<li><span class="bav sm" style="--h:${brdHue(c.nick)}" aria-hidden="true">${esc(String(c.nick||"?").slice(0,1))}</span><div><b>${esc(c.nick)}</b>${c.role?` <span class="brole">${esc(c.role)}</span>`:""} <small>${esc(brdWhen(c.at))}</small><p>${esc(c.text)}</p></div>${c.mine?`<button type="button" class="linkbtn" data-cdel="${esc(c.cid)}">지우기</button>`:""}</li>`).join("")}</ul>`:`<p class="muted" style="margin:4px 0 8px">첫 격려의 말을 남겨 보세요.</p>`}
-    ${brdJoined()?`<form class="bcform" onsubmit="brdCmtSend(event,'${esc(pid)}')"><input maxlength="500" placeholder="따뜻한 한마디 — 예: 오늘도 힘내세요!" aria-label="댓글"><button class="btn small ink" type="submit">남기기</button></form>`:`<button type="button" class="btn small" onclick="brdJoinOpen()">함께하고 댓글 남기기</button>`}`; }
+async function brdCmts(pid,box){ if(!box) return; let L=[]; try{ L=await brdCall("comments",{pid},{anon:!brdJoined()}); }catch(err){ box.innerHTML=`<p class="muted">${esc(err.message)}</p>`; return; }
+  if(S.settings.hideDemo) L=L.filter(c=>!c.demo);
+  box.innerHTML=`<p class="bcmh">${SI("chat")}댓글 ${L.length||""}</p>${L.length?`<ul class="bclist">${L.map(c=>`<li><div class="bcwho">${brdBadge(c.nick,c.role,"sm")}${c.author?`<i class="bauth">글쓴이</i>`:""}<small>${esc(brdWhen(c.at))}</small>${c.mine||brdAdmin()?`<button type="button" class="linkbtn" data-cdel="${esc(c.cid)}">${c.mine?"지우기":"지우기(관리)"}</button>`:""}</div><p>${esc(c.text)}</p></li>`).join("")}</ul>`:`<p class="muted" style="margin:4px 0 8px">첫 격려의 말을 남겨 보세요.</p>`}
+    ${brdJoined()?`<form class="bcform" onsubmit="brdCmtSend(event,${jsArg(pid)})">${brdBadge(S.settings.brd,"","sm")}<input maxlength="500" placeholder="따뜻한 한마디 — 예: 오늘도 힘내세요!" aria-label="댓글"><button class="btn small ink" type="submit">남기기</button></form>`:`<button type="button" class="btn small" onclick="brdJoinOpen()">함께하고 댓글 남기기</button>`}`; }
 async function brdCmtSend(e,pid){ e.preventDefault(); const f=e.target, i=f.querySelector("input"), t=i.value.trim(); if(!t) return; i.disabled=true;
-  try{ await brdCall("comment",{pid,text:t}); const p=BRD.posts.find(x=>x.pid===pid); if(p){ p.nc=(p.nc||0)+1; const btn=f.closest(".bpost")?.querySelector("[data-cm] b"); const cm=f.closest(".bpost")?.querySelector("[data-cm]"); if(cm) cm.innerHTML=`${SI("chat")}댓글 ${p.nc} · 남기기`; } brdCmts(pid,f.closest(".bcmts")); }
+  try{ await brdCall("comment",{pid,text:t},{ask:true}); const p=brdFind(pid); if(p) p.nc=(p.nc||0)+1; const row=f.closest(".brow"); const meta=row?.querySelector(".browbtn .bmeta"); if(meta&&p){ const rx=brdRxSum(p); meta.innerHTML=`${rx?`<span>${SI("heart")}${rx}</span>`:""}<span>${SI("chat")}${p.nc}</span>`; } brdCmts(pid,f.closest(".bcmts")); }
   catch(err){ toast(err.message); i.disabled=false; } }
 function brdSection(){ const j=brdJoined(); return `<section class="sheet tape c compact"><p class="label">함께(게시판)</p>
-  <p class="sub">${!BOARD_GW()?"게시판 서버를 준비하고 있어요.":j?`「<b>${esc(S.settings.brd)}</b>」${jp(S.settings.brd,"으로","로")} 함께하고 있어요. 새 글 기본: <b>${S.settings.brdDef==="secret"?"🔒 비밀글":"🌐 함께 보기"}</b>`:"아직 함께하지 않았어요 — 함께하기 전에는 아무 글도 올라가지 않아요."}</p>
-  ${BOARD_GW()?`<div class="row" style="gap:6px"><button type="button" class="btn small ${j?"":"ink"}" onclick="brdJoinOpen()">${j?"별명·기본 바꾸기":"함께하기"}</button><button type="button" class="btn small ghost" onclick="go('board')">게시판 보기</button></div>`:""}
-  <p class="hint">글마다 위쪽 「🌐 함께 보기 / 🔒 비밀글」로 바꿀 수 있어요. 일기장 손글씨·끄적이기·AI 대화는 게시판에 가지 않아요.</p></section>`; }
+  <p class="sub">${!BOARD_GW()?"게시판 서버를 준비하고 있어요.":j?`「<b>${esc(S.settings.brd)}</b>」${jp(S.settings.brd,"으로","로")} 함께하고 있어요.`:"아직 함께하지 않았어요 — 함께하기 전에는 아무 글도 올라가지 않아요."}</p>
+  ${BOARD_GW()?`<div class="row" style="gap:6px"><button type="button" class="btn small ${j?"":"ink"}" onclick="brdJoinOpen()">${j?"별명 바꾸기·그만두기":"함께하기"}</button><button type="button" class="btn small ghost" onclick="go('board')">게시판 보기</button></div>`:""}
+  ${BOARD_GW()?`<label class="setcheck" style="display:flex;gap:8px;align-items:flex-start;margin:10px 0 4px"><input type="checkbox" ${S.settings.hideDemo?"checked":""} onchange="S.settings.hideDemo=this.checked||undefined;if(!this.checked)delete S.settings.hideDemo;save();BRD.posts=[];BRD.reading=[];toast(this.checked?'베타 본보기 글을 숨겼어요':'베타 본보기 글을 다시 보여요')"><span><b>베타 본보기 글 숨기기</b><br><small class="muted">가상 원우 「모소」·「대나무」·「수신」이 쓰는 법을 보여 드리려고 남긴 글·댓글을 게시판에서 감춰요.</small></span></label>`:""}
+  <p class="hint">게시판은 묵상·감사일기·책읽기 세 곳이에요. 묵상은 글마다 「🔒 비밀글」, 감사는 그날 「🔒 오늘 감사는 비밀」, 책은 책마다 「🔒 비밀」로 뺄 수 있어요. 오늘 일기·글방 원고·큐티·끄적이기·AI 대화는 가지 않아요.</p></section>`; }
+// ───────── 게시판 관리(관리자만: 서버 스크립트 속성 admins — 팀장님 4gospel·임미화 관장님 masterlim01·susin.masters, 2026-12-07) ─────────
+// 회원 등급(이름 옆 작은 표지) 정하기 · 신고 살피기 · 글 가리기/풀기. 서버가 관리자인지 다시 확인하므로 화면은 길잡이일 뿐
+const BRD_ROLES=["대사범","원우","후학","가상 원우"];
+let BRDA={tab:"members"};
+const brdAdmin=()=>!!BRD.me?.admin;
+function brdAdminOpen(t){ if(t) BRDA.tab=t; $("#brdadmin")?.remove(); const ov=document.createElement("div"); ov.id="brdadmin"; ov.className="newsview brdjoinv";
+  ov.innerHTML=`<article class="newscard brdadm" role="dialog" aria-modal="true" aria-labelledby="bah"><div class="manhead"><div><p class="newsk">함께 · 관리자</p><h3 class="mant" id="bah">게시판 관리</h3><p class="mansub">회원 등급을 정하고, 알림 온 글을 살펴요.</p></div><button type="button" class="rtx" data-x aria-label="닫기">✕</button></div>
+    <div class="brdsub badmtabs">${[["members","회원 등급"],["reports","신고"],["hidden","가린 글"]].map(([k,n])=>`<button type="button" class="pill ${BRDA.tab===k?"on":""}" aria-pressed="${BRDA.tab===k}" data-t="${k}">${n}</button>`).join("")}</div>
+    <datalist id="brdroles">${BRD_ROLES.map(r=>`<option value="${esc(r)}">`).join("")}</datalist><div id="badmbody" class="badmbody"><p class="muted">불러오는 중…</p></div></article>`;
+  document.body.appendChild(ov);
+  const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } }; addEventListener("keydown",k,true);
+  ov.onclick=async e=>{ const tb=e.target.closest("[data-t]"); if(tb){ close(); return brdAdminOpen(tb.dataset.t); }
+    const sv=e.target.closest("[data-role]"); if(sv){ const inp=sv.parentElement.querySelector("input"), nick=sv.dataset.role; sv.disabled=true;
+      try{ const r=await brdCall("setRole",{nick,role:inp.value},{ask:true}); toast(r.role?`「${nick}」 → ${r.role}`:`「${nick}」의 등급 표지를 뺐어요`); BRD.posts=[]; BRD.reading=[]; }catch(err){ toast(err.message); } sv.disabled=false; return; }
+    const hd=e.target.closest("[data-hide]"); if(hd){ const on=hd.dataset.on!=="0"; if(on&&!confirm("이 글을 게시판에서 가릴까요?\n\n글쓴이의 기록에는 그대로 남고, 「가린 글」에서 언제든 풀 수 있어요.")) return;
+      try{ await brdCall("hide",{pid:hd.dataset.hide,on},{ask:true}); toast(on?"글을 가렸어요":"가림을 풀었어요"); BRD.posts=[]; BRD.reading=[]; brdAdminBody(); }catch(err){ toast(err.message); } return; }
+    if(e.target===ov||e.target.closest("[data-x]")){ close(); if(tab==="board") brdLoad(true); } };
+  brdAdminBody(); }
+async function brdAdminBody(){ const box=$("#badmbody"); if(!box) return; box.innerHTML=`<p class="muted">불러오는 중…</p>`;
+  try{
+    if(BRDA.tab==="members"){ const L=await brdCall("members",{},{ask:true});
+      box.innerHTML=`<p class="hint">등급은 게시판 이름 옆 작은 표지로 보여요. 칸을 비우고 저장하면 표지가 빠져요.</p><ul class="badmlist">${L.map(u=>`<li><div class="badmwho">${brdBadge(u.nick,u.role,"sm")}${u.admin?`<i class="bauth">관리자</i>`:""}<small>${u.demo?"베타 본보기":esc(u.email)} · 글 ${u.posts}</small></div><div class="badmrole"><input list="brdroles" maxlength="12" value="${esc(u.role)}" placeholder="등급 (예: 원우)" aria-label="${esc(u.nick)} 등급"><button type="button" class="btn small" data-role="${esc(u.nick)}">저장</button></div></li>`).join("")}</ul>`; }
+    else if(BRDA.tab==="reports"){ const L=await brdCall("reports",{},{ask:true});
+      box.innerHTML=L.length?`<ul class="badmlist">${L.map(r=>`<li><div class="badmwho"><b>${esc(r.nick||"?")}</b><small>${esc(brdWhen(r.at))}${r.cid?" · 댓글":""}</small></div><p class="badmtxt">${esc(r.text)}</p><p class="badmwhy">알린 까닭: ${esc(r.why||"(적지 않음)")}</p>${r.gone?`<small class="muted">이미 지워진 글이에요</small>`:`<button type="button" class="btn small ${r.hidden?"":"ink"}" data-hide="${esc(r.pid)}" data-on="${r.hidden?"0":"1"}">${r.hidden?"가림 풀기":"글 가리기"}</button>`}</li>`).join("")}</ul>`:`<p class="muted">들어온 신고가 없어요.</p>`; }
+    else { const r=await brdCall("list",{hidden:true,limit:60},{ask:true}); const L=r.posts||[];
+      box.innerHTML=L.length?`<ul class="badmlist">${L.map(p=>`<li><div class="badmwho">${brdBadge(p.nick,p.role,"sm")}<small>${esc((BRD_KIND[p.kind]||["글"])[0])} · ${esc(brdDayLabel(brdDateOf(p)))}</small></div><p class="badmtxt">${esc(brdExcerpt(p).slice(0,160))}</p><button type="button" class="btn small" data-hide="${esc(p.pid)}" data-on="0">가림 풀기</button></li>`).join("")}</ul>`:`<p class="muted">가린 글이 없어요.</p>`; }
+  }catch(err){ box.innerHTML=`<p class="muted">${esc(err.message)}</p>`; } }
 // ───────── 초대 암호 (2026-11-22 팀장님 「새 주소를 받는 사람만 쓸 수 있도록」) ─────────
 // 처음 한 번 초대 암호를 넣으면 이 기기에 기억(seojae-gen.inv). 앱은 암호의 SHA-256 지문만 알고, 공개 창구(매일성경·AI·찬송가·책 찾기)도 같은 암호를 확인함.
 const INV_HASH="0bc5d60454ead4db06031b3b9e48ab34ce1fc489d3e13241683063cacf972f80", INV_KEY="seojae-gen.inv";
