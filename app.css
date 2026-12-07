@@ -3529,3 +3529,11 @@ img.brdart{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow)}
 .linkbtn:hover{color:var(--ink)}
 .bclist .linkbtn{flex:none;font-size:12px;color:var(--faint)}
 .bcform input{background:var(--fill)!important;border:0!important}
+/* 인용 상자: 사진이 있으면 왼쪽에 크게(팀장님 2026-12-07 「사진을 너무 줄이지 마」) — 글이 사진 옆을 감싸 흐름 */
+.vmquote.hasimg{display:flow-root}
+.vmqimg{float:left;width:clamp(120px,40%,230px);margin:4px 18px 10px 0}
+.vmqimg img{display:block;width:100%;height:auto;max-height:320px;object-fit:cover;object-position:center 15%;border-radius:16px;border:3px solid #fff;box-shadow:0 8px 20px -10px rgba(90,60,30,.45);background:var(--warm-2)}
+.vmquote.hasimg .vmqmark{left:auto;right:14px}
+.vmquote.hasimg blockquote{margin-top:2px}
+.vmquote.hasimg figcaption{clear:none}
+@media (max-width:430px){ .vmqimg{width:42%;margin-right:14px} .vmquote.hasimg blockquote{font-size:18px;line-height:1.65} }
