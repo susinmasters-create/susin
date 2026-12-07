@@ -147,27 +147,26 @@
   },
   {
     "d": "2027-05-07",
-    "q": "제가 더 멀리 보았다면, 그것은 거인들의 어깨 위에 서 있었기 때문입니다.",
-    "o": "If I have seen further it is by standing on ye sholders of Giants.",
-    "ol": "영어(17세기 철자)",
-    "who": "아이작 뉴턴",
-    "whoEn": "Isaac Newton",
-    "whoInfo": "1643~1727 (그레고리력) · 영국의 물리학자·수학자, 만유인력의 법칙을 세움",
-    "src": "로버트 훅에게 보낸 편지, 1675년 2월 5일 (율리우스력·옛 새해 기준 — 오늘 달력으로 1676년 2월 15일)",
-    "cat": "과학",
-    "story": "뉴턴과 로버트 훅은 빛과 색의 성질을 두고 날카롭게 맞섰던 사이예요. 그런 훅에게 보낸 답장에서 뉴턴은 먼저 「데카르트가 한 일은 좋은 한 걸음이었고, 당신은 여러 면에서 많은 것을 더했으며, 특히 얇은 막의 색깔을 학문의 문제로 다루었다」고 상대의 업적을 구체적으로 인정했어요. 그리고 자신이 더 멀리 보았다면 그것은 앞선 거인들의 어깨 덕분이라고 썼지요. 이 비유는 12세기 샤르트르의 베르나르가 했다고 솔즈베리의 요한이 전한 말까지 거슬러 올라가요. 요즘 몇몇 학자는 이 말에 훅을 향한 비꼼이 숨어 있다고 보기도 하지만, 편지의 말씨만큼은 끝까지 정중했어요.",
-    "link": "경쟁자 앞에서도 그의 공을 먼저 말하는 것, 내 성취를 앞선 사람들에게 돌리는 것이 배운 사람의 예의예요.",
+    "q": "예절이 하찮은 쓸모 이상이 되려면 몸가짐만이 아니라 바른 마음까지 담아야 합니다. 겉으로 어떻게 보이느냐보다 사람이 어떤 사람이냐가 훨씬 더 중요합니다. … 몸가짐이 바른 사람은 예절을 지키면서도 그것을 의식하지 않습니다. 예절의 가르침이 몸에 깊이 배어, 애써 따르는 것이 아니라 저절로 나오는 것이 되어야 하기 때문입니다.",
+    "o": "Etiquette must, if it is to be of more than trifling use, include ethics as well as manners. Certainly what one is, is of far greater importance than what one appears to be. … one who has good manners is equally unself-conscious in the observance of etiquette, the precepts of which must be so thoroughly absorbed as to make their observance a matter of instinct rather than of conscious obedience.",
+    "ol": "영어",
+    "who": "에밀리 포스트",
+    "whoEn": "Emily Post",
+    "whoInfo": "1872~1960 · 미국의 작가, 예절 안내서 『에티켓』을 쓴 사람",
+    "src": "『에티켓 — 사교와 일터와 가정의 바른 예절(Etiquette in Society, in Business, in Politics and at Home)』 1장, 펑크 앤드 왜그널스, 1922년",
+    "cat": "교육",
+    "story": "에밀리 포스트는 소설과 여행기를 쓰던 작가였는데, 1922년 7월 펴낸 예절 안내서 『에티켓』이 큰 사랑을 받아 같은 해 9월에 바로 2판을 찍었어요. 이 책은 소개하는 법, 편지 쓰는 법, 식탁 예절처럼 자잘한 규칙을 꼼꼼히 다루지만, 첫 장에서 먼저 예절의 뿌리를 짚습니다. 그는 참된 품위가 재산이나 집안이 아니라 「다른 사람의 마음을 저절로 헤아리는 배려」에서 드러난다고 썼어요. 옷을 갖춰 입은 사람이 신발과 장갑을 의식하지 않듯, 예절도 몸에 배어 저절로 나와야 한다는 것이 그의 생각이었습니다.",
+    "link": "선례후학은 예절을 외워서 지키는 단계를 넘어 몸에 배게 하라는 가르침이에요. 품새를 수천 번 되풀이해 동작이 저절로 나오듯, 인사와 고운 말도 되풀이할 때 마음까지 바르게 빚어집니다.",
     "ask": [
-      "나를 가르친 사범님·관장님들, 그 「거인들」의 이름을 수련생 앞에서 말해 본 적이 있나요?",
-      "불편한 관계에 있는 동료 지도자의 장점을 나는 구체적으로 인정할 수 있나요?"
+      "내 예절은 누가 볼 때만 나오나요, 아무도 보지 않을 때도 저절로 나오나요?",
+      "수련생들에게 인사를 「규칙」으로만 가르치고 있나요, 몸에 배게 될 때까지 함께 되풀이해 주고 있나요?"
     ],
-    "act": "오늘 수업에서 한 동작을 가르칠 때 「이것은 제 스승님께 배운 것입니다」 하고 출처를 밝혀 말해 보세요.",
-    "img": "Sir Isaac Newton by Sir Godfrey Kneller, Bt.jpg",
-    "imgCap": "고드프리 넬러가 그린 아이작 뉴턴 초상, 1702년",
+    "act": "이번 주에는 도장 문을 드나들 때의 인사 하나를 정해, 지도자부터 매번 빠짐없이 해 보세요. 일주일 뒤 수련생들이 따로 말하지 않아도 따라 하는지 살펴보세요.",
+    "img": "",
+    "imgCap": "",
     "ref": [
-      "https://en.wikiquote.org/wiki/Isaac_Newton",
-      "https://en.wikipedia.org/wiki/Standing_on_the_shoulders_of_giants",
-      "https://commons.wikimedia.org/wiki/File:Sir_Isaac_Newton_by_Sir_Godfrey_Kneller,_Bt.jpg"
+      "https://www.gutenberg.org/ebooks/14314",
+      "https://en.wikipedia.org/wiki/Emily_Post"
     ]
   },
   {
