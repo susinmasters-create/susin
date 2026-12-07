@@ -21,9 +21,9 @@ function doPost(e){
   const fn=String(req.fn||""), a=(req.args||[])[0]||{};
   try{
     if(!rate_(fn,req.tok)) return out_({ok:false,error:"잠시 뒤 다시 해 주세요(요청이 너무 많아요)"});
-    const PUBLIC={list:1,comments:1};
-    const me=PUBLIC[fn]&&!req.tok?null:who_(req.tok);
-    const F={setRole:setRole_,list:list_,comments:comments_,join:join_,upsert:upsert_,remove:remove_,react:react_,comment:comment_,uncomment:uncomment_,report:report_,hide:hide_};
+    const PUBLIC={list:1,comments:1,gTok:1};
+    const me=PUBLIC[fn]&&!req.tok?null:fn==="gTok"?null:who_(req.tok);
+    const F={gTok:gTok_,setRole:setRole_,list:list_,comments:comments_,join:join_,upsert:upsert_,remove:remove_,react:react_,comment:comment_,uncomment:uncomment_,report:report_,hide:hide_};
     if(!F[fn]) return out_({ok:false,error:"모르는 요청: "+fn});
     if(!PUBLIC[fn]&&!me) return out_({ok:false,auth:false,error:"구글 연결이 필요해요"});
     return out_({ok:true,result:F[fn](a,me)});
@@ -86,5 +86,16 @@ function hide_(a,me){ if(!me.admin) throw new Error("관리자만 할 수 있어
 
 function roles_(){ const o={}; rows_("users").forEach(u=>{ if(u.role) o[u.uid]=String(u.role); }); return o; }
 function setRole_(a,me){ if(!me.admin) throw new Error("관리자만 할 수 있어요"); const u=rows_("users").find(x=>String(x.nick)===String(a.nick)); if(!u) throw new Error("그 별명을 찾지 못했어요"); set_("users",u._row,{role:clean_(a.role,12)}); return {ok:true}; }
+// ── 구글 자동 잇기(앱이 한 번 로그인하면 다음부터 다시 누르지 않게): 로그인 코드·다시 받기 열쇠 → 이용 열쇠. 열쇠는 저장하지 않고 바로 돌려줌
+//    스크립트 속성 gClientId(앱의 OAuth 클라이언트 ID)·gClientSecret(그 클라이언트의 비밀번호)이 있어야 켜짐
+function gTok_(o){ o=o||{}; const P=PropertiesService.getScriptProperties(), id=P.getProperty("gClientId"), sec=P.getProperty("gClientSecret");
+  if(o.op==="ready") return {ready:!!(id&&sec)}; if(!id||!sec) throw new Error("구글 자동 잇기가 아직 준비되지 않았어요");
+  let payload; if(o.op==="code"){ const code=String(o.code||""); if(!/^[\w\/.\-]{10,400}$/.test(code)) throw new Error("구글 로그인 코드 모양이 아닙니다"); payload={code,client_id:id,client_secret:sec,redirect_uri:"postmessage",grant_type:"authorization_code"}; }
+  else if(o.op==="refresh"){ const rt=String(o.rt||""); if(!/^[\w\/.\-]{10,600}$/.test(rt)) throw new Error("다시 받기 열쇠 모양이 아닙니다"); payload={refresh_token:rt,client_id:id,client_secret:sec,grant_type:"refresh_token"}; }
+  else throw new Error("없는 요청입니다");
+  const r=UrlFetchApp.fetch("https://oauth2.googleapis.com/token",{method:"post",payload,muteHttpExceptions:true}); let j={}; try{ j=JSON.parse(r.getContentText()||"{}"); }catch(_){}
+  if(r.getResponseCode()!==200||!j.access_token) throw new Error(j.error==="invalid_grant"?"구글 잇기가 끝났어요 (invalid_grant) — 「구글 드라이브에 잇기」를 한 번 눌러 주세요":"구글 열쇠를 받지 못했어요 ("+(j.error||r.getResponseCode())+")");
+  return {access_token:j.access_token,expires_in:j.expires_in||3600,refresh_token:j.refresh_token||"",scope:j.scope||""}; }
+
 /* 처음 한 번 편집기에서 실행: 시트를 만들고 권한(시트·외부 요청·메일)을 허락받음 */
 function setup(){ book_(); Logger.log(book_().getUrl()); }

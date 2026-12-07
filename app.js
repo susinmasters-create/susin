@@ -188,7 +188,9 @@ function askReplace(c){ let cur=null; try{ cur=JSON.parse(localStorage.getItem(C
 let CONN=null; try{ CONN=JSON.parse(localStorage.getItem(CONN_KEY)||"null"); }catch(_){}
 const IS_LOCAL=/^(localhost|127\.0\.0\.1|\[::1\]|192\.168\.|10\.)/.test(location.hostname)||location.protocol==="file:";
 // 공개판: 「구글로 로그인」 — 서버 없이 이 사람의 구글 드라이브(이 앱이 만든 파일만 보는 권한 drive.file)에 바로 간직합니다
-const GCLIENT="884999660293-18mjgfa18kgssch4q74j60qrer50a06v.apps.googleusercontent.com", DRV_KEY="seojae-gen.drive";
+// 수신록: susin.masters 구글 클라우드에서 만든 OAuth 클라이언트 ID(…apps.googleusercontent.com)를 여기에 — 넣으면 「구글로 시작하기」가 켜짐(G_READY)
+const SUSIN_GCLIENT="";
+const GCLIENT=GEN?SUSIN_GCLIENT:"884999660293-18mjgfa18kgssch4q74j60qrer50a06v.apps.googleusercontent.com", DRV_KEY="seojae-gen.drive";
 let DRV=null; try{ DRV=JSON.parse(localStorage.getItem(DRV_KEY)||"null"); }catch(_){}
 // 공개판: 「구글 없이 이 기기에서 시작하기」 — 기록 원본을 이 기기 큰 저장소(IndexedDB local:data)에 두고, 저장 순서(판 번호·합치기)는 드라이브와 똑같이 씁니다. 나중에 구글로 이으면 합쳐 올림
 const PUB=true;   // (일반판도 공개판 길을 그대로 씀)
@@ -222,16 +224,19 @@ function gisLoad(){ return GIS_P||(GIS_P=new Promise((ok,no)=>{ if(window.google
 // 창구에 앱 비밀이 아직 없으면(gTok ready=false) 예전처럼 한 시간짜리 열쇠만(다시 열면 「구글 드라이브에 잇기」 한 번).
 const RT_KEY="seojae-gen.drive.rt", rtGet=()=>{ try{ return localStorage.getItem(RT_KEY)||""; }catch(_){ return ""; } };
 let GTOK_OK=(()=>{ try{ return localStorage.getItem("seojae-gen.gtokOk")==="1"; }catch(_){ return false; } })(), DTOK_P=null;
-function gtokCheck(){ gwCall("gTok",[{op:"ready"}]).then(r=>{ GTOK_OK=!!r?.ready; try{ localStorage.setItem("seojae-gen.gtokOk",GTOK_OK?"1":"0"); }catch(_){} }).catch(()=>{}); }
+// 자동 잇기 창구: 수신록은 게시판 서버(server/Code.js gTok — 스크립트 속성 gClientId·gClientSecret)가 맡음
+async function gtCall(args){ if(!GEN) return gwCall("gTok",args); const url=BOARD_GW(); if(!url||IS_LOCAL) throw new Error("자동 잇기 창구가 아직 없어요");
+  const r=await fetch(url,{method:"POST",body:JSON.stringify({fn:"gTok",args}),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined}); const j=await r.json(); if(!j.ok) throw new Error(j.error||"자동 잇기 창구가 답하지 않아요"); return j.result; }
+function gtokCheck(){ gtCall([{op:"ready"}]).then(r=>{ GTOK_OK=!!r?.ready; try{ localStorage.setItem("seojae-gen.gtokOk",GTOK_OK?"1":"0"); }catch(_){} }).catch(()=>{}); }
 async function drvRefresh(){ const rt=rtGet(); if(!rt) return null;
-  return DTOK_P||(DTOK_P=gwCall("gTok",[{op:"refresh",rt}]).then(r=>{ DTOK=r.access_token; DTOK_EXP=Date.now()+(+r.expires_in||3600)*1000; return DTOK; })
+  return DTOK_P||(DTOK_P=gtCall([{op:"refresh",rt}]).then(r=>{ DTOK=r.access_token; DTOK_EXP=Date.now()+(+r.expires_in||3600)*1000; return DTOK; })
     .catch(e=>{ if(/invalid_grant/.test(e.message)){ try{ localStorage.removeItem(RT_KEY); }catch(_){} } return null; })
     .finally(()=>{ DTOK_P=null; })); }
 function drvCode(){   // 「코드」 방식 로그인 창 → 창구가 열쇠 두 개(이용·새로 받기)로 바꿈
   return new Promise((ok,no)=>{ const c=google.accounts.oauth2.initCodeClient({client_id:GCLIENT,scope:"https://www.googleapis.com/auth/drive.file email",ux_mode:"popup",login_hint:DRV?.email||undefined,select_account:!DRV?.email,
     callback:async r=>{ if(r.error||!r.code) return no(new Error(r.error==="access_denied"?"구글이 허락을 받지 못했습니다 — 「허용」을 눌러야 내 드라이브에 간직할 수 있습니다":"구글 로그인이 끝나지 않았습니다 ("+(r.error||"알 수 없음")+")"));
       if(r.scope&&!/auth\/drive\.file/.test(r.scope)) return no(new Error("구글 허락 화면에서 「Google Drive 파일」 칸에 체크해야 내 드라이브에 간직할 수 있습니다 — 다시 눌러 체크해 주세요"));
-      try{ const t=await gwCall("gTok",[{op:"code",code:r.code}]); if(t.refresh_token){ try{ localStorage.setItem(RT_KEY,t.refresh_token); }catch(_){} }
+      try{ const t=await gtCall([{op:"code",code:r.code}]); if(t.refresh_token){ try{ localStorage.setItem(RT_KEY,t.refresh_token); }catch(_){} }
         DTOK=t.access_token; DTOK_EXP=Date.now()+(+t.expires_in||3600)*1000; ok(DTOK); }catch(e){ no(e); } },
     error_callback:e=>no(new Error(e?.type==="popup_closed"?"로그인 창을 닫았습니다":e?.type==="popup_failed_to_open"?"로그인 창이 막혔습니다 — 브라우저의 팝업 차단을 풀어 주세요":"구글 로그인 창을 열지 못했습니다")) });
     c.requestCode(); }); }
@@ -511,7 +516,7 @@ function connectWith(text){ // 연결 링크나 연결 코드를 붙여 넣었�
 }
 async function disconnect(){ if(!confirm("이 기기의 연결을 끊을까요?\n\n기록은 구글 드라이브에 그대로 남고, 이 기기에 남아 있던 글·사본·AI 대화는 모두 지웁니다.")) return; READY=false; await deviceWipe(); location.reload(); }   // 옛 서버 연결 방식도 기기 글까지 지움(2026-11-30 전문가 점검)
 // 수신록: susin.masters 구글 로그인 열쇠(OAuth 클라이언트)를 만들고 GCLIENT 를 바꾸면 G_READY=true
-const G_READY=false;
+const G_READY=!!SUSIN_GCLIENT;
 function connectView(){ if(GEN) return genConnectView();
   return `<section class="sheet tape" style="max-width:640px;margin:20px auto">
     <p class="label">수신록 시작하기</p>
