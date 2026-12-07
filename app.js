@@ -189,7 +189,7 @@ let CONN=null; try{ CONN=JSON.parse(localStorage.getItem(CONN_KEY)||"null"); }ca
 const IS_LOCAL=/^(localhost|127\.0\.0\.1|\[::1\]|192\.168\.|10\.)/.test(location.hostname)||location.protocol==="file:";
 // 공개판: 「구글로 로그인」 — 서버 없이 이 사람의 구글 드라이브(이 앱이 만든 파일만 보는 권한 drive.file)에 바로 간직합니다
 // 수신록: susin.masters 구글 클라우드에서 만든 OAuth 클라이언트 ID(…apps.googleusercontent.com)를 여기에 — 넣으면 「구글로 시작하기」가 켜짐(G_READY)
-const SUSIN_GCLIENT="";
+const SUSIN_GCLIENT="60266983515-oulnc9kb8lf5ce8l14ogngb2l9b5palm.apps.googleusercontent.com";
 const GCLIENT=GEN?SUSIN_GCLIENT:"884999660293-18mjgfa18kgssch4q74j60qrer50a06v.apps.googleusercontent.com", DRV_KEY="seojae-gen.drive";
 let DRV=null; try{ DRV=JSON.parse(localStorage.getItem(DRV_KEY)||"null"); }catch(_){}
 // 공개판: 「구글 없이 이 기기에서 시작하기」 — 기록 원본을 이 기기 큰 저장소(IndexedDB local:data)에 두고, 저장 순서(판 번호·합치기)는 드라이브와 똑같이 씁니다. 나중에 구글로 이으면 합쳐 올림
