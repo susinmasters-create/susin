@@ -2867,10 +2867,14 @@ function render0(){
   if(AI_MODE==="research"&&$("#aipanel")) rsDraw();   // 원고가 바뀌면 그 원고의 조사 대화로
   { const r=$(".sttabrow"), on=r?.querySelector(".sttab.on"); if(on){ const a=on.getBoundingClientRect(), b=r.getBoundingClientRect(); if(a.left<b.left||a.right>b.right) r.scrollLeft+=a.left-b.left-12; } }   // 지금 보는 탭이 탭 줄 밖에 숨지 않게 (휴대폰)
   if(keep&&keep.e===editId&&$("#wbody")){ $("#wtitle").value=keep.t; $("#wbody").value=keep.b; if(keep.p!=null&&$("#wpassage")) $("#wpassage").value=keep.p; grow(); countW(); }
-  stSwitch();
+  stSwitch(); noWidow($("#main")); setTimeout(()=>noWidow(document.body),400);
 }
 // 창작의 자리로 들어오고 나갈 때: 한 번만 문턱 표시 · 브라우저 위 띠 색도 둘레 색으로
 let ST_IN=false;
+// 한 글자(짧은 낱말)만 마지막 줄로 떨어지지 않게: 문단 끝의 마지막 띄어쓰기를 붙는 띄어쓰기로(text-wrap:pretty 를 모르는 브라우저용, 2026-12-07)
+const NW_SEL="p,li,blockquote,.sub,.hint,.qq,.te-say,.vmmean,.vmwho small,.tipb,.wlsub,.mansub,.newshint,.bpbody,.thxback p,.vmlink span,.vmaskbox li span,.label,.gqw,.btag,.brk~p";
+function noWidow(root){ try{ (root||document).querySelectorAll(NW_SEL).forEach(el=>{ if(el.closest("[contenteditable],w-ed,input,textarea")||el.dataset.nw) return; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let last=null,n; while((n=w.nextNode())) if(n.nodeValue.trim()) last=n; if(!last) return;
+    const t=last.nodeValue, m=t.match(/ (\S{1,4})(\s*)$/); if(m&&t.trim().length>8) last.nodeValue=t.slice(0,m.index)+"\u00A0"+m[1]+m[2]; el.dataset.nw="1"; }); }catch(_){} }
 function stSwitch(){ const now=!!document.querySelector("#main .studio"); if(now===ST_IN) return; ST_IN=now; const b=document.body;
   b.classList.remove("stenter","stleave"); void b.offsetWidth; b.classList.add(now?"stenter":"stleave"); clearTimeout(stSwitch.t); stSwitch.t=setTimeout(()=>b.classList.remove("stenter","stleave"),1000);
   const tc=document.getElementById("themecolor"); if(tc) tc.content=getComputedStyle(document.documentElement).getPropertyValue("--desk").trim()||tc.content; }
@@ -9949,7 +9953,7 @@ function vmBodyHtml(d){ const e=vmEntry(d);
     ${e.act?`<section class="vmbox vmactbox"><h4>${SI("with")}오늘 도장에서</h4><p>${esc(e.act)}</p></section>`:""}
     <div class="gqacts"><button type="button" class="btn small" onclick="gqToNote()" title="오늘의 말을 아래 노트에 옮깁니다">↘ 오늘의 말을 노트에</button></div>
     ${e.img&&e.imgCap?`<p class="vmcredit">그림: ${esc(e.imgCap)} · 위키미디어 커먼즈</p>`:""}`; }
-function vmPaint(d){ vmLoad(d.slice(0,7)).then(()=>{ const b=$("#vmbody"), c=$("#gqcard"); if(b&&c&&c.dataset.d===d) b.innerHTML=vmBodyHtml(d); }); }
+function vmPaint(d){ vmLoad(d.slice(0,7)).then(()=>{ const b=$("#vmbody"), c=$("#gqcard"); if(b&&c&&c.dataset.d===d){ b.innerHTML=vmBodyHtml(d); noWidow(b); } }); }
 function vmAskAdd(i){ const e=vmEntry(gqDate()), q=e?.ask?.[i], b=$("#wbody"); if(!q||!b) return toast("노트를 연 뒤에 넣을 수 있어요"); const line="Q. "+q; if(b.value.includes(line)) return toast("이미 노트에 있어요");
   const at=qtNoteAt(b,/^■\s*(비추어|생각|깨달음)[^\n]*\n?/m); TINS_LABEL="오늘의 묵상 질문 넣기"; tInsert(b,line+"\n",at,at); toast("질문을 노트에 넣었어요"); }
 function vmHeadHtml(d){ const V=vmVirtue(d), x=new Date(d+"T12:00");
@@ -10066,8 +10070,11 @@ function boardHtml(){ setTimeout(()=>brdLoad(!BRD.posts.length),0); const on=!!B
     ${!on?`<div class="brdempty"><img class="brdart" src="icon.svg" alt="" width="84" height="84" aria-hidden="true"><p><b>게시판을 준비하고 있어요</b><br>서버가 열리면 이곳에서 서로의 글을 함께 볼 수 있어요.</p></div>`
     :`${j?"":`<div class="brdinvite"><p><b>함께하면</b> 비밀글이 아닌 내 감사·묵상이 이곳에 보이고, 다른 분들의 글에 격려를 남길 수 있어요.</p><button type="button" class="btn small ink" onclick="brdJoinOpen()">함께하기</button></div>`}
     <div class="brdtabs" role="tablist">${[["","전체"],["med","묵상"],["thanks","감사일기"],["write","글방"],["qt","큐티"]].filter(([k])=>k!=="qt"||XN()).map(([k,n])=>`<button type="button" role="tab" class="pill ${!BRD.mine&&BRD.kind===k?"on":""}" onclick="BRD.kind='${k}';BRD.mine=false;brdLoad(true)">${n}</button>`).join("")}${j?`<button type="button" role="tab" class="pill ${BRD.mine?"on":""}" onclick="BRD.mine=true;BRD.kind='';brdLoad(true)">내 글</button>`:""}</div>
-    <div id="brdlist" class="brdlist" aria-live="polite">${BRD.posts.length?BRD.posts.map(brdPostHtml).join(""):`<p class="muted brdload">불러오는 중…</p>`}</div>
-    <div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn small ghost" id="brdmore" onclick="brdLoad(false)" ${BRD.more?"":"hidden"}>더 보기</button></div>`}</section>`; }
+    <div class="brdcols"><div class="brdfeed"><div id="brdlist" class="brdlist" aria-live="polite">${BRD.posts.length?BRD.posts.map(brdPostHtml).join(""):`<p class="muted brdload">불러오는 중…</p>`}</div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn small ghost" id="brdmore" onclick="brdLoad(false)" ${BRD.more?"":"hidden"}>더 보기</button></div></div>${brdAsideHtml()}</div>`}</section>`; }
+function brdAsideHtml(){ const V=vmVirtue(today());
+  return `<aside class="brdside"><section class="bside-card"><p class="bside-k">${V.m}월의 인성</p><b class="bside-v">${esc(V.v)}</b><span class="bside-id">${esc(V.id)} ${esc(V.hj)}</span><p class="bside-mean">${esc(V.mean)}</p><button type="button" class="btn small ink" onclick="go('write',{track:'bible'})">오늘의 묵상 쓰기</button><button type="button" class="btn small ghost" onclick="go('today');setTimeout(thxFocus,300)">감사 세 가지 쓰기</button></section>
+    <section class="bside-card"><p class="bside-k">함께하는 약속</p><ul class="bside-rules"><li>${SI("heart")}<span>고치기보다 <b>격려</b>를 먼저 건네요</span></li><li>${SI("lock")}<span><b>비밀글</b>은 나만 보고, 게시판에 오르지 않아요</span></li><li>${SI("person")}<span>보이는 건 <b>별명</b>뿐이에요</span></li><li>${SI("chat")}<span>불편한 글은 <b>⋯ → 알리기</b>로 살펴요</span></li></ul></section></aside>`; }
 async function brdLoad(fresh){ if(!BOARD_GW()||BRD.busy) return; BRD.busy=true; const box=$("#brdlist");
   try{ const before=fresh?"":(BRD.posts[BRD.posts.length-1]?.created||""); const r=await brdCall("list",{kind:BRD.kind,mine:BRD.mine,before,limit:20},{anon:!brdJoined()});
     BRD.posts=fresh?r.posts:[...BRD.posts,...r.posts]; BRD.more=!!r.more; BRD.me=r.me; BRD.err=""; }
