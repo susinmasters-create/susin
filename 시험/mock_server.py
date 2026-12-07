@@ -174,6 +174,8 @@ def b_call(req):
         for k, u in B["users"].items():
             if u["nick"] == a.get("nick"): u["role"] = str(a.get("role", ""))[:12]; return {"ok": True, "result": {"ok": True}}
         return {"ok": False, "error": "그 별명을 찾지 못했어요"}
+    if fn == "mine":
+        return {"ok": True, "result": [{"wid": p["wid"], "pid": p["pid"]} for p in B["posts"] if p["uid"] == me["uid"]]}
     if fn == "leave":
         B["posts"] = [p for p in B["posts"] if p["uid"] != me["uid"]]; B["comments"] = [c for c in B["comments"] if c["uid"] != me["uid"]]; B["reacts"] = [x for x in B["reacts"] if x["uid"] != me["uid"]]
         if a.get("forget"): B["users"].pop(me["uid"], None)

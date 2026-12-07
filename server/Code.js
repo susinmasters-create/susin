@@ -25,7 +25,7 @@ function doPost(e){
     if(!rate_(fn,req.tok)) return out_({ok:false,error:"잠시 뒤 다시 해 주세요(요청이 너무 많아요)"});
     const PUBLIC={list:1,comments:1,gTok:1};
     const me=PUBLIC[fn]&&!req.tok?null:fn==="gTok"?null:who_(req.tok);
-    const F={gTok:gTok_,setRole:setRole_,list:list_,comments:comments_,join:join_,upsert:upsert_,remove:remove_,react:react_,comment:comment_,uncomment:uncomment_,report:report_,hide:hide_,leave:leave_,members:members_,reports:reports_};
+    const F={gTok:gTok_,setRole:setRole_,list:list_,comments:comments_,join:join_,upsert:upsert_,remove:remove_,react:react_,comment:comment_,uncomment:uncomment_,report:report_,hide:hide_,leave:leave_,members:members_,reports:reports_,mine:mine_};
     if(!F[fn]) return out_({ok:false,error:"모르는 요청: "+fn});
     if(!PUBLIC[fn]&&!me) return out_({ok:false,auth:false,error:"구글 연결이 필요해요"});
     // 쓰는 요청은 한 번에 하나씩(줄 번호가 밀려 남의 줄을 지우거나 덮지 않게 — 보안 점검 2026-12-07)
@@ -124,6 +124,8 @@ function report_(a,me){ const c=CacheService.getScriptCache(), dk="rp:"+me.uid+"
   if(mail) admins_().forEach(m=>{ try{ MailApp.sendEmail(m,"[수신록 게시판] 신고가 들어왔어요",`글 ${a.pid||""} 댓글 ${a.cid||""}\n까닭: ${clean_(a.why,300)}\n시트: ${book_().getUrl()}`); }catch(_){} }); return {ok:true}; }
 function hide_(a,me){ if(!me.admin) throw new Error("관리자만 할 수 있어요"); const p=rows_("posts").find(x=>x.pid===a.pid); if(p) set_("posts",p._row,{hidden:a.on===false?"":"관리자"}); return {ok:true}; }
 
+// 내가 올린 글 번호 목록(앱이 기기마다 다른 「올린 글」 기억과 맞추려고 — 다른 기기에서 비밀·지움으로 바꾼 글도 내리게, 보안 점검 2026-12-07)
+function mine_(a,me){ return rows_("posts").filter(p=>p.uid===me.uid).map(p=>({wid:p.wid,pid:p.pid})); }
 // 함께하기 그만두기: 내 글·댓글·격려(·회원 줄)를 모두 지움 — 줄 번호 큰 것부터
 function leave_(a,me){ const del=(n,f)=>{ const sh=bk_().getSheetByName(n); rows_(n).filter(f).map(r=>r._row).sort((x,y)=>y-x).forEach(r=>sh.deleteRow(r)); touch_(n); };
   del("posts",p=>p.uid===me.uid); del("comments",c=>c.uid===me.uid); del("reacts",x=>x.uid===me.uid); if(a.forget) del("users",u=>u.uid===me.uid); return {gone:true}; }

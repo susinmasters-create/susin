@@ -10063,6 +10063,9 @@ function brdKick(now){ if(!brdOn()) return; clearTimeout(BRD_T); BRD_T=setTimeou
 async function brdSync(){ if(!brdOn()||BRD_BUSY||!READY) return; BRD_BUSY=true; const pub=brdPub(), want=brdWant(); let n=0; BRD_ERR="";
   try{ for(const [k,x] of want){ if(n>=20) break; if(pub[k]!==x.sig){ await brdCall("upsert",x.p()); pub[k]=x.sig; n++; } }
     for(const k of Object.keys(pub)){ if(n>=20) break; if(!want.has(k)){ await brdCall("remove",{wid:k}); delete pub[k]; n++; } }
+    // 하루 한 번: 서버에 있는 내 글과 맞춤 — 다른 기기에서 비밀로 바꾸거나 지운 글, 이 기기 기억이 지워진 뒤의 글도 내림
+    const dk="seojae-gen.brdRecon"; let last=""; try{ last=localStorage.getItem(dk)||""; }catch(_){}
+    if(n<20&&last!==today()){ const L=await brdCall("mine",{}); for(const x of L||[]){ if(n>=20) break; if(!want.has(x.wid)){ await brdCall("remove",{pid:x.pid}); delete pub[x.wid]; n++; } } if(n<20) try{ localStorage.setItem(dk,today()); }catch(_){} }
   }catch(err){ BRD_ERR=err.message; }finally{ brdPubSave(pub); BRD_BUSY=false; }
   if(n>=20) BRD_T=setTimeout(brdSync,15000); else if(tab==="board"&&n) brdLoad(true); }
 addEventListener("pagehide",()=>{ if(BRD_T){ clearTimeout(BRD_T); BRD_T=null; brdSync(); } });
