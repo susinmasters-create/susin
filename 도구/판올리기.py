@@ -2,7 +2,8 @@
 # 쓰는 법: cd 일반판 && python3 도구/판올리기.py
 import re, json, hashlib, subprocess, os, time
 os.chdir(os.path.join(os.path.dirname(__file__), ".."))
-subprocess.run(["python3", "../도구/판올리기.py", "--fp", "."], capture_output=True)   # 지문은 공용 도구로(--fp 만)
+r = subprocess.run(["python3", "../도구/판올리기.py", "--fp", os.getcwd()], capture_output=True, text=True)   # 지문은 공용 도구로(--fp 만) — 절대 경로로(「.」은 공용 도구 쪽 폴더로 읽혀 조용히 실패했음, 2026-12-07)
+if r.returncode: raise SystemExit("지문 맞추기 실패 — 판을 올리지 않음:\n" + r.stderr[-600:])
 s = open("index.html", encoding="utf-8").read()
 m = re.search(r'const APP_BUILD="([^"]*)"; const APP_VER="([\d.]+)"', s)
 old_v = m.group(2); a, b = old_v.split("."); b = int(b) + 1
