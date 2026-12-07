@@ -86,7 +86,7 @@ const ZW_=/[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\u3164\u115f\u1160]/g;
 const nickKey_=s=>String(s).normalize("NFKC").replace(ZW_,"").replace(/\s+/g,"").toLowerCase();
 function join_(a,me){ const nick=clean_(a.nick,MAX_NICK_).normalize("NFKC").replace(ZW_,"").replace(/\s+/g," ").trim(); if(nick.length<2) throw new Error("별명은 두 글자 이상으로 지어 주세요");
   if(!me.admin&&/관리자|운영자|수신록|admin|susin/.test(nickKey_(nick))) throw new Error("쓸 수 없는 별명이에요");
-  const L=rows_("users"), dup=L.find(x=>nickKey_(x.nick)===nickKey_(nick)&&x.uid!==me.uid); if(dup) throw new Error("이미 쓰는 별명이에요 — 다른 별명을 골라 주세요");
+  const L=rows_("users"), AD=admins_(), dup=L.find(x=>nickKey_(x.nick)===nickKey_(nick)&&x.uid!==me.uid&&!(me.admin&&AD.includes(String(x.email||"").toLowerCase()))); if(dup) throw new Error("이미 쓰는 별명이에요 — 다른 별명을 골라 주세요");   // 관리자 계정끼리는 같은 별명 허락(팀장님 4gospel·susin.masters 두 계정, 2026-12-07)
   const u=L.find(x=>x.uid===me.uid), now=new Date().toISOString(); if(u) set_("users",u._row,{nick}); else put_("users",{uid:me.uid,email:me.email,nick,at:now});
   rows_("posts").filter(p=>p.uid===me.uid).forEach(p=>set_("posts",p._row,{nick})); rows_("comments").filter(c=>c.uid===me.uid).forEach(c=>set_("comments",c._row,{nick})); return {uid:me.uid,nick,admin:me.admin}; }
 
