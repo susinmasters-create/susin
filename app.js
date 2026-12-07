@@ -68,6 +68,7 @@ const GEN_NEWS=[
   ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 피아노와 첼로가 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
   ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰 두면 다음에 열 때도 조용히 있어요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
   ["🎻","피아노 다음엔 첼로","피아노 모음이 끝나면 첼로로 연주하는 클래식 모음이 이어지고, 그다음엔 다시 피아노로 돌아와요.",""],
+  ["‹","「함께」 위 단추는 한 층 위로","「함께」 맨 위 왼쪽 단추는 이제 「‹ 목록」·「‹ 오늘」처럼 갈 곳을 보여 줘요 — 펼친 글·책에서는 목록으로, 목록에서는 오늘 화면으로 가요. 휴대폰 뒤로가기·쓸어 넘기기는 지금처럼 지나온 길을 한 걸음씩 되돌아가요.",""],
   ["🔑","구글 잇기가 멈추지 않게","휴대폰에서 구글 로그인 창을 다녀와도 「구글에 잇는 중…」에 멈춰 있지 않고, 잠시 뒤 다시 누를 수 있게 돼요.",""],
   ["🔄","새 판은 저절로","수신록이 새로 올라가면 쓰던 글을 먼저 간직하고 저절로 새 판으로 다시 열려요.",""],
   ["📜","강의록에 5차 모임 수신록 ⑧","소유정 원우의 수신록 「기도를 문에 붙이고, 그릇을 키우는 길」이 강의록에 더해졌어요.",""]]},
@@ -10281,7 +10282,7 @@ function brdListHtml0(){
 const brdEmptyHtml=(t,s)=>`<div class="brdempty"><img class="brdart" src="icon.svg" alt="" width="84" height="84" aria-hidden="true"><p><b>${t}</b><br>${s}</p></div>`;
 function brdTab(k,back){ if(!brdBoards().some(x=>x[0]===k)) return; if(!back&&BRD.board!==k){ BRD_HIST.push(BRD.board); if(BRD_HIST.length>12) BRD_HIST.shift(); ovPush(); } BRD.board=k; BRD.posts=[]; BRD.reading=[]; BRD.open=""; BRD.book=""; BRD.more=false; try{ localStorage.setItem(BRD_BK,k); }catch(_){} render(); }
 function boardHtml(){ setTimeout(brdOpenLoad,0); const on=!!BOARD_GW(), j=brdJoined();
-  return `<section class="brd"><header class="brdhead brdbar"><button type="button" class="brdback" onclick="history.back()" aria-label="뒤로" title="뒤로 — 바로 앞 단계로"><b aria-hidden="true">‹</b>뒤로</button><h2 class="brdt">함께</h2><div class="brdht">${on&&j?`<button type="button" class="brdme" onclick="brdJoinOpen()" title="별명·설정 바꾸기">${brdBadge(S.settings.brd,"","sm")}<span class="brdmet">별명·설정</span></button>`:""}${on&&j&&brdAdmin()?`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()">${SI("lock")}관리</button>`:""}</div></header>
+  return `<section class="brd"><header class="brdhead brdbar"><button type="button" class="brdback" onclick="brdUp()" aria-label="${brdUpTo()==="목록"?"목록으로":"오늘 화면으로"}" title="${brdUpTo()==="목록"?"목록으로 — 펼친 것을 닫아요":"오늘 화면으로"}"><b aria-hidden="true">‹</b>${brdUpTo()}</button><h2 class="brdt">함께</h2><div class="brdht">${on&&j?`<button type="button" class="brdme" onclick="brdJoinOpen()" title="별명·설정 바꾸기">${brdBadge(S.settings.brd,"","sm")}<span class="brdmet">별명·설정</span></button>`:""}${on&&j&&brdAdmin()?`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()">${SI("lock")}관리</button>`:""}</div></header>
     ${!on?brdEmptyHtml("게시판을 준비하고 있어요","서버가 열리면 이곳에서 서로의 글을 함께 볼 수 있어요.")
     :!j?`<div class="brdinvite brdlock"><p>${SI("lock")}<span><b>게시판 글은 「함께」 원우만 볼 수 있어요.</b><br>함께하면 내 묵상·감사·책읽기가 이곳에 보이고(비밀로 한 것은 빼고), 다른 분들의 글에 격려와 댓글을 남길 수 있어요.</span></p><button type="button" class="btn small ink" onclick="brdJoinOpen()">함께하기</button></div>`:`<div class="brdboards" style="grid-template-columns:repeat(${brdBoards().length},minmax(0,1fr))">${brdBoards().map(([k,n,ic])=>`<button type="button" class="bbtab ${BRD.board===k?"on":""}" aria-pressed="${BRD.board===k}" onclick="brdTab('${k}')">${SI(ic)}<span>${n}</span></button>`).join("")}</div>
     ${BRD.board==="lec"?lecHtml():`${j&&BRD.board!=="book"?`<div class="brdsub"><button type="button" class="pill ${BRD.mine?"":"on"}" aria-pressed="${!BRD.mine}" onclick="BRD.mine=false;BRD.open='';brdLoad(true)">모두</button><button type="button" class="pill ${BRD.mine?"on":""}" aria-pressed="${BRD.mine}" onclick="BRD.mine=true;BRD.open='';brdLoad(true)">내 글</button></div>`:""}
@@ -10365,7 +10366,13 @@ function lecZoom(im){ const ov=document.createElement("div"); ov.className="lecz
 var BRD_HIST=[];
 function brdStep(){ if($(".leczoom")) return "zoom"; if($(".lecview")) return "lec"; if(tab!=="board"||typeof BRD==="undefined") return null;
   if(BRD.open&&document.querySelector(`.brow[data-pid="${CSS.escape(BRD.open)}"]`)) return "post"; if(BRD.book) return "book"; if(BRD_HIST.length) return "tab"; return null; }
-function brdStepBack(){ const k=brdStep(); if(!k) return false;
+// 위 「‹」 단추 = 한 층 위로(2026-12-08 팀장님 「쓸기·뒤로가기와 뒤로 단추는 달랐으면」): 휴대폰 뒤로가기·쓸기는 지나온 길을 한 걸음씩(칸을 옮긴 것까지),
+//   단추는 지금 자리의 위 — 펼친 글·책 → 「목록」, 목록 → 「오늘」. 칸 옮긴 기억을 거슬러 가지 않고, 앱 밖으로 나가지도 않음. 글씨가 갈 곳을 알려 줌
+function brdUpTo(){ const k=brdStep(); return k==="post"||k==="book"?"목록":"오늘"; }
+function brdUp(){ const k=brdStep(); if(k==="post"||k==="book"){ history.back(); return; } BRD_HIST.length=0; go("today"); }
+function brdBackPaint(){ const b=$(".brdhead .brdback"); if(!b) return; const to=brdUpTo(), t=to==="목록"?"목록으로 — 펼친 것을 닫아요":"오늘 화면으로";
+  if(b.lastChild?.textContent!==to) b.innerHTML=`<b aria-hidden="true">‹</b>${to}`; b.title=t; b.setAttribute("aria-label",to==="목록"?"목록으로":"오늘 화면으로"); }
+function brdStepBack(){ const k=brdStep(); if(!k) return false; setTimeout(brdBackPaint,0);
   if(k==="lec"&&LEC_BACK.length){ lecOpen(LEC_BACK.pop(),true); return true; }   // 강의록 안 링크로 왔으면 앞 강의록으로
   if(k==="zoom"||k==="lec"){ const el=$(k==="zoom"?".leczoom":".lecview"); if(el&&el._close) el._close(); else el?.remove(); if(k==="lec") LEC_BACK=[]; return true; }
   if(k==="post"){ const pid=BRD.open; BRD.open=""; const row=document.querySelector(`.brow[data-pid="${CSS.escape(pid)}"]`), p=brdFind(pid); if(row&&p) row.outerHTML=brdRowHtml(p); else brdPaint(); return true; }
@@ -10427,7 +10434,7 @@ const bkCovMap=()=>{ try{ return JSON.parse(localStorage.getItem(BK_COV)||"{}")|
 async function bkCovFill(){ if(BK_COV_BUSY||BRD.board!=="book") return; const m=bkCovMap(), need=brdBooks().filter(b=>!b.img&&!(b.key in m)).slice(0,6); if(!need.length) return; BK_COV_BUSY=true;
   try{ for(const b of need){ let url=""; try{ const r=await apiGet("/api/books",{q:b.title+(b.author?" "+b.author.split(/[,·]/)[0]:"")}); const R=(r.results||[]).filter(x=>/^https?:\/\//.test(x.cover||"")), hit=R.find(x=>bkKey(x)===b.key)||R.find(x=>bkKey(x).includes(b.key))||R[0]; url=hit&&/^https?:\/\//.test(hit.cover||"")?String(hit.cover).replace(/^http:/,"https:"):""; }catch(_){ break; } m[b.key]=url; }
     try{ localStorage.setItem(BK_COV,JSON.stringify(m)); }catch(_){} }finally{ BK_COV_BUSY=false; } if(BRD.board==="book") brdPaint(); }
-function brdPaint(){ const b=$("#brdlist"); if(!b) return; const ht=$(".brdht"); if(ht&&brdJoined()&&brdAdmin()&&!ht.querySelector(".brdadmbtn")){ ht.insertAdjacentHTML("beforeend",`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()" title="관리자: 회원 등급·신고·가린 글">${SI("lock")}관리</button>`); setTimeout(brdAdminHello,400); } b.innerHTML=brdListHtml(); if(BRD.board==="book") setTimeout(bkCovFill,50); const m=$("#brdmore"); if(m) m.hidden=!BRD.more||!!BRD.book;
+function brdPaint(){ const b=$("#brdlist"); if(!b) return; setTimeout(brdBackPaint,0); const ht=$(".brdht"); if(ht&&brdJoined()&&brdAdmin()&&!ht.querySelector(".brdadmbtn")){ ht.insertAdjacentHTML("beforeend",`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()" title="관리자: 회원 등급·신고·가린 글">${SI("lock")}관리</button>`); setTimeout(brdAdminHello,400); } b.innerHTML=brdListHtml(); if(BRD.board==="book") setTimeout(bkCovFill,50); const m=$("#brdmore"); if(m) m.hidden=!BRD.more||!!BRD.book;
   const o=BRD.open&&b.querySelector(`.brow[data-pid="${CSS.escape(BRD.open)}"] .bcmts`); if(o) brdCmts(BRD.open,o); }
 const brdFind=pid=>BRD.posts.find(x=>x.pid===pid)||BRD.reading.find(x=>x.pid===pid);
 document.addEventListener("click",async e=>{ const brd=e.target.closest(".brd"); if(!brd) return;
@@ -10435,7 +10442,7 @@ document.addEventListener("click",async e=>{ const brd=e.target.closest(".brd");
   if(e.target.closest("[data-bookback]")){ BRD.book=""; BRD.open=""; brdPaint(); return; }
   const mb=e.target.closest("[data-mybook]"); if(mb){ e.preventDefault(); bkAddMine(mb.dataset.mybook); return; }
   const row=e.target.closest(".brow"); if(!row) return; const pid=row.dataset.pid, p=brdFind(pid); if(!p) return;
-  if(e.target.closest("[data-open]")){ if(!BRD.open) ovPush(); BRD.open=BRD.open===pid?"":pid; row.outerHTML=brdRowHtml(p); if(BRD.open){ const nr=$(`.brow[data-pid="${CSS.escape(pid)}"]`); brdCmts(pid,nr.querySelector(".bcmts")); } return; }
+  if(e.target.closest("[data-open]")){ if(!BRD.open) ovPush(); BRD.open=BRD.open===pid?"":pid; row.outerHTML=brdRowHtml(p); setTimeout(brdBackPaint,0); if(BRD.open){ const nr=$(`.brow[data-pid="${CSS.escape(pid)}"]`); brdCmts(pid,nr.querySelector(".bcmts")); } return; }
   const rx=e.target.closest("[data-r]"); if(rx){ if(!brdJoined()) return brdJoinOpen(); const r=rx.dataset.r, on=!(p.my||[]).includes(r), my0=p.my, re0=p.re;
     p.my=on?[...(p.my||[]),r]:(p.my||[]).filter(x=>x!==r); p.re={...(p.re||{}),[r]:Math.max(0,(p.re?.[r]||0)+(on?1:-1))}; const box=row.querySelector(".brxs"); if(box) box.innerHTML=brdRxHtml(p);
     try{ await brdCall("react",{pid,r},{ask:true}); brdCachePut(); }catch(err){ p.my=my0; p.re=re0; if(box) box.innerHTML=brdRxHtml(p); toast(err.message); } return; }
