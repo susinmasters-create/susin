@@ -4,7 +4,7 @@
   "description": "태권도 사범·관장님의 아침 수신록 — 이달의 인성 묵상, 감사일기, 독서와 글쓰기",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#e6f5ec",
+  "background_color": "#f2f2f7",
   "theme_color": "#f2f2f7",
   "lang": "ko",
   "icons": [

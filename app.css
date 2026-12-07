@@ -3352,7 +3352,7 @@ body.focus .wstats{display:flex!important} body.focus .wstats #wcount{display:in
 .brdsec.on{color:var(--ink-soft)}
 @media (max-width:420px){ .bpost{padding:14px 14px 8px} .brx{padding:6px 8px;font-size:12.5px} .btag{display:none} }
 /* 휴대폰 아래 메뉴: 기독교 메뉴는 한 칸 안에 위아래로 작게 */
-@media (max-width:760px){
+@media (max-width:700px){
   .navxn{flex-direction:column;gap:3px;margin-left:2px;padding-left:5px;flex:none}
   .navxn button{font-size:10.5px!important;line-height:1.2!important;padding:3px 7px!important;min-width:0!important;width:auto!important;height:auto!important}
   .navxn button i{display:none}
@@ -3363,7 +3363,7 @@ body.focus .wstats{display:flex!important} body.focus .wstats #wcount{display:in
 :root{
   --ui-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;
   --memo-font:var(--ui-font);
-  --desk:#f2f2f7; --paper:#ffffff; --paper-2:#f9f9fb; --ink:#1c1c1e; --ink-soft:#6e6e73; --faint:#8e8e93; --deco:#c7c7cc;
+  --desk:#f2f2f7; --paper:#ffffff; --paper-2:#f9f9fb; --ink:#1c1c1e; --ink-soft:#6e6e73; --faint:#6c6c70; --deco:#c7c7cc;
   --edge:rgba(60,60,67,.12); --line:rgba(60,60,67,.12); --line-strong:rgba(60,60,67,.22); --fill:rgba(118,118,128,.08); --field-bg:#ffffff;
   --sepia:#2f4fbf; --bible:#2f4fbf; --bible-wash:rgba(47,79,191,.08); --book:#0e7c7b; --book-wash:rgba(14,124,123,.08); --stamp:#2f4fbf;
   --accent-soft:rgba(47,79,191,.08); --grain:none; --tape-a:transparent; --tape-b:transparent; --tape-c:transparent;
@@ -3458,7 +3458,7 @@ img.brdart{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow)}
 :root[data-theme="dark"] .dribbon{background:linear-gradient(90deg,#8e5a5f,#a8707a 50%,#8e5a5f)!important}
 @media (max-width:700px){ .dribbon{height:64px!important;width:14px!important} }
 /* ───────── 인성 묵상 따뜻하게(팀장님 2026-12-07 「위키피디아처럼 차가워 — 박스 안에, 따뜻하게」) ───────── */
-:root{--warm:#fbf5ea;--warm-2:#f5ecdc;--warm-line:#eadcc3;--warm-ink:#5a4632;--warm-acc:#b9773a;--warm-green:#eef4e6;--warm-green-ink:#4c6b3a;--warm-rose:#f9ece6}
+:root{--warm:#fbf5ea;--warm-2:#f5ecdc;--warm-line:#eadcc3;--warm-ink:#5a4632;--warm-acc:#9a5f26;--warm-green:#eef4e6;--warm-green-ink:#4c6b3a;--warm-rose:#f9ece6}
 :root[data-theme="dark"]{--warm:#2a241e;--warm-2:#312a22;--warm-line:#4a3e30;--warm-ink:#e8d9c2;--warm-acc:#e0a86a;--warm-green:#26302a;--warm-green-ink:#b6d3a2;--warm-rose:#33282a}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--warm:#2a241e;--warm-2:#312a22;--warm-line:#4a3e30;--warm-ink:#e8d9c2;--warm-acc:#e0a86a;--warm-green:#26302a;--warm-green-ink:#b6d3a2;--warm-rose:#33282a} }
 .vmquote{position:relative;margin:14px 0 12px;padding:26px 22px 18px;border-radius:22px;background:linear-gradient(160deg,var(--warm),var(--warm-2));border:1px solid var(--warm-line);box-shadow:0 8px 24px -16px rgba(120,80,30,.35)}
@@ -3545,7 +3545,7 @@ input,textarea,w-ed,[contenteditable]{text-wrap:wrap;word-break:normal}
 /* ───────── PC 화면 다듬기(팀장님 2026-12-07) ───────── */
 .troute{display:block!important}
 .troute .routine{width:100%!important;margin:0!important;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))!important}
-@media (min-width:761px){
+@media (min-width:701px){
   /* 위 메뉴: 종이 탭 대신 아이폰식 둥근 알약 */
   nav#nav{display:flex;align-items:center;gap:6px;padding:6px 0 10px;border:0}
   nav#nav button{transform:none!important;border:0!important;border-radius:999px!important;background:transparent!important;padding:8px 16px!important;font-family:var(--ui-font)!important;font-size:15px!important;font-weight:600;color:var(--ink-soft)!important;box-shadow:none!important;min-height:0}
@@ -3714,3 +3714,38 @@ input,textarea,w-ed,[contenteditable]{text-wrap:wrap;word-break:normal}
 .badmcan small{display:block;margin-top:2px;font-size:13px;color:var(--ink-soft);line-height:1.5;word-break:keep-all}
 .badmhelp{margin:0 0 10px}
 .badmhelp summary{cursor:pointer;font-family:var(--ui-font);font-size:13.5px;font-weight:700;color:var(--bible);padding:6px 0}
+
+/* ───────── 디자인·앱개발 전문가 점검 반영 (2026-12-07) ───────── */
+/* 701~1000px: 위 메뉴가 넘치지 않게(기독교 메뉴·AI까지) */
+@media (min-width:701px){ nav#nav{flex-wrap:wrap;row-gap:4px} }
+@media (min-width:701px) and (max-width:1000px){ nav#nav button{padding:8px 11px!important;font-size:14px!important} }
+/* 좁은 휴대폰: 머리 줄 「수신록」과 「○일째」 칩이 겹치지 않게 */
+.stkcol{min-width:0;overflow:hidden}
+header .streak{max-width:100%;overflow:hidden}
+header .streak span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:380px){ .brand{font-size:22px!important} }
+/* 글자 대비(밝은 화면 4.5:1 넘게) */
+:root:not([data-theme="dark"]) .vmquote .vmorig,:root:not([data-theme="dark"]) .vmwho small,:root:not([data-theme="dark"]) .vmquote .vmsrc{opacity:1!important;color:#6b5640!important}
+:root:not([data-theme="dark"]) .thxchip{color:#b4410a!important}
+:root[data-theme="dark"] .thxchip{color:#ffb070!important}
+/* 키보드 초점 표시 */
+.thxlist input:focus{box-shadow:0 0 0 2px var(--bible)!important;border-radius:8px}
+.bpmore:focus-visible,.bprep:focus-visible,.bcm:focus-visible,.linkbtn:focus-visible,.brx:focus-visible,.qib:focus-visible{outline:2px solid var(--bible)!important;outline-offset:2px;border-radius:8px}
+/* 누르는 곳 넓히기(44px 가까이) */
+.navxn button{min-height:30px!important;padding:5px 9px!important;font-size:11.5px!important}
+.sucard .qone .qib,.qib{position:relative;min-width:36px;min-height:36px}
+.qib::before,.bofoot .bprep::before{content:"";position:absolute;inset:-6px}
+.bofoot .bprep{position:relative}
+.brx{min-height:40px}
+.brdtabs .pill,.brdsub .pill{min-height:38px}
+/* 묵상 인물 그림: 좁은 휴대폰에서는 위에 크게 놓고 글은 아래 한 폭으로(두세 낱말씩 끊기지 않게) */
+@media (max-width:400px){
+  .vmqimg{float:none!important;width:100%!important;margin:0 0 14px!important}
+  .vmqimg img{max-height:240px}
+  .vmquote.hasimg .vmqmark{right:14px}
+}
+:root[data-theme="dark"] .vmqimg img,:root[data-theme="dark"] .vmface{border-color:var(--warm-line)!important}
+/* 어두운 화면의 기독교 메뉴 색을 새 디자인 결로 */
+:root[data-theme="dark"] .navxn button{border-color:var(--line-strong,#48484a)!important;color:var(--ink-soft)!important;background:transparent!important}
+:root[data-theme="dark"] .navxn button.on{background:var(--ink)!important;color:var(--paper)!important;border-color:transparent!important}
+.tg-line,.tg-line *,.brdht .sub,.bside-mean,.mansub{text-wrap:balance}

@@ -837,6 +837,7 @@ async function checkUpdate(){
   }catch(_){}
 }
 function writingUnsaved(){
+  if(GEN&&(THX_TM||document.activeElement?.closest?.("#thxcard,.bcform,.dthx"))) return true;   // 감사 칸·게시판 댓글을 쓰는 중이면 새 판으로 저절로 새로 고치지 않음
   if(noteOpen&&(($("#nf-text")?.value||"").trim()||($("#nf-thought")?.value||"").trim())) return true;   // 밑줄을 적는 중
   if(SCRIV_EDIT&&$("#scta")){ const sw=S.writings.find(x=>x.id===SCRIV_EDIT); if(sw&&$("#scta").value!==sw.body) return true; }   // 이어 읽기에서 고치는 중
   if(tab!=="write") return false;
@@ -2860,7 +2861,7 @@ function render0(){
   // 같은 쓰기 화면을 다시 그릴 때(말씀/책 바꾸기, 합친 뒤 등) 쓰던 제목·본문을 그대로 지켜 줍니다
   const keep=!NAV&&tab==="write"&&$("#wbody")?{e:editId,t:$("#wtitle").value,b:$("#wbody").value,p:$("#wpassage")?.value}:null;
   const gb=$("#gearbtn"); if(gb){ if(!gb.firstChild) gb.innerHTML=gearSvg(); gb.classList.toggle("on",tab==="settings"); }
-  $("#nav").innerHTML=TABS.map(([k,n])=>`<button class="${k==="write"?"navroom ":k==="today"?"navhome ":k==="drawer"?"navdrawer ":""}${(k==="qt"?tab==="write"&&track==="bible"&&!xnIsQt():k==="write"?tab==="room"||(tab==="write"&&track!=="bible"):k===tab)?"on":""}" onclick="${k==="qt"?"go('write',{track:'bible'})":k==="write"?"go('room')":`go('${k}')`}">${k==="write"?`${ICO.pen}<span>${n}</span>`:NAV_ICO[k]?`<svg class="nvi" viewBox="0 0 24 24" aria-hidden="true">${NAV_ICO[k]}</svg><span class="nvt">${n}</span>`:n}</button>`).join("")+(XN()?xnNav():"")+`<button class="navai ${AI_MODE==="research"&&$("#aipanel")?"on":""}" onclick="rsToggle()" title="AI 조사 도우미 — 오른쪽 창에서 대화하며 자료를 찾습니다">✦<span>AI</span></button>`; qkFab(); useApply(); $("#hdrdrawer")?.classList.toggle("on",tab==="drawer");
+  $("#nav").innerHTML=TABS.map(([k,n])=>`<button class="${k==="write"?"navroom ":k==="today"?"navhome ":k==="drawer"?"navdrawer ":""}${(k==="qt"?tab==="write"&&track==="bible"&&!xnIsQt():k==="write"?tab==="room"||(tab==="write"&&track!=="bible"):k===tab)?"on":""}" onclick="${k==="qt"?"go('write',{track:'bible'})":k==="write"?"go('room')":`go('${k}')`}">${k==="write"?`${ICO.pen}<span>${n}</span>`:NAV_ICO[k]?`<svg class="nvi" viewBox="0 0 24 24" aria-hidden="true">${NAV_ICO[k]}</svg><span class="nvt">${n}</span>`:n}</button>`).join("")+(XN()?xnNav():"")+`<button class="navai ${AI_MODE==="research"&&$("#aipanel")?"on":""}" onclick="rsToggle()" title="AI 조사 도우미 — 오른쪽 창에서 대화하며 자료를 찾습니다">✦<span>AI</span></button>`; $("#nav").querySelectorAll("button").forEach(b=>b.classList.contains("on")?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")); qkFab(); useApply(); $("#hdrdrawer")?.classList.toggle("on",tab==="drawer");
   paintStreak();
   if(NEED_CONNECT||AUTH_FAIL){ $("#main").innerHTML=connectView(); return; }
   $("#main").innerHTML=(DRV_NEED?`<div class="notice">구글 드라이브와 잠시 떨어져 이 기기의 사본을 보여 드립니다. 쓰는 글은 이 기기에 남아 있다가, 이으면 드라이브로 갑니다. <button class="btn small ink" onclick="drvStart(this)">구글 드라이브에 잇기</button></div>`:SERVER?"":GAS?`<div class="notice">구글 서버에 아직 닿지 못해 이 기기의 사본을 보여 드립니다. 인터넷을 확인한 뒤 <a href="#" onclick="fetchFresh(false);return false">다시 시도</a></div>`:location.protocol==="file:"?`<div class="notice">파일로 직접 연 상태라 저장이 되지 않습니다. 수신록 주소(인터넷)로 열어 주세요.</div>`:"")+locNudge()+VIEWS[tab]();
@@ -9887,6 +9888,8 @@ function thxCard(){ const t=today(), w=thxOf(t), L=thxItems(w), n=thxStreak(), b
     ${back?`<div class="thxback"><span class="thxbk">${esc(back.lab)}의 감사</span><p>${esc(back.txt)}</p></div>`:""}
     <div class="row thxacts"><button type="button" class="btn small" onclick="thxAllOpen()">감사 모아 보기</button>${w?`<button type="button" class="btn small ghost" onclick="go('write',{edit:'${w.id}'})" title="세 칸보다 길게 쓰고 싶을 때">길게 쓰기</button>`:""}</div>${thxSecHtml(t)}</section>`; }
 let THX_TM=null;
+addEventListener("pagehide",()=>{ if(THX_TM){ clearTimeout(THX_TM); THX_TM=null; try{ thxSave(); }catch(_){} } });
+document.addEventListener("visibilitychange",()=>{ if(document.hidden&&THX_TM){ clearTimeout(THX_TM); THX_TM=null; try{ thxSave(); }catch(_){} } });
 function thxInput(){ clearTimeout(THX_TM); const st=$("#thxst"); if(st) st.textContent="쓰는 중…"; THX_TM=setTimeout(thxSave,700); }
 function thxKey(e,i){ if(e.key!=="Enter"||e.isComposing) return; e.preventDefault(); const nx=$("#thx"+(i+1)); if(nx) nx.focus(); else { e.target.blur(); thxSave(); } }
 function thxSave(){ clearTimeout(THX_TM); const ins=[1,2,3].map(i=>$("#thx"+i)); if(!ins[0]) return; const L=ins.map(x=>x.value), d=$("#thxcard")?.dataset.d||today(), now=new Date().toISOString(); let w=thxOf(d);
@@ -9946,7 +9949,7 @@ function genManualSection(){ return `<section class="sheet tape c compact"><p cl
 // 자료가 없는 달(2028년 12월 뒤)은 덕목 머리 + 옛 글귀(GQ_QUOTES)로 — 새 2년 묵상을 넣으면 med/ 에 파일만 더하면 됨
 const VM={};
 const vmVirtue=d=>{ const y=+d.slice(0,4), m=+d.slice(5,7), tr=y%2===0?"홍익":"극기", r=(VT[tr]||[])[m-1]||[]; return {tr,m,v:r[0]||"",id:r[1]||"",hj:r[2]||"",mean:r[3]||"",df:r[4]||""}; };
-async function vmLoad(ym){ if(ym in VM) return VM[ym]; let L=null; try{ const r=await fetch(`med/${ym}.json`); if(r.ok) L=await r.json(); }catch(_){ L=null; } VM[ym]=Array.isArray(L)?L:null; return VM[ym]; }
+async function vmLoad(ym){ if(ym in VM) return VM[ym]; let L=null; try{ const r=await fetch(`med/${ym}.json`); if(r.status===404){ VM[ym]=null; return null; } if(!r.ok) return null; L=await r.json(); }catch(_){ return null; } VM[ym]=Array.isArray(L)?L:null; return VM[ym]; }   /* 인터넷이 끊겨 못 받은 것은 기억하지 않음(다시 이어지면 받음) */
 const vmEntry=d=>(VM[d.slice(0,7)]||[]).find(x=>x.d===d)||null;
 const vmImg=(f,w)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/^File:/,""))}?width=${w||360}`;
 function vmBodyHtml(d){ const e=vmEntry(d);

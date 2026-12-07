@@ -3,7 +3,17 @@
 // 같은 사이트의 GET 만 다룸 — 구글 서버(Apps Script)·노션 같은 바깥 요청은 건드리지 않음. 자료의 원본은 구글 드라이브.
 const APPF = /\/app\.(js|css)$/;   // 2026-11-18 index.html 에서 꺼낸 앱 코드·화면 모양
 const C = "seojae-gen-v1";   // 일반판: 공개판(seojae-open-v2)·개인용과 캐시 이름을 나눔
-self.addEventListener("install", e => self.skipWaiting());
+// 처음 설치할 때 앱 뼈대·이번 달과 다음 달 묵상 자료를 미리 받아 둠 — 처음 연 뒤 바로 인터넷이 끊겨도 열리게(2026-12-07 전문가 점검)
+self.addEventListener("install", e => e.waitUntil((async () => {
+  try {
+    const c = await caches.open(C), L = ["index.html", "manifest.webmanifest", "icon.svg", "books-rec.json", "virtue-months.json", "plans.js"];
+    const html = await (await fetch("index.html", { cache: "no-store" })).text();
+    (html.match(/(?:app\.(?:js|css)|plans\.js)\?v=\w+/g) || []).forEach(x => L.push(x));
+    const d = new Date(), ym = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0");
+    L.push("med/" + ym(d) + ".json", "med/" + ym(new Date(d.getFullYear(), d.getMonth() + 1, 1)) + ".json");
+    await Promise.all(L.map(u => c.add(u).catch(() => {})));
+  } catch (_) {}
+})().then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
