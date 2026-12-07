@@ -68,6 +68,7 @@ const GEN_NEWS=[
   ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 피아노와 첼로가 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
   ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰 두면 다음에 열 때도 조용히 있어요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
   ["🎻","피아노 다음엔 첼로","피아노 모음이 끝나면 첼로로 연주하는 클래식 모음이 이어지고, 그다음엔 다시 피아노로 돌아와요.",""],
+  ["🔑","구글 잇기가 멈추지 않게","휴대폰에서 구글 로그인 창을 다녀와도 「구글에 잇는 중…」에 멈춰 있지 않고, 잠시 뒤 다시 누를 수 있게 돼요.",""],
   ["🔄","새 판은 저절로","수신록이 새로 올라가면 쓰던 글을 먼저 간직하고 저절로 새 판으로 다시 열려요.",""],
   ["📜","강의록에 5차 모임 수신록 ⑧","소유정 원우의 수신록 「기도를 문에 붙이고, 그릇을 키우는 길」이 강의록에 더해졌어요.",""]]},
  {id:"2026-12-07f",date:"2026년 12월 7일",title:"게시판이 더 단단하고 간편해졌어요",items:[
@@ -270,24 +271,32 @@ async function drvRefresh(){ const rt=rtGet(); if(!rt) return null;
   return DTOK_P||(DTOK_P=gtCall([{op:"refresh",rt}]).then(r=>{ DTOK=r.access_token; DTOK_EXP=Date.now()+(+r.expires_in||3600)*1000; dtokSave(); return DTOK; })
     .catch(e=>{ if(/invalid_grant/.test(e.message)){ try{ localStorage.removeItem(RT_KEY); }catch(_){} } return null; })
     .finally(()=>{ DTOK_P=null; })); }
+// 로그인 창 지킴이(2026-12-08 팀장님 「모바일에서 구글 연결이 원활하지 않아」): 휴대폰은 로그인 창에서 앱으로 돌아와도 답이 안 올 때가 있어 단추가 「구글에 잇는 중…」에 멈춤
+// → 앱으로 돌아온 뒤 8초(컴퓨터는 3분) 안에 답이 없으면 멈춘 것으로 보고 단추를 되살림
+function gisGuard(no){ let done=false, t=null;
+  const off=()=>{ document.removeEventListener("visibilitychange",vis); clearTimeout(t); clearTimeout(all); };
+  const fail=m=>{ if(done) return; done=true; off(); no(new Error(m)); };
+  const vis=()=>{ if(document.visibilityState!=="visible"||done) return; clearTimeout(t); t=setTimeout(()=>fail("구글 로그인이 끝나지 않았어요 — 한 번 더 눌러 주세요"),8000); };
+  const all=setTimeout(()=>fail("구글 로그인 창이 답하지 않아요 — 한 번 더 눌러 주세요"),180000);
+  document.addEventListener("visibilitychange",vis); return ()=>{ if(done) return false; done=true; off(); return true; }; }
 function drvCode(){   // 「코드」 방식 로그인 창 → 창구가 열쇠 두 개(이용·새로 받기)로 바꿈
-  return new Promise((ok,no)=>{ const c=google.accounts.oauth2.initCodeClient({client_id:GCLIENT,scope:"https://www.googleapis.com/auth/drive.file email",ux_mode:"popup",login_hint:DRV?.email||undefined,select_account:!DRV?.email,
-    callback:async r=>{ if(r.error||!r.code) return no(new Error(r.error==="access_denied"?"구글이 허락을 받지 못했습니다 — 「허용」을 눌러야 내 드라이브에 간직할 수 있습니다":"구글 로그인이 끝나지 않았습니다 ("+(r.error||"알 수 없음")+")"));
+  return new Promise((ok,no)=>{ const end=gisGuard(no); const c=google.accounts.oauth2.initCodeClient({client_id:GCLIENT,scope:"https://www.googleapis.com/auth/drive.file email",ux_mode:"popup",login_hint:DRV?.email||undefined,select_account:!DRV?.email,
+    callback:async r=>{ if(!end()) return; if(r.error||!r.code) return no(new Error(r.error==="access_denied"?"구글이 허락을 받지 못했습니다 — 「허용」을 눌러야 내 드라이브에 간직할 수 있습니다":"구글 로그인이 끝나지 않았습니다 ("+(r.error||"알 수 없음")+")"));
       if(r.scope&&!/auth\/drive\.file/.test(r.scope)) return no(new Error("구글 허락 화면에서 「Google Drive 파일」 칸에 체크해야 내 드라이브에 간직할 수 있습니다 — 다시 눌러 체크해 주세요"));
       try{ const t=await gtCall([{op:"code",code:r.code}]); if(t.refresh_token){ try{ localStorage.setItem(RT_KEY,t.refresh_token); }catch(_){} }
         DTOK=t.access_token; DTOK_EXP=Date.now()+(+t.expires_in||3600)*1000; dtokSave(); ok(DTOK); }catch(e){ no(e); } },
-    error_callback:e=>no(new Error(e?.type==="popup_closed"?"로그인 창을 닫았습니다":e?.type==="popup_failed_to_open"?"로그인 창이 막혔습니다 — 브라우저의 팝업 차단을 풀어 주세요":"구글 로그인 창을 열지 못했습니다")) });
+    error_callback:e=>{ if(end()) no(new Error(e?.type==="popup_closed"?"로그인 창을 닫았습니다":e?.type==="popup_failed_to_open"?"로그인 창이 막혔습니다 — 브라우저의 팝업 차단을 풀어 주세요":"구글 로그인 창을 열지 못했습니다")); } });
     c.requestCode(); }); }
 async function drvToken(ask){   // ask: 사람이 누른 때만 로그인 창을 엽니다(브라우저가 그 밖의 창은 막음)
   if(DTOK&&Date.now()<DTOK_EXP-60000) return DTOK;
   if(!ask){ if(rtGet()){ const t=await drvRefresh(); if(t) return t; } throw needLogin(); }
   await gisLoad();
   if(GTOK_OK) return drvCode();
-  return new Promise((ok,no)=>{ const c=google.accounts.oauth2.initTokenClient({client_id:GCLIENT,scope:"https://www.googleapis.com/auth/drive.file email",hint:DRV?.email||undefined,
-    callback:r=>{ if(r.error||!r.access_token) return no(new Error(r.error==="access_denied"?"구글이 허락을 받지 못했습니다 — 「허용」을 눌러야 내 드라이브에 간직할 수 있습니다":"구글 로그인이 끝나지 않았습니다 ("+(r.error||"알 수 없음")+")"));
+  return new Promise((ok,no)=>{ const end=gisGuard(no); const c=google.accounts.oauth2.initTokenClient({client_id:GCLIENT,scope:"https://www.googleapis.com/auth/drive.file email",hint:DRV?.email||undefined,
+    callback:r=>{ if(!end()) return; if(r.error||!r.access_token) return no(new Error(r.error==="access_denied"?"구글이 허락을 받지 못했습니다 — 「허용」을 눌러야 내 드라이브에 간직할 수 있습니다":"구글 로그인이 끝나지 않았습니다 ("+(r.error||"알 수 없음")+")"));
       if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,"https://www.googleapis.com/auth/drive.file")) return no(new Error("구글 허락 화면에서 「Google Drive 파일」 칸에 체크해야 내 드라이브에 간직할 수 있습니다 — 다시 눌러 체크해 주세요"));   // 권한마다 고르는 화면에서 체크를 빼먹은 때
       DTOK=r.access_token; DTOK_EXP=Date.now()+(+r.expires_in||3600)*1000; dtokSave(); ok(DTOK); },
-    error_callback:e=>no(new Error(e?.type==="popup_closed"?"로그인 창을 닫았습니다":e?.type==="popup_failed_to_open"?"로그인 창이 막혔습니다 — 브라우저의 팝업 차단을 풀어 주세요":"구글 로그인 창을 열지 못했습니다")) });
+    error_callback:e=>{ if(end()) no(new Error(e?.type==="popup_closed"?"로그인 창을 닫았습니다":e?.type==="popup_failed_to_open"?"로그인 창이 막혔습니다 — 브라우저의 팝업 차단을 풀어 주세요":"구글 로그인 창을 열지 못했습니다")); } });
     c.requestAccessToken({prompt:DRV?.ok?"":"consent"}); });
 }
 async function drvFetch(url,opt={},raw){
