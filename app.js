@@ -66,7 +66,7 @@ const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵�
 const GEN_NEWS=[
  {id:"2026-12-08",date:"2026년 12월 8일",title:"수신록에 잔잔한 음악이 흘러요",items:[
   ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 피아노와 첼로가 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
-  ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰 두면 다음에 열 때도 조용히 있어요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
+  ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰도 다음에 열면 다시 흘러요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
   ["🎻","피아노 다음엔 첼로","피아노 모음이 끝나면 첼로로 연주하는 클래식 모음이 이어지고, 그다음엔 다시 피아노로 돌아와요.",""],
   ["‹","「함께」 위 단추는 한 층 위로","「함께」 맨 위 왼쪽 단추는 이제 「‹ 목록」·「‹ 오늘」처럼 갈 곳을 보여 줘요 — 펼친 글·책에서는 목록으로, 목록에서는 오늘 화면으로 가요. 휴대폰 뒤로가기·쓸어 넘기기는 지금처럼 지나온 길을 한 걸음씩 되돌아가요.",""],
   ["🔑","구글 잇기가 멈추지 않게","휴대폰에서 구글 로그인 창을 다녀와도 「구글에 잇는 중…」에 멈춰 있지 않고, 잠시 뒤 다시 누를 수 있게 돼요.",""],
@@ -10558,7 +10558,7 @@ invReady().then(()=>load()).then(()=>{ ensurePlan(); ensureMs(); try{ qtTplMigra
 
 /* ── 배경 음악(2026-12-08 팀장님 「수신록을 열면 배경 음악 — 페이드 인, 들었던 자리부터, 끝나면 처음부터 반복, 위에 은은한 재생 단추」)
    소리 파일은 게시판 일꾼 BOARD_GW()+"/bgm"(D1에 조각, Range로 조금씩) — 공개 저장소에는 두지 않음. 소리를 키우고 줄이는 것은 Web Audio(아이폰은 audio.volume이 안 먹음)
-   브라우저는 사람이 화면을 한 번 누르기 전엔 소리를 막으니, 막히면 첫 누름에 시작(bgmArm). 머리 줄 단추로 멈추면 이 기기에 기억(seojae-gen.bgm="off") — 다시 누르면 다시 켜짐
+   브라우저는 사람이 화면을 한 번 누르기 전엔 소리를 막으니, 막히면 첫 누름에 시작(bgmArm). 머리 줄 단추로 멈추면 이번에 연 동안만 멈춤 — 다시 열면 늘 다시 흐름
    다른 소리(말씀 듣기·찬송가·CCM)가 나는 동안은 잠시 멈췄다가(bgmHold) 끝나면 다시 서서히
    곡은 차례로(BGM_TRACKS — 1 피아노 → 2 첼로 → 다시 1), 기억은 {t: 몇 번째 곡, p: 초}(예전 숫자만 있으면 1곡). 곡을 더하면 일꾼 kv 'bgm3'…·조각 번호 2000…으로 올리고 여기에 더할 것 */
 const BGM_TRACKS=[1,2];
@@ -10566,7 +10566,9 @@ let BGM_TI=0, BGM_SEEK=0;
 const BGM_V="1", BGM_K="seojae-gen.bgm", BGM_PK="seojae-gen.bgmPos", BGM_VOL=0.55, BGM_FADE=4;
 let BGM=null, BGM_AC=null, BGM_G=null, BGM_PLAY=false, BGM_BUSY=false, BGM_WAIT=false, BGM_T=0;
 const BGM_HOLD=new Set();
-const bgmWant=()=>{ try{ return localStorage.getItem(BGM_K)!=="off"; }catch(_){ return true; } };
+// 2026-12-08 팀장님 「끄고 닫았다 다시 열어도 무조건 음악이」 → 멈춤은 이번에 연 동안만(BGM_OFF), 이 기기에 남기지 않음
+let BGM_OFF=false; try{ localStorage.removeItem(BGM_K); }catch(_){}
+const bgmWant=()=>!BGM_OFF;
 function bgmSrc(ti){ let u=""; try{ u=BOARD_GW(); }catch(_){} const t=BGM_TRACKS[ti||0]||1; return u?u+"/bgm?v="+BGM_V+(t>1?"&t="+t:""):""; }
 function bgmSavePos(p){ try{ if(BGM&&(p!=null||BGM.currentTime>1)) localStorage.setItem(BGM_PK,JSON.stringify({t:BGM_TI,p:p!=null?p:Math.floor(BGM.currentTime)})); }catch(_){} }
 function bgmLoadPos(){ let v=null; try{ v=localStorage.getItem(BGM_PK); }catch(_){} if(!v) return; let o=null; try{ o=JSON.parse(v); }catch(_){}
@@ -10614,8 +10616,8 @@ function bgmArm(){
   ev.forEach(k=>addEventListener(k,go,true));
 }
 function bgmToggle(){
-  if(BGM_PLAY){ try{ localStorage.setItem(BGM_K,"off"); }catch(_){} BGM_HOLD.clear(); bgmStop(); return; }
-  try{ localStorage.removeItem(BGM_K); }catch(_){} BGM_HOLD.clear();
+  if(BGM_PLAY){ BGM_OFF=true; BGM_HOLD.clear(); bgmStop(); return; }
+  BGM_OFF=false; BGM_HOLD.clear();
   const b=$("#bgmbtn"); b&&b.classList.add("wait");
   bgmPlay(1.5).then(ok=>{ b&&b.classList.remove("wait"); if(!ok&&!BGM_PLAY) toast("음악을 불러오지 못했어요 — 인터넷 연결을 확인해 주세요"); });
 }
