@@ -4023,6 +4023,14 @@ details.brec:not([open]){padding-bottom:10px!important}
 .bgmwave .w2{stroke-width:1.1;opacity:.45}
 .bgmbtn.on{opacity:.72;color:var(--sepia)} .bgmbtn.on>svg{display:none} .bgmbtn.on .bgmwave{display:block}
 .bgmbtn.wait{opacity:.3}
+/* 악기 고르기(2026-12-08 — 피아노 모음 | 첼로 모음, 재생 단추와 같은 결) */
+.bgmpick{width:26px;margin-right:-4px}
+.bgmpick>svg{width:17px;height:17px;margin:0;fill:currentColor}
+.bgmpick .ic-vc{display:none} .bgmpick[data-t="1"] .ic-pf{display:none} .bgmpick[data-t="1"] .ic-vc{display:block}
+.bgmpick.lit{opacity:.72;color:var(--sepia)}
+.bgmpick.bgmswap>svg{animation:bgmflip .45s ease}
+@keyframes bgmflip{from{opacity:0;transform:scale(.6) rotate(-12deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .bgmpick.bgmswap>svg{animation:none} }
 @keyframes bgmwave{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
 @media (prefers-reduced-motion:reduce){ .bgmwave svg{animation:none} }
 
@@ -4030,3 +4038,10 @@ details.brec:not([open]){padding-bottom:10px!important}
 header .top .streak{align-items:center;gap:5px;height:32px;padding:0 14px 0 12px;font-family:var(--ui-font)!important;font-size:13px!important;font-weight:600;letter-spacing:-.01em}
 header .top .streak .n{font-family:var(--ui-font);font-size:16px;font-weight:700;color:var(--sepia);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
 header .top .streak .n+span{color:var(--ink-soft);line-height:1}
+
+/* 수신록 머리 줄 정리(2026-12-08 팀장님 「글자 크기 단추는 설정 안으로, 서랍은 다른 곳으로」) — 보기 크기는 설정 → 화면 꾸미기, 서랍은 글방 홈 「내 원고」 줄 오른쪽(PC는 위 메뉴 그대로) */
+.sth1row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.sth1row .sth1{margin-right:auto}
+.sthdrawer{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 13px;border:1px solid var(--line,var(--edge));border-radius:999px;background:var(--fill,transparent);color:var(--ink-soft);font:600 13px/1.2 var(--ui-font,sans-serif);cursor:pointer}
+.sthdrawer svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sthdrawer:hover{color:var(--sepia)} .sthdrawer:active{transform:scale(.96)}

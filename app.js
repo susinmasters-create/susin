@@ -65,9 +65,10 @@ const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
  {id:"2026-12-08",date:"2026년 12월 8일",title:"수신록에 잔잔한 음악이 흘러요",items:[
-  ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 피아노와 첼로가 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
+  ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 음악이 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
   ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰도 다음에 열면 다시 흘러요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
-  ["🎻","피아노 다음엔 첼로","피아노 모음이 끝나면 첼로로 연주하는 클래식 모음이 이어지고, 그다음엔 다시 피아노로 돌아와요.",""],
+  ["🎻","피아노·첼로 골라 듣기","맨 위 ▶ 단추 왼쪽의 작은 악기 그림을 누르면 피아노 모음과 첼로 모음이 서로 바뀌어요. 곡마다 듣던 자리를 기억해서, 바꾸면 그 자리부터 서서히 커지며 이어져요.",""],
+  ["🗃","맨 위가 가벼워졌어요","글씨 크기(「가가」)는 설정 → 화면 꾸미기 「보기 크기」에서, 서랍은 「글방」 홈의 「내 원고」 줄 오른쪽 「서랍」 단추에서 열어요.",""],
   ["‹","「함께」 위 단추는 한 층 위로","「함께」 맨 위 왼쪽 단추는 이제 「‹ 목록」·「‹ 오늘」처럼 갈 곳을 보여 줘요 — 펼친 글·책에서는 목록으로, 목록에서는 오늘 화면으로 가요. 휴대폰 뒤로가기·쓸어 넘기기는 지금처럼 지나온 길을 한 걸음씩 되돌아가요.",""],
   ["🔑","구글 잇기가 멈추지 않게","휴대폰에서 구글 로그인 창을 다녀와도 「구글에 잇는 중…」에 멈춰 있지 않고, 잠시 뒤 다시 누를 수 있게 돼요.",""],
   ["🔄","새 판은 저절로","수신록이 새로 올라가면 쓰던 글을 먼저 간직하고 저절로 새 판으로 다시 열려요.",""],
@@ -4779,7 +4780,7 @@ const VS_ZOOM={s:.9,m:1,l:1.15,xl:1.3}, VS_OPTS=[["s","작게 보기","글자와
 const vsNow=()=>vsEff(applyLook().vs);
 function vsSet(v){ const vp0=document.getElementById("vpmeta")?.content; lookSet("vs",v);
   if(document.getElementById("vpmeta")?.content!==vp0){ try{ if(typeof writingUnsaved==="function"&&writingUnsaved()) saveDraft(); }catch(_){} toast("화면 크기를 맞춥니다…"); setTimeout(()=>{ const u=new URL(location.href); u.searchParams.set("vsz",Date.now().toString(36)); location.replace(u.href); },350); return; }   // 배율은 페이지를 새로 열어야 확실히 맞음(그냥 다시 읽으면 브라우저가 예전 확대를 되살림)
-  const o=VS_OPTS.find(x=>x[0]===v); toast(`${o?o[1]:"보통"}로 바꿨습니다 — 다시 바꾸려면 위쪽 「가가」 단추`); const p=$("#vspop"); if(p) vsPop(); }
+  const o=VS_OPTS.find(x=>x[0]===v); toast(`${o?o[1]:"보통"}로 바꿨습니다`+(GEN?"":" — 다시 바꾸려면 위쪽 「가가」 단추")); const p=$("#vspop"); if(p) vsPop(); }
 function vsPop(ev){ ev?.stopPropagation?.(); let p=$("#vspop"); if(p&&ev){ p.remove(); return; } if(!p){ p=document.createElement("div"); p.id="vspop"; p.setAttribute("role","dialog"); p.setAttribute("aria-label","보기 크기"); document.body.appendChild(p);
     setTimeout(()=>document.addEventListener("pointerdown",function off(e){ if(!e.target.closest("#vspop,#vsbtn")){ $("#vspop")?.remove(); document.removeEventListener("pointerdown",off); } }),0); }
   const cur=vsNow();
@@ -4794,7 +4795,7 @@ function lookSection(){
   return `<section class="sheet wide">
     <div class="row" style="gap:10px;align-items:baseline"><p class="label" style="margin:0">화면 꾸미기 <small class="hint" style="display:inline">· 이 기기만 — 휴대폰과 컴퓨터를 따로</small></p></div>
     <div class="lookgrid">
-      <div class="setrow"><span class="k">보기 크기</span><div class="pills">${VS_OPTS.map(([v,n,d])=>`<button class="pill ${vsNow()===v?"on":""}" data-tip="${d}" onclick="vsSet('${v}')">${n}</button>`).join("")}</div><small class="hint" style="display:block;width:100%">휴대폰 화면에서 글자·단추·그림이 함께 커집니다(위쪽 「가가」 단추로도). 컴퓨터는 브라우저 확대(⌘＋ 또는 Ctrl＋)를 쓰세요. 이 기기만.</small></div>
+      <div class="setrow"><span class="k">보기 크기</span><div class="pills">${VS_OPTS.map(([v,n,d])=>`<button class="pill ${vsNow()===v?"on":""}" data-tip="${d}" onclick="vsSet('${v}')">${n}</button>`).join("")}</div><small class="hint" style="display:block;width:100%">휴대폰 화면에서 글자·단추·그림이 함께 커집니다${GEN?"":"(위쪽 「가가」 단추로도)"}. 컴퓨터는 브라우저 확대(⌘＋ 또는 Ctrl＋)를 쓰세요. 이 기기만.</small></div>
       <div class="setrow"><span class="k">도움말 모드</span><button type="button" class="twsw ${HELP_ON?"on":""}" style="width:auto" role="switch" aria-checked="${HELP_ON}" data-help="켜면 단추·메뉴에 마우스를 올렸을 때 쓰임새 카드가 뜹니다 (이 기기만)" onclick="helpSet(!HELP_ON);this.classList.toggle('on',HELP_ON);this.querySelector('em').textContent=HELP_ON?'켬':'끔'"><span class="sw"><i></i></span><span class="twt"><b>단추 설명 보기</b><small>마우스를 올리면 쓰임새가 카드로</small></span><em>${HELP_ON?"켬":"끔"}</em></button></div>
       <div class="setrow"><span class="k">글방 둘레</span><div class="pills">${[["","새벽 남빛","기본 — 파랑 계열·낮은 채도, 금빛 등불 (전문가 추천)"],["forest","숲 그늘","초록 계열 — 오래 쓰기 편하고 덜 차가움"],["white","흰 작업대","색을 빼고 종이만 떠 보이게"]].map(([v,n,d])=>`<button class="pill ${stColor()===v?"on":""}" title="${d}" onclick="stColorSet('${v}')">${n}</button>`).join("")}</div><small class="hint" style="display:block;width:100%">글방(창작의 자리)에 들어가면 둘레 색이 바뀝니다. 종이는 그대로. 이 기기만.</small></div>
       <div class="setrow"><span class="k">밝기</span><div class="pills">${[["light","밝게","기기가 야간 모드여도 항상 밝은 종이 화면"],["dark","어둡게","항상 어두운 밤 서재 화면"],["auto","기기 따라","기기의 주간·야간 모드를 그대로"]].map(([v,n,d])=>`<button class="pill ${theme===v?"on":""}" data-tip="${d}" onclick="setTheme('${v}')">${n}</button>`).join("")}</div></div>
@@ -6746,7 +6747,7 @@ function stHome(m){ const rec=live().filter(w=>w.track==="book"||liveMs().some(x
     <div class="sth-l1">
       <p class="sth1">새로 쓰기</p>
       <div class="stnew"><button class="stnewc" onclick="stOpen('new')"><span class="stnewi">＋</span><span><b>새 원고</b><small>책 한 권을 엮어 갈 원고</small></span></button><button class="stnewc alt" onclick="go('write',{track:'book',new:true,type:'자유 글'})"><span class="stnewi">✐</span><span><b>자유 글</b><small>원고 없이 한 편</small></span></button></div>
-      <p class="sth1">내 원고 <small>${ms.length}</small></p>
+      <div class="sth1row"><p class="sth1">내 원고 <small>${ms.length}</small></p>${GEN?`<button class="sthdrawer" onclick="go('drawer')" title="서랍 — 쓴 글 모두 보기·원고·휴지통"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h15v15h-15zM4.5 12h15M10 8.2h4M10 15.8h4"/></svg>서랍</button>`:""}</div>
       ${ms.length?`<div class="stmslist">${ms.map(msCard).join("")}</div>`:`<p class="muted">아직 원고가 없습니다. 「새 원고」로 첫 원고를 만들어 보세요.</p>`}
     </div>
     <div class="sth-l2">
@@ -10560,8 +10561,9 @@ invReady().then(()=>load()).then(()=>{ ensurePlan(); ensureMs(); try{ qtTplMigra
    소리 파일은 게시판 일꾼 BOARD_GW()+"/bgm"(D1에 조각, Range로 조금씩) — 공개 저장소에는 두지 않음. 소리를 키우고 줄이는 것은 Web Audio(아이폰은 audio.volume이 안 먹음)
    브라우저는 사람이 화면을 한 번 누르기 전엔 소리를 막으니, 막히면 첫 누름에 시작(bgmArm). 머리 줄 단추로 멈추면 이번에 연 동안만 멈춤 — 다시 열면 늘 다시 흐름
    다른 소리(말씀 듣기·찬송가·CCM)가 나는 동안은 잠시 멈췄다가(bgmHold) 끝나면 다시 서서히
-   곡은 차례로(BGM_TRACKS — 1 피아노 → 2 첼로 → 다시 1), 기억은 {t: 몇 번째 곡, p: 초}(예전 숫자만 있으면 1곡). 곡을 더하면 일꾼 kv 'bgm3'…·조각 번호 2000…으로 올리고 여기에 더할 것 */
-const BGM_TRACKS=[1,2];
+   곡 고르기(2026-12-08 팀장님 「피아노 모음·첼로 모음 중 듣고 싶은 것을 악기 아이콘으로」): 머리 줄 악기 단추 bgmPick — 고른 곡만 끝나면 처음부터 반복(이 기기 BGM_TK, 처음은 피아노)
+   들었던 자리는 곡마다 {ps:[피아노 초, 첼로 초]}(예전 {t,p}·숫자는 옮김). 곡을 더하면 일꾼 kv 'bgm3'…·조각 번호 2000…으로 올리고 BGM_TRACKS·BGM_NAME·악기 그림에 더할 것 */
+const BGM_TRACKS=[1,2], BGM_NAME=["피아노 모음","첼로 모음"], BGM_ICO=["🎹","🎻"], BGM_TK="seojae-gen.bgmTrack";
 let BGM_TI=0, BGM_SEEK=0;
 const BGM_V="1", BGM_K="seojae-gen.bgm", BGM_PK="seojae-gen.bgmPos", BGM_VOL=0.55, BGM_FADE=4;
 let BGM=null, BGM_AC=null, BGM_G=null, BGM_PLAY=false, BGM_BUSY=false, BGM_WAIT=false, BGM_T=0;
@@ -10570,15 +10572,18 @@ const BGM_HOLD=new Set();
 let BGM_OFF=false; try{ localStorage.removeItem(BGM_K); }catch(_){}
 const bgmWant=()=>!BGM_OFF;
 function bgmSrc(ti){ let u=""; try{ u=BOARD_GW(); }catch(_){} const t=BGM_TRACKS[ti||0]||1; return u?u+"/bgm?v="+BGM_V+(t>1?"&t="+t:""):""; }
-function bgmSavePos(p){ try{ if(BGM&&(p!=null||BGM.currentTime>1)) localStorage.setItem(BGM_PK,JSON.stringify({t:BGM_TI,p:p!=null?p:Math.floor(BGM.currentTime)})); }catch(_){} }
-function bgmLoadPos(){ let v=null; try{ v=localStorage.getItem(BGM_PK); }catch(_){} if(!v) return; let o=null; try{ o=JSON.parse(v); }catch(_){}
-  if(typeof o==="number") o={t:0,p:o}; if(!o||typeof o!=="object") return; BGM_TI=(o.t|0)>=0&&(o.t|0)<BGM_TRACKS.length?o.t|0:0; BGM_SEEK=+o.p||0; }
+function bgmPosAll(){ let o=null; try{ o=JSON.parse(localStorage.getItem(BGM_PK)||"null"); }catch(_){}
+  if(typeof o==="number") return [o]; if(o&&Array.isArray(o.ps)) return o.ps.map(x=>+x||0);
+  if(o&&typeof o==="object"){ const a=[]; a[o.t|0]=+o.p||0; return a; } return []; }
+function bgmSavePos(p){ try{ if(!BGM||(p==null&&BGM._tr!==BGM_TI)) return; if(p==null&&!(BGM.currentTime>1)) return;
+  const ps=bgmPosAll(); ps[BGM_TI]=p!=null?p:Math.floor(BGM.currentTime); localStorage.setItem(BGM_PK,JSON.stringify({ps:BGM_TRACKS.map((_,i)=>+ps[i]||0)})); }catch(_){} }
+function bgmTrackGet(){ let t=0; try{ t=parseInt(localStorage.getItem(BGM_TK)||"0",10)||0; }catch(_){} return t>=0&&t<BGM_TRACKS.length?t:0; }
+function bgmLoadPos(){ BGM_TI=bgmTrackGet(); BGM_SEEK=+bgmPosAll()[BGM_TI]||0; }
 function bgmEl(){
   if(BGM) return BGM; bgmLoadPos(); const src=bgmSrc(BGM_TI); if(!src) return null;
-  const a=new Audio(); a.crossOrigin="anonymous"; a.preload="metadata"; a.loop=BGM_TRACKS.length<2;
+  const a=new Audio(); a.crossOrigin="anonymous"; a.preload="metadata"; a.loop=true; a._tr=BGM_TI;   // 고른 곡만 반복
   a.addEventListener("loadedmetadata",()=>{ const p=BGM_SEEK; BGM_SEEK=0; if(p>1&&isFinite(a.duration)&&p<a.duration-3) try{ a.currentTime=p; }catch(_){} });
-  a.addEventListener("ended",()=>{ if(BGM!==a) return; BGM_TI=(BGM_TI+1)%BGM_TRACKS.length; BGM_SEEK=0; bgmSavePos(0); a.src=bgmSrc(BGM_TI);   // 다음 곡(마지막 곡 뒤엔 처음 곡)
-    if(BGM_PLAY) a.play().catch(()=>{ BGM_PLAY=false; bgmPaint(); if(bgmWant()) bgmArm(); }); });
+  a.addEventListener("ended",()=>{ if(BGM!==a) return; bgmSavePos(0); try{ a.currentTime=0; }catch(_){} if(BGM_PLAY) a.play().catch(()=>{ BGM_PLAY=false; bgmPaint(); if(bgmWant()) bgmArm(); }); });   // loop가 안 먹는 브라우저 대비
   a.addEventListener("timeupdate",()=>{ const n=Date.now(); if(n-BGM_T>4000){ BGM_T=n; bgmSavePos(); } });
   a.addEventListener("error",()=>{ if(BGM!==a) return; BGM_PLAY=false; BGM=null; try{ BGM_AC&&BGM_AC.close(); }catch(_){} BGM_AC=null; BGM_G=null; bgmPaint(); });   // 못 받았으면 버리고 다음에 새로
   a.src=src; BGM=a; return a;
@@ -10611,7 +10616,7 @@ function bgmStop(sec){
 function bgmArm(){
   if(BGM_WAIT) return; BGM_WAIT=true; const ev=["click","keydown","touchend","pointerup"];
   const off=()=>ev.forEach(k=>removeEventListener(k,go,true));
-  const go=e=>{ if(e?.target?.closest?.("#bgmbtn")){ off(); BGM_WAIT=false; return; } off(); BGM_WAIT=false;
+  const go=e=>{ if(e?.target?.closest?.("#bgmbtn,#bgmpick")){ off(); BGM_WAIT=false; return; } off(); BGM_WAIT=false;
     if(bgmWant()&&!BGM_PLAY&&!BGM_HOLD.size) bgmPlay().then(ok=>{ if(!ok&&!BGM_PLAY&&bgmWant()) bgmArm(); }); };
   ev.forEach(k=>addEventListener(k,go,true));
 }
@@ -10625,7 +10630,24 @@ function bgmHold(k,on){
   if(on){ if(BGM_PLAY){ BGM_HOLD.add(k); bgmStop(0.6); } else if(BGM_HOLD.size) BGM_HOLD.add(k); return; }
   if(BGM_HOLD.delete(k)&&!BGM_HOLD.size&&bgmWant()&&!BGM_PLAY) bgmPlay(2.5);
 }
-function bgmPaint(){ const b=$("#bgmbtn"); if(!b) return; b.classList.toggle("on",BGM_PLAY); b.setAttribute("aria-pressed",BGM_PLAY?"true":"false"); b.title=BGM_PLAY?"배경 음악 멈추기":"배경 음악 틀기"; }
+let BGM_PICKING=0;
+function bgmPick(){   // 악기 단추: 다른 곡으로 바꾸고 곧바로 그 곡을 (그 곡에서 듣던 자리부터) 틂
+  if(!BGM) BGM_TI=bgmTrackGet();
+  bgmSavePos(); const next=(BGM_TI+1)%BGM_TRACKS.length, my=++BGM_PICKING;
+  try{ localStorage.setItem(BGM_TK,String(next)); }catch(_){}
+  BGM_TI=next; BGM_OFF=false; BGM_HOLD.clear(); bgmPaint(true);
+  toast(BGM_ICO[next]+" "+BGM_NAME[next]+"으로 바꿨어요");
+  const a=BGM;
+  if(!a){ bgmPlay(3).then(ok=>{ if(!ok&&!BGM_PLAY) toast("음악을 불러오지 못했어요 — 인터넷 연결을 확인해 주세요"); }); return; }
+  const was=BGM_PLAY; if(was){ BGM_PLAY=false; bgmRamp(0,0.4); }
+  setTimeout(()=>{ if(my!==BGM_PICKING||BGM!==a) return;
+    try{ a.pause(); }catch(_){} BGM_SEEK=+bgmPosAll()[next]||0; a._tr=next; a.src=bgmSrc(next);
+    bgmPlay(3).then(ok=>{ if(!ok&&!BGM_PLAY&&my===BGM_PICKING) bgmArm(); }); }, was?450:0);   // 그 곡에서 듣던 자리부터 3초 동안 서서히
+}
+function bgmPaint(flip){ const k=$("#bgmpick"); if(k){ const t=BGM?BGM_TI:bgmTrackGet(), o=BGM_NAME[1-t]||"";
+    k.dataset.t=String(t); k.classList.toggle("lit",BGM_PLAY); k.title="지금 "+BGM_NAME[t]+" — 누르면 "+o+"으로"; k.setAttribute("aria-label","배경 음악 고르기 — 지금 "+BGM_NAME[t]);
+    if(flip===true){ k.classList.remove("bgmswap"); void k.offsetWidth; k.classList.add("bgmswap"); } }
+  const b=$("#bgmbtn"); if(!b) return; b.classList.toggle("on",BGM_PLAY); b.setAttribute("aria-pressed",BGM_PLAY?"true":"false"); b.title=BGM_PLAY?"배경 음악 멈추기":"배경 음악 틀기"; }
 if(GEN){
   document.addEventListener("play",e=>{ const t=e.target; if(t!==BGM&&t instanceof HTMLMediaElement) bgmHold(t,true); },true);
   ["pause","ended"].forEach(k=>document.addEventListener(k,e=>{ const t=e.target; if(t!==BGM&&t instanceof HTMLMediaElement) bgmHold(t,false); },true));
