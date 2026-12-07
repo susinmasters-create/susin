@@ -148,27 +148,28 @@
  },
  {
   "d": "2027-04-07",
-  "q": "정력선용(精力善用), 자타공영(自他共榮) — 몸과 마음의 힘을 가장 알맞게 쓰고, 나와 남이 함께 번영한다.",
-  "o": "精力善用 自他共栄",
-  "ol": "일본어(한자)",
-  "who": "가노 지고로",
-  "whoEn": "Kanō Jigorō (嘉納治五郎)",
-  "whoInfo": "1860~1938 · 일본의 교육자, 강도관(講道館) 유도의 창시자",
-  "src": "1922년에 내건 유도의 두 원리 — 가노 지고로, 「정력의 가장 좋은 쓰임」, 잡지 『다이세이(Taisei)』 제1권 1호(1922)",
-  "cat": "무도",
-  "story": "가노 지고로는 1882년 도쿄의 한 절 방을 빌려 강도관을 열고, 여러 유술(柔術)을 정리해 「유도」를 세웠어요. 1922년 그는 유도가 무엇을 향하는지 두 마디로 밝혔는데, 그것이 「정력선용」과 「자타공영」입니다. 그는 정력선용이 모든 노력에 해당하며, 정신과 몸의 힘을 남김없이 가장 잘 쓰는 것이라고 설명했어요. 여기서 「선(善)」은 착함보다 「효과적으로」라는 뜻에 가깝다고 풀이됩니다. 가노는 1909년 아시아 사람으로는 처음으로 국제올림픽위원회 위원이 되기도 했어요.",
-  "link": "열정은 힘을 마구 쏟는 것이 아니라 가장 알맞게, 끝까지 쓰는 것이에요. 그리고 그 힘은 나만이 아니라 함께 수련하는 사람을 살리는 쪽으로 향해야 합니다.",
+  "q": "그것이 거기 있으니까요.",
+  "o": "Because it's there.",
+  "ol": "영어",
+  "who": "조지 맬러리",
+  "whoEn": "George Leigh Mallory",
+  "whoInfo": "1886~1924 · 영국의 산악인, 1920년대 에베레스트 원정에 세 번 나선 사람",
+  "src": "『뉴욕 타임스』 기사 「에베레스트 등반은 초인의 일(Climbing Mount Everest Is Work for Supermen)」, 1923년 3월 18일",
+  "cat": "스포츠",
+  "story": "맬러리는 영국 차터하우스 학교에서 학생들을 가르치던 교사이기도 했어요. 그는 1921년과 1922년 두 차례 에베레스트 원정에 나섰지만 정상에 오르지 못했습니다. 『뉴욕 타임스』는 1923년 뉴욕에 머물던 그에게 「왜 에베레스트에 오르려 하느냐」고 물었고, 1924년에 다시 가려는 그가 거듭 도전하는 까닭을 「그것이 거기 있으니까」라고 대답했다고 전합니다. 이듬해 그는 세 번째 원정에 나섰고, 1924년 6월 8일 동료 앤드루 어빈과 함께 정상을 향해 오르다가 돌아오지 못했어요. 두 사람이 정상에 닿았는지는 지금도 알 수 없습니다.",
+  "link": "칠전팔기의 열정은 결과가 보장될 때가 아니라 두 번 실패한 뒤에도 다시 짐을 꾸리는 마음이에요. 「거기 있으니까」라는 짧은 대답에는 이유를 따지기 전에 이미 마음이 향해 있는 사람의 열정이 담겨 있습니다.",
   "ask": [
-   "내 열정은 지금 「가장 알맞게」 쓰이고 있나요, 아니면 헛힘으로 새고 있나요?",
-   "도장 안에서 나의 성장과 수련생의 성장이 함께 가는 「자타공영」의 장면은 무엇일까요?"
+   "나에게 「거기 있으니까」 하고 대답할 만큼 마음이 끌리는 산(목표)은 무엇인가요?",
+   "두 번, 세 번 실패한 일 앞에서 나는 다시 짐을 꾸리고 있나요, 아니면 이유를 대며 내려놓았나요?"
   ],
-  "act": "오늘 겨루기나 짝 연습 전에 「서로 배우게 해 줘서 고맙습니다」 하고 인사하게 하고, 지도자도 한 수련생과 그렇게 인사를 나누세요.",
-  "img": "Kano Jigoro.jpg",
-  "imgCap": "가노 지고로 초상 사진",
+  "act": "오늘 수련생들에게 「올해 꼭 오르고 싶은 나의 산」(품새·발차기·승급 등)을 하나씩 적게 하고, 지도자도 자기의 산을 함께 적어 도장 벽에 붙여 보세요.",
+  "img": "George Mallory 1915.jpg",
+  "imgCap": "군복을 입은 조지 맬러리, 1916년 무렵 (퍼블릭 도메인)",
   "ref": [
-   "https://www.ijf.org/history/judo-culture/2300",
-   "https://en.wikipedia.org/wiki/Kanō_Jigorō",
-   "https://commons.wikimedia.org/wiki/File:Kano_Jigoro.jpg"
+   "https://en.wikiquote.org/wiki/George_Mallory",
+   "http://graphics8.nytimes.com/packages/pdf/arts/mallory1923.pdf",
+   "https://en.wikipedia.org/wiki/George_Mallory",
+   "https://commons.wikimedia.org/wiki/File:George_Mallory_1915.jpg"
   ]
  },
  {
@@ -567,26 +568,27 @@
  },
  {
   "d": "2027-04-24",
-  "q": "나는 선수 생활 동안 9,000번 넘게 슛을 놓쳤습니다. 300경기 가까이 졌습니다. 경기를 결정짓는 슛을 맡았다가 놓친 것이 스물여섯 번입니다. 나는 살면서 실패하고 또 실패하고 또 실패했습니다. 그래서 나는 성공합니다.",
-  "o": "I've missed over 9,000 shots in my career. I've lost almost 300 games. 26 times I've been trusted to take the game-winning shot and missed. I've failed over and over and over again in my life. And that is why I succeed.",
+  "q": "『엔디미온』에서 나는 바다에 곧장 뛰어들었고, 그 덕분에 푸른 물가에 머물며 하찮은 피리나 불고 차를 마시며 편안한 충고나 들었을 때보다 물 깊이와 모래 수렁과 바위를 더 잘 알게 되었습니다. 나는 실패를 두려워한 적이 없습니다. 가장 위대한 이들 가운데 끼지 못하느니 차라리 실패하겠습니다.",
+  "o": "In Endymion, I leaped headlong into the sea, and thereby have become better acquainted with the Soundings, the quicksands, and the rocks, than if I had stayed upon the green shore, and piped a silly pipe, and took tea and comfortable advice. I was never afraid of failure; for I would sooner fail than not be among the greatest",
   "ol": "영어",
-  "who": "마이클 조던",
-  "whoEn": "Michael Jordan",
-  "whoInfo": "1963~ · 미국의 농구 선수, 시카고 불스에서 NBA 우승 여섯 번",
-  "src": "나이키 텔레비전 광고 문구 — 로버트 골드먼·스티븐 팹슨, 『Nike Culture: The Sign of the Swoosh』(1998) 49쪽에 인용",
-  "cat": "스포츠",
-  "story": "마이클 조던은 노스캐롤라이나의 레이니 고등학교 2학년 때 학교 대표팀(varsity) 선발에 나섰지만, 키가 180cm 남짓이라 너무 작다는 판단을 받고 뽑히지 못했어요. 그는 그해 2군 팀에서 뛰며 연습을 이어 갔고, 뒷날 시카고 불스에서 NBA 우승을 여섯 번 이끌었습니다. 이 말은 그가 등장한 나이키 광고의 문구로, 나이키 광고를 연구한 책 『Nike Culture』에 기록되어 있어요. 숫자로 세어 보인 실패의 목록이 오히려 그의 성공을 설명합니다.",
-  "link": "실패를 숨기지 않고 세어 볼 수 있는 사람이 다시 일어서는 사람이에요. 칠전팔기는 「일곱 번 넘어짐」을 부끄러워하지 않는 데서 시작합니다.",
+  "who": "존 키츠",
+  "whoEn": "John Keats",
+  "whoInfo": "1795~1821 · 영국의 낭만주의 시인",
+  "src": "출판인 제임스 오거스터스 헤시에게 보낸 편지, 1818년 10월 — 시드니 콜빈 엮음 『존 키츠 서간집(Letters of John Keats to His Family and Friends)』(1891)에는 10월 9일로 실림",
+  "cat": "문학",
+  "story": "키츠는 1818년 4월 긴 시 『엔디미온』을 펴냈지만, 그해 『블랙우드』 잡지와 『쿼털리 리뷰』에서 혹독한 비평을 받았어요. 출판사의 헤시가 그를 편들어 준 신문 기사들을 보내 주자, 키츠는 고맙다는 답장에서 「칭찬이나 비난은 잠깐의 영향밖에 주지 못한다」며 자기 작품을 두고 스스로 한 비판이 어떤 비평보다 아팠다고 썼어요. 그리고 『엔디미온』이 서툴렀다는 지적을 받아들이면서도, 실패를 무릅쓰고 뛰어든 덕분에 바다를 알게 되었다고 말했습니다. 이듬해인 1819년 그는 「나이팅게일에게 부치는 노래」를 비롯한 송시들을 써냈고, 1821년 스물다섯 살에 로마에서 세상을 떠났어요.",
+  "link": "칠전팔기는 넘어지지 않는 것이 아니라, 넘어질 줄 알면서도 뛰어드는 데서 시작해요. 키츠는 혹평을 「바다를 알게 된 값」으로 여겼고, 그 뒤에 더 깊은 시를 썼습니다.",
   "ask": [
-   "내가 가장 많이 「놓친 슛」은 무엇이고, 그 실패들이 나에게 무엇을 가르쳐 주었나요?",
-   "수련생들이 실패한 횟수를 부끄러움이 아니라 연습의 기록으로 여기게 하려면 어떻게 해야 할까요?"
+   "나는 실패가 두려워 「푸른 물가」에만 머물러 있는 일이 있지 않나요?",
+   "심사나 시합에서 쓴 평가를 받은 수련생에게 「그 덕분에 물 깊이를 알게 됐다」고 말해 줄 수 있는 지도자인가요?"
   ],
-  "act": "오늘 수업에서 「실패 세기」를 해 보세요. 어려운 발차기를 시도할 때마다 성공·실패를 함께 세고, 가장 많이 도전한 수련생을 칭찬하세요.",
-  "img": "",
-  "imgCap": "",
+  "act": "오늘 수련생들에게 아직 자신 없는 기술 하나에 「실패해도 좋으니 끝까지」 도전하게 하고, 성공보다 시도한 용기를 먼저 칭찬해 주세요.",
+  "img": "John Keats by William Hilton circa 1822.jpg",
+  "imgCap": "윌리엄 힐턴이 그린 존 키츠 초상, 1822년 무렵 — 런던 국립초상화미술관 (퍼블릭 도메인)",
   "ref": [
-   "https://en.wikiquote.org/wiki/Michael_Jordan",
-   "https://en.wikipedia.org/wiki/Michael_Jordan"
+   "https://www.gutenberg.org/ebooks/35698",
+   "https://en.wikipedia.org/wiki/John_Keats",
+   "https://commons.wikimedia.org/wiki/File:John_Keats_by_William_Hilton_circa_1822.jpg"
   ]
  },
  {

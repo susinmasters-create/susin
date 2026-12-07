@@ -1,15 +1,15 @@
 [
  {
   "d": "2027-08-01",
-  "q": "노하기를 더디하는 자는 용사보다 낫고 자기의 마음을 다스리는 자는 성을 빼앗는 자보다 나으니라.",
+  "q": "노하기를 더디 하는 사람은 용사보다 낫고, 자기의 마음을 다스리는 사람은 성을 점령한 사람보다 낫다.",
   "o": "He that is slow to anger is better than the mighty; and he that ruleth his spirit than he that taketh a city.",
   "ol": "영어 (KJV)",
   "who": "잠언 (솔로몬)",
   "whoEn": "Book of Proverbs (Solomon)",
   "whoInfo": "구약성경 · 지혜의 말을 모은 책, 10~22장은 「솔로몬의 잠언」 묶음",
-  "src": "잠언 16장 32절 (개역한글)",
+  "src": "잠언 16:32 (새번역)",
   "cat": "기독교",
-  "story": "잠언 10장 1절부터 22장 16절까지는 「솔로몬의 잠언」이라는 제목 아래 짧은 격언들이 이어지는데, 16장 32절도 그 묶음에 들어 있어요. 이 구절은 겉으로 강해 보이는 두 사람, 곧 싸움에 능한 용사와 성을 함락하는 장수를 내세운 뒤, 그보다 더 나은 사람으로 화를 더디 내고 제 마음을 다스리는 사람을 꼽습니다. 성벽은 군대로 무너뜨릴 수 있지만, 내 안의 성급함과 노여움은 남이 대신 이겨 줄 수 없다는 뜻이에요. 같은 책 25장 28절은 반대로 「자기의 마음을 제어하지 아니하는 자는 성읍이 무너지고 성벽이 없는 것 같으니라」고 경고합니다.",
+  "story": "잠언 10장 1절부터 22장 16절까지는 「솔로몬의 잠언」이라는 제목 아래 짧은 격언들이 이어지는데, 16장 32절도 그 묶음에 들어 있어요. 이 구절은 겉으로 강해 보이는 두 사람, 곧 싸움에 능한 용사와 성을 점령하는 장수를 내세운 뒤, 그보다 더 나은 사람으로 화를 더디 내고 제 마음을 다스리는 사람을 꼽습니다. 성벽은 군대로 무너뜨릴 수 있지만, 내 안의 성급함과 노여움은 남이 대신 이겨 줄 수 없다는 뜻이에요. 같은 책 25장 28절은 반대로 「자기의 기분을 자제하지 못하는 사람은, 성이 무너져 성벽이 없는 것과 같다」고 경고합니다.",
   "link": "8월 덕목 「극기」의 사자성어 자승자강(自勝者强)과 같은 생각이 성경에도 있어요. 가장 큰 승리는 남이 아니라 내 마음을 다스리는 데서 시작됩니다.",
   "ask": [
    "최근 수업이나 일터에서 내가 화를 「더디」 내지 못하고 먼저 터뜨린 순간은 언제였나요?",
@@ -19,7 +19,7 @@
   "img": "084.The Judgment of Solomon.jpg",
   "imgCap": "귀스타브 도레 「솔로몬의 재판」 — 1866년 도레 성경 삽화(목판화, 퍼블릭 도메인)",
   "ref": [
-   "https://www.bskorea.or.kr/bible/korbibReadpage.php?version=HAN&book=pro&chap=16",
+   "https://www.bskorea.or.kr/bible/korbibReadpage.php?version=SAENEW&book=pro&chap=16",
    "https://www.kingjamesbibleonline.org/Proverbs-16-32/",
    "https://commons.wikimedia.org/wiki/File:084.The_Judgment_of_Solomon.jpg"
   ]
@@ -175,25 +175,25 @@
  },
  {
   "d": "2027-08-08",
-  "q": "이기기를 다투는 자마다 모든 일에 절제하나니 저희는 썩을 면류관을 얻고자 하되 우리는 썩지 아니할 것을 얻고자 하노라. … 내가 내 몸을 쳐 복종하게 함은 내가 남에게 전파한 후에 자기가 도리어 버림이 될까 두려워함이로라.",
+  "q": "경기에 나서는 사람은 모든 일에 절제를 합니다. 그런데 그들은 썩어 없어질 월계관을 얻으려고 절제를 하는 것이지만, 우리는 썩지 않을 월계관을 얻으려고 하는 것입니다. … 나는 내 몸을 쳐서 굴복시킵니다. 그것은 내가, 남에게 복음을 전하고 나서 도리어 나 스스로는 버림을 받는, 가련한 신세가 되지 않으려는 것입니다.",
   "o": "And every man that striveth for the mastery is temperate in all things. Now they do it to obtain a corruptible crown; but we an incorruptible. … But I keep under my body, and bring it into subjection: lest that by any means, when I have preached to others, I myself should be a castaway.",
   "ol": "영어 (KJV)",
   "who": "사도 바울 (고린도전서)",
   "whoEn": "Paul the Apostle (1 Corinthians)",
   "whoInfo": "1세기 · 초대 교회의 사도, 신약성경 여러 편지를 쓴 사람",
-  "src": "고린도전서 9장 25~27절 (개역한글)",
+  "src": "고린도전서 9:25~27 (새번역)",
   "cat": "기독교",
-  "story": "바울이 이 편지를 보낸 고린도는 2년마다 이스트미아 경기가 열리던 도시였어요. 그래서 바울은 고린도 사람들에게 익숙한 달리기 선수와 권투 선수를 예로 듭니다. 경기에 나가는 사람은 시든 잎으로 엮은 관 하나를 얻으려고 모든 일에 절제하는데, 하물며 썩지 않을 것을 바라보는 사람은 더 그래야 한다는 것이지요. 바울은 허공을 치듯 싸우지 않고 자기 몸을 쳐서 복종하게 한다고 말하면서, 그 까닭을 「남을 가르친 뒤에 내가 버림받을까 두려워서」라고 밝혔어요.",
+  "story": "바울이 이 편지를 보낸 고린도는 2년마다 이스트미아 경기가 열리던 도시였어요. 그래서 바울은 고린도 사람들에게 익숙한 달리기 선수와 권투 선수를 예로 듭니다. 경기에 나가는 사람은 시든 잎으로 엮은 관 하나를 얻으려고 모든 일에 절제하는데, 하물며 썩지 않을 것을 바라보는 사람은 더 그래야 한다는 것이지요. 바울은 「허공을 치듯이 권투를 하는 것이 아니」라 「내 몸을 쳐서 굴복시킨다」고 말하면서, 그 까닭을 「남에게 복음을 전하고 나서 도리어 나 스스로는 버림을 받는, 가련한 신세가 되지 않으려는 것」이라고 밝혔어요.",
   "link": "남을 가르치는 사람일수록 먼저 자기를 다스려야 해요. 바울의 두려움은 오늘 도장에 서는 모든 지도자의 두려움이기도 합니다.",
   "ask": [
    "나는 수련생에게 요구하는 절제(시간, 체중, 생활 습관)를 나 자신에게도 똑같이 요구하고 있나요?",
-   "「남에게 전파한 후에 버림이 될까」 하는 두려움을 나는 언제 느끼나요?"
+   "「남에게 복음을 전하고 나서 도리어 버림을 받을까」 하는 두려움을 나는 언제 느끼나요?"
   ],
   "act": "이번 주 수련생에게 요구하는 생활 규칙 하나(예: 잠자리 시간, 군것질 줄이기)를 지도자도 똑같이 지키고, 주말에 수련생들과 서로 점검해 보세요.",
   "img": "Runners. Black figures panathenaic amphora. Berlin Painter. Altes Museum, Berlin.JPG",
   "imgCap": "달리기 선수들을 그린 고대 그리스의 판아테나이아 경기 상품 항아리 — 베를린 알테스 무제움(사진 Ismoon, 2022, CC BY-SA 4.0)",
   "ref": [
-   "https://www.bskorea.or.kr/bible/korbibReadpage.php?version=HAN&book=1co&chap=9",
+   "https://www.bskorea.or.kr/bible/korbibReadpage.php?version=SAENEW&book=1co&chap=9",
    "https://www.kingjamesbibleonline.org/1-Corinthians-Chapter-9/",
    "https://commons.wikimedia.org/wiki/File:Runners._Black_figures_panathenaic_amphora._Berlin_Painter._Altes_Museum,_Berlin.JPG"
   ]
@@ -348,15 +348,15 @@
  },
  {
   "d": "2027-08-15",
-  "q": "눈물을 흘리며 씨를 뿌리는 자는 기쁨으로 거두리로다. 울며 씨를 뿌리러 나가는 자는 정녕 기쁨으로 그 단을 가지고 돌아오리로다.",
+  "q": "눈물을 흘리며 씨를 뿌리는 사람은 기쁨으로 거둔다. 울며 씨를 뿌리러 나가는 사람은 기쁨으로 단을 가지고 돌아온다.",
   "o": "They that sow in tears shall reap in joy. He that goeth forth and weepeth, bearing precious seed, shall doubtless come again with rejoicing, bringing his sheaves with him.",
   "ol": "영어 (KJV)",
   "who": "시편 126편",
   "whoEn": "Psalm 126",
   "whoInfo": "구약성경 · 「성전에 올라가는 노래」(순례자의 노래) 가운데 한 편",
-  "src": "시편 126편 5~6절 (개역한글)",
+  "src": "시편 126:5~6 (새번역)",
   "cat": "기독교",
-  "story": "시편 126편은 「여호와께서 시온의 포로를 돌리실 때에 우리가 꿈꾸는 것 같았도다」로 시작하는 노래예요. 바빌론 포로 생활 같은 오랜 고난 끝에 고향으로 돌아온 기쁨을 노래하면서도, 아직 다 회복되지 않은 현실을 위해 「남방 시내들 같이 돌리소서」 하고 다시 기도합니다. 그리고 눈물로 씨를 뿌리는 사람이 기쁨으로 단을 거둔다는 약속으로 끝나요. 씨를 뿌리는 때는 거둘 것이 아무것도 없어 보이는 때라, 울면서도 밭에 나가는 것이 곧 믿음이고 인내입니다.",
+  "story": "시편 126편은 「주님께서 시온에서 잡혀간 포로를 시온으로 돌려보내실 때에, 우리는 꿈을 꾸는 사람들 같았다」로 시작하는 노래예요. 바빌론 포로 생활 같은 오랜 고난 끝에 고향으로 돌아온 기쁨을 노래하면서도, 아직 다 회복되지 않은 현실을 위해 「네겝의 시내들에 다시 물이 흐르듯이 포로로 잡혀간 자들을 돌려 보내 주십시오」 하고 다시 기도합니다. 그리고 눈물로 씨를 뿌리는 사람이 기쁨으로 단을 거둔다는 약속으로 끝나요. 씨를 뿌리는 때는 거둘 것이 아무것도 없어 보이는 때라, 울면서도 밭에 나가는 것이 곧 믿음이고 인내입니다.",
   "link": "광복은 눈물로 씨를 뿌린 이들의 오랜 견딤 끝에 왔어요. 오늘의 극기는 당장 거둘 것이 없어도 씨 뿌리기를 멈추지 않는 것입니다.",
   "ask": [
    "지금 내가 눈물을 흘리며 씨를 뿌리고 있는 일(어려운 수련생, 도장 운영, 내 수련)은 무엇인가요?",
@@ -366,7 +366,7 @@
   "img": "Jean-François Millet - The Sower - Google Art Project.jpg",
   "imgCap": "장프랑수아 밀레 「씨 뿌리는 사람」(1850), 보스턴 미술관(퍼블릭 도메인)",
   "ref": [
-   "https://www.bskorea.or.kr/bible/korbibReadpage.php?version=HAN&book=psa&chap=126",
+   "https://www.bskorea.or.kr/bible/korbibReadpage.php?version=SAENEW&book=psa&chap=126",
    "https://www.kingjamesbibleonline.org/Psalms-Chapter-126/",
    "https://commons.wikimedia.org/wiki/File:Jean-François_Millet_-_The_Sower_-_Google_Art_Project.jpg"
   ]
