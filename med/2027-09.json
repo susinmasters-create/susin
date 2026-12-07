@@ -250,27 +250,27 @@
  },
  {
   "d": "2027-09-11",
-  "q": "정의의 기초는 신의(信義)이다. 곧 말한 것과 약속한 것을 변함없이, 참되게 지키는 것이다.",
-  "o": "Fundamentum autem est iustitiae fides, id est dictorum conventorumque constantia et veritas.",
-  "ol": "라틴어",
-  "who": "키케로",
-  "whoEn": "Marcus Tullius Cicero",
-  "whoInfo": "기원전 106~43 · 로마 공화정의 정치가·웅변가·철학자",
-  "src": "『의무론(De Officiis)』 제1권 7장 23절 (기원전 44년)",
-  "cat": "철학",
-  "story": "키케로는 카이사르가 암살된 기원전 44년, 아테네에서 공부하던 아들 마르쿠스에게 주는 책으로 『의무론』을 썼어요. 그는 정의의 바탕을 「신의(fides)」에 두고, 이 말이 「말한 것이 이루어진다(fiat quod dictum est)」에서 왔다고 풀이합니다. 같은 책 제3권에서 키케로는 로마 장군 레굴루스의 이야기를 들어요. 카르타고에 사로잡힌 레굴루스는 포로 교환을 협상하러 로마에 보내지면서 돌아오겠다고 맹세했는데, 원로원에서는 오히려 교환을 거절하라고 말한 뒤 약속대로 카르타고로 돌아가 죽음을 맞았습니다.",
-  "link": "약속을 지키는 일은 작은 정의이자 모든 정의의 기초예요. 지도자의 말이 지켜질 때 수련생은 규칙과 원칙을 믿게 됩니다.",
+  "q": "누구도 이웃의 발목에 사슬을 채우고서, 끝내 그 사슬의 다른 끝이 자기 목에 감겨 있음을 발견하지 않을 수는 없습니다.",
+  "o": "No man can put a chain about the ankle of his fellow man without at last finding the other end fastened about his own neck.",
+  "ol": "영어",
+  "who": "프레더릭 더글러스",
+  "whoEn": "Frederick Douglass",
+  "whoInfo": "1818년 무렵~1895 · 노예로 태어나 탈출한 미국의 노예제 폐지 운동가·연설가·저술가",
+  "src": "워싱턴 D.C. 링컨 홀 시민권 집회 연설, 1883년 10월 22일",
+  "cat": "정치·역사",
+  "story": "더글러스는 메릴랜드에서 노예로 태어났어요. 어린 시절 주인집 안주인이 글을 가르쳐 주다가 주인이 막자, 그는 동네 아이들에게 몰래 글을 배웠습니다. 1838년 북부로 탈출한 그는 1845년 자서전을 펴내 노예제의 실상을 알렸고, 이름난 연설가가 되었어요. 1883년 10월 미국 연방대법원이 숙박업소와 극장 등에서 인종 차별을 금지한 1875년 민권법을 무효로 판결하자, 그는 일주일 뒤 워싱턴의 집회에서 이 말을 했습니다.",
+  "link": "남에게 채운 불의의 사슬은 결국 나 자신을 묶어요. 정의는 남을 위한 일이면서, 나와 우리 공동체를 지키는 일입니다.",
   "ask": [
-   "수련생이나 학부모에게 「다음에 해 줄게」 하고 지키지 않은 약속이 남아 있지는 않나요?",
-   "내가 정한 도장 규칙을, 나에게 불편할 때도 똑같이 지키고 있나요?"
+   "도장에서 누군가를 무시하거나 차별하는 작은 습관이, 결국 우리 도장 전체의 분위기를 묶고 있지는 않나요?",
+   "내가 남에게 씌운 꼬리표(「저 아이는 원래 그래」)가 나의 지도 자체를 가두고 있지는 않나요?"
   ],
-  "act": "이번 주에 수련생·학부모·동료에게 한 약속을 모두 적어 보고, 오늘 그중 하나를 먼저 지키세요. 지키기 어려운 약속은 미루지 말고 솔직히 사과하세요.",
-  "img": "Cicero - Musei Capitolini.JPG",
-  "imgCap": "키케로 흉상, 로마 카피톨리니 박물관",
+  "act": "오늘 수련생 한 명에게 붙여 두었던 부정적인 꼬리표를 하나 떠올리고, 그 아이의 다른 좋은 점을 찾아 수업 중에 칭찬해 보세요.",
+  "img": "Frederick Douglass (circa 1879).jpg",
+  "imgCap": "프레더릭 더글러스, 1879년 무렵(사진 조지 켄들 워런)",
   "ref": [
-   "https://www.thelatinlibrary.com/cicero/off1.shtml",
-   "https://www.thelatinlibrary.com/cicero/off3.shtml",
-   "https://commons.wikimedia.org/wiki/File:Cicero_-_Musei_Capitolini.JPG"
+   "https://en.wikiquote.org/wiki/Frederick_Douglass",
+   "https://en.wikipedia.org/wiki/Civil_Rights_Cases",
+   "https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879).jpg"
   ]
  },
  {
@@ -446,52 +446,54 @@
  },
  {
   "d": "2027-09-19",
-  "q": "우리는 사람을, 그가 무엇을 했고 무엇을 하지 않았는가보다 그가 무엇을 겪고 있는가로 보는 법을 배워야 합니다. 사람을 대하는 유일하게 열매 맺는 관계는 — 특히 약한 사람에게는 — 사랑, 곧 그들과 함께하려는 의지입니다.",
-  "o": "Wir müssen lernen, die Menschen weniger auf das, was sie tun und unterlassen, als auf das, was sie erleiden, anzusehen. Das einzig fruchtbare Verhältnis zu den Menschen – gerade zu den Schwachen – ist Liebe, das heißt der Wille, mit ihnen Gemeinschaft zu halten.",
-  "ol": "독일어",
-  "who": "디트리히 본회퍼",
-  "whoEn": "Dietrich Bonhoeffer",
-  "whoInfo": "1906~1945 · 독일의 루터교 목사·신학자, 나치에 저항하다 처형됨",
-  "src": "「10년 뒤에(Nach zehn Jahren)」 중 「사람을 업신여김?」, 1942년 성탄 무렵 (『저항과 복종』 수록)",
+  "q": "성경의 증언이나 분명한 이성으로 설득되지 않는 한, …… 나는 내가 인용한 성경에 매여 있고, 내 양심은 하나님의 말씀에 사로잡혀 있습니다. 나는 아무것도 철회할 수 없고 철회하지 않겠습니다. 양심을 거슬러 행하는 것은 안전하지도 옳지도 않기 때문입니다. 하나님, 나를 도우소서. 아멘.",
+  "o": "Nisi convictus fuero testimoniis scripturarum aut ratione evidenti … vinctus sum scripturis a me adductis, et capta conscientia in verbis Dei, revocare neque possum neque volo, cum contra conscientiam agere neque tutum neque integrum. Gott helfe mir. Amen.",
+  "ol": "라틴어 (끝 구절은 독일어)",
+  "who": "마르틴 루터",
+  "whoEn": "Martin Luther",
+  "whoInfo": "1483~1546 · 독일의 신학자, 종교개혁을 이끔",
+  "src": "보름스 제국의회에서 한 답변, 1521년 4월 18일 (『독일 제국의회 의사록(Deutsche Reichstagsakten)』 청년 계열 제2권 555쪽)",
   "cat": "기독교",
-  "story": "본회퍼는 1942년 성탄절 무렵, 히틀러에 맞선 저항의 10년을 돌아보는 글 「10년 뒤에」를 써서 가장 가까운 세 사람 — 한스 폰 도나니, 한스 오스터, 에버하르트 베트게 — 에게 선물로 주었어요. 이 글은 부모님 집 지붕 서까래 사이에 숨겨져 전쟁을 견뎠습니다. 그는 1943년 4월에 체포되었고, 1945년 4월 9일 플로센뷔르크 수용소에서 처형되었어요. 같은 글에서 그는 하나님께서도 사람을 업신여기지 않으시고 사람을 위해 사람이 되셨다고 적었습니다.",
-  "link": "정의는 잘잘못을 가리는 눈만이 아니라, 그 사람이 겪고 있는 아픔을 보는 눈과 함께 가야 해요. 약한 사람 편에 서는 것은 사랑으로 함께하려는 의지입니다.",
+  "story": "1517년 95개조 논제로 교회의 잘못을 지적한 루터는, 1521년 4월 신성로마제국 황제 카를 5세가 연 보름스 제국의회에 불려 나갔어요. 자신의 책들을 앞에 두고 그 내용을 철회하겠느냐는 물음에 그는 하루 생각할 시간을 청했고, 이튿날 이렇게 대답했습니다. 흔히 알려진 「내가 여기 섰나이다, 달리 어찌할 수 없나이다」라는 말은 일부 보고에만 있고, 의사록에는 없어요. 루터는 곧 제국에서 법의 보호를 박탈당했지만, 작센 선제후 프리드리히가 그를 바르트부르크 성에 숨겨 주었고, 그는 그곳에서 신약성경을 독일어로 옮겼습니다.",
+  "link": "정의는 힘 있는 사람들 앞에서도 양심을 거스르지 않는 데서 지켜져요. 다만 루터는 「고집」이 아니라 「성경과 분명한 이성으로 설득되면 고치겠다」는 열린 마음도 함께 말했습니다.",
   "ask": [
-   "말썽을 부리는 수련생을 볼 때, 나는 그 아이가 「한 일」만 보나요, 그 아이가 「겪고 있는 일」도 보나요?",
-   "약한 사람과 함께하는 일이 내게 손해가 될 때도 나는 그 곁에 머무를 수 있나요?"
+   "옳다고 믿는 것을 지키는 「양심」과, 내 생각만 고집하는 「아집」을 나는 어떻게 구별하고 있나요?",
+   "충고나 바른 근거 앞에서 고집 없이 고칠 준비가 되어 있나요? 반대로 압력 앞에서 쉽게 굽히지는 않나요?"
   ],
-  "act": "이번 주에 자주 지적받는 수련생 한 명을 골라, 수업 뒤 따로 불러 혼내지 말고 「요즘 힘든 일 있니?」 하고 물어 들어 주세요.",
-  "img": "Bundesarchiv Bild 146-1987-074-16, Dietrich Bonhoeffer.jpg",
-  "imgCap": "디트리히 본회퍼(독일 연방기록원, CC BY-SA 3.0 de)",
+  "act": "이번 주에 내가 고집해 온 지도 방식 하나를 골라, 동료나 선배에게 「이 방식이 옳은지 솔직히 말해 달라」고 청해 보세요. 들은 충고에는 꼭 고맙다고 말하세요.",
+  "img": "Lucas Cranach d.Ä. - Martin Luther, 1528 (Veste Coburg).jpg",
+  "imgCap": "대 루카스 크라나흐 「마르틴 루터」, 1528년(코부르크 성)",
   "ref": [
-   "https://www.Dietrich-Bonhoeffer.net/fileadmin/media/ibg/2023_08_31b_korr_Nach_zehn_Jahren_mmiyata.pdf",
-   "https://en.wikiquote.org/wiki/Dietrich_Bonhoeffer",
-   "https://de.wikiquote.org/wiki/Dietrich_Bonhoeffer",
-   "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1987-074-16,_Dietrich_Bonhoeffer.jpg"
+   "https://en.wikiquote.org/wiki/Martin_Luther",
+   "https://creatureandcreator.ca/?p=616",
+   "https://en.wikipedia.org/wiki/Diet_of_Worms",
+   "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.Ä._-_Martin_Luther,_1528_(Veste_Coburg).jpg"
   ]
  },
  {
   "d": "2027-09-20",
-  "q": "청렴은 목민관의 본디 맡은 일이요, 모든 선의 근원이며 모든 덕의 뿌리이다. 청렴하지 않고서 백성을 잘 다스릴 수 있었던 사람은 아직 없었다.",
-  "o": "廉者，牧之本務，萬善之源，諸德之根，不廉而能牧者，未之有也。",
+  "q": "임금의 정치는 백성을 편안하게 하는 것보다 앞서는 것이 없으니, 백성이 편안한 뒤에야 나라가 편안할 수 있습니다. 대동법은 백성을 편하게 하는 좋은 계책입니다.",
+  "o": "王政莫先於安民。民安然後。國可以安。大同之法。便民良策。",
   "ol": "한문",
-  "who": "다산 정약용",
-  "whoEn": "Jeong Yak-yong (丁若鏞, 號 茶山)",
-  "whoInfo": "1762~1836 · 조선 후기의 실학자, 강진 유배 중 『목민심서』 등 500여 권을 지음",
-  "src": "『목민심서』 권2 율기육조(律己六條) 「청심(淸心)」",
-  "cat": "인문학",
-  "story": "다산은 1801년 신유박해에 얽혀 18년 동안 유배를 살았고, 강진에서 지방관이 지켜야 할 도리를 정리한 『목민심서』를 1818년에 마무리했어요. 12편 72조 가운데 「자기 몸을 다스림(율기)」의 둘째 조목이 「마음을 맑게 함(청심)」입니다. 다산은 여기서 조선이 뽑은 청백리가 모두 110명뿐이고 경종 이후로는 그 선발마저 끊겼다며, 그 뒤로 나라는 더 가난해지고 백성은 더 고달파졌다고 탄식해요. 또 중국 명나라 장수에게 늙은 아전이 건넨 말 — 처음 부임한 공은 새 흰 도포 같아서 먹물 한 점이 묻으면 끝내 씻을 수 없다 — 을 옮겨 적었습니다.",
-  "link": "지도자의 정의는 청렴에서 시작돼요. 작은 이익 하나에 기준이 흐려지면, 그 뒤의 모든 판단이 의심받습니다.",
+  "who": "김육",
+  "whoEn": "Kim Yuk (金堉, 號 潛谷)",
+  "whoInfo": "1580~1658 · 조선 효종 때의 재상, 대동법을 넓히는 데 힘씀",
+  "src": "효종 즉위년(1649) 11월 우의정 김육이 올린 차자(箚子) (『국조보감』 권37 효종조 즉위년, 정약용 『경세유표』 권11에도 인용)",
+  "cat": "정치·역사",
+  "story": "조선의 백성은 땅에 매기는 세금 말고도 고을마다 특산물을 바치는 「공물」에 시달렸어요. 중간에서 대신 바치고 값을 몇 배로 받아 내는 방납의 폐단이 컸고, 『국조보감』은 큰 부자와 세력가들이 그 이익을 잃지 않으려 대동법을 온갖 방법으로 막았다고 적었습니다. 김육은 충청도 관찰사이던 1638년부터 공물을 쌀로 고르게 내게 하는 대동법을 청했고, 효종이 즉위하자 다시 이 차자를 올렸어요. 이름난 선비들 상당수가 반대하고 「나라를 그르친다」는 말까지 들었지만, 그의 논의는 1651년 충청도에서 먼저 시행되었습니다.",
+  "link": "정의는 힘 있는 사람이 아니라 가장 고단한 사람의 짐을 덜어 주는 방향으로 규칙을 고치는 일이에요. 김육은 이름난 사람들의 반대보다 백성의 편안함을 먼저 생각했습니다.",
   "ask": [
-   "학부모의 선물이나 부탁, 거래처의 호의 앞에서 내 판단이 흐려진 적은 없나요?",
-   "나는 지금 「새 흰 도포」를 얼마나 깨끗이 지키고 있나요? 이미 묻은 얼룩이 있다면 무엇인가요?"
+   "우리 도장의 규칙과 비용 가운데 형편이 어려운 가정에 특히 무겁게 지워지는 것은 없나요?",
+   "옳다고 믿는 개선안이 「높은 사람들」의 반대에 부딪힐 때, 나는 얼마나 끈기 있게 설득하나요?"
   ],
-  "act": "도장 회계나 승급비·대회비 같은 돈의 흐름 가운데 수련생 가정이 궁금해할 만한 것을 하나 골라, 이번 주에 투명하게 알려 드려 보세요.",
-  "img": "Mokminsimseo.jpg",
-  "imgCap": "『목민심서』 책(CC BY-SA 3.0)",
+  "act": "도장 운영 규칙(수련비, 대회비, 도복·장비 구입) 가운데 수련생 가정의 부담을 덜 수 있는 것 하나를 찾아 이번 달 안에 고쳐 보세요.",
+  "img": "Kim Yuk 02.jpg",
+  "imgCap": "김육 초상(17세기)",
   "ref": [
-   "https://db.itkc.or.kr/dir/node?dataId=ITKC_MP_0597A_1220_010_0010",
-   "https://commons.wikimedia.org/wiki/File:Mokminsimseo.jpg"
+   "https://db.itkc.or.kr/dir/node?dataId=ITKC_GO_1295A_0380_010_0020",
+   "https://db.itkc.or.kr/dir/node?dataId=ITKC_BT_1287A_0140_010_0030",
+   "https://db.itkc.or.kr/dir/node?dataId=ITKC_BT_1295A_0370_010_0030",
+   "https://commons.wikimedia.org/wiki/File:Kim_Yuk_02.jpg"
   ]
  },
  {
@@ -719,27 +721,28 @@
  },
  {
   "d": "2027-09-30",
-  "q": "뭔가 잘못됐다고 느낄 때마다 나는 말할 겁니다. …… 나는 그때도 말했어요. 백인 선수들이 (팀 동료) 로버츠에게 하는 말이 마음에 들지 않아서, 그들이 듣기 싫어하는 말을 했지요.",
-  "o": "Anytime I feel something is wrong I'm gonna say something. … I spoke up even then. […] I didn't like some of the things the white players said to Roberts so I said some things to them that they didn't like.",
+  "q": "참된 영웅다움은 놀랍도록 담담하고, 조금도 극적이지 않습니다. 그것은 어떤 대가를 치르더라도 모든 사람을 앞지르려는 충동이 아니라, 어떤 대가를 치르더라도 다른 사람을 섬기려는 충동입니다.",
+  "o": "True heroism is remarkably sober, very undramatic. It is not the urge to surpass all others at whatever cost, but the urge to serve others at whatever cost.",
   "ol": "영어",
-  "who": "로베르토 클레멘테",
-  "whoEn": "Roberto Clemente Walker",
-  "whoInfo": "1934~1972 · 푸에르토리코 출신의 미국 메이저리그 야구 선수(피츠버그 파이리츠)",
-  "src": "밀턴 리치먼 「Sports Parade」, 『헨더슨빌 타임스뉴스』 1971년 4월 21일 자에 실린 인터뷰",
+  "who": "아서 애시",
+  "whoEn": "Arthur Robert Ashe Jr.",
+  "whoInfo": "1943~1993 · 미국의 테니스 선수, 흑인 남자 선수로 처음 US 오픈(1968)과 윔블던(1975)을 제패",
+  "src": "오하이오 웨슬리언 대학교 졸업식 연설, 1991년 5월 12일",
   "cat": "스포츠",
-  "story": "로베르토 클레멘테는 1955년부터 1972년까지 피츠버그 파이리츠에서 뛰며 타격왕 네 번, 골드글러브 열두 번을 받은 외야수예요. 흑인이자 스페인어를 쓰는 이민자로 차별을 겪었지만, 그는 차별을 보면 침묵하지 않았습니다. 1972년 9월 30일, 그는 메이저리그 통산 3,000번째 안타를 쳤어요. 그해 12월 니카라과에 큰 지진이 나자 그는 구호품이 제대로 전달되지 않는다는 소식을 듣고 직접 비행기에 올랐고, 12월 31일 그 비행기가 바다에 떨어져 세상을 떠났습니다.",
-  "link": "정의는 「잘못된 것을 보면 말하는 것」이에요. 동료를 향한 부당한 말 앞에서 듣기 싫은 소리를 하는 것, 그것이 약한 친구 편을 드는 용기입니다.",
+  "story": "아서 애시는 인종 분리가 남아 있던 버지니아주 리치먼드에서 자라, 흑인 선수가 들어갈 수 없는 코트가 많던 시절에 테니스를 배웠어요. 그는 1968년 US 오픈과 1975년 윔블던에서 우승했습니다. 코트 밖에서는 남아프리카공화국의 인종 차별 정책에 맞서 1985년 워싱턴의 남아공 대사관 앞 시위에 나섰다가 체포되기도 했어요. 1983년 심장 수술 때 받은 수혈로 HIV에 감염된 사실을 1992년에 공개한 뒤에도 에이즈 인식 개선 운동에 힘썼고, 1993년 2월 세상을 떠났습니다.",
+  "link": "이기는 힘을 가진 사람이 그 힘을 남을 섬기는 데 쓸 때 정의가 돼요. 겨루기에서 이기는 법을 가르치는 지도자가 먼저 보여 줄 영웅다움입니다.",
   "ask": [
-   "도장 안팎에서 누군가 부당한 말을 들을 때, 나는 「듣기 싫은 소리」를 할 수 있는 사람인가요?",
-   "수련생들이 잘못을 보았을 때 말할 수 있도록, 나는 그 말을 반갑게 들어 주는 지도자인가요?"
+   "나는 수련생들에게 「남을 앞지르는 법」과 「남을 섬기는 법」을 얼마만큼씩 가르치고 있나요?",
+   "도장 밖 우리 동네에서, 내가 가진 이름과 힘으로 약한 사람 편에 설 수 있는 자리는 어디일까요?"
   ],
-  "act": "오늘 수련생들에게 「잘못된 것을 보면 선생님께 말해 줘서 고맙다」는 말을 분명히 해 주고, 실제로 이야기해 준 수련생에게는 꼭 고맙다고 칭찬해 주세요.",
-  "img": "Roberto Clemente 1965.jpg",
-  "imgCap": "로베르토 클레멘테(1960년대 초)",
+  "act": "오늘 수업에서 실력이 좋은 수련생에게 초보 수련생 한 명을 맡겨 10분 동안 도와주게 하고, 끝난 뒤 「잘 도와준 것」을 이기는 것만큼 크게 칭찬해 주세요.",
+  "img": "ABN-wereldtennistoernooi in Rotterdam Arthur Ashe in actie, Bestanddeelnr 927-7839.jpg",
+  "imgCap": "1975년 3월 로테르담 ABN 세계 테니스 대회에서 경기하는 아서 애시(네덜란드 국립문서보관소 Anefo, CC0)",
   "ref": [
-   "https://en.wikiquote.org/wiki/Roberto_Clemente",
-   "https://en.wikipedia.org/wiki/Roberto_Clemente",
-   "https://commons.wikimedia.org/wiki/File:Roberto_Clemente_1965.jpg"
+   "https://quoteinvestigator.com/2023/11/17/heroism-serve/",
+   "https://en.wikiquote.org/wiki/Arthur_Ashe",
+   "https://en.wikipedia.org/wiki/Arthur_Ashe",
+   "https://commons.wikimedia.org/wiki/File:ABN-wereldtennistoernooi_in_Rotterdam_Arthur_Ashe_in_actie,_Bestanddeelnr_927-7839.jpg"
   ]
  }
 ]
