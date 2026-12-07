@@ -3249,3 +3249,185 @@ body.focus .wstats{display:flex!important} body.focus .wstats #wcount{display:in
 .ggbody h4:first-child{margin-top:4px}
 .ggbody .steps{margin:0;padding-left:20px;display:grid;gap:4px}
 .bsentry{display:none!important}   /* 일반판: 묵상 책장(성경 66권) 들어가는 단추 숨김 */
+
+/* ───────── 수신록(2026-12-07): 인성 묵상 카드 · 이달의 인성 띠 · 기독교 메뉴 · 추천 책 · 감사일기 쪽 ───────── */
+.vmvirtue{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin:8px 0 2px;font-family:var(--ui-font)}
+.vmtrack{font-size:12px;color:var(--ink-soft);background:var(--fill,rgba(0,0,0,.04));border-radius:999px;padding:2px 9px}
+.vmid{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.vmmean{margin:2px 0 10px;font-size:14px;line-height:1.55;color:var(--ink-soft);word-break:keep-all}
+.vmfig{margin:6px 0 10px;display:flex;gap:10px;align-items:flex-end}
+.vmfig img{width:min(120px,30vw);height:auto;max-height:160px;object-fit:cover;border-radius:var(--r-sm,10px);border:1px solid var(--line,rgba(0,0,0,.1));background:var(--fill,#f3efe6)}
+.vmfig figcaption{font-family:var(--ui-font);font-size:12px;line-height:1.45;color:var(--ink-soft);word-break:keep-all}
+.vmorig{margin:-2px 0 6px;font-size:13.5px;line-height:1.55;color:var(--ink-soft);font-style:italic;word-break:break-word}
+.gqw small{color:var(--ink-soft);font-weight:400}
+.vmsrc{margin:-6px 0 8px;font-family:var(--ui-font);font-size:12px;color:var(--faint,var(--ink-soft))}
+.vmstory{margin:8px 0;padding:10px 12px;border-radius:var(--r-md,12px);background:var(--fill,rgba(0,0,0,.035))}
+.vmstory summary{cursor:pointer;font-family:var(--ui-font);font-size:12.5px;font-weight:700;color:var(--bible)}
+.vmstory p{margin:6px 0 0;font-size:15px;line-height:1.65;word-break:keep-all}
+.vmlink{color:var(--ink-soft)}
+.vmask{margin:10px 0 6px;font-family:var(--ui-font)}
+.vmask .qk{font-size:12px;font-weight:700;color:var(--bible);background:var(--bible-wash);border-radius:999px;padding:3px 9px}
+.vmask ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.vmask li{font-size:15px;line-height:1.5}
+.vmask li span{margin-right:6px}
+.vmact{margin:8px 0 10px;font-size:14.5px;line-height:1.55;word-break:keep-all}
+.vmact b{display:inline-block;margin-right:8px;font-family:var(--ui-font);font-size:12px;color:#fff;background:var(--bible);border-radius:6px;padding:2px 7px}
+.vmtoday{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:var(--r-lg,16px);border:1px solid var(--line,rgba(0,0,0,.12));background:var(--accent-soft,rgba(160,110,50,.08));font-family:var(--ui-font)}
+.vmtoday:focus-visible{outline:2px solid var(--bible);outline-offset:2px}
+.vmt-k{font-size:12px;color:var(--ink-soft)}
+.vmtoday b{font-size:17px;color:var(--ink)}
+.vmt-id{font-size:13px;color:var(--ink-soft)}
+.vmt-go{margin-left:auto;font-size:13px;font-weight:700;color:var(--bible)}
+.tgrid1>.vmtoday{grid-column:1/-1}
+.navxn{display:inline-flex;gap:4px;align-items:center;margin-left:6px;padding-left:8px;border-left:1px dashed var(--line-strong,rgba(0,0,0,.25))}
+.navxn button{font-family:var(--ui-font);font-size:12px!important;padding:3px 9px!important;min-height:0!important;border-radius:999px!important;border:1px solid #8a3b2e!important;color:#8a3b2e!important;background:color-mix(in srgb,#8a3b2e 6%,transparent)!important;letter-spacing:.02em;white-space:nowrap}
+.navxn button i{font-style:normal;margin-right:3px;font-size:10px}
+.navxn button.on{background:#8a3b2e!important;color:#fff!important}
+:root[data-theme="dark"] .navxn button{border-color:#e0a294!important;color:#e0a294!important}
+:root[data-theme="dark"] .navxn button.on{background:#e0a294!important;color:#1e1a16!important}
+.xnh{display:flex;align-items:center;gap:8px;color:#8a3b2e}
+.xnh i{font-style:normal;font-size:16px}
+.brec{margin-bottom:18px}
+.brecl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.brecb{padding:12px 14px;border-radius:var(--r-md,12px);background:var(--fill,rgba(0,0,0,.035));display:flex;flex-direction:column;gap:4px}
+.brk{align-self:flex-start;font-family:var(--ui-font);font-size:11.5px;font-weight:700;color:var(--book);background:color-mix(in srgb,var(--book) 12%,transparent);border-radius:999px;padding:2px 8px}
+.brk.new{color:#fff;background:var(--book)}
+.brecb b{font-size:17px}
+.bra{font-family:var(--ui-font);font-size:12.5px;color:var(--ink-soft)}
+.brecb p{margin:2px 0 6px;font-size:14px;line-height:1.55;word-break:keep-all}
+.thxdiary .thxlist{margin:4px 0}
+.thxdiary .thxlist input{font-size:15px;padding:6px 10px;background:transparent}
+
+/* ───────── 「함께」 게시판(2026-12-07) — 카드 피드 · 이름 동그라미 · 격려 단추 · 댓글 ───────── */
+.brd{max-width:760px;margin:0 auto}
+.brdhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brdhead h2{margin:0;font-size:28px}
+.brdhead .sub{margin:4px 0 0}
+.brdk{margin:0;font-family:var(--ui-font);font-size:12px;letter-spacing:.12em;color:var(--sepia,#8a5a2b)}
+.brdinvite{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;margin-bottom:12px;border-radius:var(--r-lg,16px);background:linear-gradient(135deg,color-mix(in srgb,var(--bible) 10%,transparent),color-mix(in srgb,var(--sepia,#8a5a2b) 8%,transparent));border:1px solid var(--line,rgba(0,0,0,.1))}
+.brdinvite p{flex:1 1 240px;margin:0;font-size:14.5px;line-height:1.55;word-break:keep-all}
+.brdtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.brdtabs::-webkit-scrollbar{display:none}
+.brdtabs .pill{flex:none}
+.brdlist{display:grid;gap:14px}
+.bpost{background:var(--paper);border:1px solid var(--line,rgba(0,0,0,.1));border-radius:var(--r-lg,16px);padding:16px 18px 10px;box-shadow:var(--sh-sm,0 1px 3px rgba(0,0,0,.05))}
+.bphead{display:flex;align-items:center;gap:10px}
+.bav{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--ui-font);font-weight:700;font-size:16px;color:#fff;background:hsl(var(--h) 38% 46%)}
+.bav.sm{width:28px;height:28px;font-size:12.5px}
+.bpwho{flex:1;min-width:0;display:flex;flex-direction:column;font-family:var(--ui-font);line-height:1.35}
+.bpwho b{font-size:15px;color:var(--ink)}
+.bpwho small{font-size:12px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bkind{font-weight:700}
+.bkind.k-thanks{color:#b0612a}.bkind.k-med{color:var(--bible)}.bkind.k-write{color:var(--book)}.bkind.k-qt{color:#8a3b2e}
+.btag{flex:none;max-width:40%;font-family:var(--ui-font);font-size:11.5px;color:var(--ink-soft);background:var(--fill,rgba(0,0,0,.04));border-radius:999px;padding:3px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bptitle{margin:12px 0 0;font-family:"Nanum Myeongjo",serif;font-size:19px;line-height:1.4;word-break:keep-all}
+.bpbody{margin:10px 0 2px;font-size:15.5px;line-height:1.75;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.bpbody.clamp{max-height:11.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.bpbody .bh{display:inline-block;margin-top:4px;font-family:var(--ui-font);font-size:12.5px;color:var(--bible)}
+.bthx{margin:0;padding-left:0;list-style:none;display:grid;gap:6px;counter-reset:bt}
+.bthx li{counter-increment:bt;display:flex;gap:8px}
+.bthx li::before{content:"✿";color:#c67a3e;flex:none}
+.bpmore{margin:2px 0 4px;font-size:13px}
+.bpfoot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--line,rgba(0,0,0,.08))}
+.brx{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:var(--ui-font);font-size:13px;color:var(--ink-soft);padding:6px 10px;border-radius:999px;border:1px solid transparent;transition:background .15s,transform .1s}
+.brx:hover{background:var(--fill,rgba(0,0,0,.05))}
+.brx:active{transform:scale(.96)}
+.brx:focus-visible{outline:2px solid var(--bible);outline-offset:1px}
+.brx.on{color:var(--ink);background:color-mix(in srgb,#e9a23b 18%,transparent);border-color:color-mix(in srgb,#e9a23b 45%,transparent);font-weight:700}
+.brx b{font-weight:700}
+.bmine{font-family:var(--ui-font);font-size:11.5px;color:var(--ink-soft)}
+.bprep{font-size:12px;color:var(--faint,var(--ink-soft))}
+.bcmts{margin-top:6px;padding:10px 0 4px;border-top:1px dashed var(--line,rgba(0,0,0,.1))}
+.bclist{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
+.bclist li{display:flex;gap:8px;align-items:flex-start}
+.bclist li>div{flex:1;min-width:0;font-family:var(--ui-font);font-size:13px}
+.bclist small{color:var(--ink-soft)}
+.bclist p{margin:2px 0 0;font-family:var(--memo-font,inherit);font-size:14.5px;line-height:1.55;word-break:keep-all}
+.bcform{display:flex;gap:6px}
+.bcform input{flex:1;min-width:0;font-size:16px;padding:8px 12px;border-radius:999px}
+.brdempty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:40px 16px;color:var(--ink-soft);font-size:14.5px;line-height:1.6}
+.brdart{font-size:40px}
+.brdnote{margin:10px 0 4px;padding:10px 12px;border-radius:var(--r-md,12px);background:var(--fill,rgba(0,0,0,.035));font-size:13.5px;line-height:1.6;word-break:keep-all}
+.brdjoin{max-width:min(520px,100%)}
+.brdsec.on{color:var(--ink-soft)}
+@media (max-width:420px){ .bpost{padding:14px 14px 8px} .brx{padding:6px 8px;font-size:12.5px} .btag{display:none} }
+/* 휴대폰 아래 메뉴: 기독교 메뉴는 한 칸 안에 위아래로 작게 */
+@media (max-width:760px){
+  .navxn{flex-direction:column;gap:3px;margin-left:2px;padding-left:5px;flex:none}
+  .navxn button{font-size:10.5px!important;line-height:1.2!important;padding:3px 7px!important;min-width:0!important;width:auto!important;height:auto!important}
+  .navxn button i{display:none}
+}
+
+/* ═════════ 수신록 디자인 층 — 아이폰 결(2026-12-07 팀장님 「촌스럽지 않게, 아이폰 디자인처럼 세련되게」) ═════════
+   시스템 글꼴(애플 SF·Apple SD Gothic Neo) · 옅은 회색 바탕 위 흰 카드 · 종이 결·테이프·손글씨 꾸밈 걷음 · 남색 하나로 강조 · 이 층은 파일 맨 끝에 둘 것 */
+:root{
+  --ui-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;
+  --memo-font:var(--ui-font);
+  --desk:#f2f2f7; --paper:#ffffff; --paper-2:#f9f9fb; --ink:#1c1c1e; --ink-soft:#6e6e73; --faint:#8e8e93; --deco:#c7c7cc;
+  --edge:rgba(60,60,67,.12); --line:rgba(60,60,67,.12); --line-strong:rgba(60,60,67,.22); --fill:rgba(118,118,128,.08); --field-bg:#ffffff;
+  --sepia:#2f4fbf; --bible:#2f4fbf; --bible-wash:rgba(47,79,191,.08); --book:#0e7c7b; --book-wash:rgba(14,124,123,.08); --stamp:#2f4fbf;
+  --accent-soft:rgba(47,79,191,.08); --grain:none; --tape-a:transparent; --tape-b:transparent; --tape-c:transparent;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px -8px rgba(0,0,0,.08);
+  --glass:rgba(255,255,255,.72); --glass-line:rgba(255,255,255,.6); --glass-shadow:0 0 0 .5px rgba(0,0,0,.08),0 10px 30px -12px rgba(0,0,0,.18);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --desk:#000000; --paper:#1c1c1e; --paper-2:#2c2c2e; --ink:#f2f2f7; --ink-soft:#a1a1a6; --faint:#8e8e93; --deco:#48484a;
+  --edge:rgba(84,84,88,.5); --line:rgba(84,84,88,.55); --line-strong:rgba(120,120,128,.6); --fill:rgba(118,118,128,.18); --field-bg:#2c2c2e;
+  --sepia:#8ea6ff; --bible:#8ea6ff; --bible-wash:rgba(142,166,255,.12); --book:#5fd0cc; --book-wash:rgba(95,208,204,.1); --stamp:#8ea6ff; --accent-soft:rgba(142,166,255,.12);
+  --glass:rgba(28,28,30,.72); --glass-line:rgba(255,255,255,.08); --shadow:0 0 0 .5px rgba(255,255,255,.06); } }
+:root[data-theme="dark"]{
+  --desk:#000000; --paper:#1c1c1e; --paper-2:#2c2c2e; --ink:#f2f2f7; --ink-soft:#a1a1a6; --faint:#8e8e93; --deco:#48484a;
+  --edge:rgba(84,84,88,.5); --line:rgba(84,84,88,.55); --line-strong:rgba(120,120,128,.6); --fill:rgba(118,118,128,.18); --field-bg:#2c2c2e;
+  --sepia:#8ea6ff; --bible:#8ea6ff; --bible-wash:rgba(142,166,255,.12); --book:#5fd0cc; --book-wash:rgba(95,208,204,.1); --stamp:#8ea6ff; --accent-soft:rgba(142,166,255,.12);
+  --glass:rgba(28,28,30,.72); --glass-line:rgba(255,255,255,.08); --shadow:0 0 0 .5px rgba(255,255,255,.06); }
+body{background:var(--desk)!important;font-family:var(--ui-font);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+/* 손글씨 꾸밈 → 시스템 글꼴(일기장 안 손글씨는 그대로) */
+.brand{font-family:var(--ui-font)!important;font-weight:700;font-size:26px!important;letter-spacing:-.03em}
+.brand small{font-family:var(--ui-font);font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--ink-soft)}
+.label,.field>span,.streak,.wkline,.flow b,.dateline .w,.appfoot .af-warm,.tg-line,.pen:not(.diary *):not(.dline){font-family:var(--ui-font)!important}
+.label{font-size:13px!important;font-weight:600;letter-spacing:.01em;color:var(--ink-soft)!important;text-transform:none}
+.label.bible{color:var(--bible)!important}.label.book{color:var(--book)!important}
+.field>span{font-size:13px!important;font-weight:600;color:var(--ink-soft)}
+.streak{font-size:14px!important;font-weight:600}
+.appfoot .af-warm{font-size:12.5px!important;opacity:.8}
+/* 카드: 흰 바탕·둥근 모서리·아주 옅은 그림자, 테이프·종이결 없음 */
+.sheet{background:var(--paper)!important;border:0!important;border-radius:20px!important;box-shadow:var(--shadow)!important;background-image:none!important}
+.tape::before,.tape::after,.sheet.tape::before,.sheet.tape::after{display:none!important;content:none!important}
+.btn{font-family:var(--ui-font);border-radius:12px;font-weight:600;letter-spacing:-.01em}
+.btn.ink{background:var(--bible)!important;border-color:var(--bible)!important;color:#fff!important}
+:root[data-theme="dark"] .btn.ink{color:#0b0b0f!important}
+input,select,textarea{font-family:var(--ui-font)}
+.pill{font-family:var(--ui-font);border-radius:999px}
+.pill.on{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+/* 오늘 화면 머리: 꾸밈 그림 걷고 큰 날짜·굵은 인사 */
+.tgreet{background:var(--paper)!important;border:0!important;box-shadow:var(--shadow)!important;border-radius:22px!important}
+.tgreet .tg-art,.tgreet .tg-dood{display:none!important}
+.tg-hi{font-family:var(--ui-font)!important;font-weight:700;letter-spacing:-.02em}
+.tg-line{font-size:14px!important;color:var(--ink-soft)!important}
+.tg-date b{font-family:var(--ui-font)!important;font-weight:700;letter-spacing:-.04em}
+.tg-cal{font-family:var(--ui-font)!important;background:var(--fill)!important;color:var(--ink-soft)!important;border:0!important}
+.routine button{border-radius:14px!important;background:var(--paper)!important;box-shadow:var(--shadow);border:0!important;font-family:var(--ui-font);font-weight:600}
+/* 아래 메뉴·머리 줄 유리 */
+header .top .streak{background:var(--fill)!important;border-radius:999px}
+.brx.on{background:var(--accent-soft)!important;border-color:transparent!important;color:var(--bible)!important}
+/* 선 그림(SF 심볼 결) */
+.si{width:1.05em;height:1.05em;flex:none;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.si.fill{fill:currentColor;stroke:none}
+.thxchip{display:inline-flex;align-items:center;gap:4px;color:#e8590c!important;background:rgba(255,149,0,.12)!important}
+.thxlist li::before{background:var(--fill)!important;color:var(--ink-soft)!important}
+.thxlist input{border:0!important;background:var(--fill)!important;border-radius:12px!important}
+.bav{background:linear-gradient(145deg,hsl(var(--h) 55% 58%),hsl(calc(var(--h) + 30) 50% 46%))!important}
+.bpost{border:0!important;box-shadow:var(--shadow)!important;border-radius:20px!important}
+.bkind{display:inline-flex;align-items:center;gap:3px}
+.bthx li::before{content:""!important;width:6px;height:6px;margin-top:.6em;border-radius:50%;background:#ff9500}
+.vmtoday{background:var(--paper)!important;border:0!important;box-shadow:var(--shadow);border-radius:18px!important}
+.vmact b{background:var(--ink)!important;color:var(--paper)!important}
+.navxn button{border-color:var(--line-strong)!important;color:var(--ink-soft)!important;background:transparent!important}
+.navxn button.on{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+.xnh{color:var(--ink)!important}
+.brdinvite{background:var(--accent-soft)!important;border:0!important}
+.brole{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--bible);background:var(--accent-soft);vertical-align:1px}
+.routine{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(96px,100%),1fr))!important;gap:8px!important}
+.routine button{min-width:0!important;justify-content:flex-start}
+img.brdart{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow)}
+.wlmascot{display:block;width:88px;height:88px;margin:0 auto 10px;border-radius:22px;box-shadow:var(--shadow)}
