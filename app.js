@@ -303,8 +303,10 @@ const gwNl=()=>{ try{ return localStorage.getItem("seojae-gen.gwNl")==="1"; }cat
 const drvConf=()=>{ const m=aiMode(), k=aiKeys(); return {notion:false,kakao:true,nl:gwNl(),ai:m==="own"?(k.claude?"claude":"gemini"):m==="shared"?"gemini":"",aiKeys:{gemini:m==="shared"||(m==="own"&&!!k.gemini),claude:m==="own"&&!!k.claude},aiShared:m==="shared",cmtFolder:"",yt:true,claude:null,local:false,gas:true,drive:!LOCALMODE,devOnly:LOCALMODE,email:DRV?.email||"",driveUrl:LOCALMODE?"":"https://drive.google.com/drive/folders/"+(DRV?.root||"")}; };
 // 공개판 전용 창구(구글 앱스 스크립트, 4gospel — 개인 기록과 무관): 브라우저가 직접 닿지 못하는 성서유니온 「매일성경」을 대신 받아 줌. 로그인 없이 날짜만 보냄
 const PUB_GW="https://script.google.com/macros/s/AKfycbxRPmEN9s2BMkKZ4nQuEzCqalgn_SBqEztJT7b5Af5dXJdmOBsmmgUMlfpbxbB8DIYAAQ/exec", GW_FN=new Set(["suYt","bookSuggest","dailyBible","dailyLL","llGuide","suGuide","llMonth","musicFind","searchBooks","bookDetail"]);   // 찬송가·CCM 찾기도 창구가 함께(창구의 유튜브 열쇠, 찾은 곡은 모두가 함께 기억)
+// 큐티(기독교 메뉴)는 아침 서재 공개 창구를 그대로 씀 — 공개판 초대 암호를 넣은 분만(창구가 암호를 확인). 큐티 = 아침 서재 「묵상」과 같은 내용(팀장님 2026-12-07)
+const XN_GW=new Set(["dailyBible","dailyLL","suGuide","llGuide","llMonth","suYt","musicFind"]);
 async function gwCall(fn,args){
-  if(!GW_ON) throw new Error("이 기능은 아직 준비 중이에요");
+  if(!GW_ON&&!(XN_GW.has(fn)&&invCode())) throw new Error(XN_GW.has(fn)?"큐티 본문은 아침 서재 초대 암호를 넣은 분만 볼 수 있어요 — 설정 → 아침 → 「기독교 메뉴」에서 넣어 주세요":"이 기능은 아직 준비 중이에요");
   const r=await fetch(PUB_GW,{method:"POST",body:JSON.stringify({fn,args,inv:invCode()}),signal:AbortSignal.timeout?AbortSignal.timeout(60000):undefined});
   let j; try{ j=await r.json(); }catch(_){ throw new Error("매일성경 창구가 알아볼 수 없는 답을 보냈습니다 ("+r.status+")"); }
   if(j.gone){ try{ localStorage.removeItem(INV_KEY); }catch(_){} throw new Error("초대 암호가 바뀌었습니다 — 앱을 다시 열어 새 초대 암호를 넣어 주세요"); }   // 암호를 바꾼 뒤(2026-11-23): 다음에 열 때 암호 문이 다시 뜸
@@ -2821,7 +2823,7 @@ addEventListener("popstate",e=>{ const st=e.state, ov=sjOverlay();
   if(Date.now()-BACK_WARN<2500){ history.back(); return; }   // 한 번 더 → 앱을 나감
   BACK_WARN=Date.now(); toast("뒤로 한 번 더 누르면 앱을 나갑니다"); try{ history.pushState(SJ_CUR||{sj:++SJ,tab,o:{}},""); }catch(_){} });
 let TRACK_PICK=false;   // 메뉴(묵상/글쓰기)로 갈래를 정해 들어왔는가
-function goInner(t,o){ if(t==="write"&&o.qt){ const qw=live().find(x=>x.track==="bible"&&x.type==="큐티"&&x.date===(o.date||today())); o=qw?{edit:qw.id}:{new:true,track:"bible",type:"큐티"}; } if(t==="write"&&tab!=="write") SU_OPEN=false; TRACK_PICK=!!o.track; if(editId&&FRESH[editId]!=null&&o.edit!==editId) dropFresh(editId); if(SCRIV_EDIT){ if($("#scta")) scrivAuto(true); SCRIV_EDIT=null; } if(NEW_BUILD&&t!=="write") setTimeout(tryReload,800); if(RF){ RF=null; $("#rfcard")?.remove(); } if(t!=="write"){ if(AI_MODE!=="research") aiClose(); keepAwake(false); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }   // 미뤄 둔 새 버전은 글 화면을 나갈 때 · 다듬기 상자·AI 창 닫기
+function goInner(t,o){ if(t==="write"&&o.qt&&GEN&&!invCode()) setTimeout(xnInv,400); if(t==="write"&&o.qt){ const qw=live().find(x=>x.track==="bible"&&x.type==="큐티"&&x.date===(o.date||today())); o=qw?{edit:qw.id}:{new:true,track:"bible",type:"큐티",date:o.date}; } if(t==="write"&&tab!=="write") SU_OPEN=false; TRACK_PICK=!!o.track; if(editId&&FRESH[editId]!=null&&o.edit!==editId) dropFresh(editId); if(SCRIV_EDIT){ if($("#scta")) scrivAuto(true); SCRIV_EDIT=null; } if(NEW_BUILD&&t!=="write") setTimeout(tryReload,800); if(RF){ RF=null; $("#rfcard")?.remove(); } if(t!=="write"){ if(AI_MODE!=="research") aiClose(); keepAwake(false); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }   // 미뤄 둔 새 버전은 글 화면을 나갈 때 · 다듬기 상자·AI 창 닫기
   if(t==="write"&&!o.edit&&!o.fromNote&&!o.fromWriting&&!o.new){   // 쓰기로 들어오면 오늘 쓴 글이 있을 때 그 글을 이어서 (묵상 먼저). 새로 쓰려면 「새 글」
     const tr=o.track||track, ws=live().filter(w=>w.date===(o.date||today())&&w.track===tr&&!(GEN&&(w.type===THX_T||w.type==="큐티")));   /* 일반판: 감사일기는 오늘 화면 카드에서 — 묵상 탭은 묵상으로 */ const w=ws.find(x=>x.type==="묵상")||ws[0]; if(w){ o=Object.assign({},o,{edit:w.id}); } }
   { const ew=o.edit&&S.writings.find(x=>x.id===o.edit); if(ew&&ew.trashed){ t="drawer"; o={sub:"trash"}; setTimeout(()=>toast("휴지통에 있는 글입니다. 「되살리기」를 누른 뒤 열 수 있습니다"),100); } }
@@ -2944,24 +2946,30 @@ const seg=fn=>`<div class="row" style="gap:6px"><span class="chip ${track==="bib
 
 // ───────── 작은 달력: 묵상한 날(형광 동그라미)·설교로 올린 날(붉은 도장)·책 글(초록 점) ─────────
 let calY=null, calM=null, calPick=null;
+// 수신록: 큐티 화면은 「큐티 캘린더」(큐티 글만), 묵상 화면은 「묵상 캘린더」(묵상·감사 — 큐티 빼고) — 팀장님 2026-12-07 「서로 별개」
+const calQt=()=>GEN&&tab==="write"&&track==="bible"&&xnIsQt();
+const calName=()=>track!=="bible"?"글쓰기 캘린더":calQt()?"큐티 캘린더":"묵상 캘린더";
+const calWs=()=>!GEN||track!=="bible"?live():calQt()?live().filter(w=>w.type==="큐티"):live().filter(w=>w.type!=="큐티");
 function calHtml(){
   const now=new Date(); if(calY==null){ calY=now.getFullYear(); calM=now.getMonth(); }
-  const marks={}; live().forEach(w=>{ if(wEmpty(w)) return; const m=marks[w.date]=marks[w.date]||{}; if(w.type==="묵상을설교로"||w.type==="설교초안"||(GEN&&w.type===THX_T)) m.promo=true; else if(w.track==="bible") m.bible=true; else m.book=true; });
+  const marks={}; calWs().forEach(w=>{ if(wEmpty(w)) return; const m=marks[w.date]=marks[w.date]||{}; if(w.type==="묵상을설교로"||w.type==="설교초안"||(GEN&&w.type===THX_T)) m.promo=true; else if(w.track==="bible") m.bible=true; else m.book=true; });
   const first=new Date(calY,calM,1), start=new Date(first); start.setDate(1-first.getDay()); const t=today(); let cells="";
   for(let i=0;i<42;i++){ const d=new Date(start); d.setDate(start.getDate()+i); if(i>=35&&d.getMonth()!==calM) break;
     const k=dkey(d), m=marks[k]||{}, cls=["d",d.getMonth()!==calM?"o":"",d.getDay()===0?"sun":"",k===t?"today":"",m.promo?"promo":m.bible?"bible":"",m.book?"book":""].filter(Boolean).join(" ");
-    cells+=`<button type="button" class="${cls}" onclick="calGo('${k}')" title="${k}${m.bible||m.promo||m.book?" · 쓴 글 "+live().filter(w=>w.date===k&&!wEmpty(w)).length+"편":""}"><span>${d.getDate()}</span></button>`; }
-  const pick=calPick?live().filter(w=>w.date===calPick):[];
-  return `<div class="calcard"><p class="label ${track==="bible"?"bible":"book"}" style="margin:0 0 4px;font-size:20px">${track==="bible"?"묵상 캘린더":"글쓰기 캘린더"}</p><div class="calhead"><button onclick="calMove(-12)" title="지난해">«</button><button onclick="calMove(-1)" title="지난달">‹</button><span class="t">${calY}년 ${calM+1}월</span><button onclick="calMove(1)" title="다음 달">›</button><button onclick="calMove(12)" title="다음 해">»</button>${(calY!==now.getFullYear()||calM!==now.getMonth())?`<button onclick="calY=calM=null;calPick=null;paintCal()" title="이번 달로" style="font-size:12px;width:auto;padding:0 6px">오늘</button>`:""}</div>
+    cells+=`<button type="button" class="${cls}" onclick="calGo('${k}')" title="${k}${m.bible||m.promo||m.book?" · 쓴 글 "+calWs().filter(w=>w.date===k&&!wEmpty(w)).length+"편":""}"><span>${d.getDate()}</span></button>`; }
+  const pick=calPick?calWs().filter(w=>w.date===calPick):[];
+  return `<div class="calcard"><p class="label ${track==="bible"?"bible":"book"}" style="margin:0 0 4px;font-size:20px">${calName()}</p><div class="calhead"><button onclick="calMove(-12)" title="지난해">«</button><button onclick="calMove(-1)" title="지난달">‹</button><span class="t">${calY}년 ${calM+1}월</span><button onclick="calMove(1)" title="다음 달">›</button><button onclick="calMove(12)" title="다음 해">»</button>${(calY!==now.getFullYear()||calM!==now.getMonth())?`<button onclick="calY=calM=null;calPick=null;paintCal()" title="이번 달로" style="font-size:12px;width:auto;padding:0 6px">오늘</button>`:""}</div>
     <div class="cal">${"일월화수목금토".split("").map(x=>`<div class="wd">${x}</div>`).join("")}${cells}</div>
-    <div class="callegend"><span><i style="background:rgba(247,214,92,.8)"></i>묵상</span><span><i style="border:1.5px solid var(--stamp);border-radius:3px;width:10px;height:10px"></i>${GEN?"감사":"설교초안"}</span><span><i style="background:var(--book);width:7px;height:7px"></i>책 글</span></div>
+    <div class="callegend">${calQt()?`<span><i style="background:rgba(247,214,92,.8)"></i>큐티</span>`:`<span><i style="background:rgba(247,214,92,.8)"></i>묵상</span><span><i style="border:1.5px solid var(--stamp);border-radius:3px;width:10px;height:10px"></i>${GEN?"감사":"설교초안"}</span><span><i style="background:var(--book);width:7px;height:7px"></i>책 글</span>`}</div>
     ${pick.length>1?`<div class="calpick"><div class="muted">${calPick}에 쓴 글 ${pick.length}편</div>${pick.map(w=>`<a href="#" onclick="go('write',{edit:'${w.id}'});return false" style="${w.id===editId?"font-weight:700":""}">[${esc(wTag(w))}] ${esc(w.title||w.passage||"(제목 없음)")}${w.id===editId?" ← 지금":""}</a>`).join("")}</div>`:""}</div>`;
 }
 function paintCal(){ const el=$(".calcard"); if(!el) return; el.outerHTML=calHtml(); }
 function calMove(n){ let m=calM+n, y=calY; while(m<0){ m+=12; y--; } while(m>11){ m-=12; y++; } calY=y; calM=m; calPick=null; paintCal(); }
-function calGo(k){ // 그날 쓴 글로: 묵상(없으면 첫 글)을 바로 열고, 여럿이면 달력 아래에 나머지 목록. 없으면 묵상 캘린더는 그날 묵상 노트(앞뒤 60일), 글쓰기 캘린더는 그날 일기
-  const ws=live().filter(w=>w.date===k&&!wEmpty(w));
-  if(!ws.length&&tab==="write"&&track==="bible"&&Math.abs(daysBetween(today(),k))<=60){ const tw=live().find(w=>w.date===k&&w.track==="bible"); if(tw){ go("write",{edit:tw.id}); return; } go("write",{track:"bible",new:true,date:k}); toast(`${+k.slice(5,7)}월 ${+k.slice(8,10)}일 묵상 노트를 펼쳤습니다`); return; }
+function calGo(k){ if(calQt()){ const qw=live().find(w=>w.date===k&&w.type==="큐티"&&!w.trashed); const d=new Date(k+"T00:00"); calY=d.getFullYear(); calM=d.getMonth(); calPick=null; if(qw) return go("write",{edit:qw.id}); go("write",{track:"bible",qt:1,date:k}); return toast(`${+k.slice(5,7)}월 ${+k.slice(8,10)}일 큐티를 펼쳤습니다`); }
+  return calGo0(k); }
+function calGo0(k){ // 그날 쓴 글로: 묵상(없으면 첫 글)을 바로 열고, 여럿이면 달력 아래에 나머지 목록. 없으면 묵상 캘린더는 그날 묵상 노트(앞뒤 60일), 글쓰기 캘린더는 그날 일기
+  const ws=calWs().filter(w=>w.date===k&&!wEmpty(w));
+  if(!ws.length&&tab==="write"&&track==="bible"&&Math.abs(daysBetween(today(),k))<=60){ const tw=calWs().find(w=>w.date===k&&w.track==="bible"&&w.type!==THX_T); if(tw){ go("write",{edit:tw.id}); return; } go("write",{track:"bible",new:true,date:k}); toast(`${+k.slice(5,7)}월 ${+k.slice(8,10)}일 묵상 노트를 펼쳤습니다`); return; }
   if(ws.length){ const w=ws.find(x=>x.type==="묵상")||ws[0]; const d=new Date(k+"T00:00"); calY=d.getFullYear(); calM=d.getMonth(); calPick=ws.length>1?k:null; go("write",{edit:w.id}); if(ws.length>1) toast(`${k}에 쓴 글 ${ws.length}편 — 달력 아래에서 고를 수 있습니다`); return; }
   diaryDate=k; go("diary"); toast(`${k}에 쓴 글이 없어 그날 일기를 엽니다`);
 }
@@ -3774,7 +3782,7 @@ write0(){
   const defPassage=w?.passage ?? fw?.passage ?? (fn?.track==="bible"&&fn.source?fn.source:(!dtype||dtype==="묵상")&&S.settings.qtSource==="plan"?todayPassageHint():"");
   return `
   ${track==="bible"?(GEN&&dtype!=="큐티"?((dtype||"묵상")==="묵상"?gqCardHtml(w?.date||NEW_DATE||today()):""):`<section class="mocover" id="mocover" aria-label="이달의 표지"></section><div class="sucard" id="sucard" data-date="${esc(w?.date||NEW_DATE||today())}"></div>`):""}
-  <div class="toolbar ${track==="bible"&&(dtype||"묵상")==="묵상"?"qtmin":""}">
+  <div class="toolbar ${track==="bible"&&["묵상","큐티"].includes(dtype||"묵상")?"qtmin":""}${GEN&&track==="bible"&&dtype!=="큐티"?" gentools":""}">
     ${track!=="bible"?`<button class="btn small ghost nofocus backroom" onclick="go('room')" title="글방(원고·서가)으로">‹ 글방</button>`:""}
     ${modeBand(w)}
     <span class="nofocus tlabel">${w?`<span class="label ${track}" style="margin:0">${track==="bible"?"묵상":"글쓰기"}</span> <span class="muted">[${esc(wTag(w))}]${w.length?" · "+esc(w.length):""}</span> <button class="btn small ghost" onclick="go('write',{new:true,track})" title="오늘 글을 하나 더 씁니다">＋ 새 글</button>${brdSecBtn(w)}${track==="bible"&&w.type!=="설교초안"?SERMON_NEW_BTN:""}`:`<span class="label ${track}" style="margin:0">${track==="bible"?"묵상":"글쓰기"}</span> <span class="muted">새 글</span>${track==="bible"&&dtype!=="설교초안"?SERMON_NEW_BTN:""}`}</span>
@@ -3833,7 +3841,7 @@ write0(){
       <div class="wstats"><span id="wcount"></span><button type="button" id="aiucnt" class="aiucnt" hidden onclick="aiuToggle()"></button></div>   <!-- 원고지 분량·AI 도움은 노트 바깥 아래(2026-11-30 팀장님 「상단에 있으니 방해가 돼 — 노트 하단, 바깥으로」) -->
     </div>
     <aside>
-      ${(()=>{ let o=track==="bible"; try{ const v=localStorage.getItem("seojae-gen.calfold."+track); if(v!=null) o=v==="1"; }catch(_){} return `<details class="calfold" ${o?"open":""} ontoggle="try{localStorage.setItem('seojae-gen.calfold.${track}',this.open?'1':'0')}catch(_){}"><summary>${track==="bible"?"묵상 캘린더":"글쓰기 캘린더"}</summary>${calHtml()}</details>`; })()}
+      ${(()=>{ let o=track==="bible"; try{ const v=localStorage.getItem("seojae-gen.calfold."+track); if(v!=null) o=v==="1"; }catch(_){} return `<details class="calfold" ${o?"open":""} ontoggle="try{localStorage.setItem('seojae-gen.calfold.${track}',this.open?'1':'0')}catch(_){}"><summary>${calName()}</summary>${calHtml()}</details>`; })()}
       ${track==="bible"?sideTabs(w):""}
       <div class="card-index ${track}${w&&isNovelW(w)?" nv":""}"><div class="nvhide">
         ${GEN&&track==="bible"?"":`<p class="step"><span class="num">1</span>무엇에 대한 글인가요?</p>`}
@@ -9951,12 +9959,13 @@ function vmTodayHtml(){ const V=vmVirtue(today()); return V.v?`<button type="but
 const XN=()=>GEN&&!!S?.settings?.xn;
 const xnIsQt=()=>{ if(tab!=="write"||track!=="bible") return false; const w=editId&&S.writings.find(x=>x.id===editId); return (w?w.type:NEW_TYPE)==="큐티"; };
 function xnNav(){ return `<span class="navxn" role="group" aria-label="기독교 메뉴"><button type="button" class="${tab==="bible"?"on":""}" onclick="go('bible')" title="성경 통독 — 오늘 읽을 곳과 성경읽기표">성경읽기</button><button type="button" class="${xnIsQt()?"on":""}" onclick="go('write',{track:'bible',qt:1})" title="큐티 — 매일성경 본문으로 쓰는 말씀 묵상">큐티</button></span>`; }
+function xnInv(){ invReady(true).then(()=>{ if(invCode()){ toast("초대 암호를 넣었어요 — 큐티 본문을 불러와요"); render(); } }); }
 function xnSet(on){ S.settings.xn=!!on; save(); render(); toast(on?"기독교 메뉴(성경읽기·큐티)를 위 메뉴에 보여 드려요":"기독교 메뉴를 숨겼어요"); }
 function xnSection(){ const on=XN(); return `<section class="sheet tape c compact"><p class="label">기독교 메뉴</p>
   <p class="sub">켜면 위 메뉴 끝에 <b>성경읽기</b>(성경 통독표)와 <b>큐티</b>(매일성경 본문으로 쓰는 말씀 묵상)가 작게 나와요. 휴대폰과 컴퓨터가 함께 따라가요.</p>
   <div class="row" style="gap:6px"><button type="button" class="btn small ${on?"":"ink"}" onclick="xnSet(${!on})">${on?"기독교 메뉴 끄기":"기독교 메뉴 켜기"}</button></div>
   ${on?`<details class="more" style="margin-top:10px"><summary>성경 통독 방법</summary>${planSettings()}</details>`:""}
-  <p class="hint">꺼도 쓴 큐티 글은 서랍에 그대로 남아요.</p></section>`; }
+  ${on?`<div class="row" style="gap:6px;margin-top:10px;align-items:center"><span class="sub" style="margin:0">아침 서재 초대 암호: <b>${invCode()?"넣음":"아직"}</b></span><button type="button" class="btn small" onclick="xnInv()">${invCode()?"다시 넣기":"초대 암호 넣기"}</button></div><p class="hint">큐티 본문·해설·묵상 길잡이는 아침 서재와 같은 자료라 초대 암호가 있어야 보여요.</p>`:""}<p class="hint">꺼도 쓴 큐티 글은 서랍에 그대로 남아요.</p></section>`; }
 const QT_ORIG="■ 말씀 — 마음에 머문 한 구절 (몇 절인지도)\n\n■ 하나님 — 이 말씀에서 하나님은 무엇을 하시나요?\n\n■ 응답 — 받은 은혜 앞에서 오늘 나의 한 걸음\n\n■ 기도 — 받은 말씀을 한 줄로, 떠오르는 한 사람의 이름도 함께\n";
 
 // ───────── 이달의 추천 책(도서 탭): books-rec.json — 달마다 신간 1·스테디셀러 1 이상 ─────────
@@ -10090,17 +10099,18 @@ const INV_HASH="0bc5d60454ead4db06031b3b9e48ab34ce1fc489d3e13241683063cacf972f80
 const invNorm=s=>String(s||"").normalize("NFC").replace(/\s+/g,"").toLowerCase();
 const invCode=()=>{ try{ return localStorage.getItem(INV_KEY)||""; }catch(_){ return ""; } };
 async function invHash(s){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(invNorm(s))); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
-async function invReady(){ if(GEN) return;   // 일반판: 초대 암호 없음(누구나)
+async function invReady(force){ if(GEN&&!force) return;   // 수신록: 앱은 누구나 — 큐티(기독교 메뉴)를 쓸 때만 아침 서재 초대 암호(force)
   try{ if(invCode()&&await invHash(invCode())===INV_HASH) return; }catch(_){ }
   try{ splashOff(); }catch(_){} statDoor();
   return new Promise(done=>{ const ov=document.createElement("div"); ov.id="invgate"; ov.className="invgate";
     ov.innerHTML=`<article class="newscard" role="dialog" aria-modal="true" aria-labelledby="invh"><p class="newsk" id="invh">수신록</p>
       <h2 style="margin:4px 0 10px">초대 암호를 넣어 주세요</h2>
-      <p class="sub" style="margin:0 0 12px">수신록은 초대받은 분들과 함께 씁니다. 초대해 주신 분께 받은 암호를 한 번만 넣으면, 이 기기에서는 다시 묻지 않습니다.</p>
+      <p class="sub" style="margin:0 0 12px">${GEN?"큐티(매일성경·묵상 길잡이)는 아침 서재와 같은 자료라, 아침 서재 초대 암호를 받은 분만 볼 수 있어요. 한 번만 넣으면 이 기기에서는 다시 묻지 않아요.":"수신록은 초대받은 분들과 함께 씁니다. 초대해 주신 분께 받은 암호를 한 번만 넣으면, 이 기기에서는 다시 묻지 않습니다."}</p>
       <form id="invf"><label class="field"><span>초대 암호</span><input id="invin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="초대 암호" style="font-size:18px"></label>
       <p class="hint" id="invmsg" style="min-height:1.4em;margin:6px 0"></p>
-      <button class="btn ink" type="submit" style="width:100%">들어가기</button></form></article>`;
+      <button class="btn ink" type="submit" style="width:100%">${GEN?"넣기":"들어가기"}</button>${GEN?`<button class="btn ghost" type="button" data-later style="width:100%;margin-top:6px">나중에</button>`:""}</form></article>`;
     document.body.appendChild(ov); const inp=ov.querySelector("#invin"), msg=ov.querySelector("#invmsg"); setTimeout(()=>inp.focus(),60);
+    ov.querySelector("[data-later]")?.addEventListener("click",()=>{ ov.remove(); done(); });
     ov.querySelector("#invf").onsubmit=async e=>{ e.preventDefault(); const v=invNorm(inp.value); if(!v){ msg.textContent="초대 암호를 넣어 주세요"; return; }
       let ok=false; try{ ok=await invHash(v)===INV_HASH; }catch(_){ msg.textContent="이 브라우저에서는 확인할 수 없습니다 — 다른 브라우저로 열어 주세요"; return; }
       if(!ok){ msg.textContent="암호가 맞지 않습니다. 초대해 주신 분께 다시 확인해 주세요"; inp.select(); return; }

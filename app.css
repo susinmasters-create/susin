@@ -3431,3 +3431,10 @@ header .top .streak{background:var(--fill)!important;border-radius:999px}
 .routine button{min-width:0!important;justify-content:flex-start}
 img.brdart{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow)}
 .wlmascot{display:block;width:88px;height:88px;margin:0 auto 10px;border-radius:22px;box-shadow:var(--shadow)}
+/* 수신록 묵상·감사일기 도구 줄(팀장님 2026-12-07 「이 메뉴들은 필요 없어」): 쓰기·다듬기·각주·문서 모드·집중·읽기 모드·보내기·AI·주석 보기·더 보기 숨김 — 틀·되돌리기·버리기·간직만. 큐티는 아침 서재와 같게 그대로 */
+.toolbar.gentools .tgrp.qx,.toolbar.gentools .tmore,.toolbar.gentools .tools2,.toolbar.gentools .aibtn,.toolbar.gentools .fnbtn,.toolbar.gentools .sidebtn,.toolbar.gentools .tplbtn{display:none!important}
+.toolbar.gentools>.btn.qx:not(.discardbtn){display:none!important}
+.toolbar.gentools .discardbtn{display:inline-flex!important}
+/* 수신록: 꾸밈 손글씨(감자꽃)를 시스템 글꼴로 — 감사일기장 안 손글씨는 그대로 */
+.appfoot .af-warm,.brand,.calfold>summary,.calhead .t,.catlabel,.cmtsum h5,.dateline .w,.field>span,.flow b,.label,.mant,.mocover .moc-rib span,.mocover .moc-w,.newst,.nowtag,.pomofloat .pml,.pomoin .pph,.pomomini .pml,.qk-h,.qtstamp,.restcard .big,.roomtop h2,.rtstamp,.rtt,.sbbig,.sbseed,.sealtext .ttl,.sendto-wrap>.k,.setrow>.k,.step .num,.streak,.suhead,.tg-line,.wkline{font-family:var(--ui-font)!important;letter-spacing:-.01em}
+.calfold>summary{font-size:15px!important;font-weight:700}.calhead .t{font-size:17px!important;font-weight:700}.newst,.mant{font-weight:700}
