@@ -12,3 +12,7 @@ CREATE TABLE IF NOT EXISTS users (uid TEXT PRIMARY KEY, email TEXT DEFAULT '', n
 CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT DEFAULT '', uid TEXT DEFAULT '', pid TEXT DEFAULT '', cid TEXT DEFAULT '', why TEXT DEFAULT '');
 CREATE INDEX IF NOT EXISTS reports_uid ON reports(uid, at);
 CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT DEFAULT '');
+-- 강의록(수신제도후학회 노트, 2026-12-07): 대사범·원우·관리자만 읽음. body = 안전한 HTML 조각(앱이 허용 태그만 남겨 보임)
+CREATE TABLE IF NOT EXISTS lectures (id TEXT PRIMARY KEY, grp TEXT DEFAULT '', ord INTEGER DEFAULT 0, title TEXT DEFAULT '', sub TEXT DEFAULT '', kind TEXT DEFAULT '', date TEXT DEFAULT '', icon TEXT DEFAULT '', body TEXT DEFAULT '', updated TEXT DEFAULT '', hidden TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS lectures_grp ON lectures(grp, ord);
+CREATE TABLE IF NOT EXISTS lecimgs (lid TEXT NOT NULL, n INTEGER NOT NULL, mime TEXT DEFAULT 'image/png', data TEXT DEFAULT '', PRIMARY KEY (lid, n));

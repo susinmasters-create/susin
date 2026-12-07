@@ -11,6 +11,7 @@ const KINDS = ["thanks", "med", "review", "reading"];
 const MAX_BODY = 6000, MAX_TITLE = 120, MAX_COMMENT = 500, MAX_NICK = 16;
 const DEF_CID = "60266983515-oulnc9kb8lf5ce8l14ogngb2l9b5palm.apps.googleusercontent.com";
 const DEMO = /*DEMO*/null;
+const LEC_ROLES = ["대사범", "원우"];   // 강의록(수신제도후학회 노트)을 볼 수 있는 등급 — 관리자도 봄(팀장님 2026-12-07)
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" };
 const out = o => new Response(JSON.stringify(o), { headers: { ...CORS, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
@@ -38,13 +39,13 @@ export default {
       const tk = tok ? (await sha(tok)).slice(0, 16) : "anon:" + (req.headers.get("CF-Connecting-IP") || "");
       if (!rate("rt:" + tk, tok ? 90 : 200) || !rate("rtall", 3000)) return out({ ok: false, error: "잠시 뒤 다시 해 주세요(요청이 너무 많아요)" });
       if (fn === "gTok") return out({ ok: false, error: "구글 자동 잇기는 다른 창구에서 해요" });
-      const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole };
+      const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg };
       if (!F[fn]) return out({ ok: false, error: "모르는 요청: " + fn });
       const PUBLIC = { list: 1, comments: 1 };
       const me = PUBLIC[fn] && !tok ? null : await who(env, tok, ctx);
       if (!PUBLIC[fn] && !me) return out({ ok: false, auth: false, error: "구글 연결이 필요해요" });
       return out({ ok: true, result: await F[fn](env, a, me) });
-    } catch (err) { return out({ ok: false, error: String(err && err.message || err) }); }
+    } catch (err) { return out({ ok: false, error: String(err && err.message || err), ...(err && err.lec === false ? { lec: false } : {}) }); }
   }
 };
 
@@ -69,8 +70,8 @@ async function who(env, tok, ctx) {
     }
     if (!(m && m.id === id)) { if (TOKC.size > 500) TOKC.clear(); TOKC.set(tk, { id, exp: Date.now() + 600000 }); }
   }
-  const u = await env.DB.prepare("SELECT nick FROM users WHERE uid=?").bind(id.uid).first();
-  return { uid: id.uid, email: id.email, nick: u ? String(u.nick || "") : "", admin: !!id.test || admins(env).includes(id.email) };
+  const u = await env.DB.prepare("SELECT nick, role FROM users WHERE uid=?").bind(id.uid).first();
+  return { uid: id.uid, email: id.email, nick: u ? String(u.nick || "") : "", role: u ? String(u.role || "") : "", admin: !!id.test || admins(env).includes(id.email) };
 }
 const admins = env => String(env.ADMINS || "").toLowerCase().split(/[,\s]+/).filter(Boolean);
 async function roles(env) { const o = {}; const R = await env.DB.prepare("SELECT uid, role FROM users WHERE role<>'' AND uid NOT LIKE 'demo-%'").all(); for (const u of R.results) o[u.uid] = String(u.role); return o; }
@@ -113,7 +114,7 @@ async function list(env, a, me) {
       re: REACTS.reduce((o, r) => (o[r] = R.filter(x => x.pid === p.pid && x.r === r).length, o), {}), my: me ? R.filter(x => x.pid === p.pid && x.uid === me.uid).map(x => x.r) : [],
       nc: C.filter(c => c.pid === p.pid).length, cm: a.cm ? cmView(C.filter(c => c.pid === p.pid), p.uid, me, RO) : undefined
     })),
-    more: P.length > lim, me: me ? { nick: me.nick, admin: me.admin } : null
+    more: P.length > lim, me: me ? { nick: me.nick, admin: me.admin, lec: lecOk(me) } : null
   };
 }
 async function upsert(env, a, me) {
@@ -207,4 +208,24 @@ async function demoSeed(env) {
   DEMO.comments.forEach((c, i) => { const t = at(c.ago, c.h); Q.push(D.prepare("INSERT OR IGNORE INTO comments(cid,pid,uid,nick,text,at,hidden) VALUES(?,?,?,?,?,?,'')").bind("democ" + i, "demop" + c.p, U(c.u), NK[c.u], c.text, t.iso)); });
   DEMO.reacts.forEach(([pi, u, r]) => Q.push(D.prepare("INSERT OR IGNORE INTO reacts(pid,uid,r,at) VALUES(?,?,?,?)").bind("demop" + pi, U(u), r, new Date(t0).toISOString())));
   await D.batch(Q); SEEDED = true;
+}
+
+// ── 강의록(수신제도후학회 노트) — 대사범·원우 등급과 관리자만. 글은 관리자가 D1에 직접 넣음(노션에서 옮김), 앱은 읽기만
+//    공개 저장소·앱 파일에는 강의록 내용이 없음 — 이 서버가 등급을 확인한 뒤에만 내어 줌
+const lecOk = me => !!(me && (me.admin || (me.nick && LEC_ROLES.includes(me.role))));
+const LEC_NO = "강의록은 대사범·원우 등급 원우만 볼 수 있어요";
+async function lectures(env, a, me) {
+  if (!lecOk(me)) throw new E(LEC_NO, { lec: false });
+  const R = await env.DB.prepare("SELECT id, grp, ord, title, sub, kind, date, icon, length(body) AS n, updated FROM lectures WHERE hidden='' ORDER BY grp, ord").all();
+  return { items: R.results, role: me.admin ? "관리자" : me.role };
+}
+async function lecture(env, a, me) {
+  if (!lecOk(me)) throw new E(LEC_NO, { lec: false });
+  const r = await env.DB.prepare("SELECT id, grp, ord, title, sub, kind, date, icon, body, updated FROM lectures WHERE id=? AND hidden=''").bind(clean(a.id, 64)).first();
+  if (!r) throw new E("없는 강의록이에요"); return r;
+}
+async function lecImg(env, a, me) {   // 강의록 속 그림 한 장(노션에서 옮김) — 같은 등급 확인
+  if (!lecOk(me)) throw new E(LEC_NO, { lec: false });
+  const r = await env.DB.prepare("SELECT mime, data FROM lecimgs WHERE lid=? AND n=?").bind(clean(a.id, 64), Number(a.n) | 0).first();
+  if (!r) throw new E("그림이 없어요"); return { mime: r.mime, data: r.data };
 }

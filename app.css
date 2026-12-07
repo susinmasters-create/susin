@@ -3884,3 +3884,83 @@ body:not([data-dpaper="wongo"]) w-ed,body:not([data-dpaper="wongo"]) .hmirror{wo
 .bkrvn .bkbl{font-style:normal}
 .bkbadges:has(.bkrvn + .bkrvn) .bkbl{display:none}   /* 두 배지가 함께면 그림+숫자만(표지보다 넓어지지 않게) */
 .bkbadges{max-width:calc(100% + 8px)}
+
+/* ── 강의록(수신제도후학회 노트) — 0.33, 팀장님 2026-12-07 「디자인 잘 되어」: 목록은 모임별 접이, 읽기는 한지 같은 종이 위 책 조판 ── */
+.lecbox{max-width:760px;margin:0 auto}
+.lechero{position:relative;overflow:hidden;padding:22px 22px 20px;margin:2px 0 14px;border-radius:16px;color:#f6f0e2;background:radial-gradient(120% 140% at 100% 0%,#3f6b4f 0%,#24402f 55%,#1a2e22 100%);box-shadow:var(--shadow)}
+.lechero::after{content:"";position:absolute;right:-18px;bottom:-26px;width:150px;height:170px;opacity:.16;background:repeating-linear-gradient(90deg,transparent 0 18px,#cfe6c8 18px 24px,transparent 24px 46px);transform:rotate(-8deg);border-radius:40px}
+.leck{margin:0;font-size:12.5px;letter-spacing:.12em;color:#cfe2c8;font-family:var(--ui-font,sans-serif)}
+.lechero h3{margin:4px 0 6px;font-size:28px;letter-spacing:.06em;font-weight:700}
+.lecsubh{margin:0;max-width:34em;font-size:14.5px;line-height:1.65;color:#e8e2d2}
+.lecsubh b{color:#ffe7a8}
+.lecnote{display:flex;align-items:flex-start;gap:10px;padding:16px;border-radius:12px;background:var(--paper);border:1px dashed var(--deco);color:var(--ink-soft);font-size:14.5px}
+.lecnote p{margin:0;flex:1} .lecnote .si{width:20px;height:20px;flex:none;margin-top:2px}
+.lecgrp{margin:0 0 12px;border-radius:14px;background:var(--paper) var(--grain);border:1px solid var(--edge);box-shadow:var(--shadow);overflow:hidden}
+.lecgrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;font-family:var(--ui-font,sans-serif)}
+.lecgrp>summary::-webkit-details-marker{display:none}
+.lecgrp>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(-45deg);transition:transform .2s;flex:none}
+.lecgrp[open]>summary::before{transform:rotate(45deg)}
+.lecgn{font-weight:700;font-size:16px;color:var(--ink)} .lecgc{margin-left:auto;font-size:13px;color:var(--faint)}
+.leclist{list-style:none;margin:0;padding:0 10px 10px}
+.lecitem{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"chip t m" "chip s s";column-gap:12px;row-gap:2px;width:100%;padding:12px;border-radius:10px;border-top:1px solid var(--edge)}
+.leclist li:first-child .lecitem{border-top:0}
+.lecitem:hover,.lecitem:focus-visible{background:var(--paper-2)} .lecitem:focus-visible{outline:2px solid var(--sepia)}
+.lecitem .lecchip{grid-area:chip;align-self:start;margin-top:2px}
+.lect{grid-area:t;font-size:16px;line-height:1.45;color:var(--ink)}
+.lecs{grid-area:s;font-size:13.5px;color:var(--ink-soft);font-family:var(--ui-font,sans-serif)}
+.lecm{grid-area:m;font-size:12.5px;color:var(--faint);font-family:var(--ui-font,sans-serif);white-space:nowrap;align-self:start;margin-top:3px}
+.lecchip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;font-family:var(--ui-font,sans-serif);white-space:nowrap;letter-spacing:.02em;color:#fff;background:#2f5d4e}
+.lecchip.talk{background:#8a5a2b} .lecchip.share{background:#7a2e3a} .lecchip.rev{background:#3b4a7a} .lecchip.work{background:#6d6157}
+html.lecopen{overflow:hidden}
+.lecview{position:fixed;inset:0;z-index:80;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--desk) var(--grain);animation:lecin .22s ease-out}
+@keyframes lecin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lecbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:color-mix(in srgb,var(--desk) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
+.lecx{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-size:18px;color:var(--ink);background:var(--paper)} .lecx:focus-visible{outline:2px solid var(--sepia)}
+.lecbt{font-family:var(--ui-font,sans-serif);font-size:14px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lecpaper{max-width:720px;margin:16px auto 60px;padding:34px clamp(18px,5vw,48px) 30px;background:var(--paper) var(--grain);border:1px solid var(--edge);border-radius:6px;box-shadow:var(--shadow)}
+.lechd{padding-bottom:18px;margin-bottom:22px;border-bottom:3px double var(--deco);text-align:center}
+.lechd h2{margin:12px 0 6px;font-size:clamp(22px,5.4vw,28px);line-height:1.4;letter-spacing:-.01em}
+.lechs{margin:0;color:var(--sepia);font-size:15px} .lecmeta{margin:6px 0 0;color:var(--faint);font-size:13px;font-family:var(--ui-font,sans-serif)}
+.lecbody{font-size:16.5px;line-height:1.9;color:var(--ink)}
+.lecbody p{margin:0 0 .9em}
+.lecbody h2{margin:2em 0 .7em;padding-bottom:6px;font-size:20.5px;line-height:1.45;border-bottom:1px solid var(--edge);color:var(--ink)}
+.lecbody h3{margin:1.6em 0 .5em;font-size:17.5px;color:var(--book)} .lecbody h4{margin:1.3em 0 .4em;font-size:16px;color:var(--sepia)}
+.lecbody ul,.lecbody ol{margin:.2em 0 1em;padding-left:1.4em} .lecbody li{margin:.25em 0} .lecbody li::marker{color:var(--sepia)}
+.lecbody hr{border:0;height:22px;margin:1.6em 0;background:radial-gradient(circle,var(--deco) 2px,transparent 3px) center/24px 22px repeat-x;opacity:.8}
+.lecbody blockquote{margin:1em 0;padding:12px 16px;border-left:4px solid var(--book);background:var(--book-wash);border-radius:0 10px 10px 0}
+.lecbody b{color:var(--ink);font-weight:700}
+.lecbody code{font-size:.9em;padding:1px 5px;border-radius:4px;background:var(--paper-2)}
+.lx-tw{overflow-x:auto;margin:1em 0 1.3em;-webkit-overflow-scrolling:touch}
+.lecbody table{border-collapse:collapse;width:100%;min-width:420px;font-size:14.5px;line-height:1.6;background:var(--paper)}
+.lecbody th,.lecbody td{padding:8px 10px;border:1px solid var(--edge);vertical-align:top;text-align:left}
+.lecbody th{background:var(--paper-2);font-family:var(--ui-font,sans-serif);font-size:13.5px;color:var(--ink-soft)}
+.lecbody tr td:first-child{font-weight:600;white-space:nowrap}
+.lx-callout{display:flex;gap:12px;margin:1em 0 1.3em;padding:14px 16px;border-radius:12px;background:var(--paper-2);border:1px solid var(--edge)}
+.lx-callout .lx-ico{font-size:20px;line-height:1.5;flex:none} .lx-cin{flex:1;min-width:0} .lx-cin>:last-child{margin-bottom:0}
+.lx-c-green{background:rgba(47,93,78,.09);border-color:rgba(47,93,78,.22)} .lx-c-blue{background:rgba(59,90,140,.08);border-color:rgba(59,90,140,.2)}
+.lx-c-yellow{background:rgba(214,160,40,.12);border-color:rgba(214,160,40,.3)} .lx-c-red{background:rgba(178,58,46,.08);border-color:rgba(178,58,46,.25)}
+.lx-c-brown{background:rgba(138,90,43,.1);border-color:rgba(138,90,43,.25)} .lx-c-purple{background:rgba(110,70,150,.08)} .lx-c-pink{background:rgba(200,80,130,.08)} .lx-c-orange{background:rgba(220,120,40,.1)}
+.lx-t-gray{color:var(--faint)} .lx-t-blue{color:#2f5f9e} .lx-t-red{color:var(--stamp)} .lx-t-green{color:var(--book)} .lx-t-brown{color:var(--sepia)} .lx-t-orange{color:#c2621a} .lx-t-purple{color:#6d4a9a} .lx-t-pink{color:#b0457a} .lx-t-yellow{color:#a07a10}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lx-t-blue{color:#8fb4e6}}
+:root[data-theme="dark"] .lx-t-blue{color:#8fb4e6}
+.lx-ref{color:var(--sepia);border-bottom:1px dotted currentColor}
+.lx-fig{margin:1.3em 0;padding:12px;border:1px solid var(--edge);border-radius:12px;background:var(--paper-2);text-align:center}
+.lx-fig img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;background:#fff;cursor:zoom-in}
+.lx-fig .lx-ph{display:block;padding:18px 0;color:var(--faint);font-size:13px;font-family:var(--ui-font,sans-serif)}
+.lx-fig figcaption{margin-top:8px;font-size:13.5px;color:var(--ink-soft);line-height:1.55}
+.lecfoot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px;padding-top:18px;border-top:3px double var(--deco)}
+.lecnav{all:unset;cursor:pointer;box-sizing:border-box;padding:12px 14px;border-radius:12px;background:var(--paper-2);border:1px solid var(--edge);min-width:0}
+.lecnav:last-child{text-align:right} .lecnav small{display:block;font-size:12px;color:var(--faint);font-family:var(--ui-font,sans-serif)}
+.lecnav b{display:block;font-size:14px;line-height:1.45;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lecnav:hover{border-color:var(--deco)} .lecnav:focus-visible{outline:2px solid var(--sepia)}
+.lecseal{margin:22px 0 0;text-align:center;font-size:12.5px;color:var(--faint);font-family:var(--ui-font,sans-serif)}
+@media (max-width:520px){.lecpaper{margin:0 0 40px;border-radius:0;border-left:0;border-right:0}.lecbody{font-size:16px}.lecitem{grid-template-areas:"chip m" "t t" "s s";grid-template-columns:auto 1fr}.lecm{justify-self:end}}
+@media print{.lecbar,.lecfoot{display:none}.lecview{position:static}}
+
+/* 강의록 그림 크게 보기 */
+.leczoom{position:fixed;inset:0;z-index:9000;background:#15171c;display:flex;flex-direction:column;justify-content:center;animation:fadein .15s}
+.leczin{overflow:auto;-webkit-overflow-scrolling:touch;max-height:86vh;padding:8px}
+.leczin img{display:block;margin:0 auto;max-width:none;width:880px;height:auto;background:#fff;border-radius:6px}
+@media (min-width:900px){.leczin img{width:auto;max-width:94vw;max-height:84vh}}
+.leczc{color:#e8e8ee;text-align:center;font-size:13.5px;margin:10px 16px 0}
+.leczx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px;cursor:pointer}
