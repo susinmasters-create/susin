@@ -482,7 +482,7 @@ function locStart(btn){
   if(!confirm("구글 없이 이 기기에서 시작할까요?\n\n글이 이 휴대폰(또는 컴퓨터)에만 남습니다. 기기를 잃거나 바꾸면 글도 함께 사라질 수 있습니다.\n그래서 가끔 「백업 파일 받기」로 사본을 받아 두시면 좋습니다.\n나중에 언제든 구글로 이어 글을 옮길 수 있습니다.")) return;
   askPersist().finally(()=>{ try{ localStorage.setItem(LOC_KEY,"1"); localStorage.setItem("seojae-gen.locSince",today()); }catch(_){ return toast("이 브라우저가 저장을 막고 있습니다 — 사파리 「개인 정보 보호 브라우징」이면 끄고 다시 열어 주세요"); } location.reload(); });
 }
-async function drvStart(btn){   // 연결 화면 「구글로 시작하기」·「구글 드라이브에 잇기」 (사람이 누른 때)
+async function drvStart(btn){ if(GEN&&!G_READY) return toast("구글 연결은 곧 열려요 — 지금은 이 기기에서 쓰고, 열리면 글이 그대로 옮겨져요");   // 연결 화면 「구글로 시작하기」·「구글 드라이브에 잇기」 (사람이 누른 때)
   if(btn){ btn.disabled=true; btn.dataset.t=btn.textContent; btn.textContent="구글에 잇는 중…"; }
   const fresh=NEED_CONNECT, fromLocal=LOCALMODE;   // 처음 시작(화면에 기록 없음)일 때만 「처음 받기」, 다시 잇기·이 기기에서 쓰던 것은 합치기
   try{ await drvToken(true); await drvSetup(); GAS=true; NEED_CONNECT=false; DRV_NEED=false; AUTH_FAIL=false;
@@ -510,7 +510,9 @@ function connectWith(text){ // 연결 링크나 연결 코드를 붙여 넣었�
     toast(!c?"연결 링크(코드) 모양이 아닙니다 — 링크 전체를 그대로 붙여 넣어 주세요":!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.u||"")?"구글 서버(script.google.com) 주소가 아닙니다":"열쇠가 짧거나 빠져 있습니다"); }
 }
 async function disconnect(){ if(!confirm("이 기기의 연결을 끊을까요?\n\n기록은 구글 드라이브에 그대로 남고, 이 기기에 남아 있던 글·사본·AI 대화는 모두 지웁니다.")) return; READY=false; await deviceWipe(); location.reload(); }   // 옛 서버 연결 방식도 기기 글까지 지움(2026-11-30 전문가 점검)
-function connectView(){
+// 수신록: susin.masters 구글 로그인 열쇠(OAuth 클라이언트)를 만들고 GCLIENT 를 바꾸면 G_READY=true
+const G_READY=false;
+function connectView(){ if(GEN) return genConnectView();
   return `<section class="sheet tape" style="max-width:640px;margin:20px auto">
     <p class="label">수신록 시작하기</p>
     <p class="sub">말씀과 책을 읽고 쓰는 아침의 다이어리입니다.</p>
@@ -531,6 +533,19 @@ function connectView(){
     <p class="madeby">수신록 · 아빠 <b>임요한 목사</b>(좋은나무교회 담임목사)와 딸 <b>임하은 작가</b>가 함께 만들었습니다. 임요한 목사는 매일성경 묵상을 나누는 YouTube <a href="https://www.youtube.com/@%EA%B5%BF%ED%8A%B8%EB%A6%AC%EC%94%A8" target="_blank" rel="noopener" title="YouTube 굿트리씨[매일성경묵상] 채널을 새 창으로 엽니다">「굿트리씨」 채널 ↗</a>을 운영합니다.</p>
   </section>`;
 }
+function genConnectView(){
+  return `<section class="sheet" style="max-width:600px;margin:20px auto;text-align:center">
+    <img class="wlmascot" src="icon.svg" alt="" width="96" height="96">
+    <h2 style="margin:6px 0 4px">수신록</h2>
+    <p class="sub" style="margin:0 0 18px">사범의 아침 — 이달의 인성 묵상, 감사일기, 독서와 글쓰기</p>
+    <div class="startpick" style="text-align:left">
+      ${G_READY?`<div class="startcard rec"><span class="startbadge">권해 드려요</span><button class="btn ink startbtn" onclick="drvStart(this)">구글로 시작하기</button>
+        <p class="sub"><b>휴대폰을 잃거나 바꿔도 글이 남습니다.</b> 쓰는 글이 모두 내 구글 드라이브 「수신록」 폴더에 간직되고, 휴대폰·컴퓨터 어디서나 같은 계정으로 이어 씁니다. 수신록은 <b>이 앱이 만든 파일만</b> 볼 수 있어요.</p></div>`:""}
+      <div class="startcard ${G_READY?"":"rec"}"><button class="btn ${G_READY?"":"ink "}startbtn" onclick="locStart(this)">${G_READY?"구글 없이 이 기기에서 시작하기":"시작하기"}</button>
+        <p class="sub">글은 <b>이 기기(브라우저)에</b> 간직돼요. 날마다 이 기기 안에 사본을 남기고, 가끔 설정의 「백업 파일 받기」로 사본을 받아 두면 안전해요.${G_READY?" 나중에 언제든 구글로 이어 글을 옮길 수 있어요.":" 구글 연결(여러 기기에서 이어 쓰기)은 곧 열려요. 그때 이 기기의 글도 그대로 옮겨져요."}</p></div>
+    </div>
+    <p class="madeby">수신록 · 아빠 <b>임요한</b>과 딸 <b>임하은 작가</b>가 함께 만들었습니다.</p>
+  </section>`; }
 const ROUTES={"/api/notion/sync":"notionSync","/api/notion/note":"notionNote","/api/notion/book":"notionBook","/api/notion/trash":"notionTrash","/api/reminder":"setReminder","/api/config":"setConfig"};
 async function apiGet(path,params){
   if(GAS){
@@ -10001,7 +10016,7 @@ function brdJoinOpen(){ $("#brdjoin")?.remove(); const ov=document.createElement
     <div class="brdnote"><b>함께 보이는 것</b> 감사일기·묵상·큐티·글방 글(비밀글 빼고), 별명 · <b>보이지 않는 것</b> 일기장 손글씨·끄적이기·AI 대화·메일 주소. 글마다 위쪽 「🌐 함께 보기 / 🔒 비밀글」로 언제든 바꿀 수 있고, 바꾸면 게시판에서도 곧 내려가요.</div>
     <p class="hint" id="bjmsg" style="min-height:1.3em"></p>
     <div class="manacts">${cur?`<button type="button" class="btn ghost" data-leave>함께하기 그만두기</button>`:""}<button type="button" class="btn ink" data-go>${cur?"저장":"동의하고 함께하기"}</button></div>`
-    :`<p class="sub">함께하려면 구글로 이어 주세요. 글쓴이를 확인해 서로 안심하고 격려를 나누기 위해서예요(게시판에는 별명만 보여요).</p><div class="manacts"><button type="button" class="btn ink" onclick="drvStart(this)">구글로 잇기</button></div>`}</article>`;
+    :`<p class="sub">함께하려면 구글로 이어야 해요. 글쓴이를 확인해 서로 안심하고 격려를 나누기 위해서예요(게시판에는 별명만 보여요).</p>${G_READY?`<div class="manacts"><button type="button" class="btn ink" onclick="drvStart(this)">구글로 잇기</button></div>`:`<p class="hint">구글 연결은 곧 열려요.</p>`}`}</article>`;
   document.body.appendChild(ov); let def=S.settings.brdDef==="secret"?"secret":"open";
   const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } }; addEventListener("keydown",k,true);
   ov.onclick=async e=>{ const d=e.target.closest("[data-def]"); if(d){ def=d.dataset.def; ov.querySelectorAll("[data-def]").forEach(b=>b.classList.toggle("on",b===d)); return; }
