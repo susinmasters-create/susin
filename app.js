@@ -10016,7 +10016,7 @@ const bkReadingOk=b=>!!b&&b.status==="읽는 중"&&!bkSecret(b)&&!!String(b.titl
 const bkReviewOk=b=>!!b&&!bkSecret(b)&&!!(String(b.review||"").trim()||String(b.oneLine||"").trim());
 function bkPct(b){ const t=+b.total||0, p=+b.page||0; return b.unit==="pct"?Math.max(0,Math.min(100,Math.round(p))):t?Math.max(0,Math.min(100,Math.round(p/t*100))):0; }
 function bkProgText(b){ return b.unit==="pct"?`${bkPct(b)}%`:b.total?`${b.page||0} / ${b.total}쪽`:`${b.page||0}쪽`; }
-const bkCover=b=>/^https:\/\//.test(b?.cover||"")?String(b.cover).slice(0,400):"";
+const bkCover=b=>/^https?:\/\//.test(b?.cover||"")?String(b.cover).replace(/^http:/,"https:").slice(0,400):"";   /* 카카오 표지는 http 주소로 옴 → https로 */
 const brdSig=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36);
 async function brdTok(ask){ if(IS_LOCAL){ try{ return localStorage.getItem("seojae-gen.testTok")||"local-a"; }catch(_){ return "local-a"; } } if(!DRV) return ""; try{ return await drvToken(!!ask); }catch(_){ return ""; } }
 async function brdCall(fn,a,o={}){ const url=BOARD_GW(); if(!url) throw new Error("게시판 서버를 준비하고 있어요");
@@ -10150,7 +10150,7 @@ async function brdLoad(fresh){ if(!BOARD_GW()||BRD.busy) return; BRD.busy=true; 
 const BK_COV="seojae-gen.bkcov"; let BK_COV_BUSY=false;
 const bkCovMap=()=>{ try{ return JSON.parse(localStorage.getItem(BK_COV)||"{}")||{}; }catch(_){ return {}; } };
 async function bkCovFill(){ if(BK_COV_BUSY||BRD.board!=="book") return; const m=bkCovMap(), need=brdBooks().filter(b=>!b.img&&!(b.key in m)).slice(0,6); if(!need.length) return; BK_COV_BUSY=true;
-  try{ for(const b of need){ let url=""; try{ const r=await apiGet("/api/books",{q:b.title+(b.author?" "+b.author.split(/[,·]/)[0]:"")}); const hit=(r.results||[]).find(x=>/^https:\/\//.test(x.cover||""))||(r.results||[])[0]; url=hit&&/^https?:\/\//.test(hit.cover||"")?String(hit.cover).replace(/^http:/,"https:"):""; }catch(_){ break; } m[b.key]=url; }
+  try{ for(const b of need){ let url=""; try{ const r=await apiGet("/api/books",{q:b.title+(b.author?" "+b.author.split(/[,·]/)[0]:"")}); const R=(r.results||[]).filter(x=>/^https?:\/\//.test(x.cover||"")), hit=R.find(x=>bkKey(x)===b.key)||R.find(x=>bkKey(x).includes(b.key))||R[0]; url=hit&&/^https?:\/\//.test(hit.cover||"")?String(hit.cover).replace(/^http:/,"https:"):""; }catch(_){ break; } m[b.key]=url; }
     try{ localStorage.setItem(BK_COV,JSON.stringify(m)); }catch(_){} }finally{ BK_COV_BUSY=false; } if(BRD.board==="book") brdPaint(); }
 function brdPaint(){ const b=$("#brdlist"); if(!b) return; const ht=$(".brdht"); if(ht&&brdJoined()&&brdAdmin()&&!ht.querySelector(".brdadmbtn")) ht.insertAdjacentHTML("beforeend",`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()">${SI("lock")}관리</button>`); b.innerHTML=brdListHtml(); if(BRD.board==="book") setTimeout(bkCovFill,50); const m=$("#brdmore"); if(m) m.hidden=!BRD.more||!!BRD.book;
   const o=BRD.open&&b.querySelector(`.brow[data-pid="${CSS.escape(BRD.open)}"] .bcmts`); if(o) brdCmts(BRD.open,o); }
