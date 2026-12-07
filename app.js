@@ -9954,7 +9954,7 @@ function vmAskAdd(i){ const e=vmEntry(gqDate()), q=e?.ask?.[i], b=$("#wbody"); i
   const at=qtNoteAt(b,/^■\s*(비추어|생각|깨달음)[^\n]*\n?/m); TINS_LABEL="오늘의 묵상 질문 넣기"; tInsert(b,line+"\n",at,at); toast("질문을 노트에 넣었어요"); }
 function vmHeadHtml(d){ const V=vmVirtue(d), x=new Date(d+"T12:00");
   return `<div class="gqhead vmhead"><p class="vmtitle"><span class="vmk">${V.m}월의 인성</span><b>${esc(V.v)}</b></p><span class="gqdate">${x.getMonth()+1}월 ${x.getDate()}일 ${"일월화수목금토"[x.getDay()]}요일</span></div>
-    <p class="vmvirtue"><span class="vmtrack">${V.tr==="극기"?"1년차 · 극기(克己) — 나의 가치":"2년차 · 홍익(弘益) — 우리·모두의 가치"}</span><span class="vmid">${esc(V.id)} <span lang="zh-Hant">${esc(V.hj)}</span></span></p>
+    <p class="vmvirtue"><span class="vmtrack">${V.tr==="극기"?"극기(克己)의 해 — 나의 가치":"홍익(弘益)의 해 — 우리·모두의 가치"}</span><span class="vmid">${esc(V.id)} <span lang="zh-Hant">${esc(V.hj)}</span></span></p>
     <p class="vmmean">${esc(V.mean)}</p>`; }
 function vmTodayHtml(){ const V=vmVirtue(today()); return V.v?`<button type="button" class="vmtoday" onclick="go('write',{track:'bible'})" title="오늘의 인성 묵상으로"><span class="vmt-k">${V.m}월의 인성</span><b>${esc(V.v)}</b><span class="vmt-id">${esc(V.id)} ${esc(V.hj)}</span><span class="vmt-go">오늘의 말 ›</span></button>`:""; }
 
