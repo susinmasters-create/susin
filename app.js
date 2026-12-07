@@ -9942,13 +9942,13 @@ const vmEntry=d=>(VM[d.slice(0,7)]||[]).find(x=>x.d===d)||null;
 const vmImg=(f,w)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/^File:/,""))}?width=${w||360}`;
 function vmBodyHtml(d){ const e=vmEntry(d);
   if(!e){ const [t,who]=gqQuote(d); return `<blockquote class="gqq">${esc(t)}</blockquote><p class="gqw">— ${esc(who)}</p><div class="gqacts"><button type="button" class="btn small" onclick="gqToNote()" title="이 글귀를 아래 노트에 옮깁니다">↘ 노트에</button><button type="button" class="btn small ghost" onclick="gqOther()" title="다른 글귀 보기">다른 글귀 ↻</button></div>${qtQHtml()}`; }
-  return `${e.img?`<figure class="vmfig"><img src="${vmImg(e.img)}" alt="${esc(e.imgCap||e.who||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>${esc(e.imgCap||"")}<small> · 위키미디어 커먼즈</small></figcaption></figure>`:""}
-    <blockquote class="gqq">${esc(e.q)}</blockquote>${e.o?`<p class="vmorig"${e.ol?` title="${esc(e.ol)}"`:""}>${esc(e.o)}</p>`:""}
-    <p class="gqw">— <b>${esc(e.who||"")}</b>${e.whoInfo?` <small>${esc(e.whoInfo)}</small>`:""}</p>${e.src?`<p class="vmsrc">${esc(e.src)}</p>`:""}
-    ${e.story?`<details class="vmstory" open><summary>이야기</summary><p>${esc(e.story)}</p>${e.link?`<p class="vmlink">${esc(e.link)}</p>`:""}</details>`:""}
-    ${(e.ask||[]).length?`<div class="vmask"><span class="qk">오늘의 묵상</span><ol>${e.ask.map((a,i)=>`<li><span>${esc(a)}</span><button type="button" class="qib" onclick="vmAskAdd(${i})" title="이 질문을 노트에 한 줄로 넣습니다" aria-label="질문을 노트에 넣기">↘</button></li>`).join("")}</ol></div>`:""}
-    ${e.act?`<p class="vmact"><b>오늘 도장에서</b>${esc(e.act)}</p>`:""}
-    <div class="gqacts"><button type="button" class="btn small" onclick="gqToNote()" title="오늘의 말을 아래 노트에 옮깁니다">↘ 노트에</button></div>`; }
+  const who=`<div class="vmwho">${e.img?`<img class="vmface" src="${vmImg(e.img,160)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" title="${esc(e.imgCap||e.who||"")}" onerror="this.remove()">`:`<span class="vmface vmface0" aria-hidden="true">${esc(String(e.who||"?").slice(0,1))}</span>`}<div><b>${esc(e.who||"")}</b>${e.whoInfo?`<small>${esc(e.whoInfo)}</small>`:""}</div></div>`;
+  return `<figure class="vmquote"><span class="vmqmark" aria-hidden="true">“</span><blockquote>${esc(e.q)}</blockquote>${e.o?`<p class="vmorig"${e.ol?` title="${esc(e.ol)}"`:""}>${esc(e.o)}</p>`:""}<figcaption>${who}${e.src?`<p class="vmsrc">${esc(e.src)}</p>`:""}</figcaption></figure>
+    ${e.story?`<section class="vmbox vmstorybox"><h4>${SI("book")}이야기</h4><p>${esc(e.story)}</p>${e.link?`<p class="vmlink">${SI("spark")}<span>${esc(e.link)}</span></p>`:""}</section>`:""}
+    ${(e.ask||[]).length?`<section class="vmbox vmaskbox"><h4>${SI("heart")}오늘의 묵상</h4><ol>${e.ask.map((a,i)=>`<li><span>${esc(a)}</span><button type="button" class="qib" onclick="vmAskAdd(${i})" title="이 질문을 노트에 한 줄로 넣습니다" aria-label="질문을 노트에 넣기">↘</button></li>`).join("")}</ol></section>`:""}
+    ${e.act?`<section class="vmbox vmactbox"><h4>${SI("with")}오늘 도장에서</h4><p>${esc(e.act)}</p></section>`:""}
+    <div class="gqacts"><button type="button" class="btn small" onclick="gqToNote()" title="오늘의 말을 아래 노트에 옮깁니다">↘ 오늘의 말을 노트에</button></div>
+    ${e.img&&e.imgCap?`<p class="vmcredit">그림: ${esc(e.imgCap)} · 위키미디어 커먼즈</p>`:""}`; }
 function vmPaint(d){ vmLoad(d.slice(0,7)).then(()=>{ const b=$("#vmbody"), c=$("#gqcard"); if(b&&c&&c.dataset.d===d) b.innerHTML=vmBodyHtml(d); }); }
 function vmAskAdd(i){ const e=vmEntry(gqDate()), q=e?.ask?.[i], b=$("#wbody"); if(!q||!b) return toast("노트를 연 뒤에 넣을 수 있어요"); const line="Q. "+q; if(b.value.includes(line)) return toast("이미 노트에 있어요");
   const at=qtNoteAt(b,/^■\s*(비추어|생각|깨달음)[^\n]*\n?/m); TINS_LABEL="오늘의 묵상 질문 넣기"; tInsert(b,line+"\n",at,at); toast("질문을 노트에 넣었어요"); }

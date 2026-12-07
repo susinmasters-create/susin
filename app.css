@@ -3457,3 +3457,32 @@ img.brdart{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow)}
 .dribbon::after{content:"";position:absolute;inset:0 3px;border-left:1px dashed rgba(255,255,255,.55);border-right:1px dashed rgba(255,255,255,.55)}
 :root[data-theme="dark"] .dribbon{background:linear-gradient(90deg,#8e5a5f,#a8707a 50%,#8e5a5f)!important}
 @media (max-width:700px){ .dribbon{height:64px!important;width:14px!important} }
+/* ───────── 인성 묵상 따뜻하게(팀장님 2026-12-07 「위키피디아처럼 차가워 — 박스 안에, 따뜻하게」) ───────── */
+:root{--warm:#fbf5ea;--warm-2:#f5ecdc;--warm-line:#eadcc3;--warm-ink:#5a4632;--warm-acc:#b9773a;--warm-green:#eef4e6;--warm-green-ink:#4c6b3a;--warm-rose:#f9ece6}
+:root[data-theme="dark"]{--warm:#2a241e;--warm-2:#312a22;--warm-line:#4a3e30;--warm-ink:#e8d9c2;--warm-acc:#e0a86a;--warm-green:#26302a;--warm-green-ink:#b6d3a2;--warm-rose:#33282a}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--warm:#2a241e;--warm-2:#312a22;--warm-line:#4a3e30;--warm-ink:#e8d9c2;--warm-acc:#e0a86a;--warm-green:#26302a;--warm-green-ink:#b6d3a2;--warm-rose:#33282a} }
+.vmquote{position:relative;margin:14px 0 12px;padding:26px 22px 18px;border-radius:22px;background:linear-gradient(160deg,var(--warm),var(--warm-2));border:1px solid var(--warm-line);box-shadow:0 8px 24px -16px rgba(120,80,30,.35)}
+.vmqmark{position:absolute;top:-6px;left:16px;font-family:"Nanum Myeongjo",Georgia,serif;font-size:72px;line-height:1;color:var(--warm-acc);opacity:.55}
+.vmquote blockquote{margin:6px 0 0;padding:0;border:0;font-family:"Nanum Myeongjo",serif;font-size:clamp(19px,5vw,23px);line-height:1.7;color:var(--warm-ink);word-break:keep-all}
+.vmquote .vmorig{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--warm-ink);opacity:.7;font-style:italic}
+.vmquote figcaption{margin-top:16px;padding-top:14px;border-top:1px dashed var(--warm-line)}
+.vmwho{display:flex;align-items:center;gap:12px}
+.vmface{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid #fff;box-shadow:0 2px 8px rgba(90,60,30,.18);background:var(--warm-2)}
+.vmface0{display:grid;place-items:center;font-family:"Nanum Myeongjo",serif;font-size:22px;color:var(--warm-acc)}
+.vmwho b{display:block;font-family:var(--ui-font);font-size:16px;color:var(--warm-ink)}
+.vmwho small{display:block;margin-top:2px;font-family:var(--ui-font);font-size:12.5px;line-height:1.45;color:var(--warm-ink);opacity:.7;word-break:keep-all}
+.vmquote .vmsrc{margin:10px 0 0;font-family:var(--ui-font);font-size:12px;color:var(--warm-ink);opacity:.6}
+.vmbox{margin:10px 0;padding:16px 18px;border-radius:18px;background:var(--warm);border:1px solid var(--warm-line)}
+.vmbox h4{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-family:var(--ui-font);font-size:13px;font-weight:700;color:var(--warm-acc)}
+.vmbox p{margin:0;font-size:15.5px;line-height:1.8;color:var(--ink);word-break:keep-all}
+.vmstorybox .vmlink{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--warm-2);font-size:14.5px;line-height:1.65;color:var(--warm-ink)}
+.vmstorybox .vmlink .si{margin-top:3px;color:var(--warm-acc)}
+.vmaskbox{background:var(--warm-rose)}
+.vmaskbox ol{margin:0;padding:0;list-style:none;counter-reset:vq;display:grid;gap:10px}
+.vmaskbox li{counter-increment:vq;display:flex;align-items:flex-start;gap:10px;font-size:15.5px;line-height:1.65;word-break:keep-all}
+.vmaskbox li::before{content:counter(vq);flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font-family:var(--ui-font);font-size:12px;font-weight:700;color:#fff;background:var(--warm-acc)}
+.vmaskbox li span{flex:1}
+.vmactbox{background:var(--warm-green);border-color:transparent}
+.vmactbox h4{color:var(--warm-green-ink)}
+.vmactbox p{color:var(--warm-green-ink)}
+.vmcredit{margin:8px 2px 0;font-family:var(--ui-font);font-size:11px;line-height:1.5;color:var(--faint);word-break:keep-all}
