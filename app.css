@@ -3749,3 +3749,10 @@ header .streak span{display:block;overflow:hidden;text-overflow:ellipsis;white-s
 :root[data-theme="dark"] .navxn button{border-color:var(--line-strong,#48484a)!important;color:var(--ink-soft)!important;background:transparent!important}
 :root[data-theme="dark"] .navxn button.on{background:var(--ink)!important;color:var(--paper)!important;border-color:transparent!important}
 .tg-line,.tg-line *,.brdht .sub,.bside-mean,.mansub{text-wrap:balance}
+.mancards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px}
+.mancard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px;border-radius:14px;background:var(--fill,rgba(0,0,0,.04))}
+.mancard b{font-family:var(--ui-font);font-size:15px}
+.mancard small{color:var(--ink-soft);font-size:13px;line-height:1.5;word-break:keep-all}
+.mancard.soon{opacity:.85}
+.soonpill{font-family:var(--ui-font);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line-strong);color:var(--ink-soft)}
+.badmrole select{flex:1;min-width:0;min-height:38px;border-radius:10px;border:1px solid var(--line-strong);background:var(--field-bg);color:var(--ink);font:inherit;padding:0 10px}

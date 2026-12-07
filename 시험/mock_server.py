@@ -110,7 +110,7 @@ def b_demo():
     now = datetime.datetime.now(); NK = dict(DEMO["users"])
     def at(ago, h):
         d = (now - datetime.timedelta(days=ago)).strftime("%Y-%m-%d"); return d, d + "T%02d:00:00+09:00" % h
-    for k, n in DEMO["users"]: B["users"]["demo-" + k] = {"nick": n, "role": "가상 원우"}
+    for k, n in DEMO["users"]: B["users"]["demo-" + k] = {"nick": n, "role": ""}
     for i, o in enumerate(DEMO["posts"]):
         d, t = at(o["ago"], o["h"])
         B["posts"].append({"pid": "demop%d" % i, "uid": "demo-" + o["u"], "nick": NK[o["u"]], "wid": "demo%d" % i, "kind": o["kind"], "title": o.get("title", ""), "body": o["body"], "date": d, "tag": o.get("tag", ""), "img": "", "created": t, "updated": t})
@@ -136,15 +136,16 @@ def b_call(req):
     if fn == "list":
         K = ["thanks", "med", "review", "reading"]; by = "updated" if a.get("sort") == "updated" else "created"
         hid = bool(a.get("hidden") and me and me["admin"])
-        P = [p for p in B["posts"] if bool(p.get("hidden")) == hid and p["kind"] in K and (not a.get("kind") or p["kind"] == a["kind"]) and (not a.get("mine") or (me and p["uid"] == me["uid"]))]
+        P = [p for p in B["posts"] if bool(p.get("hidden")) == hid and p["kind"] in K and (p["kind"] in ("review", "reading") if a.get("kind") == "book" else (not a.get("kind") or p["kind"] == a["kind"])) and (not a.get("mine") or (me and p["uid"] == me["uid"]))]
         P.sort(key=lambda p: p[by], reverse=True)
         if a.get("before"): P = [p for p in P if p[by] < a["before"]]
-        lim = min(int(a.get("limit") or 20), 50); page = P[:lim]
+        lim = min(int(a.get("limit") or 20), 120); page = P[:lim]
         def view(p):
             return {k: p[k] for k in ("pid", "nick", "kind", "title", "body", "date", "tag", "created", "updated")} | {"img": p.get("img", ""), "demo": p["uid"].startswith("demo-"), "hidden": p.get("hidden", "") if hid else ""} | {"role": B["users"].get(p["uid"], {}).get("role", ""), "mine": bool(me and p["uid"] == me["uid"]),
                 "re": {r: sum(1 for x in B["reacts"] if x["pid"] == p["pid"] and x["r"] == r) for r in R},
                 "my": [x["r"] for x in B["reacts"] if me and x["pid"] == p["pid"] and x["uid"] == me["uid"]],
-                "nc": sum(1 for c in B["comments"] if c["pid"] == p["pid"])}
+                "nc": sum(1 for c in B["comments"] if c["pid"] == p["pid"]),
+                "cm": [{"cid": c["cid"], "nick": c["nick"], "role": B["users"].get(c["uid"], {}).get("role", ""), "text": c["text"], "at": c["at"], "author": c["uid"] == p["uid"], "demo": c["uid"].startswith("demo-"), "mine": bool(me and c["uid"] == me["uid"])} for c in B["comments"] if c["pid"] == p["pid"]] if a.get("cm") else None}
         return {"ok": True, "result": {"posts": [view(p) for p in page], "more": len(P) > lim, "me": {"nick": me["nick"], "admin": me["admin"]} if me else None}}
     if fn == "upsert":
         if not me["nick"]: return {"ok": False, "error": "먼저 별명을 정해 주세요"}

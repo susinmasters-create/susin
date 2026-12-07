@@ -8,7 +8,7 @@
 <script>/* 보안(2026-11-30): 다른 누리집이 이 앱을 틀(iframe) 안에 넣어 겹쳐 누르게 하는 것을 막음 — 같은 출처(앱 안 매뉴얼 창)만 허용 */if(window.top!==window.self){try{if(window.top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" id="vpmeta" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>수신록</title>
-<meta name="author" content="임요한 · 임하은 작가">
+<meta name="author" content="기록지기 임요한 팀장">
 <!-- 링크 미리보기(카카오톡·문자·SNS에 주소를 보낼 때 뜨는 그림과 글, 2026-11-14) — 그림을 바꾸면 og-image.jpg(1200×630)·og-square.jpg(800×800)를 새로 -->
 <meta name="description" content="태권도 사범·관장님의 아침 수신록 — 이달의 인성 묵상, 감사일기, 독서와 글쓰기를 한곳에서.">
 <meta property="og:type" content="website">
@@ -83,8 +83,8 @@ applyLook();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" href="app.js?v=e0bb324247" as="script">
-<link rel="stylesheet" href="app.css?v=4b198a7d81">
+<link rel="preload" href="app.js?v=f02c7e72d1" as="script">
+<link rel="stylesheet" href="app.css?v=12546c2676">
 </head>
 <body>
 <!-- 앱 시작 화면(2026-11-14): 설치한 앱으로 열 때만, 한 번 켤 때 한 번 — 아침 상 사진 + 「수신록」 도장, 첫 화면을 그리면 곧 사라짐(splashOff — 드라이브를 기다리지 않음). 휴대폰이 먼저 띄우는 시작 화면은 manifest 바탕색 #f7a929 + 아이콘 -->
@@ -110,15 +110,15 @@ applyLook();
   <nav id="nav"></nav>
 </div><div class="navline"></div></header>
 <main class="wrap" id="main"></main>
-<footer class="appfoot" id="appfoot" aria-label="만든 사람·저작권·판"><span class="af-warm">아빠 임요한과 딸 임하은 작가가 마주 앉아, 한 줄 한 줄 마음을 모아 함께 지었습니다.</span><span class="af-line">© 2026 임요한 · 임하은 · 수신록 <span id="afver"></span></span><button type="button" class="af-donate" onclick="donateOpen()" title="수신록은 광고 없이 후원으로 운영돼요 — 토스·카카오페이·계좌">☕ 후원으로 함께하기</button></footer>
+<footer class="appfoot" id="appfoot" aria-label="만든 사람·저작권·판"><span class="af-warm">기록지기 임요한 팀장이 만들었습니다.</span><span class="af-line">© 2026 임요한 · 수신록 <span id="afver"></span></span></footer>
 <script>/* 맨 아래 카피라이트·판 번호(APP_VER, 1.0 → 1.1 … 1.9 → 2.0). 마우스를 올리면 올린 날·build */
 addEventListener("DOMContentLoaded",function(){ var d=new Date(document.lastModified), ok=!isNaN(d)&&d.getFullYear()>2025, v=document.getElementById("afver");
   if(v) v.textContent=typeof APP_VER==="string"?APP_VER:""; v&&(v.title=(ok?"올린 날 "+d.getFullYear()+"."+(d.getMonth()+1)+"."+d.getDate():"")+(typeof APP_BUILD==="string"?" · build "+APP_BUILD:"")); });</script>
 <div class="toast" id="toast"></div>
 
 <script src="plans.js"></script>
-<script>const APP_BUILD="30e8eda697"; const APP_VER="0.19";   // 판 번호: 배포할 때마다 도구/판올리기.py 가 0.1씩 올림 (1.9 다음은 2.0) — 손으로 고치지 말 것</script>
-<script src="app.js?v=e0bb324247"></script>
+<script>const APP_BUILD="f4d2ddb1b4"; const APP_VER="0.20";   // 판 번호: 배포할 때마다 도구/판올리기.py 가 0.1씩 올림 (1.9 다음은 2.0) — 손으로 고치지 말 것</script>
+<script src="app.js?v=f02c7e72d1"></script>
 <script>
 /* 앱 안 브라우저(카카오톡·네이버·인스타그램 등) 안내 (2026-10-30): 여기서는 설치·구글 로그인이 막히고 저장 공간이 지워지기 쉬움
    ① 카카오톡이면 「외부 브라우저로 열기」(kakaotalk://web/openExternal)로 한 번 저절로 넘김 ② 그래도 남아 있거나 다른 앱이면 화면 가득 안내 */

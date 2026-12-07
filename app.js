@@ -538,7 +538,7 @@ function connectView(){ if(GEN) return genConnectView();
         <button class="btn startbtn" onclick="locStart(this)">구글 없이 이 기기에서 시작하기</button>
         <p class="sub">구글 계정이 없거나 나중에 하고 싶을 때. 글은 <b>이 기기에만</b> 간직됩니다. 날마다 이 기기 안에 사본을 남기고, 가끔 「백업 파일 받기」로 카카오톡 「나와의 채팅」이나 메일에 사본을 보내 두면 안전합니다. 나중에 언제든 구글로 이어 글을 옮길 수 있습니다.</p></div>
     </div>
-    <p class="madeby">수신록 · 아빠 <b>임요한 목사</b>(좋은나무교회 담임목사)와 딸 <b>임하은 작가</b>가 함께 만들었습니다. 임요한 목사는 매일성경 묵상을 나누는 YouTube <a href="https://www.youtube.com/@%EA%B5%BF%ED%8A%B8%EB%A6%AC%EC%94%A8" target="_blank" rel="noopener" title="YouTube 굿트리씨[매일성경묵상] 채널을 새 창으로 엽니다">「굿트리씨」 채널 ↗</a>을 운영합니다.</p>
+    <p class="madeby">수신록 · <b>기록지기 임요한 팀장</b>이 만들었습니다.</p>
   </section>`;
 }
 function genConnectView(){
@@ -555,7 +555,7 @@ function genConnectView(){
       <div class="startcard ${G_READY?"":"rec"}"><button class="btn ${G_READY?"":"ink "}startbtn" onclick="locStart(this)">${G_READY?"구글 없이 이 기기에서 시작하기":"시작하기"}</button>
         <p class="sub">글은 <b>이 기기(브라우저)에</b> 간직돼요. 날마다 이 기기 안에 사본을 남기고, 가끔 설정의 「백업 파일 받기」로 사본을 받아 두면 안전해요.${G_READY?" 나중에 언제든 구글로 이어 글을 옮길 수 있어요.":" 구글 연결(여러 기기에서 이어 쓰기)은 곧 열려요. 그때 이 기기의 글도 그대로 옮겨져요."}</p></div>
     </div>
-    <p class="madeby">수신록 · 아빠 <b>임요한</b>과 딸 <b>임하은 작가</b>가 함께 만들었습니다.</p>
+    <p class="madeby">수신록 · <b>기록지기 임요한 팀장</b>이 만들었습니다.</p>
   </section>`; }
 const ROUTES={"/api/notion/sync":"notionSync","/api/notion/note":"notionNote","/api/notion/book":"notionBook","/api/notion/trash":"notionTrash","/api/reminder":"setReminder","/api/config":"setConfig"};
 async function apiGet(path,params){
@@ -1409,12 +1409,13 @@ function setGroups(){ const R=S.reminder||{}, rOn=!!(R.on&&R.clock!==false), p=S
   let theme="light"; try{ theme=localStorage.getItem("seojae-gen.theme")||"light"; }catch(_){} const fs=+(()=>{ try{ return JSON.parse(localStorage.getItem("seojae-gen.look")||"{}").fs; }catch(_){ return 0; } })()||0;
   const cm=(cmtLoad()?.files||[]).filter(f=>!f.hidden).length, sf=S.settings.streakFrom;
   return [
+   ...(GEN&&brdAdminKnown()?[{id:"admin",t:"관리자",ic:"◆",acc:"#b4410a",rows:brdAdminRows()}]:[]),
    {id:"help",t:"도움",ic:"?",acc:"var(--sepia)",rows:[
      ...(GW_ON?[{k:"feedback",ic:"💬",t:"의견 보내기",st:"",sum:"좋았던 점·불편한 점·바라는 기능을 만든 사람에게",body:fbSection()}]:[]),
      // 후원하기 칸은 설정 맨 위 띠 하나로(2026-11-24 팀장님 「설정에 후원하기가 두 군데라 부담스러워 — 위에 나오는 것만」)
      {k:"news",ic:"✉",t:"새 소식",st:"",sum:NEWS[0]?`${esc(NEWS[0].date)} · ${esc(NEWS[0].title)}`:"아직 없음",body:newsSection()},
      {k:"app",ic:"▢",t:"앱으로 설치하기",st:isApp()?"ok":"off",pill:isApp()?"설치됨":"선택",sum:isApp()?"이 기기는 앱으로 쓰는 중 · PC·안드로이드·아이폰 설치법":"PC·크롬·안드로이드·아이폰 사파리 — 기기마다 설치하는 법",body:appSection()},
-     {k:"manual",ic:"❧",t:"사용 설명서",st:"",sum:"간단 매뉴얼 · 상세 매뉴얼 — 웹으로 보기 · PDF 받기",body:manualSection()},
+     {k:"manual",ic:"❧",t:"사용 설명서",st:"",sum:GEN?"간단 안내 · 상세 매뉴얼은 정식판(1.0)과 함께 나와요":"간단 매뉴얼 · 상세 매뉴얼 — 웹으로 보기 · PDF 받기",body:manualSection()},
      ...(isAdmin()&&!GEN?[{k:"studio",ic:"▤",t:"관리 스튜디오",st:"",sum:"관리자만 — 방문 기기·기능 사용·판 번호를 한눈에",body:`<section class="sheet tape c compact"><p class="label">관리 스튜디오</p><p class="sub">공개판을 쓰는 기기들이 보낸 익명 합계를 유튜브 스튜디오처럼 한눈에 봅니다. 관리자(${ST_ADMIN})로 이은 때만 보입니다.</p><div class="row" style="margin-top:8px"><button class="btn ink" onclick="studioOpen()">관리 스튜디오 열기</button></div></section>`}]:[])]},
    {id:"morning",t:"아침",ic:"☀︎",acc:"var(--bible)",rows:[
      ...(GEN?[{k:"qttpl",ic:"❧",t:"묵상 틀",st:"",sum:({short:"짧게 — 오늘의 말·비추어 보기·수련생에게·다짐",slow:"천천히 — 일곱 칸",none:"틀 없이 — 빈 종이로"})[qtMode()],body:genTplSection()},{k:"brd",ic:"◎",t:"함께(게시판)",st:brdJoined()?"ok":"off",pill:brdJoined()?"함께하는 중":"아직",sum:brdJoined()?`「${esc(S.settings.brd)}」으로 함께하는 중`:"함께하기 전에는 아무 글도 올라가지 않아요",body:brdSection()},{k:"xn",ic:"✝",t:"기독교 메뉴",st:XN()?"ok":"off",pill:XN()?"켜짐":"꺼짐",sum:XN()?"위 메뉴에 성경읽기·큐티":"꺼짐 — 켜면 성경읽기·큐티가 위 메뉴에",body:xnSection()},{k:"thx",ic:"♡",t:"감사일기",st:"",sum:`${thxStreak()?`${thxStreak()}일째 이어 쓰는 중`:"오늘 화면 맨 위에서 세 가지"} · 모두 ${thxAll().length}날`,body:thxSection()}]:[
@@ -3949,9 +3950,9 @@ drawer(){
   </section>
   <section class="sheet" id="results"></section>`;
 },
-settings(){ const g=setGroups(), need=g.flatMap(x=>x.rows).filter(r=>r.st==="need"&&r.body);
+settings(){ if(GEN) setTimeout(brdAdminProbe,300); const g=setGroups(), need=g.flatMap(x=>x.rows).filter(r=>r.st==="need"&&r.body);
   return `<div class="setpage"><div class="sethead"><h2>설정</h2><span class="spacer"></span>${need.length?`<a href="#" class="setneed" onclick="setJump('${need[0].k}');return false">설정 필요 ${need.length}곳 →</a>`:""}<button class="setall" onclick="setAll()">${g.flatMap(x=>x.rows).filter(r=>r.body).some(r=>!(r.k in SET_OPEN?SET_OPEN[r.k]:r.st==="need"))?"모두 펼치기":"모두 접기"}</button></div>
-  ${donateBand()}
+  ${GEN?"":donateBand()}
   ${GEN?"":bookBand()}
   <div class="setlay"><nav class="setnav" aria-label="설정 갈래">${g.map(x=>`<a href="#setg-${x.id}" data-g="${x.id}" style="--acc:${x.acc}" onclick="setGo('${x.id}');return false"><span>${x.ic}</span>${x.t}</a>`).join("")}</nav>
   <div class="setlist">${g.map(x=>{ const rows=x.rows.map(r=>setItem(r)).join(""); return rows?`<section class="setgrp" id="setg-${x.id}" style="--acc:${x.acc}"><h3>${x.t}</h3><div class="setpanel">${rows}</div></section>`:""; }).join("")}</div></div></div>`;
@@ -9942,9 +9943,10 @@ function genGuideOpen(first){ $("#manview")?.remove(); const ov=document.createE
   document.body.appendChild(ov); const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } };
   ov.onclick=e=>{ if(e.target===ov||e.target.closest("[data-x]")) close(); }; addEventListener("keydown",k,true); }
 function genManualSection(){ return `<section class="sheet tape c compact"><p class="label">사용 설명서</p>
-  <p class="sub">처음이라면 간단 안내부터 읽어 보세요. 자세한 사용 설명서는 준비하고 있어요.</p>
-  <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn small ink" onclick="genGuideOpen()">간단 안내 읽기</button><button type="button" class="btn small ghost" onclick="genWelcome()">환영 창 다시 보기</button></div>
-  <p class="hint">단추 위에 마우스를 올리면 뜨는 도움말(설정 → 화면·기기 → 화면 꾸미기 → 도움말 모드)도 함께 쓰세요.</p><p class="madeby">수신록 · 아빠 <b>임요한</b>과 딸 <b>임하은 작가</b>가 함께 만들었습니다.</p></section>`; }
+  <div class="mancards"><div class="mancard"><b>간단 안내</b><small>메뉴마다 무엇을 하는지 한눈에 — 처음이라면 여기부터</small><button type="button" class="btn small ink" onclick="genGuideOpen()">간단 안내 읽기</button></div>
+  <div class="mancard soon"><b>상세 매뉴얼</b><small>정식판(1.0)을 올리기 전에 만들어 이곳에 둘게요. 그때까지는 간단 안내와 도움말 모드를 써 주세요.</small><span class="soonpill">준비 중</span></div></div>
+  <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn small ghost" onclick="genWelcome()">환영 창 다시 보기</button></div>
+  <p class="hint">단추 위에 마우스를 올리면(휴대폰은 길게 누르면) 무슨 단추인지 알려 주는 도움말 모드 — 설정 → 화면·기기 → 화면 꾸미기.</p><p class="madeby">수신록 · <b>기록지기 임요한 팀장</b>이 만들었습니다.</p></section>`; }
 // ───────── 인성 묵상(2026-12-07 팀장님): 나라차 인성덕목 2년 계획의 이달 덕목 + 날마다 명언 한 편(med/YYYY-MM.json) ─────────
 // 자료가 없는 달(2028년 12월 뒤)은 덕목 머리 + 옛 글귀(GQ_QUOTES)로 — 새 2년 묵상을 넣으면 med/ 에 파일만 더하면 됨
 const VM={};
@@ -10141,14 +10143,21 @@ function boardHtml(){ setTimeout(()=>brdLoad(!BRD.posts.length&&!BRD.reading.len
 function brdAsideHtml(){ const V=vmVirtue(today());
   return `<aside class="brdside"><section class="bside-card"><p class="bside-k">${V.m}월의 인성</p><b class="bside-v">${esc(V.v)}</b><span class="bside-id">${esc(V.id)} ${esc(V.hj)}</span><p class="bside-mean">${esc(V.mean)}</p><button type="button" class="btn small ink" onclick="go('write',{track:'bible'})">오늘의 묵상 쓰기</button><button type="button" class="btn small ghost" onclick="go('today');setTimeout(thxFocus,300)">감사 세 가지 쓰기</button></section>
     <section class="bside-card"><p class="bside-k">함께하는 약속</p><ul class="bside-rules"><li>${SI("heart")}<span>고치기보다 <b>격려</b>를 먼저 건네요</span></li><li>${SI("lock")}<span><b>비밀</b>로 둔 글·책은 나만 보고, 게시판에 오르지 않아요</span></li><li>${SI("person")}<span>보이는 건 <b>별명</b>뿐이에요 · 수련생·학부모 이름은 <b>이니셜</b>로</span></li><li>${SI("chat")}<span>불편한 글은 펼친 뒤 <b>알리기</b>로 살펴요</span></li></ul></section>${S.settings.hideDemo?"":`<section class="bside-card"><p class="bside-k">베타 본보기</p><p class="bside-mean">가상 원우 <b>모소·대나무·수신</b>의 글은 쓰는 법을 보여 드리는 본보기예요. 설정 → 「함께(게시판)」에서 숨길 수 있어요.</p></section>`}</aside>`; }
-async function brdLoad(fresh){ if(!BOARD_GW()||BRD.busy) return; BRD.busy=true; const bk=BRD.board==="book";
+// 빠르게(2026-12-07 「불러오는 시간이 너무 느려」): 지난번에 본 게시판을 이 기기에 두었다가 먼저 그리고 뒤에서 새로 받음 · 책읽기는 한 번에(kind book) · 댓글도 함께(cm)
+const BRD_CACHE=k=>"seojae-gen.brdCache."+k;
+function brdCacheGet(){ try{ const o=JSON.parse(localStorage.getItem(BRD_CACHE(BRD.board+(BRD.mine?".mine":"")))||"null"); return o&&Array.isArray(o.posts)?o:null; }catch(_){ return null; } }
+function brdCachePut(){ if(BRD.err) return; try{ localStorage.setItem(BRD_CACHE(BRD.board+(BRD.mine?".mine":"")),JSON.stringify({posts:BRD.posts.slice(0,60),reading:BRD.reading,me:BRD.me,at:Date.now()})); }catch(_){} }
+async function brdLoad(fresh){ if(!BOARD_GW()) return; if(BRD.busy){ BRD.again=fresh||BRD.again; return; } BRD.busy=true; const bk=BRD.board==="book", board=BRD.board, mine=BRD.mine;
+  if(fresh&&!BRD.posts.length&&!BRD.reading.length){ const c=brdCacheGet(); if(c){ const keep0=p=>!(S.settings.hideDemo&&p.demo); BRD.posts=c.posts.filter(keep0); BRD.reading=(c.reading||[]).filter(keep0); BRD.me=c.me||BRD.me; BRD.stale=true; brdPaint(); } }
   try{ const anon=!brdJoined(), last=BRD.posts[BRD.posts.length-1], before=fresh?"":(last?.created||"");
-    const r=await brdCall("list",{kind:bk?"review":BRD.board,mine:bk?false:BRD.mine,before,limit:bk?60:30},{anon});
-    if(bk&&fresh){ const q=await brdCall("list",{kind:"reading",sort:"updated",limit:60},{anon}); BRD.reading=q.posts||[]; }
-    const keep=p=>!(S.settings.hideDemo&&p.demo); if(bk&&fresh) BRD.reading=BRD.reading.filter(keep);
-    BRD.posts=(fresh?r.posts:[...BRD.posts,...r.posts]).filter(keep); BRD.more=!!r.more; BRD.me=r.me; BRD.err=""; }
-  catch(e){ BRD.err=e.message; }finally{ BRD.busy=false; }
-  brdPaint(); }
+    const r=await brdCall("list",{kind:bk?"book":board,mine:bk?false:mine,before,limit:bk?120:30,cm:true},{anon});
+    if(board!==BRD.board||mine!==BRD.mine){ BRD.again=true; throw 0; }   // 그사이 다른 칸으로 옮김 → 버리고 지금 칸을 다시 받음
+    const keep=p=>!(S.settings.hideDemo&&p.demo), L=(r.posts||[]).filter(keep);
+    if(bk){ BRD.reading=L.filter(p=>p.kind==="reading").sort((a,b)=>String(b.updated).localeCompare(String(a.updated))); BRD.posts=L.filter(p=>p.kind==="review"); }
+    else BRD.posts=fresh?L:[...BRD.posts,...L];
+    BRD.more=!!r.more&&!bk; BRD.me=r.me; BRD.err=""; BRD.stale=false; try{ localStorage.setItem("seojae-gen.isAdmin",r.me?.admin?"1":""); }catch(_){} brdCachePut(); }
+  catch(e){ if(e!==0) BRD.err=e.message; }finally{ BRD.busy=false; }
+  brdPaint(); if(BRD.again){ const f=BRD.again; BRD.again=false; brdLoad(f); } }
 // 표지가 없는 책은 책 찾기로 표지를 찾아 이 기기에 기억(seojae-gen.bkcov) — 한 번에 6권까지
 const BK_COV="seojae-gen.bkcov"; let BK_COV_BUSY=false;
 const bkCovMap=()=>{ try{ return JSON.parse(localStorage.getItem(BK_COV)||"{}")||{}; }catch(_){ return {}; } };
@@ -10165,30 +10174,42 @@ document.addEventListener("click",async e=>{ const brd=e.target.closest(".brd");
   if(e.target.closest("[data-open]")){ BRD.open=BRD.open===pid?"":pid; row.outerHTML=brdRowHtml(p); if(BRD.open){ const nr=$(`.brow[data-pid="${CSS.escape(pid)}"]`); brdCmts(pid,nr.querySelector(".bcmts")); } return; }
   const rx=e.target.closest("[data-r]"); if(rx){ if(!brdJoined()) return brdJoinOpen(); const r=rx.dataset.r, on=!(p.my||[]).includes(r), my0=p.my, re0=p.re;
     p.my=on?[...(p.my||[]),r]:(p.my||[]).filter(x=>x!==r); p.re={...(p.re||{}),[r]:Math.max(0,(p.re?.[r]||0)+(on?1:-1))}; const box=row.querySelector(".brxs"); if(box) box.innerHTML=brdRxHtml(p);
-    try{ await brdCall("react",{pid,r},{ask:true}); }catch(err){ p.my=my0; p.re=re0; if(box) box.innerHTML=brdRxHtml(p); toast(err.message); } return; }
+    try{ await brdCall("react",{pid,r},{ask:true}); brdCachePut(); }catch(err){ p.my=my0; p.re=re0; if(box) box.innerHTML=brdRxHtml(p); toast(err.message); } return; }
   if(e.target.closest("[data-report]")){ if(!brdJoined()) return brdJoinOpen(); const why=await askText("불편한 글 알리기 — 어떤 점이 불편하셨나요? 관리자에게만 갑니다","",{ok:"알리기"}); if(why==null) return; try{ await brdCall("report",{pid,why},{ask:true}); toast("알려 주셔서 고마워요 — 관리자가 살펴볼게요"); }catch(err){ toast(err.message); } return; }
   if(e.target.closest("[data-ahide]")){ if(!confirm("이 글을 게시판에서 가릴까요?\n\n글쓴이의 기록에는 그대로 남고, 관리 → 「가린 글」에서 풀 수 있어요.")) return; try{ await brdCall("hide",{pid,on:true},{ask:true}); BRD.posts=BRD.posts.filter(x=>x.pid!==pid); BRD.open=""; brdPaint(); toast("글을 가렸어요"); }catch(err){ toast(err.message); } return; }
-  const del=e.target.closest("[data-cdel]"); if(del){ if(!confirm("이 댓글을 지울까요?")) return; try{ await brdCall("uncomment",{cid:del.dataset.cdel},{ask:true}); p.nc=Math.max(0,(p.nc||1)-1); brdCmts(pid,row.querySelector(".bcmts")); }catch(err){ toast(err.message); } return; }
+  const del=e.target.closest("[data-cdel]"); if(del){ if(!confirm("이 댓글을 지울까요?")) return; try{ await brdCall("uncomment",{cid:del.dataset.cdel},{ask:true}); p.nc=Math.max(0,(p.nc||1)-1); brdCmts(pid,row.querySelector(".bcmts"),true); }catch(err){ toast(err.message); } return; }
 });
-async function brdCmts(pid,box){ if(!box) return; let L=[]; try{ L=await brdCall("comments",{pid},{anon:!brdJoined()}); }catch(err){ box.innerHTML=`<p class="muted">${esc(err.message)}</p>`; return; }
+async function brdCmts(pid,box,fresh){ if(!box) return; let L=[]; const p0=brdFind(pid);
+  if(!fresh&&Array.isArray(p0?.cm)) L=p0.cm; else { try{ L=await brdCall("comments",{pid},{anon:!brdJoined()}); if(p0){ p0.cm=L; p0.nc=L.length; brdCachePut(); } }catch(err){ box.innerHTML=`<p class="muted">${esc(err.message)}</p>`; return; } }
   if(S.settings.hideDemo) L=L.filter(c=>!c.demo);
   box.innerHTML=`<p class="bcmh">${SI("chat")}댓글 ${L.length||""}</p>${L.length?`<ul class="bclist">${L.map(c=>`<li><div class="bcwho">${brdBadge(c.nick,c.role,"sm")}${c.author?`<i class="bauth">글쓴이</i>`:""}<small>${esc(brdWhen(c.at))}</small>${c.mine||brdAdmin()?`<button type="button" class="linkbtn" data-cdel="${esc(c.cid)}">${c.mine?"지우기":"지우기(관리)"}</button>`:""}</div><p>${esc(c.text)}</p></li>`).join("")}</ul>`:`<p class="muted" style="margin:4px 0 8px">첫 격려의 말을 남겨 보세요.</p>`}
     ${brdJoined()?`<form class="bcform" onsubmit="brdCmtSend(event,${jsArg(pid)})">${brdBadge(S.settings.brd,"","sm")}<input maxlength="500" placeholder="따뜻한 한마디 — 예: 오늘도 힘내세요!" aria-label="댓글"><button class="btn small ink" type="submit">남기기</button></form>`:`<button type="button" class="btn small" onclick="brdJoinOpen()">함께하고 댓글 남기기</button>`}`; }
 async function brdCmtSend(e,pid){ e.preventDefault(); const f=e.target, i=f.querySelector("input"), t=i.value.trim(); if(!t) return; i.disabled=true;
-  try{ await brdCall("comment",{pid,text:t},{ask:true}); const p=brdFind(pid); if(p) p.nc=(p.nc||0)+1; const row=f.closest(".brow"); const meta=row?.querySelector(".browbtn .bmeta"); if(meta&&p){ const rx=brdRxSum(p); meta.innerHTML=`${rx?`<span>${SI("heart")}${rx}</span>`:""}<span>${SI("chat")}${p.nc}</span>`; } brdCmts(pid,f.closest(".bcmts")); }
+  try{ await brdCall("comment",{pid,text:t},{ask:true}); const p=brdFind(pid); if(p) p.nc=(p.nc||0)+1; const row=f.closest(".brow"); const meta=row?.querySelector(".browbtn .bmeta"); if(meta&&p){ const rx=brdRxSum(p); meta.innerHTML=`${rx?`<span>${SI("heart")}${rx}</span>`:""}<span>${SI("chat")}${p.nc}</span>`; } brdCmts(pid,f.closest(".bcmts"),true); }
   catch(err){ toast(err.message); i.disabled=false; } }
 function brdSection(){ const j=brdJoined(); return `<section class="sheet tape c compact"><p class="label">함께(게시판)</p>
   <p class="sub">${!BOARD_GW()?"게시판 서버를 준비하고 있어요.":j?`「<b>${esc(S.settings.brd)}</b>」${jp(S.settings.brd,"으로","로")} 함께하고 있어요.`:"아직 함께하지 않았어요 — 함께하기 전에는 아무 글도 올라가지 않아요."}</p>
   ${BOARD_GW()?`<div class="row" style="gap:6px"><button type="button" class="btn small ${j?"":"ink"}" onclick="brdJoinOpen()">${j?"별명 바꾸기·그만두기":"함께하기"}</button><button type="button" class="btn small ghost" onclick="go('board')">게시판 보기</button></div>`:""}
   ${BOARD_GW()?`<label class="setcheck" style="display:flex;gap:8px;align-items:flex-start;margin:10px 0 4px"><input type="checkbox" ${S.settings.hideDemo?"checked":""} onchange="S.settings.hideDemo=this.checked||undefined;if(!this.checked)delete S.settings.hideDemo;save();BRD.posts=[];BRD.reading=[];toast(this.checked?'베타 본보기 글을 숨겼어요':'베타 본보기 글을 다시 보여요')"><span><b>베타 본보기 글 숨기기</b><br><small class="muted">가상 원우 「모소」·「대나무」·「수신」이 쓰는 법을 보여 드리려고 남긴 글·댓글을 게시판에서 감춰요.</small></span></label>`:""}
   <p class="hint">게시판은 묵상·감사일기·책읽기 세 곳이에요. 묵상은 글마다 「🔒 비밀글」, 감사는 그날 「🔒 오늘 감사는 비밀」, 책은 책마다 「🔒 비밀」로 뺄 수 있어요. 오늘 일기·글방 원고·큐티·끄적이기·AI 대화는 가지 않아요.</p></section>`; }
+// 설정의 「관리자」 갈래 — 이 기기에서 관리자로 확인된 계정에만(게시판 목록이 알려 줌, seojae-gen.isAdmin). 설정을 열 때 조용히 다시 확인
+const brdAdminKnown=()=>{ if(!brdJoined()) return false; try{ return localStorage.getItem("seojae-gen.isAdmin")==="1"; }catch(_){ return false; } };
+let BRD_PROBED=false;
+async function brdAdminProbe(){ if(BRD_PROBED||!GEN||!brdJoined()||!BOARD_GW()) return; BRD_PROBED=true; const was=brdAdminKnown();
+  try{ const r=await brdCall("list",{kind:"med",limit:1}); BRD.me=r.me||BRD.me; localStorage.setItem("seojae-gen.isAdmin",r.me?.admin?"1":""); }catch(_){ return; }
+  if(was!==brdAdminKnown()&&tab==="settings") render(); }
+function brdAdminRows(){ const box=(t,btn,k)=>`<section class="sheet tape c compact"><p class="sub">${t}</p>${btn?`<button type="button" class="btn small ink" onclick="brdAdminOpen('${k}')">${btn}</button>`:""}</section>`;
+  return [{k:"admhi",ic:"◆",t:"관리자로 할 수 있는 일",st:"ok",pill:"관리자",sum:"이 계정은 「함께」 게시판 관리자예요 — 다른 분께는 이 갈래가 보이지 않아요",body:`<section class="sheet tape c compact">${brdAdmCanHtml()}<p class="hint">관리자는 게시판 서버가 정해요(팀장님·임미화 관장님·susin.masters 계정).</p></section>`},
+    {k:"admmem",ic:"☰",t:"회원 등급",st:"",sum:"이름 옆 표지 — 대사범·원우·예비원우",body:box("함께하는 분들의 별명과 등급을 보고, 등급을 정하거나 바꿔요.","회원 등급 열기","members")},
+    {k:"admrep",ic:"!",t:"신고 살피기",st:"",sum:"「알리기」로 들어온 글·댓글",body:box("알린 까닭을 보고, 필요하면 글을 게시판에서 가려요.","신고 열기","reports")},
+    {k:"admhid",ic:"◌",t:"가린 글",st:"",sum:"가린 글을 다시 보이게",body:box("관리자가 가린 글 목록이에요. 「가림 풀기」로 다시 보이게 해요.","가린 글 열기","hidden")}]; }
 // ───────── 게시판 관리(관리자만: 서버 스크립트 속성 admins — 팀장님 4gospel·임미화 관장님 masterlim01·susin.masters, 2026-12-07) ─────────
 // 회원 등급(이름 옆 작은 표지) 정하기 · 신고 살피기 · 글 가리기/풀기. 서버가 관리자인지 다시 확인하므로 화면은 길잡이일 뿐
-const BRD_ROLES=["대사범","원우","후학","가상 원우"];
+const BRD_ROLES=["대사범","원우","예비원우"];   /* 회원 등급 — 팀장님 2026-12-07 */
 let BRDA={tab:"members"};
 const brdAdmin=()=>!!BRD.me?.admin;
 // 관리자가 할 수 있는 일 — 관리자에게만 보임(관리자가 아닌 분께는 관리 이야기를 아예 꺼내지 않음, 팀장님 2026-12-07)
-const BRD_ADM_CAN=[["person","회원 등급 정하기","이름 옆 작은 표지(대사범·원우·후학 등)를 정하고 바꿔요"],["chat","신고 살피기","「알리기」로 들어온 글·댓글과 까닭을 보고, 글을 가려요"],["lock","글 가리기·풀기","펼친 글 아래 「가리기(관리)」로 게시판에서 감추고, 「가린 글」에서 다시 보이게 해요"],["pen","댓글 지우기","어느 글의 댓글이든 「지우기(관리)」로 지울 수 있어요"]];
+const BRD_ADM_CAN=[["person","회원 등급 정하기","이름 옆 작은 표지(대사범·원우·예비원우)를 정하고 바꿔요"],["chat","신고 살피기","「알리기」로 들어온 글·댓글과 까닭을 보고, 글을 가려요"],["lock","글 가리기·풀기","펼친 글 아래 「가리기(관리)」로 게시판에서 감추고, 「가린 글」에서 다시 보이게 해요"],["pen","댓글 지우기","어느 글의 댓글이든 「지우기(관리)」로 지울 수 있어요"]];
 const brdAdmCanHtml=()=>`<ul class="badmcan">${BRD_ADM_CAN.map(([ic,t,d])=>`<li>${SI(ic)}<span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul>`;
 const BRD_ADM_HI="seojae-gen.admHello";
 function brdAdminHello(){ if(!brdAdmin()) return; try{ if(localStorage.getItem(BRD_ADM_HI)) return; localStorage.setItem(BRD_ADM_HI,"1"); }catch(_){ return; }
@@ -10206,7 +10227,7 @@ function brdAdminOpen(t){ if(t) BRDA.tab=t; $("#brdadmin")?.remove(); const ov=d
   document.body.appendChild(ov);
   const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } }; addEventListener("keydown",k,true);
   ov.onclick=async e=>{ const tb=e.target.closest("[data-t]"); if(tb){ close(); return brdAdminOpen(tb.dataset.t); }
-    const sv=e.target.closest("[data-role]"); if(sv){ const inp=sv.parentElement.querySelector("input"), nick=sv.dataset.role; sv.disabled=true;
+    const sv=e.target.closest("[data-role]"); if(sv){ const inp=sv.parentElement.querySelector("select,input"), nick=sv.dataset.role; sv.disabled=true;
       try{ const r=await brdCall("setRole",{nick,role:inp.value},{ask:true}); toast(r.role?`「${nick}」 → ${r.role}`:`「${nick}」의 등급 표지를 뺐어요`); BRD.posts=[]; BRD.reading=[]; }catch(err){ toast(err.message); } sv.disabled=false; return; }
     const hd=e.target.closest("[data-hide]"); if(hd){ const on=hd.dataset.on!=="0"; if(on&&!confirm("이 글을 게시판에서 가릴까요?\n\n글쓴이의 기록에는 그대로 남고, 「가린 글」에서 언제든 풀 수 있어요.")) return;
       try{ await brdCall("hide",{pid:hd.dataset.hide,on},{ask:true}); toast(on?"글을 가렸어요":"가림을 풀었어요"); BRD.posts=[]; BRD.reading=[]; brdAdminBody(); }catch(err){ toast(err.message); } return; }
@@ -10215,7 +10236,7 @@ function brdAdminOpen(t){ if(t) BRDA.tab=t; $("#brdadmin")?.remove(); const ov=d
 async function brdAdminBody(){ const box=$("#badmbody"); if(!box) return; box.innerHTML=`<p class="muted">불러오는 중…</p>`;
   try{
     if(BRDA.tab==="members"){ const L=await brdCall("members",{},{ask:true});
-      box.innerHTML=`<p class="hint">등급은 게시판 이름 옆 작은 표지로 보여요. 칸을 비우고 저장하면 표지가 빠져요.</p><ul class="badmlist">${L.map(u=>`<li><div class="badmwho">${brdBadge(u.nick,u.role,"sm")}${u.admin?`<i class="bauth">관리자</i>`:""}<small>${u.demo?"베타 본보기":esc(u.email)} · 글 ${u.posts}</small></div><div class="badmrole"><input list="brdroles" maxlength="12" value="${esc(u.role)}" placeholder="등급 (예: 원우)" aria-label="${esc(u.nick)} 등급"><button type="button" class="btn small" data-role="${esc(u.nick)}">저장</button></div></li>`).join("")}</ul>`; }
+      box.innerHTML=`<p class="hint">등급은 <b>대사범 · 원우 · 예비원우</b> 셋이에요. 게시판 이름 옆 작은 표지로 보이고, 고르지 않으면 표지가 없어요.</p><ul class="badmlist">${L.map(u=>`<li><div class="badmwho">${brdBadge(u.nick,u.role,"sm")}${u.admin?`<i class="bauth">관리자</i>`:""}<small>${u.demo?"베타 본보기":esc(u.email)} · 글 ${u.posts}</small></div>${u.demo?"":`<div class="badmrole"><select aria-label="${esc(u.nick)} 등급"><option value="">등급 없음</option>${BRD_ROLES.map(r=>`<option ${u.role===r?"selected":""}>${r}</option>`).join("")}${u.role&&!BRD_ROLES.includes(u.role)?`<option selected>${esc(u.role)}</option>`:""}</select><button type="button" class="btn small" data-role="${esc(u.nick)}">저장</button></div>`}</li>`).join("")}</ul>`; }
     else if(BRDA.tab==="reports"){ const L=await brdCall("reports",{},{ask:true});
       box.innerHTML=L.length?`<ul class="badmlist">${L.map(r=>`<li><div class="badmwho"><b>${esc(r.nick||"?")}</b><small>${esc(brdWhen(r.at))}${r.cid?" · 댓글":""}</small></div><p class="badmtxt">${esc(r.text)}</p><p class="badmwhy">알린 까닭: ${esc(r.why||"(적지 않음)")}</p>${r.gone?`<small class="muted">이미 지워진 글이에요</small>`:`<button type="button" class="btn small ${r.hidden?"":"ink"}" data-hide="${esc(r.pid)}" data-on="${r.hidden?"0":"1"}">${r.hidden?"가림 풀기":"글 가리기"}</button>`}</li>`).join("")}</ul>`:`<p class="muted">들어온 신고가 없어요.</p>`; }
     else { const r=await brdCall("list",{hidden:true,limit:60},{ask:true}); const L=r.posts||[];
