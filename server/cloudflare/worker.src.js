@@ -3,6 +3,7 @@
  * 저장: D1 (schema.sql) · 글쓴이 확인: 앱이 보내는 구글 이용 열쇠를 구글 tokeninfo 로 확인 → 메일 → uid(메일 SHA-256 앞 16자리)
  * 설정(일꾼 환경 변수): DB(D1 묶음) · ADMINS(관리자 메일, 쉼표) · G_CLIENT_ID(앱의 구글 OAuth 클라이언트) · TEST_TOKENS="1"(시험 일꾼만 — local-* 열쇠 허락)
  * gTok(구글 자동 잇기)는 비밀번호가 필요해 앱스 스크립트에 그대로 둠 — 앱이 그쪽으로 부름
+ * 보안: 우리 앱 주소(ORIGINS)에서 온 요청만 · 모든 요청에 구글 열쇠 · 글·댓글은 별명을 정한 회원만 · 강의록은 대사범·원우 등급만
  * 이 파일은 공개 저장소에 있으니 메일·열쇠를 적지 말 것(환경 변수로)
  * 만들기: python3 build.py → worker.js (가상 원우 본보기를 Code.js에서 옮겨 넣음)
  */
@@ -13,8 +14,13 @@ const DEF_CID = "60266983515-oulnc9kb8lf5ce8l14ogngb2l9b5palm.apps.googleusercon
 const DEMO = /*DEMO*/null;
 const LEC_ROLES = ["대사범", "원우"];   // 강의록(수신제도후학회 노트)을 볼 수 있는 등급 — 관리자도 봄(팀장님 2026-12-07)
 
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" };
-const out = o => new Response(JSON.stringify(o), { headers: { ...CORS, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+// 보안(2026-12-07 팀장님 「우리 앱 게시글은 절대 다른 곳에서 퍼갈 수 없어야」): ① 우리 앱 주소에서 온 요청만 받음(다른 누리집·주소 없는 요청은 거절)
+//   ② 글·댓글도 구글로 이은 「함께」 회원(별명을 정한 사람)에게만 — 예전엔 목록·댓글을 누구나 받아 갈 수 있었음
+const ORIGINS = ["https://susinmasters-create.github.io"];
+const okOrigin = (o, env) => ORIGINS.includes(o) || (env.TEST_TOKENS === "1" && /^http:\/\/(localhost|127\.0\.0\.1)(:\d{2,5})?$/.test(o));
+const corsOf = org => ({ "Access-Control-Allow-Origin": org, "Vary": "Origin", "Access-Control-Allow-Methods": "POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" });
+const out = (o, org) => new Response(JSON.stringify(o), { headers: { ...corsOf(org), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+const deny = () => new Response(JSON.stringify({ ok: false, error: "허락되지 않은 곳에서 온 요청이에요" }), { status: 403, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 class E extends Error { constructor(m, x) { super(m); Object.assign(this, x || {}); } }
 
 const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, n);
@@ -31,21 +37,24 @@ function rate(key, lim) { const m = Math.floor(Date.now() / 60000), k = key + ":
 
 export default {
   async fetch(req, env, ctx) {
-    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
-    if (req.method !== "POST") return out({ ok: true, app: "수신록 게시판", at: "cloudflare" });
-    let q = {}; try { q = JSON.parse(await req.text() || "{}"); } catch (_) { return out({ ok: false, error: "요청을 읽지 못했습니다" }); }
+    const org = req.headers.get("Origin") || "";
+    if (!okOrigin(org, env)) return deny();
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsOf(org) });
+    if (req.method !== "POST") return deny();
+    const out1 = o => out(o, org);
+    let q = {}; try { q = JSON.parse(await req.text() || "{}"); } catch (_) { return out1({ ok: false, error: "요청을 읽지 못했습니다" }); }
     const fn = String(q.fn || ""), a = (q.args || [])[0] || {}, tok = typeof q.tok === "string" ? q.tok : "";
     try {
       const tk = tok ? (await sha(tok)).slice(0, 16) : "anon:" + (req.headers.get("CF-Connecting-IP") || "");
-      if (!rate("rt:" + tk, tok ? 90 : 200) || !rate("rtall", 3000)) return out({ ok: false, error: "잠시 뒤 다시 해 주세요(요청이 너무 많아요)" });
-      if (fn === "gTok") return out({ ok: false, error: "구글 자동 잇기는 다른 창구에서 해요" });
+      if (!rate("rt:" + tk, tok ? 90 : 30) || !rate("rtall", 3000)) return out1({ ok: false, error: "잠시 뒤 다시 해 주세요(요청이 너무 많아요)" });
+      if (fn === "gTok") return out1({ ok: false, error: "구글 자동 잇기는 다른 창구에서 해요" });
       const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg };
-      if (!F[fn]) return out({ ok: false, error: "모르는 요청: " + fn });
-      const PUBLIC = { list: 1, comments: 1 };
-      const me = PUBLIC[fn] && !tok ? null : await who(env, tok, ctx);
-      if (!PUBLIC[fn] && !me) return out({ ok: false, auth: false, error: "구글 연결이 필요해요" });
-      return out({ ok: true, result: await F[fn](env, a, me) });
-    } catch (err) { return out({ ok: false, error: String(err && err.message || err), ...(err && err.lec === false ? { lec: false } : {}) }); }
+      if (!F[fn]) return out1({ ok: false, error: "모르는 요청: " + fn });
+      const me = await who(env, tok, ctx);   // 열쇠 없이 볼 수 있는 것은 없음
+      if (!me) return out1({ ok: false, auth: false, error: "구글 연결이 필요해요" });
+      if ((fn === "list" || fn === "comments") && !me.nick) return out1({ ok: false, error: "먼저 별명을 정해 주세요 — 게시판 글은 「함께」 원우만 볼 수 있어요" });
+      return out1({ ok: true, result: await F[fn](env, a, me) });
+    } catch (err) { return out1({ ok: false, error: String(err && err.message || err), ...(err && err.lec === false ? { lec: false } : {}) }); }
   }
 };
 

@@ -21,6 +21,8 @@ function doGet(){ return out_({ok:true,app:"수신록 게시판"}); }
 function doPost(e){
   let req={}; try{ req=JSON.parse(e.postData.contents||"{}"); }catch(_){ return out_({ok:false,error:"요청을 읽지 못했습니다"}); }
   const fn=String(req.fn||""), a=(req.args||[])[0]||{};
+  // 게시판은 0.32부터 Cloudflare(server/cloudflare). 이 창구엔 「구글 자동 잇기」(gTok)만 남김 — 옛 시트의 글·댓글을 누구도 받아 가지 못하게(2026-12-07 팀장님 「절대 다른 곳에서 퍼갈 수 없어야」)
+  if(fn!=="gTok") return out_({ok:false,error:"게시판은 새 서버로 옮겼어요 — 앱을 새로 고쳐 주세요"});
   try{
     if(!rate_(fn,req.tok)) return out_({ok:false,error:"잠시 뒤 다시 해 주세요(요청이 너무 많아요)"});
     const PUBLIC={list:1,comments:1,gTok:1};

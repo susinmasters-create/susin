@@ -64,6 +64,11 @@ const GQ_QUESTIONS=["오늘 아침 내 마음의 날씨는 어떤가요?","요�
 const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 자기를 아끼고 사랑할 줄 아는 사람만이 남도 사랑하고 이롭게 할 수 있다.","나를 믿고 소중히 아끼는 마음이에요."],["주도성","솔선수범","率先垂範","남보다 앞장서서 행동하여 모범을 보임.","시키기 전에 스스로 먼저 하는 힘이에요."],["용기","외유내강","外柔內剛","겉은 부드러우나 속마음은 단단한 심성.","두려워도 한 번 더 해 보는 마음이에요."],["열정","칠전팔기","七顚八起","실패를 거듭하여도 굴하지 않고 다시 일어섬.","넘어져도 다시 일어나 온 힘을 다하는 마음이에요."],["예의","선례후학","先禮後學","먼저 예의를 배우고 나중에 학문을 배운다.","바른 말과 행동으로 상대를 존중하는 것이에요."],["감사","음수사원","飮水思源","물을 마실 때 그 근원을 생각한다 — 받은 은혜를 잊지 않음.","고마움을 알고 말과 행동으로 전하는 것이에요."],["인내","고진감래","苦盡甘來","고생 끝에 낙이 온다.","힘들어도 참고 끝까지 해내는 힘이에요."],["극기","자승자강","自勝者强","남을 이기는 자는 힘이 있고, 자신을 이기는 자가 진정 강하다.(노자 도덕경)","어제의 나를 이기는 진짜 강한 힘이에요."],["정의","행즉사의","行則思義","행동할 때는 그것이 옳은지를 먼저 생각한다.","옳은 것을 먼저 생각하고 행동하는 것이에요."],["정직","정정당당","正正堂堂","숨기거나 속이지 않아 바르고 떳떳함.","보는 사람이 없어도 바르게 행동하는 것이에요."],["봉사","상애상조","相愛相助","서로 사랑하고 서로 도움. 봉사는 여기서 시작된다.","바라는 것 없이 먼저 돕는 마음이에요."],["사랑","애인여기","愛人如己","남을 내 몸처럼 사랑한다.","마음을 표현해 서로를 아끼는 것이에요."]],"홍익":[["긍지·자부심","우공이산","愚公移山","굳센 의지로 밀고 나가면 산도 옮길 수 있다.","노력한 나를 자랑스럽게 여기는 마음이에요."],["도덕성","대의명분","大義名分","사람으로서 마땅히 지켜야 할 바른 도리.","모두를 위해 지켜야 할 바른 도리예요."],["배려","역지사지","易地思之","다른 사람의 입장에서 생각한다.","다른 사람의 입장에서 생각하는 마음이에요."],["책임감","언행일치","言行一致","말과 행동이 하나가 된다.","말한 것을 끝까지 지키고 해내는 것이에요."],["존경","존사애제","尊師愛弟","스승을 공경하고 제자를 사랑한다.","스승과 친구의 좋은 점을 높이는 마음이에요."],["겸손·겸양","겸양지덕","謙讓之德","자신을 낮추고 남을 존중하는 미덕.","나를 낮추고 남을 높이는 마음이에요."],["용서","서이해지","恕而解之","상대를 이해하고 미움을 품지 않으며, 용서로 마음의 매듭을 푼다.","실수를 이해하고 마음의 매듭을 푸는 것이에요."],["우정","붕우유신","朋友有信","친구 사이에는 믿음이 있어야 한다.","친구와 서로 아끼며 함께 크는 마음이에요."],["정의","사불범정","邪不犯正","그릇된 것은 바름을 이기지 못한다.","모두에게 옳은 쪽을 함께 고르는 것이에요."],["정직","무신불립","無信不立","믿음이 없으면 설 수 없다 — 참말이 믿음을 만든다.","서로 믿을 수 있게 참말을 하는 것이에요."],["공평","아심여칭","我心如秤","내 마음은 저울과 같아 어느 쪽으로도 치우치지 않는다.","어느 쪽으로도 치우치지 않는 마음이에요."],["협동","십시일반","十匙一飯","열 사람이 한 숟가락씩 보태면 한 사람의 밥이 된다 — 작은 힘도 모으면 큰 도움이 됨.","여럿이 힘을 모아 함께 해내는 것이에요."]]};
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
+ {id:"2026-12-07f",date:"2026년 12월 7일",title:"게시판이 더 단단하고 간편해졌어요",items:[
+  ["🔒","게시판 글은 「함께」 원우만 봐요","게시판의 글과 댓글은 이제 구글로 이어 별명을 정한 원우에게만 보여요. 앱 밖에서나 다른 누리집에서는 받아 갈 수 없고, 앱 안에서도 글·강의록은 복사하거나 길게 눌러 저장하거나 인쇄할 수 없어요.",""],
+  ["‹","뒤로가기가 한 단계씩","게시판에서 뒤로가기(갤럭시 뒤로·아이폰 왼쪽 가장자리 쓸기)를 하면 바로 앞 단계로 가요 — 그림 크게 보기 → 강의록 → 펼친 글 → 책 → 앞서 보던 칸 순서예요. 위 왼쪽 「‹ 뒤로」 단추도 같아요.",""],
+  ["✂","머리 부분을 한 줄로","게시판 맨 위의 큰 소개 상자를 한 줄로 줄여 글이 더 많이 보여요.",""],
+  ["📜","강의록에 발제 노트가 하나 더","2차 모임 발제 노트가 강의록에 더해졌어요.",""]]},
  {id:"2026-12-07e",date:"2026년 12월 7일",title:"「강의록」 게시판이 열렸어요",items:[
   ["📜","후학회 강의록을 앱에서 읽어요","게시판(함께)에 「강의록」 칸이 생겼어요. 모임마다 강의·발제·수신록 발표 노트를 차례로 모아, 종이 책처럼 편하게 읽을 수 있어요. 앞뒤 노트로 넘겨 가며 읽고, 그림은 눌러서 크게 볼 수 있어요.",""],
   ["🔒","대사범·원우 등급만 보여요","강의록은 관리자가 회원 등급을 「대사범」이나 「원우」로 정해 둔 분에게만 보여요. 안 보이시면 관리자께 등급을 여쭤 주세요.",""]]},
@@ -2744,6 +2749,7 @@ function go(t,o={}){ hlClose(); bqClose(); const lvId=tab==="write"?editId:null;
   if(tab==="write"&&$("#wbody")&&writingUnsaved()){                    // 떠날 때: 쓴 만큼 되면 저절로 간직(노션에도), 아직 몇 줄이면 임시 보관
     autoKeepNow(); if(writingUnsaved()){ saveDraft(); if(t!=="write") toast(track==="bible"?"쓰던 글은 임시로 보관했습니다. 「묵상」을 다시 열면 이어집니다":editId?"쓰던 글은 임시로 보관했습니다. 그 글을 다시 열면 이어집니다":"쓰던 새 글은 임시로 보관했습니다. 위 「✎ 쓰던 새 글」 탭에서 이어 씁니다"); }
   }
+  if(t!=="board"&&BRD_HIST) BRD_HIST.length=0;   // 게시판을 떠나면 칸 옮김 기억은 비움
   NAV=true; try{ goInner(t,o); }finally{ NAV=false; }
   sjPush(tab,o); try{ statHit(tab==="write"?(track==="bible"?"qt":"write"):tab); }catch(_){}
   if(lvId&&lvId!==editId) setTimeout(()=>chkLeave(lvId),400);   // 글을 떠나면: 계획한 시점·장소가 본문에 없을 때 한 줄
@@ -2839,9 +2845,11 @@ function ovPush(){ try{ history.pushState({...(SJ_CUR||{sj:++SJ,tab,o:{}}),ov:Da
 function sjOverlay(){ const b=document.body.classList;
   if(document.querySelector(".askview,.newsview,#vspop,#tippop,#dictpop,#rfcard,#sugcard,#qksheet")) return "esc";
   if($("#bsview")) return "bs";
+  if(brdStep()) return "brd";   // 게시판: 그림·강의록·펼친 글·책·앞 칸을 한 단계씩
   if(b.contains("focus")) return "focus"; if(b.contains("dfull")) return "dfull"; if($("#aipanel")) return "ai"; if(document.querySelector("details.tgrp[open],details.stmore[open],details.stmenu[open]")) return "menu"; return null; }
 function sjCloseOverlay(k){
   if(k==="bs"){ try{ bsBack(); }catch(_){} return; }
+  if(k==="brd"){ try{ brdStepBack(); }catch(_){} return; }
   if(k==="focus"){ try{ toggleFocus(); }catch(_){} return; } if(k==="dfull"){ try{ dFull(false); }catch(_){} return; } if(k==="ai"){ try{ aiClose(); }catch(_){} return; }
   if(k==="menu"){ document.querySelectorAll("details.tgrp[open],details.stmore[open],details.stmenu[open]").forEach(d=>d.open=false); return; }
   const top=[...document.querySelectorAll(".askview,.newsview,#vspop,#tippop,#dictpop,#rfcard,#sugcard,#qksheet")].pop();
@@ -10083,7 +10091,7 @@ const bkCover=b=>/^https?:\/\//.test(b?.cover||"")?String(b.cover).replace(/^htt
 const brdSig=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36);
 async function brdTok(ask){ if(IS_LOCAL){ try{ return localStorage.getItem("seojae-gen.testTok")||"local-a"; }catch(_){ return "local-a"; } } if(!DRV) return ""; try{ return await drvToken(!!ask); }catch(_){ return ""; } }
 async function brdCall(fn,a,o={}){ const url=BOARD_GW(); if(!url) throw new Error("게시판 서버를 준비하고 있어요");
-  const tok=o.anon?"":await brdTok(o.ask); if(!o.anon&&!tok&&fn!=="list"&&fn!=="comments") throw new Error("구글에 다시 이어 주세요 (설정 → 기록 지키기 → 구글 드라이브)");
+  const tok=await brdTok(o.ask); if(!tok) throw new Error("구글에 다시 이어 주세요 (설정 → 기록 지키기 → 구글 드라이브)");   // 게시판은 열쇠 없이 볼 수 있는 것이 없음(2026-12-07 보안 — 서버도 같은 규칙)
   let r; try{ r=await fetch(url,{method:"POST",body:JSON.stringify({fn,args:[a||{}],tok}),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined}); }catch(e){ throw new Error(navigator.onLine===false?"인터넷에 연결되지 않았어요":e?.name==="TimeoutError"?"게시판이 오래 답하지 않아요":"게시판에 닿지 못했어요 — 인터넷 연결을 살펴 주세요"); }
   let j; try{ j=await r.json(); }catch(_){ throw new Error("게시판 답을 읽지 못했어요 ("+r.status+") — 잠시 뒤 다시 해 주세요"); }
   if(!j.ok&&!o.again&&fn!=="join"&&/먼저 별명/.test(j.error||"")&&S.settings.brd&&(o.ask||BRD_HUMAN)){ await brdAutoJoin(); return brdCall(fn,a,{...o,again:true}); }   // 별명은 한곳(설정 「함께」)에서만 — 이 구글 계정이 아직 별명이 없으면 그 별명으로 저절로(2026-12-07 팀장님)
@@ -10225,17 +10233,16 @@ function brdBookView(b){ return `<div class="bkview"><button type="button" class
 function brdErrHtml(){ return BRD_ERR&&brdJoined()?`<div class="brderr" role="alert"><p>${SI("bolt")}<span>내 글을 게시판에 올리지 못했어요 — ${esc(BRD_ERR)}</span></p><button type="button" class="btn small" onclick="BRD_ERR='';brdPaint();brdSync()">다시 올리기</button></div>`:""; }
 function brdListHtml(){ return brdErrHtml()+brdListHtml0(); }
 function brdListHtml0(){
-  if(BRD.err&&!BRD.posts.length&&!BRD.reading.length) return `<div class="brdempty"><p>${esc(BRD.err)}</p><button type="button" class="btn small" onclick="brdLoad(true)">다시 해 보기</button></div>`;
+  if(BRD.err&&!BRD.posts.length&&!BRD.reading.length) return `<div class="brdempty"><p>${esc(BRD.err)}</p><button type="button" class="btn small" onclick="brdLoad(true,true)">다시 해 보기</button></div>`;
   if(BRD.board==="book"){ const L=brdBooks(); if(BRD.book){ const b=L.find(x=>x.key===BRD.book); if(b) return brdBookView(b); BRD.book=""; }
     return L.length?`<p class="bkhint">표지를 누르면 그 책의 독후감과 댓글이 보여요.</p><ul class="bkshelf">${L.map(brdBookCardHtml).join("")}</ul>`:brdEmptyHtml("아직 함께 읽는 책이 없어요","읽고 있는 책의 진도를 적거나, 다 읽은 책의 독후감을 남겨 보세요."); }
   return BRD.posts.length?brdDaysHtml(BRD.posts):brdEmptyHtml(BRD.mine?"아직 함께 보이는 내 글이 없어요":"아직 함께 나눈 글이 없어요",BRD.board==="med"?"오늘의 묵상을 처음으로 나눠 보세요.":"오늘의 감사 세 가지를 처음으로 나눠 보세요."); }
 const brdEmptyHtml=(t,s)=>`<div class="brdempty"><img class="brdart" src="icon.svg" alt="" width="84" height="84" aria-hidden="true"><p><b>${t}</b><br>${s}</p></div>`;
-function brdTab(k){ if(!brdBoards().some(x=>x[0]===k)) return; BRD.board=k; BRD.posts=[]; BRD.reading=[]; BRD.open=""; BRD.book=""; BRD.more=false; try{ localStorage.setItem(BRD_BK,k); }catch(_){} render(); }
+function brdTab(k,back){ if(!brdBoards().some(x=>x[0]===k)) return; if(!back&&BRD.board!==k){ BRD_HIST.push(BRD.board); if(BRD_HIST.length>12) BRD_HIST.shift(); ovPush(); } BRD.board=k; BRD.posts=[]; BRD.reading=[]; BRD.open=""; BRD.book=""; BRD.more=false; try{ localStorage.setItem(BRD_BK,k); }catch(_){} render(); }
 function boardHtml(){ setTimeout(brdOpenLoad,0); const on=!!BOARD_GW(), j=brdJoined();
-  return `<section class="brd"><header class="brdhead"><img class="brdmascot" src="icon.svg" alt="" width="64" height="64" aria-hidden="true"><div class="brdht"><p class="brdk">함께 걷는 아침</p><h2>함께</h2><p class="sub">원우들의 묵상·감사·책읽기를 보고, 격려를 건네요.</p>${on&&j?`<button type="button" class="brdme" onclick="brdJoinOpen()" title="별명·설정 바꾸기">${brdBadge(S.settings.brd,"","sm")}<span class="brdmet">별명·설정</span></button>`:""}${on&&j&&brdAdmin()?`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()">${SI("lock")}관리</button>`:""}</div></header>
+  return `<section class="brd"><header class="brdhead brdbar"><button type="button" class="brdback" onclick="history.back()" aria-label="뒤로" title="뒤로 — 바로 앞 단계로"><b aria-hidden="true">‹</b>뒤로</button><h2 class="brdt">함께</h2><div class="brdht">${on&&j?`<button type="button" class="brdme" onclick="brdJoinOpen()" title="별명·설정 바꾸기">${brdBadge(S.settings.brd,"","sm")}<span class="brdmet">별명·설정</span></button>`:""}${on&&j&&brdAdmin()?`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()">${SI("lock")}관리</button>`:""}</div></header>
     ${!on?brdEmptyHtml("게시판을 준비하고 있어요","서버가 열리면 이곳에서 서로의 글을 함께 볼 수 있어요.")
-    :`${j?"":`<div class="brdinvite"><p><b>함께하면</b> 내 묵상·감사·책읽기가 이곳에 보이고(비밀로 한 것은 빼고), 다른 분들의 글에 격려와 댓글을 남길 수 있어요.</p><button type="button" class="btn small ink" onclick="brdJoinOpen()">함께하기</button></div>`}
-    <div class="brdboards" style="grid-template-columns:repeat(${brdBoards().length},minmax(0,1fr))">${brdBoards().map(([k,n,ic])=>`<button type="button" class="bbtab ${BRD.board===k?"on":""}" aria-pressed="${BRD.board===k}" onclick="brdTab('${k}')">${SI(ic)}<span>${n}</span></button>`).join("")}</div>
+    :!j?`<div class="brdinvite brdlock"><p>${SI("lock")}<span><b>게시판 글은 「함께」 원우만 볼 수 있어요.</b><br>함께하면 내 묵상·감사·책읽기가 이곳에 보이고(비밀로 한 것은 빼고), 다른 분들의 글에 격려와 댓글을 남길 수 있어요.</span></p><button type="button" class="btn small ink" onclick="brdJoinOpen()">함께하기</button></div>`:`<div class="brdboards" style="grid-template-columns:repeat(${brdBoards().length},minmax(0,1fr))">${brdBoards().map(([k,n,ic])=>`<button type="button" class="bbtab ${BRD.board===k?"on":""}" aria-pressed="${BRD.board===k}" onclick="brdTab('${k}')">${SI(ic)}<span>${n}</span></button>`).join("")}</div>
     ${BRD.board==="lec"?lecHtml():`${j&&BRD.board!=="book"?`<div class="brdsub"><button type="button" class="pill ${BRD.mine?"":"on"}" aria-pressed="${!BRD.mine}" onclick="BRD.mine=false;BRD.open='';brdLoad(true)">모두</button><button type="button" class="pill ${BRD.mine?"on":""}" aria-pressed="${BRD.mine}" onclick="BRD.mine=true;BRD.open='';brdLoad(true)">내 글</button></div>`:""}
     <div class="brdcols"><div class="brdfeed"><div id="brdlist" class="brdlist" aria-live="polite">${BRD.posts.length||BRD.reading.length?brdListHtml():`<p class="muted brdload">불러오는 중…</p>`}</div>
     <div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn small ghost" id="brdmore" onclick="brdLoad(false)" ${BRD.more&&!BRD.book?"":"hidden"}>더 보기</button></div></div>${brdAsideHtml()}</div>`}`}</section>`; }
@@ -10255,7 +10262,7 @@ function lecInner(){
     <ol class="leclist">${g.L.map(it=>`<li><button type="button" class="lecitem" data-lec="${esc(it.id)}"><span class="lecchip ${LEC_KIND(it.kind)}">${esc(it.kind||"노트")}</span><b class="lect">${esc(it.title)}</b>${it.sub?`<span class="lecs">${esc(it.sub)}</span>`:""}<span class="lecm">약 ${Math.max(1,Math.round((it.n||0)/1400))}분</span></button></li>`).join("")}</ol></details>`).join("");
 }
 function lecPaint(){ const b=$("#lecbox"); if(b){ b.innerHTML=lecInner(); lecBind(b); } }
-function lecBind(b){ b.onclick=e=>{ const x=e.target.closest("[data-lec]"); if(x) lecOpen(x.dataset.lec); };
+function lecBind(b){ b.onclick=e=>{ const x=e.target.closest("[data-lec]"); if(x){ if(!$(".lecview")) ovPush(); lecOpen(x.dataset.lec); } };
   b.querySelectorAll("details.lecgrp").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open) LEC.grp=d.dataset.grp; })); }
 async function lecLoad(force){ if(LEC.busy) return; if(LEC.items&&!force&&Date.now()-(LEC.at||0)<60000){ setTimeout(()=>{ const b=$("#lecbox"); if(b) lecBind(b); },0); return; }
   LEC.busy=true; if(force){ LEC.err=""; lecPaint(); }
@@ -10274,15 +10281,15 @@ async function lecOpen(id){ const L=LEC.items||[], i=L.findIndex(x=>x.id===id), 
   document.querySelector(".lecview")?.remove();
   const v=document.createElement("div"); v.className="lecview"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label",it.title);
   const nav=(j,lab)=>L[j]?`<button type="button" class="lecnav" data-go="${esc(L[j].id)}"><small>${lab}</small><b>${esc(L[j].title)}</b></button>`:`<span></span>`;
-  v.innerHTML=`<div class="lecbar"><button type="button" class="lecx" aria-label="닫기">${"✕"}</button><span class="lecbt">${esc(lecGrpName(it.grp))}</span></div>
+  v.innerHTML=`<div class="lecbar"><button type="button" class="lecx brdback" aria-label="뒤로" title="뒤로 — 목록으로"><b aria-hidden="true">‹</b>뒤로</button><span class="lecbt">${esc(lecGrpName(it.grp))}</span></div>
     <article class="lecpaper"><header class="lechd"><span class="lecchip ${LEC_KIND(it.kind)}">${esc(it.kind||"노트")}</span><h2>${esc(it.title)}</h2>${it.sub?`<p class="lechs">${esc(it.sub)}</p>`:""}<p class="lecmeta">${esc(lecGrpName(it.grp))} · 약 ${Math.max(1,Math.round((it.n||0)/1400))}분 읽기</p></header>
     <div class="lecbody" id="lecbody">${LEC.body[id]?lecSafe(LEC.body[id]):`<p class="muted">펼치는 중…</p>`}</div>
     <footer class="lecfoot">${nav(i-1,"‹ 앞 노트")}${nav(i+1,"다음 노트 ›")}</footer><p class="lecseal">修身齊道後學會 · 원우들끼리만 나누는 노트예요. 밖으로 옮기지 말아 주세요.</p></article>`;
   document.body.appendChild(v); document.documentElement.classList.add("lecopen");
-  const close=()=>{ v.remove(); document.documentElement.classList.remove("lecopen"); document.removeEventListener("keydown",key); };
+  const close=()=>{ v.remove(); document.documentElement.classList.remove("lecopen"); document.removeEventListener("keydown",key); }; v._close=close;
   const key=e=>{ if(e.key==="Escape") close(); };
   document.addEventListener("keydown",key);
-  v.onclick=e=>{ if(e.target.closest(".lecx")) return close(); const g=e.target.closest("[data-go]"); if(g){ close(); lecOpen(g.dataset.go); } };
+  v.onclick=e=>{ if(e.target.closest(".lecx")) return history.back(); const g=e.target.closest("[data-go]"); if(g){ close(); lecOpen(g.dataset.go); } };
   v.querySelector(".lecx").focus();
   if(!LEC.body[id]){ try{ const r=await brdCall("lecture",{id}); LEC.body[id]=r.body||""; const b=v.querySelector("#lecbody"); if(b&&v.isConnected) b.innerHTML=lecSafe(LEC.body[id])||`<p class="muted">본문이 비어 있어요.</p>`; }
     catch(err){ const b=v.querySelector("#lecbody"); if(b) b.innerHTML=`<p class="lecnote">${esc(err.message)}</p>`; } }
@@ -10297,10 +10304,31 @@ async function lecImgs(id,v){ const F=[...v.querySelectorAll("figure[class*='lx-
 // 강의록 그림 크게 보기(폰에서 글씨가 작은 도표용): 누르면 화면 가득 · 가로로 밀어 보기 · 다시 누르거나 Esc로 닫기
 function lecZoom(im){ const ov=document.createElement("div"); ov.className="leczoom"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","그림 크게 보기");
   ov.innerHTML=`<button type="button" class="leczx" aria-label="닫기">✕</button><div class="leczin"><img alt=""></div>${im.alt&&im.alt!=="그림"?`<p class="leczc">${esc(im.alt)}</p>`:""}`;
-  ov.querySelector("img").src=im.src; const close=()=>{ ov.remove(); document.removeEventListener("keydown",key,true); };
+  ov.querySelector("img").src=im.src; const close=()=>{ ov.remove(); document.removeEventListener("keydown",key,true); }; ov._close=close; ovPush();
   const key=e=>{ if(e.key==="Escape"){ e.stopPropagation(); e.preventDefault(); close(); } };
   ov.onclick=e=>{ if(e.target.closest(".leczx")||!e.target.closest(".leczin img")||window.innerWidth>=900) close(); };
   document.addEventListener("keydown",key,true); document.body.appendChild(ov); }
+// ── 게시판 뒤로가기(2026-12-07 팀장님 「게시판에선 뒤로가기(아이폰 쓸기·갤럭시 뒤로)를 하면 바로 전 단계로 · 뒤로 단추를 위 왼쪽에 작게」)
+//   단계(깊은 것부터): 그림 크게 보기 → 강의록 읽기 창 → 펼친 글 → 책 한 권 보기 → 앞서 보던 게시판 칸 → 그다음은 앞 화면(sj 기록)
+//   깊어지는 누름마다 기록 칸 하나(ovPush) — 뒤로가기(popstate)는 sjOverlay()가 "brd"를 돌려주면 brdStepBack()으로 한 단계만 닫음
+var BRD_HIST=[];
+function brdStep(){ if($(".leczoom")) return "zoom"; if($(".lecview")) return "lec"; if(tab!=="board"||typeof BRD==="undefined") return null;
+  if(BRD.open&&document.querySelector(`.brow[data-pid="${CSS.escape(BRD.open)}"]`)) return "post"; if(BRD.book) return "book"; if(BRD_HIST.length) return "tab"; return null; }
+function brdStepBack(){ const k=brdStep(); if(!k) return false;
+  if(k==="zoom"||k==="lec"){ const el=$(k==="zoom"?".leczoom":".lecview"); if(el&&el._close) el._close(); else el?.remove(); return true; }
+  if(k==="post"){ const pid=BRD.open; BRD.open=""; const row=document.querySelector(`.brow[data-pid="${CSS.escape(pid)}"]`), p=brdFind(pid); if(row&&p) row.outerHTML=brdRowHtml(p); else brdPaint(); return true; }
+  if(k==="book"){ BRD.book=""; BRD.open=""; brdPaint(); return true; }
+  brdTab(BRD_HIST.pop(),true); return true; }
+// 아이폰 홈 화면 앱(사파리 밖)엔 가장자리 쓸어 뒤로가기가 없어 → 왼쪽 가장자리에서 오른쪽으로 쓸면 한 단계 뒤로(게시판·강의록에서만). 사파리·갤럭시는 제 뒤로가기가 그대로 popstate로 옴
+(()=>{ const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1); let x0=null,y0=0,t0=0;
+  addEventListener("touchstart",e=>{ x0=null; if(!ios||e.touches.length!==1) return; const t=e.touches[0]; if(t.clientX>28) return; try{ if(!isApp()) return; }catch(_){ return; }
+    if(!(tab==="board"||$(".lecview"))) return; const z=$(".leczin"); if(z&&z.scrollLeft>2) return; x0=t.clientX; y0=t.clientY; t0=Date.now(); },{passive:true});
+  addEventListener("touchend",e=>{ if(x0==null) return; const t=e.changedTouches[0], dx=t.clientX-x0, dy=Math.abs(t.clientY-y0); x0=null; if(dx>70&&dy<70&&Date.now()-t0<900) history.back(); },{passive:true});
+  addEventListener("touchcancel",()=>{ x0=null; },{passive:true}); })();
+// 보안(2026-12-07 팀장님 「게시글은 절대 다른 곳에서 퍼갈 수 없어야」): 게시글·댓글·강의록은 복사·길게 눌러 저장·끌어 옮기기를 막음(인쇄는 app.css) — 글·댓글을 쓰는 칸은 그대로
+(()=>{ const SEL=".brd .brdlist,.lecview,.leczoom", field=t=>!!t.closest("input,textarea,[contenteditable='true'],w-ed");
+  ["copy","cut","contextmenu","dragstart","selectstart"].forEach(ev=>document.addEventListener(ev,e=>{ const t=e.target&&(e.target.nodeType===1?e.target:e.target.parentElement); if(!t||!t.closest) return;
+    const sel=ev==="copy"||ev==="cut"?(getSelection()?.anchorNode?.parentElement||t):t; if(sel.closest(SEL)&&!field(sel)){ e.preventDefault(); if(ev==="copy"||ev==="cut") toast("게시판 글은 밖으로 옮길 수 없어요"); } },true)); })();
 function brdAsideHtml(){ const V=vmVirtue(today());
   return `<aside class="brdside"><section class="bside-card"><p class="bside-k">${V.m}월의 인성</p><b class="bside-v">${esc(V.v)}</b><span class="bside-id">${esc(V.id)} ${esc(V.hj)}</span><p class="bside-mean">${esc(V.mean)}</p><button type="button" class="btn small ink" onclick="go('write',{track:'bible'})">오늘의 묵상 쓰기</button><button type="button" class="btn small ghost" onclick="go('today');setTimeout(thxFocus,300)">감사 세 가지 쓰기</button></section>
     <section class="bside-card"><p class="bside-k">함께하는 약속</p><ul class="bside-rules"><li>${SI("heart")}<span>고치기보다 <b>격려</b>를 먼저 건네요</span></li><li>${SI("lock")}<span><b>비밀</b>로 둔 글·책은 나만 보고, 게시판에 오르지 않아요</span></li><li>${SI("person")}<span>보이는 건 <b>별명</b>뿐이에요 · 수련생·학부모 이름은 <b>이니셜</b>로</span></li><li>${SI("chat")}<span>불편한 글은 펼친 뒤 <b>알리기</b>로 살펴요</span></li></ul></section>${S.settings.hideDemo?"":`<section class="bside-card"><p class="bside-k">베타 본보기</p><p class="bside-mean">가상 원우 <b>모소·대나무·수신</b>의 글은 쓰는 법을 보여 드리는 본보기예요. 설정 → 「함께(게시판)」에서 숨길 수 있어요.</p></section>`}</aside>`; }
@@ -10316,10 +10344,10 @@ function brdOpenLoad(){ if(BRD.board==="lec") return lecLoad(); const k=BRD.boar
 const brdCacheRead=k=>{ try{ const o=JSON.parse(localStorage.getItem(BRD_CACHE(k))||"null"); return o&&Array.isArray(o.posts)?o:null; }catch(_){ return null; } };
 const brdSplitBook=L=>({posts:L.filter(p=>p.kind==="review"),reading:L.filter(p=>p.kind==="reading").sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))});
 async function brdPrefetch(){ if(!GEN||!BOARD_GW()||!READY||document.hidden||Date.now()-BRD_PF<180000) return;
-  const j=brdJoined(); if(!j&&!BRD_BOARDS.some(([k])=>brdCacheRead(k))) return;   // 게시판을 한 번도 안 본 기기는 미리 받지 않음
-  BRD_PF=Date.now(); const anon=!j||!brdTokReady(); if(j&&anon) brdTok(false).catch(()=>{});   // 열쇠도 미리 새로(다음 요청이 기다리지 않게)
+  if(!brdJoined()) return;   // 「함께」 회원만(서버도 회원에게만 글을 줌)
+  BRD_PF=Date.now(); if(!brdTokReady()){ try{ await brdTok(false); }catch(_){} if(!brdTokReady()) return; }   // 열쇠를 먼저 새로
   await Promise.all(BRD_BOARDS.map(async([k])=>{ if(tab==="board"&&BRD.board===k) return; const bk=k==="book";
-    try{ const r=await brdCall("list",{kind:k,mine:false,before:"",limit:bk?120:30,cm:true},{anon}), L=r.posts||[], c0=brdCacheRead(k);
+    try{ const r=await brdCall("list",{kind:k,mine:false,before:"",limit:bk?120:30,cm:true}), L=r.posts||[], c0=brdCacheRead(k);
       const o=bk?brdSplitBook(L):{posts:L.slice(0,60),reading:[]}; o.me=r.me||c0?.me||null; o.at=Date.now(); localStorage.setItem(BRD_CACHE(k),JSON.stringify(o)); }catch(_){} })); }
 setTimeout(function pf(){ if(READY) brdPrefetch(); else setTimeout(pf,1500); },3000);
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") setTimeout(brdPrefetch,1200); });
@@ -10329,17 +10357,16 @@ function brdLocalPut(pl,pid){ if(!pid||!pl) return; const bd=pl.kind==="review"|
   if(BRD.board===bd&&(BRD.posts.length||BRD.reading.length)){ fix(BRD); brdCachePut(); }
   for(const k of [bd,bd+".mine"]){ if(k===BRD.board+(BRD.mine?".mine":"")&&BRD.board===bd) continue; const o=brdCacheRead(k); if(o){ fix(o); try{ localStorage.setItem(BRD_CACHE(k),JSON.stringify(o)); }catch(_){} } }
   if(tab==="board"&&BRD.board===bd) brdPaint(); }
-async function brdLoad(fresh){ if(!BOARD_GW()||BRD.board==="lec") return; if(BRD.busy){ BRD.again=fresh||BRD.again; return; } BRD.busy=true; const bk=BRD.board==="book", board=BRD.board, mine=BRD.mine;
+function brdForget(){ BRD.posts=[]; BRD.reading=[]; BRD.open=""; BRD.book=""; try{ Object.keys(localStorage).filter(k=>k.startsWith("seojae-gen.brdCache.")).forEach(k=>localStorage.removeItem(k)); }catch(_){} }   // 회원이 아니면 이 기기에 남은 게시판 글도 지움
+async function brdLoad(fresh,ask){ if(!BOARD_GW()||BRD.board==="lec") return; if(!brdJoined()){ brdForget(); return; } if(BRD.busy){ BRD.again=fresh||BRD.again; return; } BRD.busy=true; const bk=BRD.board==="book", board=BRD.board, mine=BRD.mine;
   if(fresh&&!BRD.posts.length&&!BRD.reading.length){ const c=brdCacheGet(); if(c){ const keep0=p=>!(S.settings.hideDemo&&p.demo); BRD.posts=c.posts.filter(keep0); BRD.reading=(c.reading||[]).filter(keep0); BRD.me=c.me||BRD.me; BRD.stale=true; brdPaint(); } }
-  let quick=false;
-  try{ const anon=!brdJoined(), last=BRD.posts[BRD.posts.length-1], before=fresh||bk?"":(last?.created||""); quick=!anon&&fresh&&(bk||!mine)&&!brdTokReady();
-    const r=await brdCall("list",{kind:bk?"book":board,mine:bk?false:mine,before,limit:bk?120:30,cm:true},{anon:anon||quick});
+  try{ const last=BRD.posts[BRD.posts.length-1], before=fresh||bk?"":(last?.created||"");
+    const r=await brdCall("list",{kind:bk?"book":board,mine:bk?false:mine,before,limit:bk?120:30,cm:true},{ask:!!ask});
     if(board!==BRD.board||mine!==BRD.mine){ BRD.again=true; throw 0; }   // 그사이 다른 칸으로 옮김 → 버리고 지금 칸을 다시 받음
     const keep=p=>!(S.settings.hideDemo&&p.demo), L=(r.posts||[]).filter(keep);
     if(bk){ const o=brdSplitBook(L); BRD.reading=o.reading; BRD.posts=o.posts; }
     else BRD.posts=fresh?L:[...BRD.posts,...L];
-    BRD.more=!!r.more&&!bk; if(r.me) brdMeSet(r.me); BRD.err=""; BRD.stale=false; if(r.me) try{ localStorage.setItem("seojae-gen.isAdmin",r.me.admin?"1":""); }catch(_){} brdCachePut(); BRD_AT[board+(mine&&!bk?".mine":"")]=Date.now();
-    if(quick&&!BRD_TOKW){ BRD_TOKW=1; brdTok(false).then(t=>{ BRD_TOKW=0; if(t&&brdTokReady()&&tab==="board") brdLoad(true); }).catch(()=>{ BRD_TOKW=0; }); } }
+    BRD.more=!!r.more&&!bk; if(r.me) brdMeSet(r.me); BRD.err=""; BRD.stale=false; if(r.me) try{ localStorage.setItem("seojae-gen.isAdmin",r.me.admin?"1":""); }catch(_){} brdCachePut(); BRD_AT[board+(mine&&!bk?".mine":"")]=Date.now(); }
   catch(e){ if(e!==0) BRD.err=e.message; }finally{ BRD.busy=false; }
   brdPaint(); if(BRD.again){ const f=BRD.again; BRD.again=false; brdLoad(f); } }
 // 표지가 없는 책은 책 찾기로 표지를 찾아 이 기기에 기억(seojae-gen.bkcov) — 한 번에 6권까지
@@ -10352,10 +10379,10 @@ function brdPaint(){ const b=$("#brdlist"); if(!b) return; const ht=$(".brdht");
   const o=BRD.open&&b.querySelector(`.brow[data-pid="${CSS.escape(BRD.open)}"] .bcmts`); if(o) brdCmts(BRD.open,o); }
 const brdFind=pid=>BRD.posts.find(x=>x.pid===pid)||BRD.reading.find(x=>x.pid===pid);
 document.addEventListener("click",async e=>{ const brd=e.target.closest(".brd"); if(!brd) return;
-  const bk=e.target.closest("[data-book]"); if(bk){ BRD.book=bk.dataset.book; BRD.open=""; brdPaint(); $("#brdlist")?.scrollIntoView({block:"start",behavior:"smooth"}); return; }
+  const bk=e.target.closest("[data-book]"); if(bk){ if(BRD.book!==bk.dataset.book) ovPush(); BRD.book=bk.dataset.book; BRD.open=""; brdPaint(); $("#brdlist")?.scrollIntoView({block:"start",behavior:"smooth"}); return; }
   if(e.target.closest("[data-bookback]")){ BRD.book=""; BRD.open=""; brdPaint(); return; }
   const row=e.target.closest(".brow"); if(!row) return; const pid=row.dataset.pid, p=brdFind(pid); if(!p) return;
-  if(e.target.closest("[data-open]")){ BRD.open=BRD.open===pid?"":pid; row.outerHTML=brdRowHtml(p); if(BRD.open){ const nr=$(`.brow[data-pid="${CSS.escape(pid)}"]`); brdCmts(pid,nr.querySelector(".bcmts")); } return; }
+  if(e.target.closest("[data-open]")){ if(!BRD.open) ovPush(); BRD.open=BRD.open===pid?"":pid; row.outerHTML=brdRowHtml(p); if(BRD.open){ const nr=$(`.brow[data-pid="${CSS.escape(pid)}"]`); brdCmts(pid,nr.querySelector(".bcmts")); } return; }
   const rx=e.target.closest("[data-r]"); if(rx){ if(!brdJoined()) return brdJoinOpen(); const r=rx.dataset.r, on=!(p.my||[]).includes(r), my0=p.my, re0=p.re;
     p.my=on?[...(p.my||[]),r]:(p.my||[]).filter(x=>x!==r); p.re={...(p.re||{}),[r]:Math.max(0,(p.re?.[r]||0)+(on?1:-1))}; const box=row.querySelector(".brxs"); if(box) box.innerHTML=brdRxHtml(p);
     try{ await brdCall("react",{pid,r},{ask:true}); brdCachePut(); }catch(err){ p.my=my0; p.re=re0; if(box) box.innerHTML=brdRxHtml(p); toast(err.message); } return; }
@@ -10364,7 +10391,7 @@ document.addEventListener("click",async e=>{ const brd=e.target.closest(".brd");
   const del=e.target.closest("[data-cdel]"); if(del){ if(!confirm("이 댓글을 지울까요?")) return; try{ await brdCall("uncomment",{cid:del.dataset.cdel},{ask:true}); p.nc=Math.max(0,(p.nc||1)-1); brdCmts(pid,row.querySelector(".bcmts"),true); }catch(err){ toast(err.message); } return; }
 });
 async function brdCmts(pid,box,fresh){ if(!box) return; let L=[]; const p0=brdFind(pid);
-  if(!fresh&&Array.isArray(p0?.cm)) L=p0.cm; else { try{ L=await brdCall("comments",{pid},{anon:!brdJoined()}); if(p0){ p0.cm=L; p0.nc=L.length; brdCachePut(); } }catch(err){ box.innerHTML=`<p class="muted">${esc(err.message)}</p>`; return; } }
+  if(!fresh&&Array.isArray(p0?.cm)) L=p0.cm; else { try{ L=await brdCall("comments",{pid}); if(p0){ p0.cm=L; p0.nc=L.length; brdCachePut(); } }catch(err){ box.innerHTML=`<p class="muted">${esc(err.message)}</p>`; return; } }
   if(S.settings.hideDemo) L=L.filter(c=>!c.demo);
   box.innerHTML=`<p class="bcmh">${SI("chat")}댓글 ${L.length||""}</p>${L.length?`<ul class="bclist">${L.map(c=>`<li><div class="bcwho">${brdBadge(c.nick,c.role,"sm")}${c.author?`<i class="bauth">글쓴이</i>`:""}<small>${esc(brdWhen(c.at))}</small>${c.mine||brdAdmin()?`<button type="button" class="linkbtn" data-cdel="${esc(c.cid)}">${c.mine?"지우기":"지우기(관리)"}</button>`:""}</div><p>${esc(c.text)}</p></li>`).join("")}</ul>`:`<p class="muted" style="margin:4px 0 8px">첫 격려의 말을 남겨 보세요.</p>`}
     ${brdJoined()?`<form class="bcform" onsubmit="brdCmtSend(event,${jsArg(pid)})">${brdBadge(S.settings.brd,"","sm")}<input maxlength="500" placeholder="따뜻한 한마디 — 예: 오늘도 힘내세요!" aria-label="댓글"><button class="btn small ink" type="submit">남기기</button></form>`:`<button type="button" class="btn small" onclick="brdJoinOpen()">함께하고 댓글 남기기</button>`}`; }

@@ -3955,7 +3955,7 @@ html.lecopen{overflow:hidden}
 .lecnav:hover{border-color:var(--deco)} .lecnav:focus-visible{outline:2px solid var(--sepia)}
 .lecseal{margin:22px 0 0;text-align:center;font-size:12.5px;color:var(--faint);font-family:var(--ui-font,sans-serif)}
 @media (max-width:520px){.lecpaper{margin:0 0 40px;border-radius:0;border-left:0;border-right:0}.lecbody{font-size:16px}.lecitem{grid-template-areas:"chip m" "t t" "s s";grid-template-columns:auto 1fr}.lecm{justify-self:end}}
-@media print{.lecbar,.lecfoot{display:none}.lecview{position:static}}
+
 
 /* 강의록 그림 크게 보기 */
 .leczoom{position:fixed;inset:0;z-index:9000;background:#15171c;display:flex;flex-direction:column;justify-content:center;animation:fadein .15s}
@@ -3964,3 +3964,22 @@ html.lecopen{overflow:hidden}
 @media (min-width:900px){.leczin img{width:auto;max-width:94vw;max-height:84vh}}
 .leczc{color:#e8e8ee;text-align:center;font-size:13.5px;margin:10px 16px 0}
 .leczx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px;cursor:pointer}
+
+/* 0.34 게시판 머리 줄 — 큰 카드 대신 한 줄(팀장님 「필요 없이 많이 커 심플하게」) + 위 왼쪽 작은 「‹ 뒤로」 */
+.brd .brdhead.brdbar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:0 0 10px;margin:0 0 12px;background:none;border:0;border-bottom:1px solid var(--edge);border-radius:0;box-shadow:none}
+.brdback{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:3px;height:32px;padding:0 11px 0 8px;border-radius:999px;font-family:var(--ui-font);font-size:13px;font-weight:600;color:var(--ink);background:var(--paper);box-shadow:var(--shadow)}
+.brdback b{font-size:20px;line-height:1;margin-top:-3px;font-weight:500}
+.brdback:focus-visible{outline:2px solid var(--bible);outline-offset:2px}
+.brdbar .brdt{margin:0;flex:none;font-size:19px;letter-spacing:-.02em}
+.brdbar .brdht{flex:1;min-width:0;padding:0!important;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.brdbar .brdme{position:static!important;margin:0!important;max-width:100%!important}
+.brdbar .brdadmbtn{margin:0!important;flex:none}
+@media (max-width:430px){ .brdbar .brdmet{display:none} }
+.lecbar .lecx.brdback{width:auto;height:34px;border-radius:999px}
+.brdlock p{display:flex;gap:8px;align-items:flex-start}
+.brdlock p .si{flex:none;width:18px;height:18px;margin-top:2px}
+/* 0.34 보안 — 게시글·댓글·강의록은 고르기·길게 눌러 저장·끌기·인쇄를 막음(글·댓글 쓰는 칸은 그대로) */
+.brd .brdlist,.lecview,.leczoom{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.brd .brdlist :is(input,textarea),.lecview :is(input,textarea){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.brd .brdlist img,.lecview img,.leczoom img{-webkit-user-drag:none}
+@media print{.brd,.lecview,.leczoom{display:none!important}}
