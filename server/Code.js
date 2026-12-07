@@ -156,7 +156,8 @@ function roles_(){ const o={}; rows_("users").forEach(u=>{ if(u.role&&String(u.u
 function setRole_(a,me){ if(!me.admin) throw new Error("관리자만 할 수 있어요"); const u=rows_("users").find(x=>String(x.nick)===String(a.nick)); if(!u) throw new Error("그 별명을 찾지 못했어요"); const role=clean_(a.role,12).trim(); set_("users",u._row,{role}); return {ok:true,role}; }
 // ── 구글 자동 잇기(앱이 한 번 로그인하면 다음부터 다시 누르지 않게): 로그인 코드·다시 받기 열쇠 → 이용 열쇠. 열쇠는 저장하지 않고 바로 돌려줌
 //    스크립트 속성 gClientId(앱의 OAuth 클라이언트 ID)·gClientSecret(그 클라이언트의 비밀번호)이 있어야 켜짐
-function gTok_(o){ o=o||{}; const P=PropertiesService.getScriptProperties(), id=P.getProperty("gClientId"), sec=P.getProperty("gClientSecret");
+const G_CID_="60266983515-oulnc9kb8lf5ce8l14ogngb2l9b5palm.apps.googleusercontent.com";   // 앱의 구글 OAuth 클라이언트 ID(공개 값 — 앱 파일에도 있음). 비밀(gClientSecret)만 스크립트 속성에
+function gTok_(o){ o=o||{}; const P=PropertiesService.getScriptProperties(), id=P.getProperty("gClientId")||G_CID_, sec=P.getProperty("gClientSecret");
   if(o.op==="ready") return {ready:!!(id&&sec)}; if(!id||!sec) throw new Error("구글 자동 잇기가 아직 준비되지 않았어요");
   let payload; if(o.op==="code"){ const code=String(o.code||""); if(!/^[\w\/.\-]{10,400}$/.test(code)) throw new Error("구글 로그인 코드 모양이 아닙니다"); payload={code,client_id:id,client_secret:sec,redirect_uri:"postmessage",grant_type:"authorization_code"}; }
   else if(o.op==="refresh"){ const rt=String(o.rt||""); if(!/^[\w\/.\-]{10,600}$/.test(rt)) throw new Error("다시 받기 열쇠 모양이 아닙니다"); payload={refresh_token:rt,client_id:id,client_secret:sec,grant_type:"refresh_token"}; }
