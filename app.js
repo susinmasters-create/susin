@@ -628,7 +628,7 @@ async function fetchFresh(first){
     else if(dirty||!d.writings){ clearTimeout(saveT); saveT=null; mergeFrom(d); PENDING=true; }
     else if((d.rev??0)!==known){ useData(d); SYNCED=SER0(); }               // 다른 기기에서 바뀐 것이 있으면 최신으로
     else changed=false;
-    READY=true; if(GEN) setTimeout(()=>{ try{ recSeed(); }catch(_){} },2500); takeSnap(); try{ purgeOldTrash(); }catch(_){} try{ roomBase(); }catch(_){}
+    READY=true; if(GEN) setTimeout(()=>{ try{ recCleanup(); }catch(_){} },1500); takeSnap(); try{ purgeOldTrash(); }catch(_){} try{ roomBase(); }catch(_){}
     if(PENDING){ PENDING=false; pushSave(); }
     else if(changed&&!first){ try{ localStorage.setItem(LKEY,SER()); }catch(_){} }
     if(changed&&!first){ ensurePlan(); ensureMs(); syncShow(seen,SYNC_NOTE); }   // 쓰는 중이면 화면을 바꾸지 않음(손대지 않은 글만 새 판으로)
@@ -3930,7 +3930,6 @@ shelf(){
   ${bar}
   <div id="shelves">
   <p class="label book">읽는 중 ${reading.length>1?`<small class="hint" style="display:inline">· 여러 권을 같이 읽을 때는 「이 책 펴기」로 기준 책을 바꿉니다</small>`:""}</p>${readingHtml}
-  ${recs.length?`<p class="label book">추천 책 <small class="hint" style="display:inline">· 이달의 추천 책을 서고에 꽂아 두었어요. 표지를 눌러 「읽기 시작」하면 열람대로 옮겨져요</small></p>${libCase({id:"librec",crown:"서고 · 추천 책",front:true,groups:[{name:"추천 책",items:recs}],item:card})}`:""}
   <p class="label">다 읽은 책 <small class="hint" style="display:inline">· 책등을 누르면 열립니다. 두께는 쪽수, 별은 별점 · 칸이 넘치면 옆으로 밀거나 ‹ › 를 누르세요</small></p>${doneHtml}
   </div>`;
 },
@@ -10004,7 +10003,10 @@ async function brecPaint(){ const R=await brecLoad(), box=$("#brecbody"); if(!bo
   if(!Array.isArray(L)||!L.length){ const ks=Object.keys(R).filter(k=>k<=ym).sort(); L=ks.length?R[ks[ks.length-1]]:[]; }
   if(!L.length){ box.textContent="추천 책을 준비하고 있어요."; return; }
   box.classList.remove("muted");
-  box.innerHTML=`<p class="sub" style="margin:0 0 8px">${V.m}월의 인성 「${esc(V.v)}」과 함께 읽으면 좋은 책이에요.</p><div class="brecl">${L.map(b=>`<article class="brecb"><span class="brk ${b.kind==="신간"?"new":""}">${esc(b.kind||"")}</span><b class="myeongjo">『${esc(b.title)}』</b><span class="bra">${esc([b.author,b.pub,b.year].filter(Boolean).join(" · "))}</span><p>${esc(b.why||"")}</p><div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn small ghost" href="https://search.kyobobook.co.kr/search?keyword=${encodeURIComponent(b.title+" "+(b.author||""))}" target="_blank" rel="noopener">교보문고 ↗</a><a class="btn small ghost" href="https://www.yes24.com/Product/Search?query=${encodeURIComponent(b.title)}" target="_blank" rel="noopener">예스24 ↗</a></div></article>`).join("")}</div>`; }
+  REC_LIST=L; const cm=recCovMap();
+  box.innerHTML=`<p class="sub" style="margin:0 0 8px">${V.m}월의 인성 「${esc(V.v)}」과 함께 읽으면 좋은 책이에요. 오른쪽 표지를 누르면 「읽는 중」으로 꽂혀요.</p><div class="brecl">${L.map((b,i)=>{ const k=recKey(b.title), st=recState(b), cv=(/^https:\/\//.test(b.cover||"")?b.cover:"")||cm[k]||"";
+    return `<article class="brecb"><div class="brecm"><span class="brk ${b.kind==="신간"?"new":""}">${esc(b.kind||"")}</span><b class="myeongjo">『${esc(b.title)}』</b><span class="bra">${esc([b.author,b.pub,b.year].filter(Boolean).join(" · "))}</span><p>${esc(b.why||"")}</p><div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn small ghost" href="https://search.kyobobook.co.kr/search?keyword=${encodeURIComponent(b.title+" "+(b.author||""))}" target="_blank" rel="noopener">교보문고 ↗</a><a class="btn small ghost" href="https://www.yes24.com/Product/Search?query=${encodeURIComponent(b.title)}" target="_blank" rel="noopener">예스24 ↗</a></div></div>
+      <button type="button" class="brcov ${cv?"hasimg":""} ${st}" data-k="${esc(k)}" onclick="recPick(${i})" title="${st==="reading"?"읽는 중인 책 — 눌러서 열기":st==="done"?"다 읽은 책":"누르면 「읽는 중」으로 꽂아요"}"><span class="brcimg"><img src="${esc(cv)}" alt="" loading="lazy"><span class="brct">${esc(b.title)}</span></span><span class="brcl">${st==="reading"?"✓ 읽는 중":st==="done"?"✓ 다 읽음":"＋ 읽는 중으로"}</span></button></article>`; }).join("")}</div>`; setTimeout(recCovFill,50); }
 // 감사일기 탭(일기장) 안의 그날 감사 세 가지 — 오늘 화면 카드와 같은 칸(그날의 「감사일기」 글)
 function thxDiaryHtml(d){ const w=thxOf(d), L=thxItems(w);
   return `<div id="thxcard" class="thxdiary" data-d="${d}"><ol class="thxlist">${[0,1,2].map(i=>`<li><input id="thx${i+1}" value="${esc(String(L[i]||"").replace(/\s*\n\s*/g," "))}" placeholder="${THX_PH[i]}" maxlength="300" enterkeyhint="${i<2?"next":"done"}" aria-label="감사 ${["하나","둘","셋"][i]}" oninput="thxInput()" onblur="thxSave()" onkeydown="thxKey(event,${i+1})"></li>`).join("")}</ol><p class="hint thxst" id="thxst">${thxDone(d)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요"}</p>${thxSecHtml(d)}</div>`; }
@@ -10253,17 +10255,22 @@ async function brdAdminBody(){ const box=$("#badmbody"); if(!box) return; box.in
     else { const r=await brdCall("list",{hidden:true,limit:60},{ask:true}); const L=r.posts||[];
       box.innerHTML=L.length?`<ul class="badmlist">${L.map(p=>`<li><div class="badmwho">${brdBadge(p.nick,p.role,"sm")}<small>${esc((BRD_KIND[p.kind]||["글"])[0])} · ${esc(brdDayLabel(brdDateOf(p)))}</small></div><p class="badmtxt">${esc(brdExcerpt(p).slice(0,160))}</p><button type="button" class="btn small" data-hide="${esc(p.pid)}" data-on="0">가림 풀기</button></li>`).join("")}</ul>`:`<p class="muted">가린 글이 없어요.</p>`; }
   }catch(err){ box.innerHTML=`<p class="muted">${esc(err.message)}</p>`; } }
-// ───────── 이달의 추천 책을 서고에 저절로(2026-12-07 팀장님 「베타테스터에게 추천도서를 바로 서고에 넣어서」) ─────────
-// 달마다 그 달 추천 책(books-rec.json)을 「추천」 상태로 꽂음 — 서고 맨 앞 「추천 책」 칸, 펴서 「읽기 시작」하면 열람대로. 이미 있는 제목은 건너뜀, 한 번 넣은 달은 S.settings.recAdded
-let REC_BUSY=false;
-async function recSeed(){ if(!GEN||REC_BUSY||!READY) return; const ym=today().slice(0,7), done=S.settings.recAdded||[]; if(done.includes(ym)) return; REC_BUSY=true;
-  try{ const R=await brecLoad(), L=R[ym]||[]; if(!L.length) return; const key=t=>String(t||"").replace(/[\s\p{P}]/gu,"").toLowerCase(), added=[];
-    for(const r of L){ if(S.books.some(b=>key(b.title)===key(r.title))) continue; const b={id:uid(),title:r.title,authors:r.author?[r.author]:[],publisher:r.pub||"",isbn:r.isbn||"",cover:"",page:0,total:0,status:"추천",recYm:ym,recKind:r.kind||"",recWhy:r.why||"",started:"",added:today()}; S.books.push(b); added.push(b); }
-    S.settings.recAdded=[...done,ym].slice(-36); save(); if(tab==="shelf") render();
-    for(const b of added){ try{ const r=await apiGet("/api/books",{q:b.isbn||(b.title+" "+(b.authors[0]||""))}), R2=r.results||[], hit=R2.find(x=>key(x.title).includes(key(b.title)))||R2[0];
-      if(hit){ if(/^https?:/.test(hit.cover||"")) b.cover=String(hit.cover).replace(/^http:/,"https:"); if(!b.publisher&&hit.publisher) b.publisher=hit.publisher; if(!b.total&&hit.pages) b.total=+hit.pages||0; if(!b.isbn&&hit.isbn) b.isbn=String(hit.isbn).split(" ").pop(); if(hit.description&&!b.description) b.description=hit.description; } }catch(_){} }
-    if(added.length){ save(); if(tab==="shelf") render(); }
-  }finally{ REC_BUSY=false; } }
+// ───────── 이달의 추천 책(2026-12-07 팀장님 「추천책은 위 '이달의 추천 책'에서 각 권 오른쪽 표지를 누르면 '읽는 중'으로」) ─────────
+// 0.22 때 서고에 저절로 꽂아 둔 「추천」 책은 손대지 않았으면 거둠(묘비 남김 — 다른 기기에서 되살아나지 않게)
+function recCleanup(){ if(!GEN||!READY) return; const L=S.books.filter(b=>b.status==="추천"&&!(+b.page)&&!b.review&&!b.oneLine&&!S.notes.some(n=>n.bookId===b.id)); if(!L.length) return;
+  L.forEach(b=>{ tomb(b.id); S.books.splice(S.books.indexOf(b),1); }); S.books.filter(b=>b.status==="추천").forEach(b=>{ b.status="읽는 중"; }); save(); if(tab==="shelf") render(); }
+const REC_COV="seojae-gen.reccov";
+const recKey=t=>String(t||"").replace(/[\s\p{P}]/gu,"").toLowerCase();
+const recCovMap=()=>{ try{ return JSON.parse(localStorage.getItem(REC_COV)||"{}")||{}; }catch(_){ return {}; } };
+let REC_LIST=[], REC_FIND={};
+async function recFind(r){ const k=recKey(r.title); if(REC_FIND[k]) return REC_FIND[k]; let hit=null; try{ const x=await apiGet("/api/books",{q:r.isbn||(r.title+" "+(r.author||""))}), R=x.results||[]; hit=R.find(y=>recKey(y.title)===k)||R.find(y=>recKey(y.title).includes(k))||R[0]||null; }catch(_){} REC_FIND[k]=hit; return hit; }
+async function recCovFill(){ const m=recCovMap(); let ch=false; for(const r of REC_LIST){ const k=recKey(r.title); if(r.cover||(k in m)) continue; const h=await recFind(r); m[k]=h&&/^https?:/.test(h.cover||"")?String(h.cover).replace(/^http:/,"https:"):""; ch=true; const im=document.querySelector(`.brcov[data-k="${CSS.escape(k)}"] img`); if(im&&m[k]){ im.src=m[k]; im.closest(".brcov").classList.add("hasimg"); } }
+  if(ch) try{ localStorage.setItem(REC_COV,JSON.stringify(m)); }catch(_){} }
+function recState(r){ const b=S.books.find(x=>recKey(x.title)===recKey(r.title)&&!x.trashed); return !b?"":b.status==="완료"?"done":"reading"; }
+async function recPick(i){ const r=REC_LIST[i]; if(!r) return; const st=recState(r); if(st==="done") return toast("이미 다 읽은 책이에요 — 서고에 있어요"); if(st==="reading"){ const b=S.books.find(x=>recKey(x.title)===recKey(r.title)); return openBook(b.id); }
+  const h=GAS?await recFind(r):null, cov=(/^https:\/\//.test(r.cover||"")?r.cover:"")||recCovMap()[recKey(r.title)]||(h&&/^https?:/.test(h.cover||"")?String(h.cover).replace(/^http:/,"https:"):"");
+  const b={id:uid(),title:r.title,authors:h?.authors?.length?h.authors:(r.author?[r.author]:[]),publisher:h?.publisher||r.pub||"",isbn:(r.isbn||String(h?.isbn||"").split(" ").pop()||""),cover:cov,page:0,total:+(h?.pages||0)||0,status:"읽는 중",started:today(),...(h?.description?{description:h.description}:{}),recYm:today().slice(0,7)};
+  S.books.push(b); if(!S.books.some(x=>x.id===S.settings.currentBook&&bkOpenNow(x))) S.settings.currentBook=b.id; save(); toast(`『${r.title}』을 읽는 중으로 꽂았어요`); render(); setTimeout(()=>$("#libread")?.scrollIntoView({block:"center",behavior:"smooth"}),200); }
 function recStart(id){ const b=S.books.find(x=>x.id===id); if(!b) return; b.status="읽는 중"; b.started=today(); if(!S.settings.currentBook||!S.books.some(x=>x.id===S.settings.currentBook&&bkOpenNow(x))) S.settings.currentBook=id; save(); toast("열람대로 옮겼어요 — 읽은 쪽을 적어 보세요"); render(); openBook(id); }
 // ───────── 초대 암호 (2026-11-22 팀장님 「새 주소를 받는 사람만 쓸 수 있도록」) ─────────
 // 처음 한 번 초대 암호를 넣으면 이 기기에 기억(seojae-gen.inv). 앱은 암호의 SHA-256 지문만 알고, 공개 창구(매일성경·AI·찬송가·책 찾기)도 같은 암호를 확인함.
