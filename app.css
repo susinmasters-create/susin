@@ -3442,3 +3442,11 @@ img.brdart{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow)}
 .pg.r .dmood{margin-top:0}
 .ddeco{margin-bottom:6px}
 .ddiary .crayon{min-height:9em}
+/* 인성 묵상 카드 제목 크게(팀장님 2026-12-07) */
+.vmhead{align-items:flex-end}
+.vmtitle{margin:0;display:flex;flex-direction:column;gap:2px;font-family:var(--ui-font)}
+.vmtitle .vmk{font-size:13px;font-weight:600;color:var(--bible);letter-spacing:.02em}
+.vmtitle b{font-size:clamp(26px,7vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+.vmcard .vmvirtue{margin-top:10px}
+.vmcard .vmid{font-size:clamp(18px,4.8vw,21px);font-weight:700}
+.vmcard .vmmean{font-size:15px}

@@ -545,6 +545,9 @@ function genConnectView(){
     <img class="wlmascot" src="icon.svg" alt="" width="96" height="96">
     <h2 style="margin:6px 0 4px">수신록</h2>
     <p class="sub" style="margin:0 0 18px">사범의 아침 — 이달의 인성 묵상, 감사일기, 독서와 글쓰기</p>
+    ${(()=>{ const E=installEnv(); if(!E.mobile||isApp()||E.inapp) return ""; return `<div class="startcard instfirst" style="text-align:left;margin-bottom:12px"><span class="startbadge">먼저 해 주세요</span>
+      <p class="sub" style="margin-top:4px"><b>홈 화면에 앱으로 설치한 뒤, 생긴 「수신록」 아이콘으로 열어 시작하세요.</b>${E.ios?" 아이폰은 사파리와 설치한 앱의 저장 공간이 달라서, 설치한 앱에서 시작해야 글이 한곳에 모여요.":" 바탕화면 아이콘으로 바로 열리고, 앱처럼 화면 가득 쓸 수 있어요."}</p>
+      ${E.android?`<button class="btn ink startbtn" onclick="installApp()">앱 설치하기</button><p class="hint" style="margin:4px 0 0">단추가 반응하지 않으면 아래 순서대로 해 주세요.</p>`:""}${instHow(instCur(E))}</div>`; })()}
     <div class="startpick" style="text-align:left">
       ${G_READY?`<div class="startcard rec"><span class="startbadge">권해 드려요</span><button class="btn ink startbtn" onclick="drvStart(this)">구글로 시작하기</button>
         <p class="sub"><b>휴대폰을 잃거나 바꿔도 글이 남습니다.</b> 쓰는 글이 모두 내 구글 드라이브 「수신록」 폴더에 간직되고, 휴대폰·컴퓨터 어디서나 같은 계정으로 이어 씁니다. 수신록은 <b>이 앱이 만든 파일만</b> 볼 수 있어요.</p></div>`:""}
@@ -9950,7 +9953,7 @@ function vmPaint(d){ vmLoad(d.slice(0,7)).then(()=>{ const b=$("#vmbody"), c=$("
 function vmAskAdd(i){ const e=vmEntry(gqDate()), q=e?.ask?.[i], b=$("#wbody"); if(!q||!b) return toast("노트를 연 뒤에 넣을 수 있어요"); const line="Q. "+q; if(b.value.includes(line)) return toast("이미 노트에 있어요");
   const at=qtNoteAt(b,/^■\s*(비추어|생각|깨달음)[^\n]*\n?/m); TINS_LABEL="오늘의 묵상 질문 넣기"; tInsert(b,line+"\n",at,at); toast("질문을 노트에 넣었어요"); }
 function vmHeadHtml(d){ const V=vmVirtue(d), x=new Date(d+"T12:00");
-  return `<div class="gqhead"><p class="label bible">${V.m}월의 인성 · <b>${esc(V.v)}</b></p><span class="gqdate">${x.getMonth()+1}월 ${x.getDate()}일 ${"일월화수목금토"[x.getDay()]}요일</span></div>
+  return `<div class="gqhead vmhead"><p class="vmtitle"><span class="vmk">${V.m}월의 인성</span><b>${esc(V.v)}</b></p><span class="gqdate">${x.getMonth()+1}월 ${x.getDate()}일 ${"일월화수목금토"[x.getDay()]}요일</span></div>
     <p class="vmvirtue"><span class="vmtrack">${V.tr==="극기"?"1년차 · 극기(克己) — 나의 가치":"2년차 · 홍익(弘益) — 우리·모두의 가치"}</span><span class="vmid">${esc(V.id)} <span lang="zh-Hant">${esc(V.hj)}</span></span></p>
     <p class="vmmean">${esc(V.mean)}</p>`; }
 function vmTodayHtml(){ const V=vmVirtue(today()); return V.v?`<button type="button" class="vmtoday" onclick="go('write',{track:'bible'})" title="오늘의 인성 묵상으로"><span class="vmt-k">${V.m}월의 인성</span><b>${esc(V.v)}</b><span class="vmt-id">${esc(V.id)} ${esc(V.hj)}</span><span class="vmt-go">오늘의 말 ›</span></button>`:""; }
