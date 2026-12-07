@@ -73,7 +73,8 @@ function who_(tok){ if(!tok||!/^[\w\-.~+\/]{20,2048}$/.test(tok)) return null; c
     if(j.aud!==CID&&j.azp!==CID) return null;   // 이 앱에서 받은 열쇠만(다른 사이트 열쇠로 남을 흉내 내지 못하게)
     const email=String(j.email).toLowerCase(); id={uid:sha_(email).slice(0,16),email}; c.put(k,JSON.stringify(id),600); }
   const u=rows_("users").find(x=>x.uid===id.uid); return {uid:id.uid,email:id.email,nick:u?String(u.nick):"",admin:admins_().includes(id.email)}; }
-function admins_(){ return String(props_().admins||"susin.masters@gmail.com,4gospel@gmail.com,masterlim01@gmail.com").toLowerCase().split(/[,\s]+/).filter(Boolean); }
+const ADMINS_ = ["susin.masters@gmail.com","4gospel@gmail.com","masterlim01@gmail.com"];   // 관리자 — 팀장님(4gospel·susin.masters)·임미화 관장님(masterlim01). 스크립트 속성 admins는 여기에 더해짐
+function admins_(){ return [...new Set(ADMINS_.concat(String(props_().admins||"").toLowerCase().split(/[,\s]+/).filter(Boolean)))]; }
 function sha_(s){ return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(s),Utilities.Charset.UTF_8).map(b=>((b+256)%256).toString(16).padStart(2,"0")).join(""); }
 function rate_(fn,tok){ const c=CacheService.getScriptCache(), m=Math.floor(Date.now()/60000), t=tok&&/^[\w\-.~+\/]{20,2048}$/.test(tok)?sha_(tok).slice(0,16):"";
   const k="rt:"+(fn==="gTok"?"g:":"")+(t||"anon")+":"+m, lim=t?90:(fn==="gTok"?400:200), n=+(c.get(k)||0); if(n>lim) return false; c.put(k,String(n+1),120);

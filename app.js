@@ -217,6 +217,10 @@ const connectLink=()=>DRV?location.origin+location.pathname:location.origin+loca
 // 로그인 열쇠(토큰)는 화면 메모리에만 둡니다(한 시간쯤). 다시 열면 「구글 드라이브에 잇기」를 한 번 눌러 이어 줍니다.
 // 기록 파일 모양·이름은 서버판과 같습니다: 내 드라이브 「수신록/data.json」, 날마다 첫 사본 「수신록/백업/data-날짜.json」.
 let DTOK=null, DTOK_EXP=0, GIS_P=null;
+// 새 판이 올라와 저절로 새로 고치거나 앱을 다시 열어도, 아직 쓸 수 있는 구글 열쇠(약 한 시간)는 이 기기에 두고 다시 씀 — 「구글 연결」을 또 누르지 않게(2026-12-07 팀장님)
+const DTOK_KEY=(GEN?"seojae-gen":"seojae-open")+".drive.at";
+function dtokSave(){ try{ if(DTOK&&DTOK_EXP>Date.now()) localStorage.setItem(DTOK_KEY,JSON.stringify({t:DTOK,e:DTOK_EXP})); else localStorage.removeItem(DTOK_KEY); }catch(_){} }
+try{ const o=JSON.parse(localStorage.getItem(DTOK_KEY)||"null"); if(o&&o.t&&o.e>Date.now()+60000){ DTOK=o.t; DTOK_EXP=o.e; } }catch(_){}
 const DRV_API="https://www.googleapis.com/drive/v3", DRV_UP="https://www.googleapis.com/upload/drive/v3";
 const needLogin=()=>Object.assign(new Error("구글 드라이브에 다시 이어 주세요"),{needLogin:true});
 function gisLoad(){ return GIS_P||(GIS_P=new Promise((ok,no)=>{ if(window.google?.accounts?.oauth2) return ok();
@@ -230,7 +234,7 @@ async function gtCall(args){ if(!GEN) return gwCall("gTok",args); const url=BOAR
   const r=await fetch(url,{method:"POST",body:JSON.stringify({fn:"gTok",args}),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined}); const j=await r.json(); if(!j.ok) throw new Error(j.error||"자동 잇기 창구가 답하지 않아요"); return j.result; }
 function gtokCheck(){ gtCall([{op:"ready"}]).then(r=>{ GTOK_OK=!!r?.ready; try{ localStorage.setItem("seojae-gen.gtokOk",GTOK_OK?"1":"0"); }catch(_){} }).catch(()=>{}); }
 async function drvRefresh(){ const rt=rtGet(); if(!rt) return null;
-  return DTOK_P||(DTOK_P=gtCall([{op:"refresh",rt}]).then(r=>{ DTOK=r.access_token; DTOK_EXP=Date.now()+(+r.expires_in||3600)*1000; return DTOK; })
+  return DTOK_P||(DTOK_P=gtCall([{op:"refresh",rt}]).then(r=>{ DTOK=r.access_token; DTOK_EXP=Date.now()+(+r.expires_in||3600)*1000; dtokSave(); return DTOK; })
     .catch(e=>{ if(/invalid_grant/.test(e.message)){ try{ localStorage.removeItem(RT_KEY); }catch(_){} } return null; })
     .finally(()=>{ DTOK_P=null; })); }
 function drvCode(){   // 「코드」 방식 로그인 창 → 창구가 열쇠 두 개(이용·새로 받기)로 바꿈
@@ -238,7 +242,7 @@ function drvCode(){   // 「코드」 방식 로그인 창 → 창구가 열쇠 
     callback:async r=>{ if(r.error||!r.code) return no(new Error(r.error==="access_denied"?"구글이 허락을 받지 못했습니다 — 「허용」을 눌러야 내 드라이브에 간직할 수 있습니다":"구글 로그인이 끝나지 않았습니다 ("+(r.error||"알 수 없음")+")"));
       if(r.scope&&!/auth\/drive\.file/.test(r.scope)) return no(new Error("구글 허락 화면에서 「Google Drive 파일」 칸에 체크해야 내 드라이브에 간직할 수 있습니다 — 다시 눌러 체크해 주세요"));
       try{ const t=await gtCall([{op:"code",code:r.code}]); if(t.refresh_token){ try{ localStorage.setItem(RT_KEY,t.refresh_token); }catch(_){} }
-        DTOK=t.access_token; DTOK_EXP=Date.now()+(+t.expires_in||3600)*1000; ok(DTOK); }catch(e){ no(e); } },
+        DTOK=t.access_token; DTOK_EXP=Date.now()+(+t.expires_in||3600)*1000; dtokSave(); ok(DTOK); }catch(e){ no(e); } },
     error_callback:e=>no(new Error(e?.type==="popup_closed"?"로그인 창을 닫았습니다":e?.type==="popup_failed_to_open"?"로그인 창이 막혔습니다 — 브라우저의 팝업 차단을 풀어 주세요":"구글 로그인 창을 열지 못했습니다")) });
     c.requestCode(); }); }
 async function drvToken(ask){   // ask: 사람이 누른 때만 로그인 창을 엽니다(브라우저가 그 밖의 창은 막음)
@@ -249,14 +253,14 @@ async function drvToken(ask){   // ask: 사람이 누른 때만 로그인 창을
   return new Promise((ok,no)=>{ const c=google.accounts.oauth2.initTokenClient({client_id:GCLIENT,scope:"https://www.googleapis.com/auth/drive.file email",hint:DRV?.email||undefined,
     callback:r=>{ if(r.error||!r.access_token) return no(new Error(r.error==="access_denied"?"구글이 허락을 받지 못했습니다 — 「허용」을 눌러야 내 드라이브에 간직할 수 있습니다":"구글 로그인이 끝나지 않았습니다 ("+(r.error||"알 수 없음")+")"));
       if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,"https://www.googleapis.com/auth/drive.file")) return no(new Error("구글 허락 화면에서 「Google Drive 파일」 칸에 체크해야 내 드라이브에 간직할 수 있습니다 — 다시 눌러 체크해 주세요"));   // 권한마다 고르는 화면에서 체크를 빼먹은 때
-      DTOK=r.access_token; DTOK_EXP=Date.now()+(+r.expires_in||3600)*1000; ok(DTOK); },
+      DTOK=r.access_token; DTOK_EXP=Date.now()+(+r.expires_in||3600)*1000; dtokSave(); ok(DTOK); },
     error_callback:e=>no(new Error(e?.type==="popup_closed"?"로그인 창을 닫았습니다":e?.type==="popup_failed_to_open"?"로그인 창이 막혔습니다 — 브라우저의 팝업 차단을 풀어 주세요":"구글 로그인 창을 열지 못했습니다")) });
     c.requestAccessToken({prompt:DRV?.ok?"":"consent"}); });
 }
 async function drvFetch(url,opt={},raw){
   const t=await drvToken(false);
   const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:"Bearer "+t}});
-  if(r.status===401){ DTOK=null; if(!opt._again&&rtGet()) return drvFetch(url,{...opt,_again:1},raw); throw needLogin(); }   // 열쇠가 끝났으면 새로 받아 한 번 더
+  if(r.status===401){ DTOK=null; dtokSave(); if(!opt._again&&rtGet()) return drvFetch(url,{...opt,_again:1},raw); throw needLogin(); }   // 열쇠가 끝났으면 새로 받아 한 번 더
   if(!r.ok){ let m=""; try{ m=(await r.json()).error?.message||""; }catch(_){} throw Object.assign(new Error("구글 드라이브가 답하지 않습니다 ("+r.status+(m?" · "+m:"")+")"),{status:r.status}); }
   return raw?r:r.status===204?null:r.json();
 }
@@ -509,7 +513,7 @@ function deviceWipe(){ try{ Object.keys(localStorage).forEach(k=>{ if(k.startsWi
 async function drvLogout(){ if(isDirty()||PENDING||saveT){ if(!confirm("아직 구글 드라이브에 다 올라가지 않은 글이 있어요. 지금 끊으면 그 글은 사라집니다.\n\n먼저 인터넷 연결을 확인하고 잠시 뒤 다시 눌러 주세요. 그래도 끊을까요?")) return; }
   else if(!confirm("이 기기에서 구글 드라이브 잇기를 끊을까요?\n\n글은 구글 드라이브 「수신록」 폴더에 그대로 남고, 이 기기에 남아 있던 글·사본·AI 대화는 모두 지웁니다(함께 쓰는 컴퓨터라면 꼭 끊어 주세요).")) return;
   try{ const rt=rtGet(); if(window.google?.accounts?.oauth2&&(rt||DTOK)) google.accounts.oauth2.revoke(rt||DTOK,()=>{}); else if(rt) fetch("https://oauth2.googleapis.com/revoke?token="+encodeURIComponent(rt),{method:"POST"}).catch(()=>{}); }catch(_){}   // 새로 받기 열쇠를 거두면 그 기기의 잇기가 모두 끝남
-  DTOK=null; READY=false; clearTimeout(saveT); await deviceWipe(); location.reload(); }
+  DTOK=null; dtokSave(); READY=false; clearTimeout(saveT); await deviceWipe(); location.reload(); }
 function connectWith(text){ // 연결 링크나 연결 코드를 붙여 넣었을 때
   const code=(text||"").trim().replace(/^.*#connect=/,"");
   try{ const c=JSON.parse(atob(code.replace(/-/g,"+").replace(/_/g,"/"))); if(!validConn(c)||!askReplace(c)) throw 0;
@@ -1382,9 +1386,9 @@ function aiKeySection(){ const k=aiKeys(), m=aiMode();
     :`<div class="okline"><span class="stamp">꺼짐</span><span class="muted">AI 단추를 눌러도 아무 글도 보내지 않습니다</span></div>`;
   return `<section class="sheet tape c compact"><p class="label">AI 열쇠</p>
     ${now}
-    <p class="sub"><b>열쇠를 넣지 않아도 AI를 쓸 수 있습니다.</b> 수신록이 마련한 「함께 쓰는 무료 AI」(구글 제미나이)가 글쓰기 도우미·조사·다듬기·피드백·맞춤법 뒷검사를 돕습니다. 여러 사람이 나눠 쓰는 무료 몫이라, 붐비면 잠시 쉬었다 써야 할 수 있습니다.</p>
+    ${GW_ON?`<p class="sub"><b>열쇠를 넣지 않아도 AI를 쓸 수 있습니다.</b> 수신록이 마련한 「함께 쓰는 무료 AI」(구글 제미나이)가 글쓰기 도우미·조사·다듬기·피드백·맞춤법 뒷검사를 돕습니다. 여러 사람이 나눠 쓰는 무료 몫이라, 붐비면 잠시 쉬었다 써야 할 수 있습니다.</p>`:`<p class="sub"><b>AI 도우미는 내 AI 열쇠를 넣으면 켜져요.</b> 글쓰기 도우미·조사·다듬기·피드백·맞춤법 뒷검사를 돕습니다. 구글 제미나이 열쇠는 무료로 받을 수 있어요(아래 3분 안내).</p>`}
     <p class="sub"><b>내 AI 열쇠를 넣으면 더 좋은 답을 받습니다</b> — 긴 원고 검토·조사·피드백을 더 깊고 넉넉하게(내 몫의 한도, 클로드 같은 더 좋은 모델). 열쇠는 <b>이 기기에만</b> 두고, 기록 파일·드라이브·수신록을 만든 사람에게 보내지 않습니다.</p>
-    <p class="hint">어느 쪽이든 AI는 「적용」이나 「넣기」를 누르기 전에는 글을 바꾸지 않고, <b>일기는 AI로 보내지 않습니다</b>. 무료 등급(함께 쓰는 AI·무료 제미나이 열쇠)에 보낸 글은 구글이 서비스 개선에 쓸 수 있습니다.</p>
+    <p class="hint">어느 쪽이든 AI는 「적용」이나 「넣기」를 누르기 전에는 글을 바꾸지 않고, <b>일기는 AI로 보내지 않습니다</b>. 무료 등급(${GW_ON?"함께 쓰는 AI·":""}무료 제미나이 열쇠)에 보낸 글은 구글이 서비스 개선에 쓸 수 있습니다.</p>
     <details class="more" ${k.gemini||k.claude?"":"open"}><summary>내 제미나이 열쇠(무료) 받는 법 — 3분</summary><ol class="steps sub">
       <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio의 API 키 화면 ↗</a>을 열고 내 구글 계정으로 로그인합니다. (처음이면 약관 동의 화면이 한 번 나옵니다.)</li>
       <li>「API 키 만들기(Create API key)」를 누르고, 나온 열쇠(AIza 또는 AQ.로 시작)를 「키 복사」로 복사합니다. 열쇠가 보이는 화면은 사진으로 찍어 남에게 보내지 마세요. 카드 등록은 필요 없습니다.</li>
@@ -1394,7 +1398,7 @@ function aiKeySection(){ const k=aiKeys(), m=aiMode();
     <label class="field"><span>클로드 열쇠 (선택 · 유료)</span><input id="aik-c" type="password" autocomplete="off" placeholder="${k.claude?"들어 있음 — 바꾸려면 새 열쇠를 넣으세요":"sk-ant-…"}"></label>
     <label class="chk"><input id="aik-ok" type="checkbox" ${k.ok?"checked":""}> 내 열쇠를 씁니다 — AI 단추를 누른 글(고른 부분·지금 글)이 그 AI 회사로 보내진다는 것을 압니다</label>
     <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn small ink" onclick="aiKeySave()">저장</button>${k.gemini||k.claude?`<button class="btn small danger" onclick="aiKeyClear()">열쇠 지우기</button>`:""}<button class="btn small ghost" onclick="aiOffToggle()" title="${m?"AI를 아예 끕니다 — AI 단추를 눌러도 글을 보내지 않습니다":"AI를 다시 켭니다"}">${m?"AI 끄기":"AI 켜기"}</button></div>
-    <p class="hint">내 열쇠가 있으면 그 열쇠를 먼저 쓰고(클로드 → 제미나이), 열쇠를 지우면 함께 쓰는 무료 AI로 돌아갑니다.</p></section>`; }
+    <p class="hint">내 열쇠가 있으면 그 열쇠를 먼저 써요(클로드 → 제미나이).${GW_ON?" 열쇠를 지우면 함께 쓰는 무료 AI로 돌아갑니다.":""}</p></section>`; }
 function aiKeySave(){ const k=aiKeys(), g=($("#aik-g")?.value||"").trim(), c=($("#aik-c")?.value||"").trim(), ok=!!$("#aik-ok")?.checked;
   if(g&&!/^(AIza[\w-]{20,}|AQ\.[\w.-]{20,})$/.test(g)) return toast("제미나이 열쇠 모양이 아닙니다 — AIza나 AQ.로 시작하는 열쇠를 그대로 붙여 넣어 주세요");   // 2026-10 구글 새 열쇠 모양 AQ.… 도 받음
   if(c&&!/^sk-ant-[\w-]{20,}$/.test(c)) return toast("클로드 열쇠 모양이 아닙니다 — sk-ant-로 시작하는 열쇠를 붙여 넣어 주세요");
@@ -2770,7 +2774,7 @@ addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("#qksheet")&&!e.defaultPr
 //   기록 파일 설정 S.settings.use(쉼표로 이은 글자, ""=「나중에」·고른 것 없음, 없음=아직 안 여쭘) — 기기끼리 맞춤(2026-11-23 팀장님 허락, 설정은 칸마다 나중에 바꾼 쪽).
 //   1.2 때 이 기기에만 두던 localStorage seojae-gen.use 는 기록을 받은 뒤 한 번 설정으로 옮기고 지움(useMigrate). 고른 적 없으면(기존 사용자) 아무것도 숨기지 않음. 설정 → 「나의 쓰임」에서 바꿈
 //   설교·목회를 고르지 않으면: 「설교초안 만들기」 숨김 · 글쓰기를 고르지 않으면: 글자 수·원고지 매수 줄 숨김 · 호칭 기본값도 쓰임 따라(설교 → 목사님, 그 밖 → 작가님)
-const USE_OPTS=GEN?[["qt","🌿","마음 돌아보기·감사","오늘의 글귀와 질문으로 하루를 돌아보고 감사를 적어요"],["writer","✍️","글쓰기·책 원고","에세이·소설·자기계발서 원고를 써요"]]:[["qt","🌿","말씀 묵상·QT","매일성경·생명의 삶 본문으로 묵상을 써요"],["writer","✍️","글쓰기·책 원고","에세이·소설·자기계발서 원고를 써요"],["pastor","✝️","설교·목회","묵상을 설교초안으로, 강단 PDF까지"]];
+const USE_OPTS=GEN?[["qt","🎋","인성 묵상·감사","이달의 인성과 날마다 한 문장으로 묵상하고, 감사 세 가지를 적어요"],["writer","✍️","글쓰기·책 원고","수신록·지도 일지·에세이·자기계발서 원고를 써요"]]:[["qt","🌿","말씀 묵상·QT","매일성경·생명의 삶 본문으로 묵상을 써요"],["writer","✍️","글쓰기·책 원고","에세이·소설·자기계발서 원고를 써요"],["pastor","✝️","설교·목회","묵상을 설교초안으로, 강단 PDF까지"]];
 const useLocal=()=>{ try{ return localStorage.getItem("seojae-gen.use"); }catch(_){ return null; } };
 const useGet=()=>{ const v=S?.settings?.use; if(typeof v==="string") return v.split(",").filter(Boolean); const l=useLocal(); return l==null?null:l.split(",").filter(Boolean); };
 function useMigrate(){ const l=useLocal(); if(l==null||!READY||!S?.settings) return; if(typeof S.settings.use!=="string"){ S.settings.use=l; save(); } try{ localStorage.removeItem("seojae-gen.use"); }catch(_){} }   // 받기 전에는 저장하지 않음(READY)
@@ -8830,7 +8834,7 @@ function vrOpen(tab0,pre){ const ov=document.createElement("div"); ov.className=
   document.body.appendChild(ov); draw(); if(pre) setTimeout(()=>ov.querySelector("#vr-t")?.focus(),30); }
 function vrSection(){ const R=vrList("rules"), V=vrList("voice");
   return `<section class="sheet tape compact"><p class="label">AI가 따를 것 — 규칙 · 말투 기준</p>
-    <p class="sub">글을 쓰며 받은 지적을 <b>규칙</b>으로 남기고(원칙 8-1), 내가 직접 고친 문장을 <b>말투 기준</b>으로 담아 두면(1-6) 모든 AI 글쓰기 도움이 함께 따릅니다. 원칙 문서 자체는 서버에 늘 들어 있습니다.</p>
+    <p class="sub">글을 쓰며 받은 지적을 <b>규칙</b>으로 남기고, 내가 직접 고친 문장을 <b>말투 기준</b>으로 담아 두면 모든 AI 글쓰기 도움이 함께 따릅니다. 원칙 문서 자체는 서버에 늘 들어 있습니다.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn small" onclick="vrOpen('rules')">규칙 ${R.filter(x=>x.on!==false).length}개 켜짐 · 고치기</button><button class="btn small" onclick="vrOpen('voice')">말투 기준 ${V.length}문장</button></div></section>`; }
 // ───────── AI 구간 다듬기 (펜시브처럼) ─────────
 // 글자를 고르고 「✦ 다듬기」(고르기 막대·오른쪽 버튼 메뉴) → 방향 → 서버 coWrite_(mode:"refine") → 고를 곳에 옅은 보라 바탕(거울 층) + 비교 상자(지운 곳 취소선·바뀐 곳 굵은 밑줄)
@@ -9916,7 +9920,7 @@ function thxSection(){ const n=thxStreak(), L=thxAll(); return `<section class="
   <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn small" onclick="thxAllOpen()">감사 모아 보기</button><button type="button" class="btn small ghost" onclick="go('today');setTimeout(thxFocus,300)">오늘 감사 쓰기</button></div>
   <p class="hint">감사는 서랍·달력에도 「감사」 꼬리표로 모여요. 한 주 전·한 달 전·한 해 전 같은 날의 감사는 오늘 카드 아래에 다시 떠올라요.</p></section>`; }
 function genTplSection(){ const m=qtMode(), L=[["short","짧게","오늘의 말·비추어 보기·수련생에게·다짐 — 바쁜 날 네 칸"],["slow","천천히","숨과 몸·오늘의 말·이야기에서·비추어 보기·수련생에게·다짐·뿌리 — 여유 있는 날"],["none","틀 없이","빈 종이로 시작해요"]];
-  return `<section class="sheet tape c compact"><p class="label">묵상 틀</p><p class="sub">새 묵상(마음 돌아보기)을 열 때 들어갈 틀이에요. 모든 기기에 같게 따라가요.</p><div class="usegrid">${L.map(([k,n,d])=>`<button type="button" class="useopt ${m===k?"on":""}" aria-pressed="${m===k}" onclick="qtModeSet('${k}');render()"><span class="ut"><b>${n}</b><small>${d}</small></span><span class="uc" aria-hidden="true">${m===k?"✓":""}</span></button>`).join("")}</div></section>`; }
+  return `<section class="sheet tape c compact"><p class="label">묵상 틀</p><p class="sub">새 인성 묵상을 열 때 들어갈 틀이에요. 모든 기기에 같게 따라가요.</p><div class="usegrid">${L.map(([k,n,d])=>`<button type="button" class="useopt ${m===k?"on":""}" aria-pressed="${m===k}" onclick="qtModeSet('${k}');render()"><span class="ut"><b>${n}</b><small>${d}</small></span><span class="uc" aria-hidden="true">${m===k?"✓":""}</span></button>`).join("")}</div></section>`; }
 
 // 24절기·계절 인사(교회 절기 대신): 절기 날엔 이름, 그 밖엔 「○○ 무렵」
 function genCal(dk){ dk=dk||today(); const m=+dk.slice(5,7), day=+dk.slice(8,10); let cur=GEN_TERMS[GEN_TERMS.length-1];
@@ -10155,7 +10159,7 @@ async function brdLoad(fresh){ if(!BOARD_GW()) return; if(BRD.busy){ BRD.again=f
     const keep=p=>!(S.settings.hideDemo&&p.demo), L=(r.posts||[]).filter(keep);
     if(bk){ BRD.reading=L.filter(p=>p.kind==="reading").sort((a,b)=>String(b.updated).localeCompare(String(a.updated))); BRD.posts=L.filter(p=>p.kind==="review"); }
     else BRD.posts=fresh?L:[...BRD.posts,...L];
-    BRD.more=!!r.more&&!bk; BRD.me=r.me; BRD.err=""; BRD.stale=false; try{ localStorage.setItem("seojae-gen.isAdmin",r.me?.admin?"1":""); }catch(_){} brdCachePut(); }
+    BRD.more=!!r.more&&!bk; if(r.me) BRD.me=r.me; BRD.err=""; BRD.stale=false; if(r.me) try{ localStorage.setItem("seojae-gen.isAdmin",r.me.admin?"1":""); }catch(_){} brdCachePut(); }
   catch(e){ if(e!==0) BRD.err=e.message; }finally{ BRD.busy=false; }
   brdPaint(); if(BRD.again){ const f=BRD.again; BRD.again=false; brdLoad(f); } }
 // 표지가 없는 책은 책 찾기로 표지를 찾아 이 기기에 기억(seojae-gen.bkcov) — 한 번에 6권까지
@@ -10196,7 +10200,7 @@ function brdSection(){ const j=brdJoined(); return `<section class="sheet tape c
 const brdAdminKnown=()=>{ if(!brdJoined()) return false; try{ return localStorage.getItem("seojae-gen.isAdmin")==="1"; }catch(_){ return false; } };
 let BRD_PROBED=false;
 async function brdAdminProbe(){ if(BRD_PROBED||!GEN||!brdJoined()||!BOARD_GW()) return; BRD_PROBED=true; const was=brdAdminKnown();
-  try{ const r=await brdCall("list",{kind:"med",limit:1}); BRD.me=r.me||BRD.me; localStorage.setItem("seojae-gen.isAdmin",r.me?.admin?"1":""); }catch(_){ return; }
+  try{ const tok=await brdTok(false); if(!tok){ BRD_PROBED=false; return; } const r=await brdCall("list",{kind:"med",limit:1}); if(!r.me){ BRD_PROBED=false; return; } BRD.me=r.me; localStorage.setItem("seojae-gen.isAdmin",r.me.admin?"1":""); }catch(_){ BRD_PROBED=false; return; }
   if(was!==brdAdminKnown()&&tab==="settings") render(); }
 function brdAdminRows(){ const box=(t,btn,k)=>`<section class="sheet tape c compact"><p class="sub">${t}</p>${btn?`<button type="button" class="btn small ink" onclick="brdAdminOpen('${k}')">${btn}</button>`:""}</section>`;
   return [{k:"admhi",ic:"◆",t:"관리자로 할 수 있는 일",st:"ok",pill:"관리자",sum:"이 계정은 「함께」 게시판 관리자예요 — 다른 분께는 이 갈래가 보이지 않아요",body:`<section class="sheet tape c compact">${brdAdmCanHtml()}<p class="hint">관리자는 게시판 서버가 정해요(팀장님·임미화 관장님·susin.masters 계정).</p></section>`},
