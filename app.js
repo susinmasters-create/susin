@@ -628,7 +628,7 @@ async function fetchFresh(first){
     else if(dirty||!d.writings){ clearTimeout(saveT); saveT=null; mergeFrom(d); PENDING=true; }
     else if((d.rev??0)!==known){ useData(d); SYNCED=SER0(); }               // 다른 기기에서 바뀐 것이 있으면 최신으로
     else changed=false;
-    READY=true; takeSnap(); try{ purgeOldTrash(); }catch(_){} try{ roomBase(); }catch(_){}
+    READY=true; if(GEN) setTimeout(()=>{ try{ recSeed(); }catch(_){} },2500); takeSnap(); try{ purgeOldTrash(); }catch(_){} try{ roomBase(); }catch(_){}
     if(PENDING){ PENDING=false; pushSave(); }
     else if(changed&&!first){ try{ localStorage.setItem(LKEY,SER()); }catch(_){} }
     if(changed&&!first){ ensurePlan(); ensureMs(); syncShow(seen,SYNC_NOTE); }   // 쓰는 중이면 화면을 바꾸지 않음(손대지 않은 글만 새 판으로)
@@ -845,8 +845,8 @@ function writingUnsaved(){
   if(noteOpen&&(($("#nf-text")?.value||"").trim()||($("#nf-thought")?.value||"").trim())) return true;   // 밑줄을 적는 중
   if(SCRIV_EDIT&&$("#scta")){ const sw=S.writings.find(x=>x.id===SCRIV_EDIT); if(sw&&$("#scta").value!==sw.body) return true; }   // 이어 읽기에서 고치는 중
   if(tab!=="write") return false;
-  const body=$("#wbody")?.value||"", title=$("#wtitle")?.value||"", sum=$("#wsummary")?.value;
-  const w=editId&&S.writings.find(x=>x.id===editId);
+  const body=$("#wbody")?.value||"", tiEl=$("#wtitle"), sum=$("#wsummary")?.value;
+  const w=editId&&S.writings.find(x=>x.id===editId), title=tiEl?.dataset.auto==="1"?(w?.title||""):(tiEl?.value||"");   // 인성 묵상의 저절로 넣은 제목(그날의 말)은 「고친 것」으로 치지 않음
   return w?(w.body!==body||(w.title||"")!==title.trim()||(sum!=null&&(w.summary||"")!==sum.trim())):!!((body.trim()&&body!==$("#wbody")?.defaultValue)||title.trim());
 }
 function tryReload(){
@@ -1039,7 +1039,8 @@ function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show")
 function mark(k){ const d=today(); (S.log[d]=S.log[d]||{})[k]=true; }
 function pick(arr,n,seed){ let h=0; for(const c of seed) h=(h*31+c.charCodeAt(0))>>>0; const a=[...arr]; for(let i=a.length-1;i>0;i--){ h=(h*1103515245+12345)>>>0; const j=h%(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a.slice(0,n); }
 function download(name,text,type="text/plain"){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),500); }
-const curBook=()=>S.books.find(b=>b.id===S.settings.currentBook&&b.status!=="완료")||S.books.find(b=>b.status!=="완료");   // 다 읽은 책은 「읽고 있는 책」에 남지 않음
+const bkOpenNow=b=>b.status!=="완료"&&b.status!=="추천";   // 읽는 중(다 읽지도, 추천만 받아 둔 것도 아닌 책)
+const curBook=()=>S.books.find(b=>b.id===S.settings.currentBook&&bkOpenNow(b))||S.books.find(b=>bkOpenNow(b));   // 다 읽은 책은 「읽고 있는 책」에 남지 않음
 function book3dTap(el){ if(matchMedia("(hover:hover)").matches) return; el.classList.add("turn"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("turn"),1800); }   // 휴대폰: 누르면 잠깐 돌았다가 제자리
 const coverHtml=(b,cls="cover")=>b?.cover&&/^(https?:|data:image\/)/.test(b.cover)?`<img class="${cls}" src="${esc(b.cover)}" alt="" loading="lazy" data-fallback="${esc(b.title||"")}">`:`<div class="${cls} blank">${esc(b?.title||"")}</div>`;
 // 표지를 못 불러오면 책 제목 글자로 대신합니다 (제목은 글자로만 넣어 코드가 실행될 틈이 없게)
@@ -3452,7 +3453,7 @@ function diaryPage(){
       <div class="dsec"><p class="dl">${DW} 읽은 책</p>${books||`<p class="muted">${L.read&&!L.bible?"":"아직 없어요"+tipHtml("「책장」에서 「여기까지 읽음」을 남기면 여기에 차곡차곡 쌓여요.")}</p>`}</div>
       ${notes.length?`<div class="dsec dqs"><p class="dl">밑줄</p>${notes.map(n=>`<div class="dquote" onclick="dSlipNotes('${d}')" title="눌러서 이날 밑줄을 모두 펼쳐 봅니다">${esc(n.text)}<div class="muted">${esc(noteSrc(n))}</div></div>`).join("")}<button type="button" class="dw-more" hidden onclick="dSlipNotes('${d}')"></button></div>`:""}
       <div class="dsec"><p class="dl">${DW} 쓴 글</p>
-        ${ws.length?`<div class="dwlist">${ws.map((w,i)=>`<button type="button" class="dw-slip ${w.track}" style="--rot:${[-.6,.5,-.3,.7][i%4]}deg" onclick="dSlip('${w.id}')" title="눌러서 이 글을 펼쳐 봅니다"><span class="k">[${esc(wTag(w))}]${w.passage?" "+esc(w.passage):""}</span><b>${esc(w.title||"(제목 없음)")}</b>${dHlHtml(w)}</button>`).join("")}<button type="button" class="dw-more" hidden onclick="dSlipList('${d}')"></button></div>`
+        ${ws.length?`<div class="dwlist">${ws.map((w,i)=>`<button type="button" class="dw-slip ${w.track}" style="--rot:${[-.6,.5,-.3,.7][i%4]}deg" onclick="dSlip('${w.id}')" title="눌러서 이 글을 펼쳐 봅니다"><span class="k">[${esc(wTag(w))}]${w.passage?" "+esc(w.passage):""}</span><b>${esc(wTitleOr(w))}</b>${dHlHtml(w)}</button>`).join("")}<button type="button" class="dw-more" hidden onclick="dSlipList('${d}')"></button></div>`
           :`<p class="muted">아직 없어요${tipHtml("「묵상」이나 「글방」에서 글을 쓰면 여기에 쪽지처럼 끼워져요.")}</p>`}</div>
       <div class="dfolio">${pn*2}</div>
     </div>
@@ -3554,9 +3555,9 @@ addEventListener("resize",()=>{ if($(".dbook>.diary")) dFitSoon(); });
 function dSlipOpen(html){ $("#dslipview")?.remove(); const ov=document.createElement("div"); ov.id="dslipview"; ov.className="dslipview"; ov.innerHTML=`<article class="dslipcard" role="dialog" aria-modal="true">${html}<div class="dslipacts"><span class="spacer"></span><button class="btn small ghost" data-x>닫기</button></div></article>`;
   document.body.appendChild(ov); const close=()=>{ ov.remove(); removeEventListener("keydown",esc_); }, esc_=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } };
   ov.onclick=e=>{ if(e.target===ov||e.target.closest("[data-x]")) close(); }; addEventListener("keydown",esc_,true); return ov; }
-function dSlipBody(w){ const fn=[]; return `<p class="dslipk ${w.track}">[${esc(wTag(w))}]${w.passage?" "+esc(w.passage):""} · ${esc(w.date)}</p><h3>${esc(w.title||"(제목 없음)")}</h3><div class="dslipbody">${richHtml(w.body,fn)}${fnHtml(fn)}</div>`; }
+function dSlipBody(w){ const fn=[]; return `<p class="dslipk ${w.track}">[${esc(wTag(w))}]${w.passage?" "+esc(w.passage):""} · ${esc(w.date)}</p><h3>${esc(wTitleOr(w))}</h3><div class="dslipbody">${richHtml(w.body,fn)}${fnHtml(fn)}</div>`; }
 function dSlip(id){ const w=S.writings.find(x=>x.id===id); if(!w) return; const ov=dSlipOpen(dSlipBody(w)); ov.querySelector(".dslipacts").insertAdjacentHTML("afterbegin",`<button class="btn small ink" onclick="document.getElementById('dslipview').remove();go('write',{edit:'${w.id}'})">글 열기 →</button>`); }
-function dSlipList(d){ const ws=live().filter(w=>w.date===d); dSlipOpen(`<p class="dslipk">${esc(d)} · 이날 쓴 글 ${ws.length}편</p>${ws.map(w=>`<button type="button" class="dw-slip ${w.track}" onclick="dSlip('${w.id}')"><span class="k">[${esc(wTag(w))}]${w.passage?" "+esc(w.passage):""}</span><b>${esc(w.title||"(제목 없음)")}</b><span class="ex">${esc(pv(w,160))}</span></button>`).join("")}`); }
+function dSlipList(d){ const ws=live().filter(w=>w.date===d); dSlipOpen(`<p class="dslipk">${esc(d)} · 이날 쓴 글 ${ws.length}편</p>${ws.map(w=>`<button type="button" class="dw-slip ${w.track}" onclick="dSlip('${w.id}')"><span class="k">[${esc(wTag(w))}]${w.passage?" "+esc(w.passage):""}</span><b>${esc(wTitleOr(w))}</b><span class="ex">${esc(pv(w,160))}</span></button>`).join("")}`); }
 function dSlipNotes(d){ const ns=S.notes.filter(n=>n.date===d); dSlipOpen(`<p class="dslipk">${esc(d)} · 밑줄 ${ns.length}개</p>${ns.map(n=>`<div class="dquote">${esc(n.text)}<div class="muted">${esc(noteSrc(n))}</div></div>`).join("")}`); }
 // 일기 칸 되돌리기 (⌘Z · ⇧⌘Z · ⌘Y): 글 칸과 같은 원칙 — 이어서 친 글자는 한 덩어리, 꾸미기·붙여넣기는 따로. 이 기기 메모리만
 const DH={past:[],fut:[],g:0,gt:"",d:null};
@@ -3752,7 +3753,7 @@ today(){
         ${b.total?`<div class="progress"><i style="width:${Math.min(100,b.page/b.total*100)}%"></i></div><div class="muted">${b.unit==="pct"?`${b.page||0}%`:`${+b.page||0} / ${+b.total||0}쪽`}</div>`:`<div class="muted">${pgText(b,b.page)}까지</div>`}
         <div class="row" style="margin-top:8px"><input id="pg" type="number" placeholder="${b.unit==="pct"?"몇 %까지?":"몇 쪽까지?"}" style="width:120px" inputmode="numeric" ${b.unit==="pct"?'max="100"':""}><button class="btn small" onclick="updatePage()">여기까지 읽음</button></div>
       </div></div>
-      ${(()=>{ const o=S.books.filter(x=>x.status!=="완료"&&x.id!==b.id); return o.length?`<div class="otherbooks"><span class="muted" style="font-size:13px">함께 읽는 책 · 누르면 그 책으로</span>${o.map(x=>`<button class="minibook" onclick="pickBook('${x.id}')" title="이 책으로 바꾸기">${coverHtml(x,"cover mini")}<span>${esc(x.title)}</span></button>`).join("")}</div>`:""; })()}
+      ${(()=>{ const o=S.books.filter(x=>bkOpenNow(x)&&x.id!==b.id); return o.length?`<div class="otherbooks"><span class="muted" style="font-size:13px">함께 읽는 책 · 누르면 그 책으로</span>${o.map(x=>`<button class="minibook" onclick="pickBook('${x.id}')" title="이 책으로 바꾸기">${coverHtml(x,"cover mini")}<span>${esc(x.title)}</span></button>`).join("")}</div>`:""; })()}
       <div class="row" style="margin-top:12px"><button class="btn" onclick="toggleNoteForm('book')">${ICO.pen}밑줄 남기기</button><button class="btn ghost pfocus" onclick="pomoStageOpen({ctx:${jsArg("『"+b.title+"』 · "+pgText(b,b.page)+"부터")},start:true})" title="집중 시간을 시작하고 시계만 크게 띄웁니다">${pomoFocusIco()}집중해서 읽기</button><button class="btn ghost" onclick="go('shelf')">책장 보기</button></div>
       ${noteOpen==="book"?noteForm("book"):""}${todayNotes("book")}`
       :`<div class="tempty">${TG_EMPTY.shelf}<div><p class="te-say">책꽂이 한 칸이 비어 있어요. 요즘 곁에 둔 책이 있으면 꽂아 두세요.</p><button class="btn ink" onclick="go('shelf')">＋ 책 한 권 꽂기</button><p class="te-hint">제목만 적어도 표지를 찾아 드려요</p></div></div>`}
@@ -3772,7 +3773,7 @@ today(){
     ${(()=>{ const past=S.notes.filter(n=>n.date&&daysBetween(n.date,t)>=7); if(!past.length) return ""; const n=pick(past,1,t+"n")[0];
       return `<section class="sheet tape c"><p class="label ${n.track}">다시 만나는 밑줄</p><div class="quote ${n.track}">${esc(n.text)}</div><div class="muted" style="margin-top:6px">${esc(noteSrc(n))} · ${n.date}</div>
         ${grownFrom(n.id).length?"":`<div class="row" style="margin-top:10px"><button class="btn small" onclick="growNote('${n.id}')">${ICO.pen}오늘 이 문장으로 쓰기</button></div>`}</section>`; })()}
-    ${old.length?`<section class="sheet tape b"><p class="label">1년 전 오늘의 나</p>${old.map(w=>`<div class="item"><a href="#" onclick="go('write',{edit:'${w.id}'});return false" class="myeongjo"><b>${esc(w.title||"(제목 없음)")}</b></a><div class="muted">${esc(stripMk(w.body).slice(0,90))}…</div></div>`).join("")}</section>`:""}
+    ${old.length?`<section class="sheet tape b"><p class="label">1년 전 오늘의 나</p>${old.map(w=>`<div class="item"><a href="#" onclick="go('write',{edit:'${w.id}'});return false" class="myeongjo"><b>${esc(wTitleOr(w))}</b></a><div class="muted">${esc(stripMk(w.body).slice(0,90))}…</div></div>`).join("")}</section>`:""}
   </div>`;
 },
 write(){ const h=this.write0(); return track==="book"?studioWrap(editId?"w:"+editId:"draft",h):h; },
@@ -3847,7 +3848,7 @@ write0(){
       <div class="notebook ${paper}" style="${DOC_MODE?docVars(w):""}">
         ${DOC_MODE?docBar(w):""}<div class="margin"></div>
         ${stkLayer("write")}
-        ${pieceNav(w)}<input class="title-in" id="wtitle" value="${esc(w?.title??(fw&&fws.length===1?fw.title||"":""))}" placeholder="제목" oninput="draftInput();autoKeepKick()">
+        ${pieceNav(w)}<input class="title-in${GEN&&track==="bible"&&!["큐티",THX_T].includes(dtype||"묵상")?" gennotitle":""}" id="wtitle" value="${esc(w?.title??(fw&&fws.length===1?fw.title||"":""))}" placeholder="제목" oninput="draftInput();autoKeepKick()">
         <div class="meta"><span class="pen" style="font-size:20px">${esc(w?.date||today())}</span><span id="draftstamp" class="draftstamp"></span><span id="refhint" class="refhint" style="display:none"></span></div>
         ${w&&isNovelW(w)?sceneBarHtml(w):""}${cardHtml(w)}
         <w-ed class="page ${paper}" id="wbody" contenteditable="true" spellcheck="false" oninput="grow();countW();tplPaint();draftInput();refHint();spellAutoKick();autoKeepKick()" onkeyup="refHint()" onclick="refHint();spellPopClose()" style="--penink:${penInk()}" data-ph="${esc(wGuide(w)||"여기에 천천히 써 내려가세요…  (글자를 고르면 꾸밈 막대가 뜹니다)")}" ${GEN?"":`title="한 줄에 「창 1:1-3」만 적고 ⇧엔터를 누르면 그 구절(개역한글)이 들어옵니다"`}>${esc(w?.body??seed)}</w-ed>
@@ -3905,7 +3906,7 @@ shelf(){
   const sorters={new:(a,b)=>key(b).localeCompare(key(a)),old:(a,b)=>key(a).localeCompare(key(b)),star:(a,b)=>(b.rating||0)-(a.rating||0)||key(b).localeCompare(key(a)),cat:(a,b)=>libCatIdx(bookCat(a)||"미정")-libCatIdx(bookCat(b)||"미정")||libByAuthor(a,b)};   // 사서: 분류 차례(특별 장서 → KDC) · 한 칸 안은 지은이 가나다
   const q=(SHELF_Q||"").trim().toLowerCase();
   const sorted=S.books.slice().sort(sorters[sortBy]||sorters.new).filter(b=>!q||(b.title+" "+(b.authors||[]).join(" ")+" "+(b.publisher||"")).toLowerCase().includes(q));
-  const reading=sorted.filter(b=>b.status!=="완료"), done=sorted.filter(b=>b.status==="완료");
+  const reading=sorted.filter(b=>bkOpenNow(b)), done=sorted.filter(b=>b.status==="완료"), recs=sorted.filter(b=>b.status==="추천").sort((a,b)=>String(b.recYm||"").localeCompare(String(a.recYm||"")));
   const card=b=>`<div class="bookc ${b.id===S.settings.currentBook?"now":""}" onclick="openBook('${b.id}')">${b.id===S.settings.currentBook?`<span class="nowtag">지금 읽는 중</span>`:""}${coverHtml(b)}<div class="t">${esc(b.title)}</div>${b.total?`<div class="progress" style="margin:6px 8px 0"><i style="width:${Math.min(100,(b.page||0)/b.total*100)}%"></i></div>`:""}${b.status!=="완료"&&b.id!==S.settings.currentBook?`<button class="pickbtn" onclick="event.stopPropagation();pickBook('${b.id}')" title="이 책을 지금 읽는 책으로">이 책 펴기</button>`:""}</div>`;
   const shelfRow=list=>`<div class="shelf">${list.map(card).join("")||`<p class="muted" style="align-self:center">비어 있는 칸</p>`}</div><div class="plank"></div>`;
   const spines=list=>list.length?`<div class="spines">${list.map(spineHtml).join("")}</div>`:`<p class="muted" style="margin:6px 0 20px">아직 없습니다.</p>`;
@@ -3915,10 +3916,10 @@ shelf(){
   const readingHtml=libCase({id:"libread",crown:"열람대 · 읽는 중",front:true,groups:[{name:"읽는 중",items:reading}],item:card,emptyName:"열람대",empty:q?"찾은 책이 없습니다.":"읽는 책을 꽂으면 여기 표지로 섭니다."});
   // 다 읽은 책: 책등으로. 최신·오래된 순은 다 읽은 해마다 한 칸, 분류별은 갈래마다, 별점순은 한 칸
   const doneGroups=sortBy==="cat"?group(done,b=>bookCat(b)||"미정",catOrder):sortBy==="star"?[{c:"",items:done}]:group(done,b=>(b.finished||b.started||"").slice(0,4)||"연도 없음",(a,b)=>sortBy==="old"?a.localeCompare(b):b.localeCompare(a));
-  const doneHtml=libCase({id:"libdone",crown:"서고 · 다 읽은 책",groups:doneGroups.map(({c,items})=>sortBy==="cat"?{name:libCatName(c),num:libCatNum(c),items}:{name:c?c+(/^\d{4}$/.test(c)?"년":""):"별점 높은 순",items}),item:spineHtml,order:{new:"새로 읽은 차례",old:"읽은 차례",cat:"지은이 가나다순",star:"별점 높은 차례"}[sortBy]||"",emptyName:"서고",empty:q?"찾은 책이 없습니다.":"다 읽은 책이 여기에 책등으로 꽂힙니다."});
+  const doneHtml=libCase({id:"libdone",crown:"서고 · 다 읽은 책",groups:[...doneGroups.map(({c,items})=>sortBy==="cat"?{name:libCatName(c),num:libCatNum(c),items}:{name:c?c+(/^\d{4}$/.test(c)?"년":""):"별점 높은 순",items})],item:spineHtml,order:{new:"새로 읽은 차례",old:"읽은 차례",cat:"지은이 가나다순",star:"별점 높은 차례"}[sortBy]||"",emptyName:"서고",empty:q?"찾은 책이 없습니다.":"다 읽은 책이 여기에 책등으로 꽂힙니다."});
   const bar=`<div class="shelfbar"><span class="muted" style="font-size:13px">보기</span><span class="pills">${[["new","새로 읽은 순"],["old","오래된 순"],["cat","분류별"],["star","별점순"]].map(([k,n])=>`<button class="pill ${sortBy===k?"on":""}" onclick="try{localStorage.setItem('seojae-gen.shelfsort','${k}')}catch(_){};render()">${n}</button>`).join("")}</span>
     <input id="bqf" placeholder="책장에서 찾기 (제목·저자)" value="${esc(SHELF_Q||"")}" oninput="SHELF_Q=this.value;clearTimeout(window._sq);window._sq=setTimeout(shelfPaint,200)" style="width:auto;flex:1;min-width:160px;max-width:300px;margin-left:auto"></div>`;
-  return `${GEN?brecHtml():""}<div class="row" style="margin-bottom:18px"><h2>${GEN?"도서":"책장"}</h2><span class="muted" style="font-size:14px">읽는 중 ${S.books.filter(b=>b.status!=="완료").length}권 · 다 읽은 책 ${S.books.filter(b=>b.status==="완료").length}권</span><button class="btn small bsentry" style="margin-left:auto" onclick="bsOpen()" title="묵상한 성경 66권을 책장으로 봅니다 — 권마다 언제 묵상했는지와 그 글 목록">📚 묵상 책장 <small class="muted">묵상한 말씀</small></button></div>
+  return `${GEN?brecHtml():""}<div class="row" style="margin-bottom:18px"><h2>${GEN?"도서":"책장"}</h2><span class="muted" style="font-size:14px">읽는 중 ${S.books.filter(b=>bkOpenNow(b)).length}권 · 다 읽은 책 ${S.books.filter(b=>b.status==="완료").length}권</span><button class="btn small bsentry" style="margin-left:auto" onclick="bsOpen()" title="묵상한 성경 66권을 책장으로 봅니다 — 권마다 언제 묵상했는지와 그 글 목록">📚 묵상 책장 <small class="muted">묵상한 말씀</small></button></div>
   <section class="sheet tape" style="margin-bottom:30px">
     <p class="label book">새 책 꽂기</p>
     <div class="row"><input id="bq" placeholder="책 이름, 저자, 또는 ISBN" style="flex:1" onkeydown="if(event.key==='Enter'&&!event.isComposing)searchBook()"><button class="btn ink" onclick="searchBook()">표지 찾기</button><button class="btn" onclick="if(!$('#bq').value.trim()) return toast('책 이름을 먼저 적어 주세요'); addBook(-1)" title="검색 없이 적은 제목 그대로 꽂습니다">제목만으로 꽂기</button>${storeMenu("",{live:true,big:true,label:"전자책에서 찾기"})}</div>
@@ -3929,6 +3930,7 @@ shelf(){
   ${bar}
   <div id="shelves">
   <p class="label book">읽는 중 ${reading.length>1?`<small class="hint" style="display:inline">· 여러 권을 같이 읽을 때는 「이 책 펴기」로 기준 책을 바꿉니다</small>`:""}</p>${readingHtml}
+  ${recs.length?`<p class="label book">추천 책 <small class="hint" style="display:inline">· 이달의 추천 책을 서고에 꽂아 두었어요. 표지를 눌러 「읽기 시작」하면 열람대로 옮겨져요</small></p>${libCase({id:"librec",crown:"서고 · 추천 책",front:true,groups:[{name:"추천 책",items:recs}],item:card})}`:""}
   <p class="label">다 읽은 책 <small class="hint" style="display:inline">· 책등을 누르면 열립니다. 두께는 쪽수, 별은 별점 · 칸이 넘치면 옆으로 밀거나 ‹ › 를 누르세요</small></p>${doneHtml}
   </div>`;
 },
@@ -5060,7 +5062,7 @@ function purgeOldTrash(){ const lim=new Date(Date.now()-TRASH_DAYS*864e5).toISOS
 // 틀만 있고 내 글이 없는 글 — 「안 씀」으로 셈(캘린더·오늘 체크·쓴 날 도장·이어진 날·노션 모두, 2026-11-01)
 const wEmpty=w=>!pv(w,1);
 // 짬 묵상 틀은 「짧게·천천히·예전 틀」 줄을 모두 틀로 봄(틀을 바꿔도 틀만 있으면 안 쓴 글, 2026-11-23)
-function pv(w,n){ const tl=new Set([...[typeTpl(w.track,w.type)||"",...(w.track==="bible"?[QT_SHORT,QT_SLOW,...QT_PREV]:[])].join("\n").split("\n").map(x=>x.trim()).filter(Boolean),...GENRE_TPL_LINES]); return stripMk((w.body||"").split("\n").filter(x=>!tl.has(x.trim())).join("\n")).replace(/\s+/g," ").trim().slice(0,n); }
+function pv(w,n){ const tl=new Set([...[typeTpl(w.track,w.type)||"",...(w.track==="bible"?[QT_SHORT,QT_SLOW,...QT_PREV,...(GEN?[GQ_SHORT,GQ_SLOW,THX_TPL||""]:[])]:[])].join("\n").split("\n").map(x=>x.trim()).filter(Boolean),...GENRE_TPL_LINES]); return stripMk((w.body||"").split("\n").filter(x=>!tl.has(x.trim())).join("\n")).replace(/\s+/g," ").trim().slice(0,n); }
 function trashView(){
   const T=trashed();
   const left=w=>Math.max(0,TRASH_DAYS-Math.floor((Date.now()-new Date(w.trashed).getTime())/864e5));
@@ -5071,7 +5073,7 @@ function trashView(){
   <section class="sheet" style="margin-bottom:26px"><p class="label">휴지통</p>
     <p class="sub">지운 글은 여기에 ${TRASH_DAYS}일 동안 남습니다. 되살리면 서랍·달력·노션에 다시 나타납니다.</p>
     ${T.length?T.map(w=>`<div class="item"><div class="row"><span class="label ${w.track}" style="margin:0;font-size:19px">[${esc(wTag(w))}]</span>${w.passage?`<span class="muted">${esc(w.passage)}</span>`:""}<span class="spacer"></span><span class="muted" style="font-size:13px">${w.trashedWith?`「${esc(S.manuscripts.find(m=>m.id===w.trashedWith)?.title||"")}」 원고와 함께 · `:""}${left(w)}일 뒤 완전히 지워짐</span></div>
-      <div class="myeongjo" style="font-size:17px"><b>${esc(w.title||"(제목 없음)")}</b> <span class="muted" style="font-size:13px">· ${esc(w.date)} 쓴 글 · ${chars(w.body).toLocaleString()}자</span></div>
+      <div class="myeongjo" style="font-size:17px"><b>${esc(wTitleOr(w))}</b> <span class="muted" style="font-size:13px">· ${esc(w.date)} 쓴 글 · ${chars(w.body).toLocaleString()}자</span></div>
       <div class="sub" style="margin-top:2px">${esc(pv(w,120))}…</div>
       <div class="row" style="margin-top:6px"><button class="btn small ink" onclick="restoreWriting('${w.id}')">되살리기</button><button class="btn small danger" onclick="purgeWriting('${w.id}')">완전히 지우기</button></div></div>`).join("")
       :`<p class="muted">휴지통이 비어 있습니다.</p>`}
@@ -5099,7 +5101,7 @@ async function backupShow(name){
       <div class="row" style="gap:6px;margin-top:6px"><button class="btn small" onclick="bkMergeAll()">이 사본 전체를 지금 기록과 합치기</button></div>
       <p class="hint" style="margin:4px 0 0">합치기: 지금 없는 글·원고·노트·끄적임·일기를 되찾아 옵니다. 지금 기록은 사라지지 않고, 같은 것은 더 나중에 고친 쪽이 남습니다. 노션에는 아무것도 보내지 않습니다.</p></div>`;
     box.innerHTML=head+(gone.length?`<p class="hint">지금 서랍에 없는 글 ${gone.length}편 (사본에 있는 글 ${r.writings.length}편 중)</p>`+gone.map(x=>`<div class="item"><div class="row"><span class="label ${x.track}" style="margin:0;font-size:17px">[${esc(x.type||"")}]</span>${x.passage?`<span class="muted">${esc(x.passage)}</span>`:""}<span class="spacer"></span><span class="muted" style="font-size:13px">${esc(x.date)} · ${(x.chars||0).toLocaleString()}자</span></div>
-        <div class="myeongjo" style="font-size:16px"><b>${esc(x.title||"(제목 없음)")}</b></div><div class="sub">${esc(x.head||"")}…</div>
+        <div class="myeongjo" style="font-size:16px"><b>${esc(wTitleOr(x))}</b></div><div class="sub">${esc(x.head||"")}…</div>
         <div class="row" style="margin-top:6px">${inTrash.has(x.id)?`<span class="muted" style="font-size:13px">휴지통에 있습니다 →</span><button class="btn small ink" onclick="restoreWriting('${esc(x.id)}')">휴지통에서 되살리기</button>`:`<button class="btn small ink" onclick="backupRestore('${esc(x.id)}')">이 글 되살리기</button>`}</div></div>`).join("")
       :`<p class="muted">이 사본의 글은 모두 지금 서랍에 있습니다.</p>`);
   }catch(e){ box.innerHTML=`<p class="muted">사본을 읽지 못했습니다: ${esc(e.message)}</p>`; }
@@ -5465,7 +5467,7 @@ function openBook(id){
   const b=S.books.find(x=>x.id===id); if(!b) return;
   if(!$("#bookdetail")) go("shelf");
   const essays=live().filter(w=>w.bookId===id).length, notes=S.notes.filter(n=>n.bookId===id).length;
-  $("#bookdetail").innerHTML=`<section class="sheet tape c" style="margin-bottom:30px"><div class="nowbook">${coverHtml(b)}<div style="flex:1;min-width:0">
+  $("#bookdetail").innerHTML=`<section class="sheet tape c" style="margin-bottom:30px">${b.status==="추천"?`<div class="recband"><p><b>${b.recYm?+b.recYm.slice(5,7)+"월의 ":""}추천 책</b>${b.recKind?` · ${esc(b.recKind)}`:""}</p>${b.recWhy?`<p class="sub">${esc(b.recWhy)}</p>`:""}<div class="row" style="gap:6px"><button type="button" class="btn small ink" onclick="recStart('${b.id}')">읽기 시작</button>${storeLinks?storeLinks(b.title):""}</div></div>`:""}<div class="nowbook">${coverHtml(b)}<div style="flex:1;min-width:0">
     <div class="big">${esc(b.title)}</div><div class="sub">${esc((b.authors||[]).join(", "))}${b.publisher?" · "+esc(b.publisher):""}${b.isbn?" · ISBN "+esc(b.isbn):""}</div>
     <div class="muted">${[b.pubDate,b.unit==="pct"?"전자책":(b.total?b.total+"쪽":"")].filter(Boolean).map(esc).join(" · ")}${b.pubDate||b.total?"<br>":""}밑줄 ${notes}개 · 글 ${essays}편 ${b.notionId?"· 노션 독서 목록 ✓":""}${bookPace(b)?`<br>${bookPace(b)}`:""}</div>
     ${REVIEW_OPEN===b.id?"":bookNotesHtml(b.id)}
@@ -5492,9 +5494,9 @@ function openBook(id){
 function saveBook(id){ const b=S.books.find(x=>x.id===id); let p=+$("#bp").value||0; if(b.unit==="pct") p=Math.min(100,p); logPages(b,b.page||0,p); b.page=p; b.total=b.unit==="pct"?100:(+$("#bt").value||0); save(); syncBook(b); toast("저장했습니다"); render(); openBook(id); }
 function rate(id,n){ const b=S.books.find(x=>x.id===id); b.rating=n; save(); syncBook(b); if(b.reviewNotion?.page) syncReview(b); openBook(id); }
 function finishBook(id){ const b=S.books.find(x=>x.id===id); b.status="완료"; b.finished=today(); if(b.unit==="pct") b.page=100;
-  if(S.settings.currentBook===id) S.settings.currentBook=S.books.find(x=>x.status!=="완료"&&x.id!==id)?.id||null; save(); syncBook(b); toast("한 권을 다 읽었습니다. 독후감을 남겨 보세요"); REVIEW_OPEN=id; render(); openBook(id); setTimeout(()=>$("#rv-one")?.focus(),200); }
+  if(S.settings.currentBook===id) S.settings.currentBook=S.books.find(x=>bkOpenNow(x)&&x.id!==id)?.id||null; save(); syncBook(b); toast("한 권을 다 읽었습니다. 독후감을 남겨 보세요"); REVIEW_OPEN=id; render(); openBook(id); setTimeout(()=>$("#rv-one")?.focus(),200); }
 // 여러 권을 같이 읽을 때: 고른 책이 「읽고 있는 책」 기준이 됩니다(쪽수 적기·밑줄의 기본 책)
-function pickBook(id){ const b=S.books.find(x=>x.id===id); if(!b) return; if(b.status==="완료") return toast("다 읽은 책입니다. 「다시 읽기」를 눌러 주세요"); S.settings.currentBook=id; save(); toast(`「${b.title}」을(를) 지금 읽는 책으로 폈습니다`); render(); if(tab==="shelf") openBook(id); }
+function pickBook(id){ const b=S.books.find(x=>x.id===id); if(!b) return; if(b.status==="완료") return toast("다 읽은 책입니다. 「다시 읽기」를 눌러 주세요"); if(b.status==="추천"){ b.status="읽는 중"; b.started=today(); } S.settings.currentBook=id; save(); toast(`「${b.title}」을(를) 지금 읽는 책으로 폈습니다`); render(); if(tab==="shelf") openBook(id); }
 function reopenBook(id){ const b=S.books.find(x=>x.id===id); b.status="읽는 중"; S.settings.currentBook=id; save(); syncBook(b); render(); openBook(id); }
 function delBook(id){ if(!confirm("책장에서 뺄까요? 밑줄과 글은 남습니다.")) return; tomb(id); S.books=S.books.filter(b=>b.id!==id); if(S.settings.currentBook===id) S.settings.currentBook=null; save(); render(); }
 function uploadCover(id,input){
@@ -5594,7 +5596,7 @@ function exportMs(id){ // 성경 순서로 모은 원고는 성경책마다 장(
   msList(m).forEach((w,i)=>{ const x=wRef(w), name=x?BIBLE[x.book][0]:null;
     (pb.get(w.id)||[]).forEach(p=>{ out+=`\n${p.lv===1?"##":"###"} ${p.t}\n\n`; });
     if(m.rule&&m.order!=="date"&&name&&name!==part){ part=name; out+=`\n## ${name}\n\n`; }
-    out+=`### ${i+1}. ${w.title||"(제목 없음)"}${w.passage?` — ${w.passage}`:""}\n\n${plainWithNotes(w.body.trim(),true,(i+1)+"-")}\n\n`; });
+    out+=`### ${i+1}. ${wTitleOr(w)}${w.passage?` — ${w.passage}`:""}\n\n${plainWithNotes(w.body.trim(),true,(i+1)+"-")}\n\n`; });
   download(`${m.title}.md`,out,"text/markdown");
 }
 // 책 모양 PDF: A5 판형 · 표지 · 차례(쪽 번호) · 꼭지마다 새 쪽 · 쪽 번호와 머리글.
@@ -5625,8 +5627,8 @@ function bookHtml(m,ch,author,o={}){
     if(GN==="novel"){ const brk=i>0&&!(pb.get(w.id)||[]).length; parts+=`${brk?`<p class="scenebreak">＊</p>`:""}${P.sceneT&&w.title?`<p class="scenetitle">${e(w.title)}</p>`:""}<div class="scene" id="c${i}">${para(w.body)}</div>`; return; }
     if(grouped&&name&&name!==part){ part=name; parts+=`<section class="part"><h2 class="partname">${e(name)}</h2></section>`; toc+=`<li class="tocpart">${e(name)}</li>`; }
     const nn=o.genre==="paper"?(numHas(w.title)?"":pieceNum(m,w.id)+" "):`${i+1}. `;   // 논문은 단락 번호를 빼서 장·절 번호와 부딪치지 않게
-    toc+=`<li><a href="#c${i}">${nn}${e(w.title||"(제목 없음)")}<span class="dots"></span></a></li>`;
-    parts+=`<section class="chapter" id="c${i}">${o.genre==="paper"?"":`<div class="num">${i+1}</div>`}<h3>${o.genre==="paper"?e(nn+(w.title||"(제목 없음)")):e(w.title||"(제목 없음)")}</h3>${w.summary?`<div class="lede">${e(w.summary)}</div>`:""}${w.passage?`<div class="passage">${e(w.passage)}</div>`:""}${o.fmt==="pulpit"?pulpitPara(w):para(w.body,w.title)}</section>`; });
+    toc+=`<li><a href="#c${i}">${nn}${e(wTitleOr(w))}<span class="dots"></span></a></li>`;
+    parts+=`<section class="chapter" id="c${i}">${o.genre==="paper"?"":`<div class="num">${i+1}</div>`}<h3>${o.genre==="paper"?e(nn+(wTitleOr(w))):e(wTitleOr(w))}</h3>${w.summary?`<div class="lede">${e(w.summary)}</div>`:""}${w.passage?`<div class="passage">${e(w.passage)}</div>`:""}${o.fmt==="pulpit"?pulpitPara(w):para(w.body,w.title)}</section>`; });
   const total=ch.reduce((a,w)=>a+charsAll(w.body),0);
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${e(m.title)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800${o.fmt==="pulpit"?"&family=Nanum+Gothic:wght@400;700;800":""}&display=swap" rel="stylesheet">
@@ -5787,7 +5789,7 @@ function sendOpen(kind,mid){
       <p class="hint" style="margin:-6px 0 0">${kind==="w"?"이 글을":"이 원고의 글을"} 고른 모양의 파일로 내보냅니다.</p>
       <div class="sendto-wrap"><span class="k">어디로</span><div class="sendto">${SEND_TO.map(([k,n])=>{ const [ic,d]=SEND_IC[k]||["",""]; return `<button type="button" class="${to===k?"on":""}" data-to="${k}"><i>${ic}</i><b>${esc(n.replace(/\s*\(.*\)/,""))}</b><small>${d}</small></button>`; }).join("")}</div><small class="hint">전자책(EPUB)·구글 문서는 다음에 더해집니다.</small></div>
       <div class="setrow"><span class="k">무엇을</span><div class="pills">${kind==="w"?`<button class="pill ${scope==="one"?"on":""}" data-scope="one">이 글</button>`:""}${m?`${outN?`<button class="pill ${scope==="book"?"on":""}" data-scope="book" title="목차에서 「책에 넣지 않기」로 뺀 ${outN}편을 빼고 보냅니다">책에 넣을 것 (${msList(m).length-outN})</button>`:""}<button class="pill ${scope==="all"?"on":""}" data-scope="all">원고 전체 (${msList(m).length})</button><button class="pill ${scope==="done"?"on":""}" data-scope="done">완성만 (${msList(m).filter(x=>x.status==="완성").length})</button><button class="pill ${scope==="pick"?"on":""}" data-scope="pick">고르기</button>`:""}</div></div>
-      ${scope==="pick"&&m?`<div class="sendpick">${msList(m).map(x=>`<label class="chk"><input type="checkbox" data-pick="${x.id}" ${!sel||sel.includes(x.id)?"checked":""}> ${esc(x.title||"(제목 없음)")} <span class="muted">${esc(x.status||"")}</span></label>`).join("")}</div>`:""}
+      ${scope==="pick"&&m?`<div class="sendpick">${msList(m).map(x=>`<label class="chk"><input type="checkbox" data-pick="${x.id}" ${!sel||sel.includes(x.id)?"checked":""}> ${esc(wTitleOr(x))} <span class="muted">${esc(x.status||"")}</span></label>`).join("")}</div>`:""}
       ${to!=="notion"?expRowHtml(P):""}
       <p class="sub" style="margin:0">${list.length}편 · ${chs.toLocaleString()}자${to==="notion"?` · ${list.filter(x=>x.notion?.page).length}편은 노션의 같은 페이지를 갱신하고, ${list.filter(x=>!x.notion?.page).length}편은 새로 만듭니다`:""}${to==="pdf"?" · 다음 화면에서 판형(A5 책/A4 원고)·머리말·참고 문헌을 고릅니다":""}${to==="docx"?" · 진짜 각주·쪽 번호, 한글 프로그램에서도 열립니다":""}</p>
       ${!SERVER&&to==="notion"?`<p class="muted">구글 서버에 닿아야 노션으로 보낼 수 있습니다.</p>`:""}${to==="notion"&&!CONF.notion?`<p class="muted">노션이 연결되지 않았습니다 (설정 → 노션 연결).</p>`:""}
@@ -5805,7 +5807,7 @@ function sendOpen(kind,mid){
 function sendRecord(to,list,m,extra){ const rec=Object.assign({id:uid(),at:new Date().toISOString(),to,ms:m?.id||null,ids:list.map(x=>x.id),name:m?.title||list[0]?.title||"",n:list.length,chars:list.reduce((a,x)=>a+charsAll(x.body||""),0),u:new Date().toISOString()},extra||{}); (S.sends=S.sends||[]).push(rec); save(); }
 // 내보내기 전에 마치지 않은 것을 알림 (원칙 1-5·7-6 — 기도문·고백 자리가 빈 채 조용히 나가지 않게)
 function expWarn(list){ const out=[]; list.forEach(w=>{ if(!w) return; const b=stripMemo(w.body||""), own=(b.match(/^\s*〔(직접 쓸 자리|고백)[^〕]*〕\s*$/gm)||[]).length, unk=(b.match(/[(（]확인 못 함[)）]/g)||[]).length, vf=wMeta(w,"vtab")?vfLeft(w):0, no=ckGet(w).a.filter(x=>x?.me==="아니오").length;
-    const t=[own?`비어 있는 직접 쓸 자리 ${own}곳(내보낼 때 빠짐)`:"",unk?`(확인 못 함) ${unk}곳`:"",vf?`검증표에 남은 줄 ${vf}`:"",no?`점검 10문항 「아니오」 ${no}`:""].filter(Boolean); if(t.length) out.push(`· ${w.title||"(제목 없음)"}: ${t.join(", ")}`); });
+    const t=[own?`비어 있는 직접 쓸 자리 ${own}곳(내보낼 때 빠짐)`:"",unk?`(확인 못 함) ${unk}곳`:"",vf?`검증표에 남은 줄 ${vf}`:"",no?`점검 10문항 「아니오」 ${no}`:""].filter(Boolean); if(t.length) out.push(`· ${wTitleOr(w)}: ${t.join(", ")}`); });
   return out.length?`아직 마치지 않은 것이 있습니다.\n${out.slice(0,8).join("\n")}${out.length>8?`\n… 외 ${out.length-8}개`:""}`:""; }
 async function sendGo(to,list,m,ov,scope){ const st=ov.querySelector("[data-state]"), name=(m&&scope!=="one"?m.title:list[0]?.title)||"수신록 글";
   { const wn=expWarn(list); if(wn&&!confirm(wn+"\n\n그래도 내보낼까요?")) return; }
@@ -5873,7 +5875,7 @@ function sendText(name,list,m,scope,md,P){ P=P||expPrefs(m); const gn=m?.genre||
     ps.forEach(p=>{ const t=numT(partNum(m,p.id),p.t); out+=md?`${hx(p.lv+1)} ${t}\n\n`:`\n[${t}]\n\n`; });
     if(gn==="novel"&&SERIAL(m)){ const t=`${epNo(m,w.id)}화${w.title&&!/^\s*\d+\s*화/.test(w.title)?" "+w.title:w.title?"":""}`; out+=md?`${hx(tl)} ${/^\s*\d+\s*화/.test(w.title||"")?w.title:t}\n\n`:`${/^\s*\d+\s*화/.test(w.title||"")?w.title:t}\n\n`; }   // 웹소설: 화마다 「N화 제목」
     else if(gn==="novel"){ if(i>0&&!ps.length) out+="＊\n\n"; }   // 소설: 장면 제목 대신 ＊
-    else { const t=(gn==="poem"?(w.title||"＊"):gn==="paper"?numT(pieceNum(m,w.id),w.title||"(제목 없음)"):(w.title||"(제목 없음)"))+(w.passage?" — "+w.passage:""); out+=md?`${hx(tl)} ${t}\n\n`:`${t}\n\n`; }
+    else { const t=(gn==="poem"?(w.title||"＊"):gn==="paper"?numT(pieceNum(m,w.id),wTitleOr(w)):(wTitleOr(w)))+(w.passage?" — "+w.passage:""); out+=md?`${hx(tl)} ${t}\n\n`:`${t}\n\n`; }
     out+=gn==="poem"?poemT(w.body,w.title):prose(expBody(w.body,P),w.title,tl+1); });
   if(ENX.length) out+=md?`${hx(2)} 미주\n\n`+ENX.map(x=>`[^e${x.n}]: ${x.t}${x.w?` — ${x.w}`:""}`).join("\n")+"\n\n":`[미주]\n`+ENX.map(x=>`[${romanL(x.n)}] ${x.t}${x.w?` — ${x.w}`:""}`).join("\n")+"\n\n";
   if(endN.length) out+=md?`${hx(2)} 주\n\n`+endN.map(x=>`[^${x.n}]: ${x.t}${x.w?` — ${x.w}`:""}`).join("\n")+"\n\n":`[주]\n`+endN.map(x=>`[${x.n}] ${x.t}${x.w?` — ${x.w}`:""}`).join("\n")+"\n\n";
@@ -5903,7 +5905,7 @@ async function makeDocx(name,list,m,scope,P){ const D=await loadLib("https://unp
     ps.forEach(p=>kids.push(new Paragraph({text:numT(partNum(m,p.id),p.t),heading:H[p.lv-1],pageBreakBefore:p.lv===1||(novel&&p.lv===2)})));
     const th=H[depth];
     if(novel){ if(i>0&&!ps.length) kids.push(new Paragraph({text:"＊",alignment:AlignmentType.CENTER,spacing:{before:240,after:240}})); if(P.sceneT&&w.title) kids.push(new Paragraph({children:[new TextRun({text:w.title,size:17,color:"8a7a68"})],alignment:AlignmentType.CENTER,spacing:{after:200}})); }
-    else kids.push(new Paragraph({text:poem?(w.title||"＊"):paper&&whole?numT(pieceNum(m,w.id),w.title||"(제목 없음)"):(w.title||"(제목 없음)"),heading:th,pageBreakBefore:(poem||(i>0&&!paper))&&!ps.length,alignment:poem?AlignmentType.CENTER:AlignmentType.LEFT}));
+    else kids.push(new Paragraph({text:poem?(w.title||"＊"):paper&&whole?numT(pieceNum(m,w.id),wTitleOr(w)):(wTitleOr(w)),heading:th,pageBreakBefore:(poem||(i>0&&!paper))&&!ps.length,alignment:poem?AlignmentType.CENTER:AlignmentType.LEFT}));
     if(w.passage&&!novel) kids.push(new Paragraph({children:[new TextRun({text:w.passage,italics:true,color:"8A5A2B"})],spacing:{after:160}}));
     if(poem){ expBody(w.body,P).replace(/\s+$/,"").split("\n").forEach(l=>kids.push(new Paragraph({children:runs(l),spacing:{after:0,line:360}}))); return; }
     const hn=headNumFn(m); sendBlocks(expBody(w.body,P)).forEach(b=>{ if(b.k==="gap") return; if(b.k==="h") kids.push(new Paragraph({text:hn(b.t),heading:H[Math.min(4,depth+1)]}));
@@ -6021,13 +6023,13 @@ function msDraftHtml(){
       <div class="rl">해</div><div><select style="width:auto" onchange="setRuleYear(this.value)"><option value="">모든 해</option>${years().map(y=>`<option ${r.year===y?"selected":""}>${y}</option>`).join("")}</select></div>
       <div class="rl">순서</div><div><span class="chip ${d.order!=="date"?"on":""}" onclick="msDraft.order='bible';msDraft.title=$('#mtitle').value;render()">성경 순서(장·절)</span><span class="chip ${d.order==="date"?"on":""}" onclick="msDraft.order='date';msDraft.title=$('#mtitle').value;render()">쓴 날짜</span></div>
     </div>
-    <div class="preview"><b class="pen" style="font-size:22px">${ruleEmpty(r)?"조건을 골라 주세요":`지금 맞는 글 ${preview.length}편`}</b>${!ruleEmpty(r)&&preview.length?`<span class="muted"> — ${preview.slice(0,4).map(w=>esc(w.title||"(제목 없음)")).join(", ")}${preview.length>4?" …":""}</span>`:""}
+    <div class="preview"><b class="pen" style="font-size:22px">${ruleEmpty(r)?"조건을 골라 주세요":`지금 맞는 글 ${preview.length}편`}</b>${!ruleEmpty(r)&&preview.length?`<span class="muted"> — ${preview.slice(0,4).map(w=>esc(wTitleOr(w))).join(", ")}${preview.length>4?" …":""}</span>`:""}
       <div class="hint">앞으로 쓰는 글도 이 조건에 맞으면 저절로 이 원고에 들어옵니다.</div></div>
     <div class="row" style="margin-top:12px"><button class="btn ink" onclick="addMs()">${d.editing?"조건 고치기":"원고 만들기"}</button><button class="btn ghost" onclick="msDraft=null;render()">취소</button></div>`;
 }
 function msCardHtml(m,i){
   const ch=msList(m), total=ch.reduce((a,w)=>a+charsAll(w.body),0);
-  const row=(w,k)=>`<li><span class="pen cn">${k+1}</span><a href="#" onclick="go('write',{edit:'${w.id}'});return false">${esc(w.title||"(제목 없음)")}</a>${w.passage?`<span class="muted">${esc(w.passage)}</span>`:""}<span class="muted">${chars(w.body).toLocaleString()}자</span><span class="spacer"></span>
+  const row=(w,k)=>`<li><span class="pen cn">${k+1}</span><a href="#" onclick="go('write',{edit:'${w.id}'});return false">${esc(wTitleOr(w))}</a>${w.passage?`<span class="muted">${esc(w.passage)}</span>`:""}<span class="muted">${chars(w.body).toLocaleString()}자</span><span class="spacer"></span>
     ${m.rule?"":`<button class="btn small ghost" ${k?"":"disabled"} onclick="msMove('${m.id}','${w.id}',-1)" title="앞으로">↑</button><button class="btn small ghost" ${k<ch.length-1?"":"disabled"} onclick="msMove('${m.id}','${w.id}',1)" title="뒤로">↓</button><button class="btn small ghost" onclick="msRemove('${m.id}','${w.id}')" title="원고에서 빼기 (글은 남습니다)">빼기</button>`}</li>`;
   const others=live().filter(w=>!(m.items||[]).includes(w.id)).slice().reverse();
   return `<section class="sheet tape ${["","b","c"][i%3]}">
@@ -6502,7 +6504,7 @@ function pieceMerge(){ const w=editId&&S.writings.find(x=>x.id===editId), m=wMs(
 // 칸이어야 할 것을 글로 만들었을 때 (예: 「2장」이라는 빈 글) → 목차 칸으로
 function pieceToPart(wid){ const w=S.writings.find(x=>x.id===wid), m=wMs(w); if(!w||!m) return; const tl=tplHeads(); const real=String(w.body||"").split("\n").filter(l=>l.trim()&&!tl.has(l.trim())).join("");
   if(real.trim()) return toast("본문이 있는 글은 칸으로 바꿀 수 없습니다 — 칸은 글이 아니라 칸막이입니다"); const lv=stx(m).main, pn=G(m).parts[lv-1];
-  if(!confirm(`「${w.title||"(제목 없음)"}」${jp(w.title||"글","을","를")} ${pn} 칸으로 바꿀까요?\n아래 글들이 이 ${pn}에 들어가고, 빈 글은 지웁니다.`)) return;
+  if(!confirm(`「${wTitleOr(w)}」${jp(w.title||"글","을","를")} ${pn} 칸으로 바꿀까요?\n아래 글들이 이 ${pn}에 들어가고, 빈 글은 지웁니다.`)) return;
   const pid=uid(); m.parts=m.parts||{}; m.parts[pid]={t:w.title||pn,lv}; m.items=m.items.map(x=>x===wid?"part:"+pid:x); m.updated=new Date().toISOString();
   S.writings=S.writings.filter(x=>x.id!==wid); tomb(wid); if(editId===wid) editId=null; save(); backToRoom(m.id); }
 // 나누는 원칙 (모든 성격 공통 + 이 원고의 단계표)
@@ -6528,7 +6530,7 @@ function archGroupSet(v){ ARCH_GROUP=v; try{ localStorage.setItem("seojae-gen.ar
 function saveScene(wid,k,v){ metaSet(wid,k,v); const w=S.writings.find(x=>x.id===wid); if(!w||!isNovelW(w)) return;
   if(k==="turn"&&String(v).trim()!==String(wMeta(w,"c1")).trim()){ const was=!!wMeta(w,"cok"); metaSet(wid,"c1",v); if(was){ metaSet(wid,"cok",""); toast("장면이 할 일이 바뀌어 확정을 풀었습니다 — 설계 카드에서 다시 「확정」을 눌러 주세요"); } }
   scTwinPaint(w); }
-function setWStatus(wid,st){ const w=S.writings.find(x=>x.id===wid); if(!w||!WSTATUS.includes(st)||w.status===st) return; w.status=st; w.updated=new Date().toISOString(); save(); render(); toast(`「${w.title||"(제목 없음)"}」 → ${st}`); if(canSync()) syncWriting(w,true); }
+function setWStatus(wid,st){ const w=S.writings.find(x=>x.id===wid); if(!w||!WSTATUS.includes(st)||w.status===st) return; w.status=st; w.updated=new Date().toISOString(); save(); render(); toast(`「${wTitleOr(w)}」 → ${st}`); if(canSync()) syncWriting(w,true); }
 function saveMsGoal(mid,keepOpen){ const m=S.manuscripts.find(x=>x.id===mid); if(!m) return; const g=+$("#msgoal").value, d=$("#msdue").value;
   m.goal=g>0?Math.round(g):null; m.due=/^\d{4}-\d{2}-\d{2}$/.test(d)?d:null; m.updated=new Date().toISOString(); save(); toast("목표·마감을 저장했습니다");
   if(keepOpen){ const dt=$("details.stmore"); if(dt) dt.dataset.dirty="1"; return; } render(); }   // 메뉴 안에서 바꾸면 메뉴는 열어 둔 채, 닫을 때 머리 줄을 새로 그림
@@ -6573,7 +6575,7 @@ function stTree(m,cur){ if(!m) return `<p class="muted st-empty">원고가 아�
   seq.forEach(x=>{ if(x.p){ any=true; lv=x.p.lv; if(x.p.lv===1) hide=ST_FOLD.has(x.p.id)?1:0; else if(hide===2||(hide===0&&ST_FOLD.has(x.p.id))) hide=ST_FOLD.has(x.p.id)?2:0; if(hide===1&&x.p.lv>1) return;
       out+=`<div class="stnode part pd${x.p.lv-base+1}" data-k="part:${x.p.id}" style="--d:${x.p.lv-base+1}" onclick="stFold('${x.p.id}')" title="누르면 접고 폅니다${dnd?" · 끌면 안의 글과 함께 옮겨집니다 · 오른쪽 버튼: 이름·단계":""}">${grip}<span class="sti">${ST_FOLD.has(x.p.id)?"▸":"▾"}</span><span class="stn">${esc(num?numT(partNum(m,x.p.id),x.p.t):x.p.t)}</span>${m.rule?"":`<button class="stpadd" onclick="event.stopPropagation();roomNewPiece('${m.id}','${x.p.id}')" title="이 ${esc(g.parts[x.p.lv===1?0:1])} 끝에 새 ${esc(g.item)}">＋</button>`}</div>`; return; }
     if(hide) return; const w=x.w, k="w:"+w.id, d=any?lv-base+2:1, c=chars(w.body), sr=SERIAL(m), sl=sr?serLen(m,w.body):null, big=!sr&&sx.size[1]&&c>sx.size[1]*1.5, pn=sr?(/^\s*\d+\s*화/.test(w.title||"")?"":epNo(m,w.id)+"화"):num&&!numHas(w.title)?pieceNum(m,w.id):"";
-    out+=`<div class="stnode w ${cur===k?"on":""}" data-k="${w.id}" style="--d:${d}" onclick="stOpen('${k}')" title="${esc(stOf(w))} · ${sl?sl.n.toLocaleString()+"자(공백 포함)":c.toLocaleString()+"자"}">${grip}<span class="sti">✎</span>${pn?`<span class="stno">${pn}</span>`:""}<span class="stn" ${cur===k?`data-drafttitle data-empty="(제목 없음)"`:""}>${esc(w.title||"(제목 없음)")}</span>${big?`<span class="stbig" title="${c.toLocaleString()}자 — 알맞은 길이(${sx.size[1].toLocaleString()}자)보다 꽤 깁니다. ■ 소제목에서 나눌지 생각해 보세요 (쓰기 ▾ → 커서에서 나누기)">✂</span>`:""}${sl?`<span class="stser ${sl.st==="알맞음"?"ok":sl.st==="넘침"?"over":""}" title="${sl.n.toLocaleString()}자(공백 포함) — ${sl.a.toLocaleString()}~${sl.b.toLocaleString()}자 ${sl.st}">${sl.st==="알맞음"?"●":sl.st==="넘침"?"▲":"○"}</span>`:""}${sr&&!wMeta(w,"pub")&&wMeta(w,"rsv")?`<span class="stser" title="${esc(wMeta(w,"rsv"))} 예약 발행">⏱</span>`:""}${sr&&wMeta(w,"pub")?`<span class="stser pub" title="올림 ${esc(wMeta(w,"pub"))}">↑</span>`:""}<i class="dot ${ST_CLS[stOf(w)]}"></i></div>`;
+    out+=`<div class="stnode w ${cur===k?"on":""}" data-k="${w.id}" style="--d:${d}" onclick="stOpen('${k}')" title="${esc(stOf(w))} · ${sl?sl.n.toLocaleString()+"자(공백 포함)":c.toLocaleString()+"자"}">${grip}<span class="sti">✎</span>${pn?`<span class="stno">${pn}</span>`:""}<span class="stn" ${cur===k?`data-drafttitle data-empty="(제목 없음)"`:""}>${esc(wTitleOr(w))}</span>${big?`<span class="stbig" title="${c.toLocaleString()}자 — 알맞은 길이(${sx.size[1].toLocaleString()}자)보다 꽤 깁니다. ■ 소제목에서 나눌지 생각해 보세요 (쓰기 ▾ → 커서에서 나누기)">✂</span>`:""}${sl?`<span class="stser ${sl.st==="알맞음"?"ok":sl.st==="넘침"?"over":""}" title="${sl.n.toLocaleString()}자(공백 포함) — ${sl.a.toLocaleString()}~${sl.b.toLocaleString()}자 ${sl.st}">${sl.st==="알맞음"?"●":sl.st==="넘침"?"▲":"○"}</span>`:""}${sr&&!wMeta(w,"pub")&&wMeta(w,"rsv")?`<span class="stser" title="${esc(wMeta(w,"rsv"))} 예약 발행">⏱</span>`:""}${sr&&wMeta(w,"pub")?`<span class="stser pub" title="올림 ${esc(wMeta(w,"pub"))}">↑</span>`:""}<i class="dot ${ST_CLS[stOf(w)]}"></i></div>`;
     if(cur===k) out+=`<div class="sthd" data-w="${w.id}" style="--d:${d+1}">${stHeadsInner(w)}</div>`; });
   const dr=stDraftOf(m); if(dr) out+=`<div class="stnode w draft ${cur==="draft"?"on":""}" style="--d:1" onclick="stOpen('draft')" title="아직 간직 전입니다 — 간직하면 이 원고에 들어갑니다"><span class="sti">✎</span><span class="stn" data-drafttitle data-empty="새 ${esc(g.item)}">${esc(dr.t||"새 "+g.item)}</span><small class="stdr">${cur==="draft"?"쓰는 중":"쓰던 글"}</small></div>`;
   return out+(m.rule?"":`<div class="staddrow">${[1,2].map(lv=>`<button class="stadd sm ${lv===sx.main?"":"minor"}" onclick="addPart('${m.id}',${lv})" title="목차 칸(${esc(g.parts[lv-1])}) — 글이 아니라 칸막이${lv===sx.main?"":" · 길 때만"}">＋ ${esc(g.parts[lv-1])}</button>`).join("")}<button class="stadd" onclick="roomNewPiece('${m.id}')" title="글 하나 — 서랍의 낱장">＋ 새 ${esc(g.item)}</button><button class="stadd sm q" onclick="stRules('${m.id}')" title="장·절·소제목을 어떻게 나누나">?</button></div>`); }
@@ -6690,7 +6692,7 @@ function stHome(m){ const rec=live().filter(w=>w.track==="book"||liveMs().some(x
       <div class="row" style="align-items:baseline"><p class="sth2">최근에 연 글</p><span class="spacer"></span>${rec.length>=6?`<button class="btn small ghost" onclick="ST_REC_MORE=!ST_REC_MORE;render()">${ST_REC_MORE?"줄이기":"더 보기"}</button>`:""}</div>
       <div class="strec2">${rec.map(w=>{ const wm=liveMs().find(x=>!x.rule&&(x.items||[]).includes(w.id)), path=wm?msPath(wm,w.id).join(" › "):"";
         return `<button class="strc2" onclick="stOpen('w:${w.id}')">${wm?`<span class="stown g-${esc(wm.genre||"free")}"><span class="stlogo sm g-${esc(wm.genre||"free")}">${esc(G(wm).ic)}</span><span>${esc(wm.title)}</span></span>`:`<span class="stown free"><span>원고 밖 · ${esc(wTag(w))}</span></span>`}
-          <b>${esc(w.title||"(제목 없음)")}</b><span class="strc2-p">${esc(pv(w,60))}</span><small>${path?esc(path)+" · ":""}${stAgo(w.updated||w.date)}</small></button>`; }).join("")||`<p class="muted">아직 쓴 글이 없습니다.</p>`}</div>
+          <b>${esc(wTitleOr(w))}</b><span class="strc2-p">${esc(pv(w,60))}</span><small>${path?esc(path)+" · ":""}${stAgo(w.updated||w.date)}</small></button>`; }).join("")||`<p class="muted">아직 쓴 글이 없습니다.</p>`}</div>
       ${thHomeCard()}
     </div>
   </section>`; }
@@ -6716,7 +6718,7 @@ function msFindOpen(mid){ const m=S.manuscripts.find(x=>x.id===mid); if(!m) retu
       ${!q?`<p class="muted" style="margin:0">찾을 말을 적으면 이 원고의 ${esc(G(m).item)}마다 몇 번 나오는지 보여 줍니다. 인물 이름을 바꿀 때 좋습니다.</p>`
         :!H.length?`<p class="muted" style="margin:0">「${esc(q)}」은(는) 이 원고에 없습니다.</p>`
         :`<p class="sub" style="margin:0">${H.length}${esc(G(m).item==="꼭지"?"꼭지":"편")}에서 ${H.reduce((a,x)=>a+x.n+x.tn,0)}곳 · 체크를 풀면 그 ${esc(G(m).item)}는 바꾸지 않습니다</p>
-          <div class="mfhits">${H.map(x=>`<label class="mfhit"><input type="checkbox" data-w="${x.w.id}" ${off.has(x.w.id)?"":"checked"}><div><b>${esc(x.w.title||"(제목 없음)")}</b> <span class="muted">${x.n}곳${x.tn?` · 제목 ${x.tn}`:""}</span>${x.ctx.map(c=>{ const [a,b]=c.split("\u0001"); return `<div class="mfctx">…${esc(a)}<mark>${esc(q)}</mark>${rp?`<ins>${esc(rp)}</ins>`:""}${esc(b)}…</div>`; }).join("")}</div></label>`).join("")}</div>`}
+          <div class="mfhits">${H.map(x=>`<label class="mfhit"><input type="checkbox" data-w="${x.w.id}" ${off.has(x.w.id)?"":"checked"}><div><b>${esc(x.wTitleOr(w))}</b> <span class="muted">${x.n}곳${x.tn?` · 제목 ${x.tn}`:""}</span>${x.ctx.map(c=>{ const [a,b]=c.split("\u0001"); return `<div class="mfctx">…${esc(a)}<mark>${esc(q)}</mark>${rp?`<ins>${esc(rp)}</ins>`:""}${esc(b)}…</div>`; }).join("")}</div></label>`).join("")}</div>`}
       <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn ink" data-go ${!total||busy?"disabled":""}>${total?`고른 ${pick.length}${esc(G(m).item==="꼭지"?"꼭지":"편")}에서 ${total}곳 바꾸기`:"바꾸기"}</button>${undo?`<button class="btn" data-undo>방금 바꾼 것 되돌리기</button>`:""}<span class="muted" data-st>${SERVER?"바꾸기 전에 지금 원고를 「원고 판」으로 남깁니다":""}</span></div></section>`;
     ov.querySelector("[data-x]").onclick=()=>ov.remove();
     const qi=ov.querySelector("#mf-q"), ri=ov.querySelector("#mf-r"); let t0=0;
@@ -6819,14 +6821,14 @@ function msBodyHtml(m,V){ V=V||ROOM_VIEW; const g=G(m), seq=msSeq(m), ws=seq.fil
   else if(V==="cork"){
     body=`<div class="cork" id="roomlist">${seq.map(x=>x.p
       ?`<div class="corkpart lv${x.p.lv}" ${dragA("part:"+x.p.id)}>${esc(x.p.t)}</div>`
-      :`<div class="corkcard ${ST_CLS[stOf(x.w)]}" ${dragA(x.w.id)} onclick="go('write',{edit:'${x.w.id}'})"><span class="cst">${esc(stOf(x.w))}</span>${isTouch()&&!m.rule?`<span class="cmv"><button onclick="event.stopPropagation();msMove('${m.id}','${x.w.id}',-1)" title="앞으로">◀</button><button onclick="event.stopPropagation();msMove('${m.id}','${x.w.id}',1)" title="뒤로">▶</button></span>`:""}<b>${esc(x.w.title||"(제목 없음)")}</b>${g.poem?`<span class="csum poemsum">${esc(stripMk(x.w.body||"").split("\n").filter(l=>l.trim()).slice(0,4).join("\n"))}</span>`:`<span class="csum">${esc(x.w.summary||pv(x.w,70))}${m.rule?"":`<button class="sumed" onclick="event.stopPropagation();wSum('${x.w.id}')" title="한 줄 요약 고치기">✎</button>`}</span>`}${g.scene&&(wMeta(x.w,"pov")||wMeta(x.w,"loc")||wMeta(x.w,"when"))?`<span class="cscene">${[wMeta(x.w,"pov")&&"시점 "+wMeta(x.w,"pov"),wMeta(x.w,"loc"),wMeta(x.w,"when")].filter(Boolean).map(esc).join(" · ")}</span>`:""}${g.scene?(wMeta(x.w,"goal")?`<span class="cscene">목표 · ${esc(wMeta(x.w,"goal"))}</span>`:`<span class="cscene" style="opacity:.45">목표?</span>`):""}<span class="muted cch">${chars(x.w.body).toLocaleString()}자${x.w.passage?" · "+esc(x.w.passage):""}</span></div>`).join("")
+      :`<div class="corkcard ${ST_CLS[stOf(x.w)]}" ${dragA(x.w.id)} onclick="go('write',{edit:'${x.w.id}'})"><span class="cst">${esc(stOf(x.w))}</span>${isTouch()&&!m.rule?`<span class="cmv"><button onclick="event.stopPropagation();msMove('${m.id}','${x.w.id}',-1)" title="앞으로">◀</button><button onclick="event.stopPropagation();msMove('${m.id}','${x.w.id}',1)" title="뒤로">▶</button></span>`:""}<b>${esc(x.wTitleOr(w))}</b>${g.poem?`<span class="csum poemsum">${esc(stripMk(x.w.body||"").split("\n").filter(l=>l.trim()).slice(0,4).join("\n"))}</span>`:`<span class="csum">${esc(x.w.summary||pv(x.w,70))}${m.rule?"":`<button class="sumed" onclick="event.stopPropagation();wSum('${x.w.id}')" title="한 줄 요약 고치기">✎</button>`}</span>`}${g.scene&&(wMeta(x.w,"pov")||wMeta(x.w,"loc")||wMeta(x.w,"when"))?`<span class="cscene">${[wMeta(x.w,"pov")&&"시점 "+wMeta(x.w,"pov"),wMeta(x.w,"loc"),wMeta(x.w,"when")].filter(Boolean).map(esc).join(" · ")}</span>`:""}${g.scene?(wMeta(x.w,"goal")?`<span class="cscene">목표 · ${esc(wMeta(x.w,"goal"))}</span>`:`<span class="cscene" style="opacity:.45">목표?</span>`):""}<span class="muted cch">${chars(x.w.body).toLocaleString()}자${x.w.passage?" · "+esc(x.w.passage):""}</span></div>`).join("")
       ||`<p class="muted">아직 ${esc(jo(G(m).item||"글","이","가"))} 없습니다. 위에서 글을 넣거나 새 ${esc(G(m).item||"글")}${esc(jp(G(m).item||"글","을","를"))} 쓰세요.</p>`}</div><p class="hint" style="margin-top:8px">${m.rule?"조건으로 모으는 원고는 순서가 저절로 정해집니다.":"카드를 끌어 순서를 바꿉니다(왼쪽 목차도 같이). 요약이 없으면 첫 문장이 보입니다."}</p>`;
   } else if(V==="check"&&m.genre==="novel"){ body=chkHtml(m);
   } else if(V==="plot"&&m.genre==="novel"){ body=plotHtml(m,ws);
   } else if(V==="board"){
     body=`<div class="sboard">${WSTATUS.map(st=>{ const list=ws.filter(w=>stOf(w)===st);
       return `<div class="scol ${ST_CLS[st]}" data-st="${st}"><p class="scolh"><i class="dot ${ST_CLS[st]}"></i>${st} <span class="muted">${list.length}</span></p>
-        ${list.map(w=>`<div class="scard" draggable="true" data-w="${w.id}"><a href="#" onclick="go('write',{edit:'${w.id}'});return false"><b>${esc(w.title||"(제목 없음)")}</b></a><span class="muted">${chars(w.body).toLocaleString()}자</span>
+        ${list.map(w=>`<div class="scard" draggable="true" data-w="${w.id}"><a href="#" onclick="go('write',{edit:'${w.id}'});return false"><b>${esc(wTitleOr(w))}</b></a><span class="muted">${chars(w.body).toLocaleString()}자</span>
           <select onchange="setWStatus('${w.id}',this.value)" title="상태 바꾸기">${WSTATUS.map(x=>`<option ${x===st?"selected":""}>${x}</option>`).join("")}</select></div>`).join("")||`<p class="muted" style="font-size:13px;margin:6px 2px">비어 있음</p>`}</div>`; }).join("")}</div>
       <p class="hint" style="margin-top:8px">카드를 다른 칸으로 끌거나, 카드 아래 칸에서 상태를 고릅니다. 상태는 서랍·노션에도 같이 바뀝니다.</p>`;
   } else {
@@ -6835,7 +6837,7 @@ function msBodyHtml(m,V){ V=V||ROOM_VIEW; const g=G(m), seq=msSeq(m), ws=seq.fil
     body=`${m.rule||seq.length<2?"":`<div class="binderbar"><button class="btn small ${ROOM_ORDER?"on":"ghost"}" onclick="ROOM_ORDER=!ROOM_ORDER;render()">${ROOM_ORDER?"✓ 순서 다 바꿈":"⇅ 순서 바꾸기"}</button></div>`}<ol class="binder" id="roomlist">${seq.map(x=>{ if(x.p){ dp=x.p.lv-base+1; if(dp===1) has1=true; const nest=dp===2&&has1;
         return `<li class="bpart lv${dp} ${nest?"in1":""}" ${dragA("part:"+x.p.id)}><span class="bt">${!numHas(x.p.t)&&partNum(m,x.p.id)?`<span class="pnum">${partNum(m,x.p.id)}</span> `:""}${esc(x.p.t)}</span>${m.rule||ROOM_ORDER?"":`<button class="badd" onclick="event.stopPropagation();roomNewPiece('${m.id}','${x.p.id}')" title="이 ${esc(g.parts[x.p.lv===1?0:1])} 끝에 새 ${esc(g.item)}" aria-label="새 ${esc(g.item)}">＋</button>`}${more("part:"+x.p.id,x.p.t)}</li>`; }
       const sc=secOf(x.w), out=wOut(x.w);
-      return `<li class="bitem ${dp?"d"+dp:"d0"} ${dp===2&&has1?"in1":""} ${out?"bout":""}" ${dragA(x.w.id)}>${m.rule?`<i class="dot ${ST_CLS[stOf(x.w)]}" title="${esc(stOf(x.w))}"></i>`:`<button type="button" class="dot bdot ${ST_CLS[stOf(x.w)]}" onclick="event.stopPropagation();stMenu(event,'${x.w.id}')" title="상태: ${esc(stOf(x.w))} — 눌러 바꾸기" aria-label="상태 ${esc(stOf(x.w))}, 바꾸기"></button>`}<span class="bn">${sc!=="body"?"":numScheme(m)==="paper"?(numHas(x.w.title)?"":pieceNum(m,x.w.id)):++n}</span><span class="btxt"><a href="#" onclick="go('write',{edit:'${x.w.id}'});return false">${esc(x.w.title||"(제목 없음)")}</a>${x.w.passage?`<span class="bref">${esc(x.w.passage)}</span>`:""}${sc!=="body"||out||x.w.meta?.bookOf?`<span class="btags">${sc!=="body"?`<em>${SEC_N[sc]}</em>`:""}${out?`<em class="out">책에서 뺌</em>`:""}${x.w.meta?.bookOf?`<em class="bk">책에 실을 판</em>`:""}</span>`:""}${g.poem||m.rule?"":`<span class="bsum ${x.w.summary?"":"none"}" onclick="event.stopPropagation();sumEdit(this,'${x.w.id}')" title="한 줄 요약 — 눌러 고치기">${x.w.summary?esc(x.w.summary):"＋ 한 줄 요약"}</span>`}</span><span class="bcnt">${chars(x.w.body).toLocaleString()}자${g.unit==="매"?`<small>${wgMaesu(x.w.body)}매</small>`:""}</span>${x.w.review?.notes?.length?`<span class="revbadge" title="검토 메모">검토 ${x.w.review.notes.length}</span>`:""}${more(x.w.id,x.w.title||"글")}</li>`; }).join("")
+      return `<li class="bitem ${dp?"d"+dp:"d0"} ${dp===2&&has1?"in1":""} ${out?"bout":""}" ${dragA(x.w.id)}>${m.rule?`<i class="dot ${ST_CLS[stOf(x.w)]}" title="${esc(stOf(x.w))}"></i>`:`<button type="button" class="dot bdot ${ST_CLS[stOf(x.w)]}" onclick="event.stopPropagation();stMenu(event,'${x.w.id}')" title="상태: ${esc(stOf(x.w))} — 눌러 바꾸기" aria-label="상태 ${esc(stOf(x.w))}, 바꾸기"></button>`}<span class="bn">${sc!=="body"?"":numScheme(m)==="paper"?(numHas(x.w.title)?"":pieceNum(m,x.w.id)):++n}</span><span class="btxt"><a href="#" onclick="go('write',{edit:'${x.w.id}'});return false">${esc(x.wTitleOr(w))}</a>${x.w.passage?`<span class="bref">${esc(x.w.passage)}</span>`:""}${sc!=="body"||out||x.w.meta?.bookOf?`<span class="btags">${sc!=="body"?`<em>${SEC_N[sc]}</em>`:""}${out?`<em class="out">책에서 뺌</em>`:""}${x.w.meta?.bookOf?`<em class="bk">책에 실을 판</em>`:""}</span>`:""}${g.poem||m.rule?"":`<span class="bsum ${x.w.summary?"":"none"}" onclick="event.stopPropagation();sumEdit(this,'${x.w.id}')" title="한 줄 요약 — 눌러 고치기">${x.w.summary?esc(x.w.summary):"＋ 한 줄 요약"}</span>`}</span><span class="bcnt">${chars(x.w.body).toLocaleString()}자${g.unit==="매"?`<small>${wgMaesu(x.w.body)}매</small>`:""}</span>${x.w.review?.notes?.length?`<span class="revbadge" title="검토 메모">검토 ${x.w.review.notes.length}</span>`:""}${more(x.w.id,x.w.title||"글")}</li>`; }).join("")
       ||`<p class="muted">아직 ${jo(g.item,"이","가")} 없습니다. 「원고 관리」에서 「＋ ${g.parts[0]} 나누기」로 나누고, 「써 둔 글 넣기」나 위 「새 ${g.item}」${jp(g.item,"으로","로")} 채워 보세요.</p>`}</ol>
       <p class="hint" style="margin-top:8px">${m.rule?"조건으로 모으는 원고는 순서가 저절로 정해집니다. 부·장을 나누려면 「직접 다듬기로 바꾸기」.":`${isTouch()?"「⇅ 순서 바꾸기」를 누르면 줄마다 ↑↓가 나옵니다":"줄을 끌어 순서를 바꿉니다"}. ${g.parts[0]}·${g.parts[1]} 아래에 놓인 ${jo(g.item,"이","가")} 그 ${g.parts[0]}·${g.parts[1]}에 들어갑니다. ⋯는 이름·빼기 같은 나머지 일입니다.`}</p>`;
   }
@@ -6868,7 +6870,7 @@ function viewNote(m,V){ const g=G(m), novel=m.genre==="novel", it=g.item;
     board:`<b>얼마나 썼나</b> — 씨앗 → 초고 → 다듬는 중 → 완성.`,scriv:`<b>통째로 읽기</b> — 원고 전체를 한 장처럼 읽고 그 자리에서 고칩니다.`}[V];
   if(!t) return ""; const k=t.indexOf(" — "), head=k>0?t.slice(0,k):t, rest=k>0?t.slice(k+3).replace(/<[^>]+>/g,""):"";   // 굵은 이름만 보이고 긴 설명은 「?」 안으로
   return `<div class="vnote">${tog}<span>${head}${rest?tipHtml(rest):""}</span></div>`; }
-async function wSum(wid){ const w=S.writings.find(x=>x.id===wid); if(!w) return; const t=await askText(`「${w.title||"(제목 없음)"}」 한 줄 요약 — 카드·플롯·PDF 머리에 쓰입니다`,w.summary||""); if(t==null) return; w.summary=t.trim(); w.updated=new Date().toISOString(); save(); render(); }
+async function wSum(wid){ const w=S.writings.find(x=>x.id===wid); if(!w) return; const t=await askText(`「${wTitleOr(w)}」 한 줄 요약 — 카드·플롯·PDF 머리에 쓰입니다`,w.summary||""); if(t==null) return; w.summary=t.trim(); w.updated=new Date().toISOString(); save(); render(); }
 function msPageHtml(m){ const g=G(m), ws=msList(m), chs=msChars(m), pages=msPages(m), td=roomToday(m), am=msAmount(m);
   const dd=m.due?Math.round((new Date(m.due+"T00:00")-new Date(today()+"T00:00"))/864e5):null;
   const others=m.rule?[]:live().filter(w=>!(m.items||[]).includes(w.id)).slice().reverse();
@@ -6932,7 +6934,7 @@ function roomDnd(){
 function wMs(w){ if(!w) return null; const ms=liveMs().filter(m=>!m.rule&&(m.items||[]).includes(w.id)); return ms.find(m=>m.id===ROOM_MS)||ms[0]||null; }
 function wBinder(w){ const m=wMs(w); if(!m) return ""; let n=0;
   return `<nav class="wbinder nofocus"><p class="label" style="margin:0 0 4px;font-size:18px"><a href="#" onclick="roomPick('${m.id}');go('room');return false" style="color:inherit;text-decoration:none">${ICO.closed}${esc(m.title)}</a></p>
-    <ol>${msSeq(m).map(x=>x.p?`<li class="wbp lv${x.p.lv}">${esc(x.p.t)}</li>`:`<li class="${x.w.id===w.id?"cur":""}"><i class="dot ${ST_CLS[stOf(x.w)]}"></i><a href="#" onclick="go('write',{edit:'${x.w.id}'});return false">${++n}. ${esc(x.w.title||"(제목 없음)")}</a></li>`).join("")}</ol>
+    <ol>${msSeq(m).map(x=>x.p?`<li class="wbp lv${x.p.lv}">${esc(x.p.t)}</li>`:`<li class="${x.w.id===w.id?"cur":""}"><i class="dot ${ST_CLS[stOf(x.w)]}"></i><a href="#" onclick="go('write',{edit:'${x.w.id}'});return false">${++n}. ${esc(x.wTitleOr(w))}</a></li>`).join("")}</ol>
     <p class="hint" style="margin-top:8px">${msPages(m)}${m.goal?" / "+m.goal:""}매 · <a href="#" onclick="ROOM_VIEW='scriv';roomPick('${m.id}');go('room');return false">이어 보기</a></p></nav>`; }
 // 곁 칸: 꼭지 메모 · 원고 자료 · 이 글에 나온 인물·주제
 // 쓰기 화면 머리의 모드 띠: 이 글이 들어 있는 원고와 그 성격. 여러 원고에 들었으면 골라서 그 원고 안에서 엽니다
@@ -7040,7 +7042,7 @@ function resPage(m){ const all=(m.research||[]).filter(r=>!(S.deleted||{})[r.id]
   const ed=RES_EDIT?resForm(m,RES_EDIT==="new"?null:all.find(r=>r.id===RES_EDIT)):"";
   const card=r=>`<div class="rescard"><div class="row" style="gap:6px;align-items:baseline;flex-wrap:wrap"><span class="reskind">${RES_IC[r.kind||"기타"]||"◎"} ${esc(r.kind||"기타")}</span><b>${esc(r.t||"(제목 없음)")}</b>${r.ok?`<span class="resok ${r.ok==="확인함"?"y":"n"}">${esc(r.ok)}</span>`:""}<span class="spacer"></span><button class="btn small ghost" onclick="resOpen('${r.id}')">고치기</button><button class="btn small ghost" onclick="resDel('${m.id}','${r.id}')" title="지우기">✕</button></div>
       ${r.body?`<div class="resbody">${esc(r.body)}</div>`:""}<div class="rescite">${esc(resCite(r))}${r.url?` · <a href="${esc(safeUrl?safeUrl(r.url):r.url)}" target="_blank" rel="noopener">링크</a>`:""}</div>
-      ${r.note?`<div class="resnote">✎ ${esc(r.note)}</div>`:""}<div class="row" style="gap:4px;flex-wrap:wrap">${(r.tags||[]).map(t=>`<button class="restag" onclick="RES_TAG=${jsArg(t)};render()">#${esc(t)}</button>`).join("")}<span class="spacer"></span><small class="muted">${used.get(r.id).length?`쓰인 곳: ${used.get(r.id).map(w=>esc(w.title||"(제목 없음)")).join(", ")}`:"아직 쓰이지 않음"} · ${esc(r.at||"")}</small></div></div>`;
+      ${r.note?`<div class="resnote">✎ ${esc(r.note)}</div>`:""}<div class="row" style="gap:4px;flex-wrap:wrap">${(r.tags||[]).map(t=>`<button class="restag" onclick="RES_TAG=${jsArg(t)};render()">#${esc(t)}</button>`).join("")}<span class="spacer"></span><small class="muted">${used.get(r.id).length?`쓰인 곳: ${used.get(r.id).map(w=>esc(wTitleOr(w))).join(", ")}`:"아직 쓰이지 않음"} · ${esc(r.at||"")}</small></div></div>`;
   const table=`<div class="cxtablewrap"><table class="cxtable"><thead><tr><th>종류</th><th>제목</th><th>저자</th><th>연도</th><th>쪽</th><th>확인</th><th>태그</th><th>쓰인 곳</th></tr></thead><tbody>${L.map(r=>`<tr onclick="resOpen('${r.id}')" style="cursor:pointer"><td>${RES_IC[r.kind||"기타"]||""} ${esc(r.kind||"기타")}</td><td><b>${esc(r.t||"(제목 없음)")}</b></td><td>${esc(r.au||"")}</td><td>${esc(r.yr||"")}</td><td>${esc(r.pg||"")}</td><td>${esc(r.ok||"")}</td><td>${esc((r.tags||[]).join(", "))}</td><td>${used.get(r.id).length||""}</td></tr>`).join("")}</tbody></table></div>`;
   return `<section class="sthome respage"><h2 class="sthello" style="font-size:24px">자료 모음 · ${esc(m.title)}</h2>
     <p class="sub" style="text-align:center;margin:-14px 0 14px">${resP(m).intro}</p>
@@ -7083,7 +7085,7 @@ function scrivHtml(m){ const seq=msSeq(m); if(!seq.length) return `<p class="mut
   return `<div class="scriv">${seq.map(x=>{ if(x.p) return `<h3 class="scp lv${x.p.lv}">${esc(x.p.t)}</h3>`; const w=x.w; n++;
     const body=SCRIV_EDIT===w.id?`<w-ed class="page scta" id="scta" contenteditable="true" spellcheck="false" oninput="scrivAuto()">${esc(w.body||"")}</w-ed><div class="row" style="gap:6px;margin-top:6px"><button class="btn small ink" onclick="scrivSave('${w.id}')" title="간직하고 닫기 — 치는 대로 저절로도 간직됩니다">간직</button><small class="muted" id="sctastate">치는 대로 저절로 간직됩니다</small></div>`
       :`<div class="scbody">${(()=>{ const fn=[]; const h=richHtml(stripMemo(w.body||""),fn); return h+fnHtml(fn); })()}</div>${revNotesHtml(w)}`;
-    return `<article class="scw" id="sc-${w.id}"><header><span class="pen scn">${n}</span><b>${esc(w.title||"(제목 없음)")}</b><span class="muted">${esc(w.date||"")} · ${chars(w.body).toLocaleString()}자</span><span class="spacer"></span>${SCRIV_EDIT===w.id?"":`<button class="btn small ghost" onclick="scrivOpen('${w.id}')">고치기</button><button class="btn small ghost" onclick="scrivAuto(true);go('write',{edit:'${w.id}'})">쓰기 화면</button>`}</header>${body}</article>`; }).join("")}</div>`; }
+    return `<article class="scw" id="sc-${w.id}"><header><span class="pen scn">${n}</span><b>${esc(wTitleOr(w))}</b><span class="muted">${esc(w.date||"")} · ${chars(w.body).toLocaleString()}자</span><span class="spacer"></span>${SCRIV_EDIT===w.id?"":`<button class="btn small ghost" onclick="scrivOpen('${w.id}')">고치기</button><button class="btn small ghost" onclick="scrivAuto(true);go('write',{edit:'${w.id}'})">쓰기 화면</button>`}</header>${body}</article>`; }).join("")}</div>`; }
 function scrivSave(wid){ const w=S.writings.find(x=>x.id===wid), t=$("#scta"); if(!w||!t) return; const changed=SCRIV_PREV||t.value!==w.body; scrivAuto(true);
   if(changed){ if(canSync()) syncWriting(w,true); toast("간직했습니다"); }
   SCRIV_EDIT=null; render(); setTimeout(()=>$("#sc-"+wid)?.scrollIntoView({block:"center"}),50); }
@@ -7219,7 +7221,7 @@ function codexPage(c){ const com=cxOrphan(c), W=cxW(c), PK=cxPK(c), P=cxP(PK); C
       ${bk.ment.length?`<div><small class="muted">이 이름이 나온 다른 노트</small> ${bk.ment.map(chip).join(" ")}</div>`:""}
       ${out.length?`<div><small class="muted">이 노트에 나온 다른 노트</small> ${out.map(chip).join(" ")}</div>`:""}</div>`):""}
     ${sec(`나온 글 ${ws.length}편 · 밑줄 ${notes.length}개`,yrs.length>1?yrs.sort().join("·")+"년":"",
-      (ws.map(w=>`<div class="cxhit"><a href="#" onclick="go('write',{edit:'${w.id}'});return false"><b>${esc(w.title||"(제목 없음)")}</b></a><span class="muted"> · ${esc(wTag(w))} · ${esc(w.date||"")}${w.passage?" · "+esc(w.passage):""}${wMeta(w,"beat")?" · 플롯 "+esc(wMeta(w,"beat")):""}</span><div class="sub">${cxSnip(w.body,ns)}</div></div>`).join("")||`<p class="muted" style="margin:0">아직 이 이름이 나온 글이 없습니다.</p>`)
+      (ws.map(w=>`<div class="cxhit"><a href="#" onclick="go('write',{edit:'${w.id}'});return false"><b>${esc(wTitleOr(w))}</b></a><span class="muted"> · ${esc(wTag(w))} · ${esc(w.date||"")}${w.passage?" · "+esc(w.passage):""}${wMeta(w,"beat")?" · 플롯 "+esc(wMeta(w,"beat")):""}</span><div class="sub">${cxSnip(w.body,ns)}</div></div>`).join("")||`<p class="muted" style="margin:0">아직 이 이름이 나온 글이 없습니다.</p>`)
       +(notes.length?`<details class="more"><summary>밑줄 ${notes.length}개</summary>${notes.map(n=>`<div class="dquote">${cxSnip(n.text,ns)}<div class="muted">${esc(noteSrc(n))} · ${esc(n.date||"")}</div></div>`).join("")}</details>`:""))}
   </section>`; }
 // 말씀 노트: 종류를 바꿨을 때 아직 아무것도 안 적은 칸이면 그 종류의 기본 칸으로
@@ -7319,7 +7321,7 @@ async function plotLines(mid){ const m=S.manuscripts.find(x=>x.id===mid); if(!m)
 // 시즌·아크: 5~10화씩 묶어 작은 절정을 관리 (웹소설) — 카드에 화 번호, 절정 화에 ★
 const arcList=m=>(m.plot?.arcs||[]).slice().sort((a,b)=>a.a-b.a);
 function plotArcHtml(m,ws){ const L=msList(m).filter(w=>!wMatter(w)), no=w=>L.indexOf(w)+1, A=arcList(m), inA=a=>w=>{ const n=no(w); return n>=a.a&&n<=a.b; };
-  const card=(w,a)=>{ const n=no(w), pk=a&&n===+a.peak; return `<div class="scard pcard ${pk?"peak":""}"><a href="#" onclick="go('write',{edit:'${w.id}'});return false">${/^\s*\d+\s*화/.test(w.title||"")?"":`<span class="stno">${n}화</span> `}<b>${esc(w.title||"(제목 없음)")}</b></a>${pk?`<span class="pcpeak">★ 절정</span>`:""}<span class="pcsum">${esc(w.summary||pv(w,50))}</span></div>`; };
+  const card=(w,a)=>{ const n=no(w), pk=a&&n===+a.peak; return `<div class="scard pcard ${pk?"peak":""}"><a href="#" onclick="go('write',{edit:'${w.id}'});return false">${/^\s*\d+\s*화/.test(w.title||"")?"":`<span class="stno">${n}화</span> `}<b>${esc(wTitleOr(w))}</b></a>${pk?`<span class="pcpeak">★ 절정</span>`:""}<span class="pcsum">${esc(w.summary||pv(w,50))}</span></div>`; };
   const col=a=>{ const list=ws.filter(inA(a)); return `<div class="scol pcol arccol"><p class="scolh">${esc(a.n)} <span class="muted">${a.a}~${a.b}화${a.peak?` · 절정 ${a.peak}화`:""}</span></p>${a.note?`<p class="hint" style="margin:0 0 6px">${esc(a.note)}</p>`:""}${list.map(w=>card(w,a)).join("")||`<p class="muted" style="font-size:13px;margin:6px 2px">아직 쓴 화가 없습니다</p>`}<div class="row" style="gap:4px;margin-top:6px"><button class="btn small ghost" onclick="arcEdit('${m.id}','${a.id}')">고치기</button><button class="btn small ghost" onclick="arcDel('${m.id}','${a.id}')">빼기</button></div></div>`; };
   const rest=ws.filter(w=>!A.some(a=>inA(a)(w)));
   return `<div class="row" style="gap:6px;margin-bottom:8px;flex-wrap:wrap"><button class="btn small" onclick="arcEdit('${m.id}')">＋ 아크 더하기</button>${A.length?"":`<button class="btn small ghost" onclick="arcAuto('${m.id}')" title="쓴 화를 10화씩 묶어 아크를 만듭니다 (이름·구간은 나중에 고침)">10화씩 나누기</button>`}<small class="hint" style="margin:0">아크마다 구간(화)과 작은 절정을 정해 두면, 5~10화마다 독자에게 줄 보상을 놓치지 않습니다.</small></div>
@@ -7342,7 +7344,7 @@ function calNorm(v,m){ const R=calRules(m||S.manuscripts.find(x=>x.id===ROOM_MS)
 async function calSet(mid){ const m=S.manuscripts.find(x=>x.id===mid); if(!m) return; const v=await askText("원고 달력 — 「연호=그 원년 바로 앞 해(서기)」를 쉼표로 (예: 세종=1418, 문종=1450, 제국력=0). 이야기 시각에 「세종 7년 3월」처럼 적으면 1425년 3월로 정렬합니다. 비우면 달력 없이",m.exportOpts?.cal||""); if(v==null) return; m.exportOpts={...(m.exportOpts||{}),cal:String(v).trim()||undefined}; m.updated=new Date().toISOString(); save(); toast(calRules(m).length?`달력 ${calRules(m).length}개를 정했습니다 — 시간순·알리바이 표가 이 달력으로 정렬됩니다`:"달력 없이 정렬합니다"); render(); }
 function plotTimeHtml(m,ws){ const order=new Map(ws.map((w,i)=>[w.id,i+1])), U=sceneUnits(ws), L=U.slice().sort((a,b)=>stKey(a.st,m).localeCompare(stKey(b.st,m))||order.get(a.w.id)-order.get(b.w.id)||a.k-b.k), no=U.filter(u=>!u.st).length;   // 한 화 안 장면마다
   return `<p class="hint">이야기 속 시간 순서입니다. 왼쪽 번호는 책 순서 — 번호가 뒤섞인 곳이 시간을 엇갈려 놓은 자리입니다.${no?` 「이야기 시각」이 빈 장면 ${no}개는 맨 뒤에.`:""} (장면 정보 → 이야기 시각)</p>
-    <ol class="ptime">${L.map((u,i)=>{ const w=u.w, o=order.get(w.id)+(u.k?u.k/10:0), prev=i?order.get(L[i-1].w.id)+(L[i-1].k?L[i-1].k/10:0):0; return `<li class="${prev&&o<prev?"jump":""}"><span class="pto" title="책 순서">${order.get(w.id)}${u.k?`·${u.k+1}`:""}</span><b>${esc(u.st||"—")}</b><a href="#" onclick="go('write',{edit:'${w.id}'});return false">${esc(w.title||"(제목 없음)")}${u.k?` · 장면 ${u.k+1}`:""}</a><small>${esc([u.pov,u.loc].filter(Boolean).join(" · "))}</small></li>`; }).join("")}</ol>`; }
+    <ol class="ptime">${L.map((u,i)=>{ const w=u.w, o=order.get(w.id)+(u.k?u.k/10:0), prev=i?order.get(L[i-1].w.id)+(L[i-1].k?L[i-1].k/10:0):0; return `<li class="${prev&&o<prev?"jump":""}"><span class="pto" title="책 순서">${order.get(w.id)}${u.k?`·${u.k+1}`:""}</span><b>${esc(u.st||"—")}</b><a href="#" onclick="go('write',{edit:'${w.id}'});return false">${esc(wTitleOr(w))}${u.k?` · 장면 ${u.k+1}`:""}</a><small>${esc([u.pov,u.loc].filter(Boolean).join(" · "))}</small></li>`; }).join("")}</ol>`; }
 function alibiCycle(wid,k,cid){ const w=S.writings.find(x=>x.id===wid); if(!w) return; const M={...(wMeta(w,"alibi")||{})}, key=k+"|"+cid, O=["","있음","언급","주장","없음"], nx=O[(O.indexOf(M[key]||"")+1)%O.length]; if(nx) M[key]=nx; else delete M[key]; metaSet(wid,"alibi",M); save(); render(); }
 function plotAlibiHtml(m,ws){ const L=sceneUnits(ws).filter(u=>u.st).sort((a,b)=>stKey(a.st,m).localeCompare(stKey(b.st,m))), P2=cxScope(m.id).filter(c=>c.kind==="인물"), cell=new Map(), uk=u=>u.w.id+"#"+u.k;   // 장면 단위 (한 화 안 장면마다)
   L.forEach(u=>{ const inW=codexIn(u.txt,m.id).filter(c=>c.kind==="인물"); inW.forEach(c=>cell.set(uk(u)+"|"+c.id,u.loc||"✓")); const pv=P2.find(c=>cxNames(c).includes(u.pov)); if(pv) cell.set(uk(u)+"|"+pv.id,(u.loc||"✓")+" ◉"); });
@@ -7351,7 +7353,7 @@ function plotAlibiHtml(m,ws){ const L=sceneUnits(ws).filter(u=>u.st).sort((a,b)=
   const cols=P2.filter(c=>L.some(u=>cell.has(uk(u)+"|"+c.id)||man(u,c)));
   if(!L.length||!cols.length) return `<p class="muted">장면 정보에 「이야기 시각」과 「장소」를 적고, 본문에 인물 이름이 나오면 「누가 언제 어디에 있었나」 표가 됩니다 — 알리바이·동선 점검용.</p>`;
   return `<p class="hint">인물 × 이야기 시각 → 그 장면의 장소 (◉ 시점 인물). 같은 시각에 두 곳에 있는 인물은 붉게 표시됩니다. 본문에 이름만 나와도 그 장면 장소로 세니, <b>칸을 눌러 직접 고르세요</b> — 있음(●) → 언급만 → 본인 주장 → 없음 → 저절로. 「있음」만 그 자리에 있었던 것으로 셉니다.</p><div class="cxtablewrap"><table class="cxtable palibi"><thead><tr><th>이야기 시각</th><th>장면</th>${cols.map(c=>`<th><i class="wdot sm" style="background:${cxCol(c)}"></i> ${esc(c.name)}</th>`).join("")}</tr></thead><tbody>
-    ${L.map(u=>`<tr><td><b>${esc(u.st)}</b></td><td><a href="#" onclick="go('write',{edit:'${u.w.id}'});return false">${esc(u.w.title||"(제목 없음)")}${u.k?` · 장면 ${u.k+1}`:""}</a></td>${cols.map(c=>{ const v=show(u,c), same=here(u,c)&&L.some(x=>uk(x)!==uk(u)&&stKey(x.st,m)===stKey(u.st,m)&&here(x,c)&&(x.loc||"")!==(u.loc||"")); return `<td class="${same?"clash":""} ${man(u,c)?"man":""}" onclick="alibiCycle('${u.w.id}',${u.k},'${c.id}')" title="누르면 바꿈: 있음 → 언급만 → 본인 주장 → 없음 → 저절로">${esc(v)}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`; }
+    ${L.map(u=>`<tr><td><b>${esc(u.st)}</b></td><td><a href="#" onclick="go('write',{edit:'${u.w.id}'});return false">${esc(u.wTitleOr(w))}${u.k?` · 장면 ${u.k+1}`:""}</a></td>${cols.map(c=>{ const v=show(u,c), same=here(u,c)&&L.some(x=>uk(x)!==uk(u)&&stKey(x.st,m)===stKey(u.st,m)&&here(x,c)&&(x.loc||"")!==(u.loc||"")); return `<td class="${same?"clash":""} ${man(u,c)?"man":""}" onclick="alibiCycle('${u.w.id}',${u.k},'${c.id}')" title="누르면 바꿈: 있음 → 언급만 → 본인 주장 → 없음 → 저절로">${esc(v)}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`; }
 // ───────── 설정 점검 (소설): 설정해 둔 인물·장소·복선이 글에서 실제로 쓰였는지 ─────────
 // 기계로 세는 것(등장 지도·장면 계획 대조·복선 회수)은 볼 때마다 이름·다른 이름으로 새로 셈 — 저장하지 않음. AI 점검은 단추를 누를 때만, 결과는 이 화면에만(카드 → 고칠지는 글쓴이가)
 const chkEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
@@ -7400,10 +7402,10 @@ function chkHtml(m){ const D=chkData(m), {ws,wr}=D, N=ws.length, num=i=>SERIAL(m
   if(!N) return `<p class="hint">원고에 글이 들어오면 여기서 설정이 실제로 쓰였는지 봅니다.</p>`;
   const max=Math.max(1,...D.rows.flatMap(r=>r.n)), cell=(r,i)=>{ const x=r.n[i]; return `<td class="${wr[i]?"":"un"}" ${x?`title="${esc(ws[i].title||"")} — ${x}번"`:""} onclick="go('write',{edit:'${ws[i].id}'})">${x?`<i style="--s:${(0.35+0.65*Math.min(1,x/max)).toFixed(2)};background:${cxCol(r.c)}"></i>`:""}</td>`; };
   const warnN=D.rows.filter(r=>r.flags.some(f=>!f.soft)).length, planN=D.plan.filter(p=>p.length).length, clueN=D.clues.filter(c=>c.st.some(f=>!f.soft)).length;
-  const map=D.rows.length?`<div class="chkmap"><table><thead><tr><th class="nm">항목 <small>${D.rows.length}</small></th>${ws.map((w,i)=>`<th class="${wr[i]?"":"un"}" title="${esc(w.title||"(제목 없음)")}${wr[i]?"":" — 아직 안 씀"}">${num(i)}</th>`).join("")}<th class="fl">살펴볼 것</th></tr></thead><tbody>
+  const map=D.rows.length?`<div class="chkmap"><table><thead><tr><th class="nm">항목 <small>${D.rows.length}</small></th>${ws.map((w,i)=>`<th class="${wr[i]?"":"un"}" title="${esc(wTitleOr(w))}${wr[i]?"":" — 아직 안 씀"}">${num(i)}</th>`).join("")}<th class="fl">살펴볼 것</th></tr></thead><tbody>
     ${D.rows.map(r=>`<tr class="${r.flags.some(f=>!f.soft)?"warn":""}"><th class="nm"><a href="#" onclick="stOpen('cx:${r.c.id}');return false" title="${esc([r.c.kind,...(r.c.aliases||[]).length?["다른 이름: "+r.c.aliases.join(", ")]:[]].filter(Boolean).join(" · "))}"><i class="wdot sm" style="background:${cxCol(r.c)}"></i>${esc(r.c.name)}</a></th>${ws.map((_,i)=>cell(r,i)).join("")}<td class="fl">${r.flags.map(chkFlag).join("")}</td></tr>`).join("")}${(()=>{ const L=minorStats(m).filter(x=>!x.c.mute&&x.total); if(!L.length) return ""; const mx=Math.max(1,...L.flatMap(x=>x.n)); return `<tr class="grp"><th class="nm" colspan="${N+2}"><a href="#" onclick="stOpen('cxk:~minor');return false">∘ 스쳐 간 것 ${L.length}</a> <small class="muted">이름만 등록된 것</small></th></tr>`+L.map(x=>`<tr class="minor"><th class="nm"><a href="#" onclick="stOpen('cx:${x.c.id}');return false">${esc(x.c.name)}</a></th>${ws.map((_,i)=>`<td class="${wr[i]?"":"un"}" onclick="go('write',{edit:'${ws[i].id}'})">${x.n[i]?`<i style="--s:${(0.35+0.65*Math.min(1,x.n[i]/mx)).toFixed(2)};background:#b9b2a6"></i>`:""}</td>`).join("")}<td class="fl">${MINOR_UP(x)?`<span class="chkf">⬆ 여러 편에 나옴 — <a href="#" onclick="cxPromote('${x.c.id}');return false">정식 요소로</a></span>`:""}</td></tr>`).join(""); })()}</tbody></table></div>`
     :`<p class="hint">이 원고의 노트(월드)에 항목이 없습니다. 왼쪽 「월드」에서 인물·장소를 만들면 여기서 등장을 셉니다.</p>`;
-  const plan=ws.map((w,i)=>D.plan[i].length?`<li><a href="#" onclick="go('write',{edit:'${w.id}'});return false">${num(i)} ${esc(w.title||"(제목 없음)")}</a> ${D.plan[i].map(chkFlag).join("")}</li>`:"").join("");
+  const plan=ws.map((w,i)=>D.plan[i].length?`<li><a href="#" onclick="go('write',{edit:'${w.id}'});return false">${num(i)} ${esc(wTitleOr(w))}</a> ${D.plan[i].map(chkFlag).join("")}</li>`:"").join("");
   const clue=D.clues.length?`<table class="cxtable chkclue"><thead><tr><th>복선</th><th>심은 장면</th><th>회수 장면</th><th>본문 등장</th><th>상태</th></tr></thead><tbody>${D.clues.map(c=>{ const sc=(v,i)=>v?`${esc(v)}${i>=0?` <small class="muted">(${num(i)})</small>`:""}`:`<span class="muted">—</span>`;
       return `<tr><td><a href="#" onclick="stOpen('cx:${c.c.id}');return false">${esc(c.c.name)}</a></td><td>${sc(c.pS,c.p)}</td><td>${sc(c.qS,c.q)}</td><td>${c.apps.length?c.apps.map(num).join(" · "):`<span class="muted">없음</span>`}</td><td>${c.st.length?c.st.map(chkFlag).join(""):`<span class="chkf ok">✓ 심고 거둠</span>`}</td></tr>`; }).join("")}</tbody></table>`
     :`<p class="hint">「단서·복선」 노트가 없습니다. 월드에서 종류를 「단서·복선」으로 만들고 「심은 장면」「회수 장면」 칸에 글 제목이나 번호(예: 3화)를 적으면 여기서 따라갑니다.</p>`;
@@ -7466,7 +7468,7 @@ async function wsAuto(m,w){ if(!wsAutoOn()||!SERVER||!(CONF.ai||CONF.aiKeys?.cla
   const P=cxP(m.genre&&CX_PROF[m.genre]?m.genre:"free",m);
   try{ const r=await gcall("coWrite",{mode:"worldsync",...wsReqX(m),body:`■ ${w.title||""}\n${stripMemo(w.body||"")}`.slice(0,14000),settings:fbSettings(m),rules:cxSys(m.id,"rules")?.body||"",kinds:P.kinds.filter(k=>k!=="기타"),tpl:P.kinds.map(k=>`${k}: ${(P.tpl[k]||[]).join("·")}`).join(" / "),title:m.title,genre:G(m).n});
     const D=WS_PEND[m.id]||(WS_PEND[m.id]={add:[],update:[],rel:[],promote:[],from:[]}), [n,k]=wsTake(m,r,D);
-    if(!n&&!k) return; if((n||k)&&!D.from.includes(w.title||"")) D.from.push(w.title||"(제목 없음)");
+    if(!n&&!k) return; if((n||k)&&!D.from.includes(w.title||"")) D.from.push(wTitleOr(w));
     toast(`「${w.title||"방금 글"}」 — ${[n?`중요해 보이는 것 ${n}개`:"",k?`스쳐 간 것 후보 ${k}개`:""].filter(Boolean).join(" · ")} — 「✦ 새 요소」에서 골라 넣으세요`); if(tab==="room") render(); else document.querySelectorAll("[data-wspend]").forEach(x=>x.textContent=wsPendN(m.id)); }
   catch(_){ try{ localStorage.removeItem(k); }catch(__){} } }
 const wsPendN=mid=>{ const D=WS_PEND[mid]; return D?D.add.length+D.update.length+D.rel.length+(D.promote||[]).length+(D.minors||[]).length:0; };
@@ -7475,7 +7477,7 @@ function wsPendOpen(mid){ const D=WS_PEND[mid]; if(!D) return; const has=n=>cxAl
   WS={mid,busy:false,scope:"auto",add:D.add.filter(x=>!has(x.name)),promote:(D.promote||[]).filter(x=>cxMinor(mid).some(c=>c.name===x.name)),update:D.update,rel:D.rel,minors:D.minors||[],minorN:(D.minors||[]).length,note:`글을 떠날 때 저절로 찾은 것 — ${D.from.map(t=>`「${t}」`).join(" ")}`}; WS.pick=wsPick(WS); wsDraw(); }
 function plotHtml(m,ws0){ const lines=m.plot?.lines||[], lc=n=>PL_COL[lines.indexOf(n)%PL_COL.length], povs=[...new Set(ws0.map(w=>wMeta(w,"pov")).filter(Boolean))], ws=ws0.filter(w=>(!PLOT_LINE||wMeta(w,"pline")===PLOT_LINE)&&(!PLOT_POV||wMeta(w,"pov")===PLOT_POV)), st=plotStages(m), cur=Object.entries(PLOT_SETS).find(([,v])=>v.join()===st.join())?.[0]||"직접", un=ws.filter(w=>!st.includes(wMeta(w,"beat")));
   const people=w=>codexIn(w.body,m.id).filter(c=>c.kind==="인물"||(!c.kind&&m.genre==="novel")).slice(0,5);
-  const card=w=>`<div class="scard pcard" draggable="true" data-w="${w.id}" ${wMeta(w,"pline")&&lines.includes(wMeta(w,"pline"))?`style="border-left:4px solid ${lc(wMeta(w,"pline"))}"`:""}><a href="#" onclick="go('write',{edit:'${w.id}'});return false"><b>${esc(w.title||"(제목 없음)")}</b></a>${chars(w.body)?"":`<span class="pcplan" title="아직 본문이 없는 계획 카드">계획</span>`}${wMeta(w,"pov")||wMeta(w,"st")?`<span class="pcmeta">${wMeta(w,"pov")?`◉ ${esc(wMeta(w,"pov"))}`:""}${wMeta(w,"st")?` · ${esc(wMeta(w,"st"))}`:""}</span>`:""}<span class="pcsum">${esc(w.summary||pv(w,60))}${m.rule?"":`<button class="sumed" onclick="wSum('${w.id}')" title="한 줄 요약 고치기">✎</button>`}</span>
+  const card=w=>`<div class="scard pcard" draggable="true" data-w="${w.id}" ${wMeta(w,"pline")&&lines.includes(wMeta(w,"pline"))?`style="border-left:4px solid ${lc(wMeta(w,"pline"))}"`:""}><a href="#" onclick="go('write',{edit:'${w.id}'});return false"><b>${esc(wTitleOr(w))}</b></a>${chars(w.body)?"":`<span class="pcplan" title="아직 본문이 없는 계획 카드">계획</span>`}${wMeta(w,"pov")||wMeta(w,"st")?`<span class="pcmeta">${wMeta(w,"pov")?`◉ ${esc(wMeta(w,"pov"))}`:""}${wMeta(w,"st")?` · ${esc(wMeta(w,"st"))}`:""}</span>`:""}<span class="pcsum">${esc(w.summary||pv(w,60))}${m.rule?"":`<button class="sumed" onclick="wSum('${w.id}')" title="한 줄 요약 고치기">✎</button>`}</span>
     ${lines.length?`<select class="plsel" onchange="metaSet('${w.id}','pline',this.value);render()" title="이 장면이 움직이는 줄거리 줄"><option value="">줄거리 줄 —</option>${lines.map(l=>`<option ${wMeta(w,"pline")===l?"selected":""}>${esc(l)}</option>`).join("")}</select>`:""}
     ${people(w).length?`<span class="pcppl">${people(w).map(c=>`<a href="#" onclick="stOpen('cx:${c.id}');return false" title="${esc(c.name)} 항목으로">${cxIc(c)} ${esc(c.name)}</a>`).join("")}</span>`:""}
     <select onchange="plotSet('${w.id}',this.value)" title="단계 옮기기">${[["","아직"],...st.map(s=>[s,s])].map(([v,n])=>`<option value="${esc(v)}" ${(wMeta(w,"beat")||"")===v||(!v&&!st.includes(wMeta(w,"beat")))?"selected":""}>${esc(n)}</option>`).join("")}</select></div>`;
@@ -7581,7 +7583,7 @@ const aiRefsText=m=>(m?.research||[]).slice(0,12).map(r=>`- ${r.t||"자료"}: ${
 // 월드(노트 항목·섹션·배경 + 정리 규칙)를 AI에게 — 피드백·설정 정리와 같은 내용
 // 원고 안 앞 두 글·뒤 한 글의 제목·요약(없으면 앞부분)과 플롯 단계 — 「앞 내용과 맞는지」를 볼 수 있게
 function aiAround(w){ const m=w&&wMs(w); if(!m) return ""; const L=msList(m), i=L.findIndex(x=>x.id===w.id); if(i<0) return "";
-  const one=x=>`「${x.title||"(제목 없음)"}」${wMeta(x,"beat")?` [${wMeta(x,"beat")}]`:""} ${(x.summary||stripMemo(x.body||"").replace(/\[\^+[^\]]*\]/g,"").replace(/\s+/g," ").slice(0,300)).trim()}`;
+  const one=x=>`「${wTitleOr(x)}」${wMeta(x,"beat")?` [${wMeta(x,"beat")}]`:""} ${(x.summary||stripMemo(x.body||"").replace(/\[\^+[^\]]*\]/g,"").replace(/\s+/g," ").slice(0,300)).trim()}`;
   const pre=L.slice(Math.max(0,i-2),i).map(one), nx=L.slice(i+1,i+2).map(one);
   return [`원고 「${m.title||""}」 ${L.length}개 가운데 ${i+1}번째${wMeta(w,"beat")?` · 이 글의 플롯 단계: ${wMeta(w,"beat")}`:""}`,...(pre.length?["앞 글:",...pre]:[]),...(nx.length?["뒤 글:",...nx]:[])].join("\n").slice(0,2400); }
 const aiWorldText=m=>{ if(!m) return ""; const r=cxSys(m.id,"rules")?.body; return (fbSettings(m)+(r?`\n[정리 규칙] ${r.replace(/\s+/g," ").slice(0,800)}`:"")).trim(); };
@@ -8317,7 +8319,7 @@ function sumEdit(el,wid){ const w=S.writings.find(x=>x.id===wid); if(!w||el.quer
 // ── 책에 실을 판: 묵상·설교를 원본은 그대로 두고, 원고 안에서 읽는 글로 다듬을 사본 (원고 차례의 그 자리에 들어감)
 const bookVerOf=w=>w?live().filter(x=>x.meta?.bookOf===w.id):[];
 function bookVerMake(mid,wid){ const m=S.manuscripts.find(x=>x.id===mid), w=S.writings.find(x=>x.id===wid); if(!m||!w||m.rule) return; const i=(m.items||[]).indexOf(wid); if(i<0) return;
-  if(!confirm(`「${w.title||"(제목 없음)"}」의 책에 실을 판을 만들까요?\n\n· 원본 ${w.type||"글"}은 서랍에 그대로 남고, 이 원고의 차례 그 자리에는 사본이 들어갑니다.\n· 사본은 「귀 → 눈」 다듬기로 읽는 문장으로 고쳐 쓰면 됩니다. 원본은 바뀌지 않습니다.`)) return;
+  if(!confirm(`「${wTitleOr(w)}」의 책에 실을 판을 만들까요?\n\n· 원본 ${w.type||"글"}은 서랍에 그대로 남고, 이 원고의 차례 그 자리에는 사본이 들어갑니다.\n· 사본은 「귀 → 눈」 다듬기로 읽는 문장으로 고쳐 쓰면 됩니다. 원본은 바뀌지 않습니다.`)) return;
   const now=new Date().toISOString(), id=uid(), nw={id,date:today(),track:"book",type:m.genre==="essay"?"에세이":"자유 글",title:w.title||"",passage:w.passage||"",summary:w.summary||"",topics:[...(w.topics||[])],situations:[...(w.situations||[])],status:WSTATUS.includes(w.status)?w.status:"초고",body:w.body||"",updated:now,meta:{bookOf:w.id},metaTs:{bookOf:now}};
   S.writings.push(nw); histSkip(nw); m.items=[...m.items]; m.items[i]=id; m.updated=now; save(); toast("책에 실을 판을 만들었습니다 — 원본은 서랍에 그대로 있습니다"); go("write",{edit:id}); }
 function bookOfCard(w){ const src=w?.meta?.bookOf&&S.writings.find(x=>x.id===w.meta.bookOf&&!x.trashed), vers=bookVerOf(w);
@@ -9000,7 +9002,7 @@ function ctxFind(t){ let el=t;
     if(d>0&&el.querySelectorAll){ for(const [re,k] of CTX_PAT){ const ids=[...new Set([...el.querySelectorAll("[onclick]")].map(x=>(x.getAttribute("onclick")||"").match(re)).filter(Boolean).map(m=>m[1]))]; if(ids.length===1) return {k,id:ids[0]}; if(ids.length>1) break; } } }
   return null; }
 const clip=(t,msg)=>navigator.clipboard?.writeText(t).then(()=>toast(msg||"복사했습니다"),()=>toast("복사하지 못했습니다"));
-function ctxWriting(id){ const w=S.writings.find(v=>v.id===id); if(!w) return null; const t=w.title||"(제목 없음)";
+function ctxWriting(id){ const w=S.writings.find(v=>v.id===id); if(!w) return null; const t=wTitleOr(w);
   if(w.trashed) return [t,[{t:"되살리기",ic:"↺",fn:()=>restoreWriting(id)},{t:"완전히 지우기",ic:"✕",danger:true,fn:()=>purgeWriting(id)}]];
   const now=()=>new Date().toISOString(), can=liveMs().filter(m=>!m.rule&&!(m.items||[]).includes(id)), rm=tab==="room"&&liveMs().find(m=>m.id===ROOM_MS&&!m.rule&&(m.items||[]).includes(id));
   const here=tab==="write"&&editId===id;
@@ -9281,7 +9283,7 @@ function cmpOpen(w,nw,label,o={}){ const live=editId===w.id&&$("#wbody"), body=l
   if(!o.noSnap){ const ok=impSnap(w,`${label} ${stampName()}`,cmpApply(body,cur,H)); save(); if(!ok) toast("이름 붙인 판이 10개라 이번 판은 남기지 못했습니다"); }
   const ov=document.createElement("div"); ov.className="bookview";
   const draw=()=>{ const on=H.filter(h=>h.on).length;
-    ov.innerHTML=`<div class="bv-bar"><b class="pen" style="font-size:22px">지금 ↔ ${esc(label)}</b><span class="muted">「${esc(w.title||"(제목 없음)")}」 · 고친 곳 ${H.length} · 고른 것 ${on}</span><span class="spacer"></span>
+    ov.innerHTML=`<div class="bv-bar"><b class="pen" style="font-size:22px">지금 ↔ ${esc(label)}</b><span class="muted">「${esc(wTitleOr(w))}」 · 고친 곳 ${H.length} · 고른 것 ${on}</span><span class="spacer"></span>
       <button class="btn small" data-all>${on===H.length?"모두 풀기":"모두 고르기"}</button><button class="btn small ink" data-apply ${on?"":"disabled"}>고른 고침 반영</button><button class="btn small" data-x>닫기</button></div>
       <div class="sheet cmpview"><div class="cmphead"><span>지금 글</span><span>${esc(label)}</span></div>${rows.map((r,k)=>{ if(r.same!=null){ const p=rows[k-1], n=rows[k+1]; if((p&&p.h!=null)||(n&&n.h!=null)) return `<div class="cmpsame">${esc(r.same)}</div>`; return (p&&p.same!=null)?"":`<div class="cmpgap">· · · 같은 줄 · · ·</div>`; }
         const h=H[r.h], L=h.dels.map(ci=>cur[ci].key), R=h.adds; let lh=L.map(esc), rh=R.map(esc);
@@ -9341,8 +9343,8 @@ function docxMsView(m,res,miss,label){ res.forEach(r=>{ const cur=impItems(r.w.b
   const draw=()=>{ ov.innerHTML=`<section class="sheet" style="max-width:680px;margin:36px auto;display:grid;gap:12px">
     <div class="row"><p class="label" style="margin:0">${esc(label)} · 「${esc(m.title)}」</p><span class="spacer"></span><button class="btn small ghost" data-x>닫기</button></div>
     <p class="hint" style="margin:0">고친 ${esc(G(m).item)} ${ch.length} · 같은 ${esc(G(m).item)} ${res.length-ch.length}${miss.length?` · 교정본에서 찾지 못한 ${esc(G(m).item)} ${miss.length}`:""}. 교정본은 각 ${esc(G(m).item)}의 「이름 붙인 판」에도 남겨 두었습니다.</p>
-    <div class="implist">${ch.map((r,i)=>`<div class="row" style="gap:8px"><b style="flex:1">${esc(r.w.title||"(제목 없음)")}</b><span class="muted">${r.done?"반영함":`고친 곳 ${r.H.length}`}</span><button class="btn small" data-i="${i}">나란히 보기</button></div>`).join("")||`<p class="muted">교정본이 지금 원고와 같습니다.</p>`}</div>
-    ${miss.length?`<details class="more"><summary>찾지 못한 ${esc(G(m).item)}</summary><p class="hint">${miss.map(w=>esc(w.title||"(제목 없음)")).join(" · ")} — 교정본에서 제목이 바뀌었으면 그 글을 열어 「워드 교정본과 비교」로 하나씩 비교할 수 있습니다.</p></details>`:""}
+    <div class="implist">${ch.map((r,i)=>`<div class="row" style="gap:8px"><b style="flex:1">${esc(r.wTitleOr(w))}</b><span class="muted">${r.done?"반영함":`고친 곳 ${r.H.length}`}</span><button class="btn small" data-i="${i}">나란히 보기</button></div>`).join("")||`<p class="muted">교정본이 지금 원고와 같습니다.</p>`}</div>
+    ${miss.length?`<details class="more"><summary>찾지 못한 ${esc(G(m).item)}</summary><p class="hint">${miss.map(w=>esc(wTitleOr(w))).join(" · ")} — 교정본에서 제목이 바뀌었으면 그 글을 열어 「워드 교정본과 비교」로 하나씩 비교할 수 있습니다.</p></details>`:""}
     ${ch.some(r=>!r.done)?`<div class="row" style="gap:6px"><button class="btn ink" data-allin>남은 ${esc(G(m).item)}의 고침 모두 반영</button><small class="hint">지금 글은 각각 이전 판으로 남습니다</small></div>`:""}</section>`;
     ov.querySelector("[data-x]").onclick=()=>{ ov.remove(); render(); };
     ov.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{ const r=ch[+b.dataset.i]; cmpOpen(r.w,r.nw,label,{noSnap:true,after:()=>{ r.done=true; draw(); }}); });
@@ -9545,7 +9547,7 @@ function renderArchive(){
     if(own&&ARCH_GROUP&&!q){ const gg=GRP.get(own.id)||{m:own,n:0,d:""}; gg.n++; if(w.date>gg.d) gg.d=w.date; GRP.set(own.id,gg); return; }   // 원고의 글은 원고별로 한 줄 (찾을 때만 낱장)
     const path=own?[own.title,...msPath(own,w.id)].join(" › "):"";
     items.push({d:w.date,html:`<div class="item"><div class="row"><span class="label ${w.track}" style="margin:0;font-size:19px">[${esc(wTag(w))}]${w.length?" "+esc(w.length):""}</span>${w.passage?`<span class="muted">${esc(w.passage)}</span>`:""}${w.status&&w.status!=="초고"?`<span class="chip on" style="cursor:default">${esc(w.status)}</span>`:""}<span class="spacer"></span>${nState(w)}</div>
-      <a href="#" onclick="go('write',{edit:'${w.id}'});return false" class="myeongjo" style="font-size:18px;color:var(--ink)"><b>${esc(w.title||"(제목 없음)")}</b></a>
+      <a href="#" onclick="go('write',{edit:'${w.id}'});return false" class="myeongjo" style="font-size:18px;color:var(--ink)"><b>${esc(wTitleOr(w))}</b></a>
       <div class="muted">${w.date} · ${chars(w.body).toLocaleString()}자${path?` · ${ICO.closed}${esc(path)}`:ms.length?` · ${ms.map(m=>ICO.closed+esc(m.title)).join(" ")}`:""}${w.fromNote?" · 밑줄에서 키운 글":""}</div>
       ${tp.length?`<div>${tp.map(t=>`<a href="#" class="tag" onclick="setFilt('topic',${jsArg(t)});render();return false">#${esc(t)}</a>`).join("")}</div>`:""}
       <div class="sub">${esc(pv(w,130))}…</div></div>`}); });
@@ -9956,6 +9958,8 @@ function genManualSection(){ return `<section class="sheet tape c compact"><p cl
 const VM={};
 const vmVirtue=d=>{ const y=+d.slice(0,4), m=+d.slice(5,7), tr=y%2===0?"홍익":"극기", r=(VT[tr]||[])[m-1]||[]; return {tr,m,v:r[0]||"",id:r[1]||"",hj:r[2]||"",mean:r[3]||"",df:r[4]||""}; };
 async function vmLoad(ym){ if(ym in VM) return VM[ym]; let L=null; try{ const r=await fetch(`med/${ym}.json`); if(r.status===404){ VM[ym]=null; return null; } if(!r.ok) return null; L=await r.json(); }catch(_){ return null; } VM[ym]=Array.isArray(L)?L:null; return VM[ym]; }   /* 인터넷이 끊겨 못 받은 것은 기억하지 않음(다시 이어지면 받음) */
+// 인성 묵상은 제목 칸이 없어 — 제목이 비었으면 그날의 말로 보여 줌(서랍·감사일기 「오늘 쓴 글」·달력 등, 팀장님 2026-12-07)
+const wTitleOr=w=>(w&&w.title)||(GEN&&w&&w.track==="bible"&&!["큐티",THX_T].includes(w.type)&&w.date?vmTitleOf(w.date):"")||"(제목 없음)";
 const vmEntry=d=>(VM[d.slice(0,7)]||[]).find(x=>x.d===d)||null;
 const vmImg=(f,w)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(String(f).replace(/^File:/,""))}?width=${w||360}`;
 function vmBodyHtml(d){ const e=vmEntry(d);
@@ -9967,7 +9971,10 @@ function vmBodyHtml(d){ const e=vmEntry(d);
     ${e.act?`<section class="vmbox vmactbox"><h4>${SI("with")}오늘 도장에서</h4><p>${esc(e.act)}</p></section>`:""}
     <div class="gqacts"><button type="button" class="btn small" onclick="gqToNote()" title="오늘의 말을 아래 노트에 옮깁니다">↘ 오늘의 말을 노트에</button></div>
     ${e.img&&e.imgCap?`<p class="vmcredit">그림: ${esc(e.imgCap)} · 위키미디어 커먼즈</p>`:""}`; }
-function vmPaint(d){ vmLoad(d.slice(0,7)).then(()=>{ const b=$("#vmbody"), c=$("#gqcard"); if(b&&c&&c.dataset.d===d){ b.innerHTML=vmBodyHtml(d); noWidow(b); } }); }
+function vmPaint(d){ vmLoad(d.slice(0,7)).then(()=>{ const b=$("#vmbody"), c=$("#gqcard"); if(b&&c&&c.dataset.d===d){ b.innerHTML=vmBodyHtml(d); noWidow(b); } vmTitleFill(d); }); }
+// 인성 묵상은 제목 칸 없이 — 그날의 말(명언)이 제목이 됨(팀장님 2026-12-07 「제목은 오늘 묵상이 제목이 되면 됨」)
+function vmTitleOf(d){ const e=vmEntry(d), V=vmVirtue(d); if(!e) return `${V.m}월의 인성 · ${V.v}`; const q=String(e.q||"").replace(/\s+/g," ").trim(); return (q.length>48?q.slice(0,47)+"…":q)+(e.who?" — "+e.who:""); }
+function vmTitleFill(d){ const ti=$("#wtitle"); if(!ti||!ti.classList.contains("gennotitle")) return; if(ti.value.trim()&&ti.dataset.auto!=="1") return; const t=vmTitleOf(d); if(ti.value===t) return; ti.value=t; ti.dataset.auto="1"; }
 function vmAskAdd(i){ const e=vmEntry(gqDate()), q=e?.ask?.[i], b=$("#wbody"); if(!q||!b) return toast("노트를 연 뒤에 넣을 수 있어요"); const line="Q. "+q; if(b.value.includes(line)) return toast("이미 노트에 있어요");
   const at=qtNoteAt(b,/^■\s*(비추어|생각|깨달음)[^\n]*\n?/m); TINS_LABEL="오늘의 묵상 질문 넣기"; tInsert(b,line+"\n",at,at); toast("질문을 노트에 넣었어요"); }
 function vmHeadHtml(d){ const V=vmVirtue(d), x=new Date(d+"T12:00");
@@ -10246,6 +10253,18 @@ async function brdAdminBody(){ const box=$("#badmbody"); if(!box) return; box.in
     else { const r=await brdCall("list",{hidden:true,limit:60},{ask:true}); const L=r.posts||[];
       box.innerHTML=L.length?`<ul class="badmlist">${L.map(p=>`<li><div class="badmwho">${brdBadge(p.nick,p.role,"sm")}<small>${esc((BRD_KIND[p.kind]||["글"])[0])} · ${esc(brdDayLabel(brdDateOf(p)))}</small></div><p class="badmtxt">${esc(brdExcerpt(p).slice(0,160))}</p><button type="button" class="btn small" data-hide="${esc(p.pid)}" data-on="0">가림 풀기</button></li>`).join("")}</ul>`:`<p class="muted">가린 글이 없어요.</p>`; }
   }catch(err){ box.innerHTML=`<p class="muted">${esc(err.message)}</p>`; } }
+// ───────── 이달의 추천 책을 서고에 저절로(2026-12-07 팀장님 「베타테스터에게 추천도서를 바로 서고에 넣어서」) ─────────
+// 달마다 그 달 추천 책(books-rec.json)을 「추천」 상태로 꽂음 — 서고 맨 앞 「추천 책」 칸, 펴서 「읽기 시작」하면 열람대로. 이미 있는 제목은 건너뜀, 한 번 넣은 달은 S.settings.recAdded
+let REC_BUSY=false;
+async function recSeed(){ if(!GEN||REC_BUSY||!READY) return; const ym=today().slice(0,7), done=S.settings.recAdded||[]; if(done.includes(ym)) return; REC_BUSY=true;
+  try{ const R=await brecLoad(), L=R[ym]||[]; if(!L.length) return; const key=t=>String(t||"").replace(/[\s\p{P}]/gu,"").toLowerCase(), added=[];
+    for(const r of L){ if(S.books.some(b=>key(b.title)===key(r.title))) continue; const b={id:uid(),title:r.title,authors:r.author?[r.author]:[],publisher:r.pub||"",isbn:r.isbn||"",cover:"",page:0,total:0,status:"추천",recYm:ym,recKind:r.kind||"",recWhy:r.why||"",started:"",added:today()}; S.books.push(b); added.push(b); }
+    S.settings.recAdded=[...done,ym].slice(-36); save(); if(tab==="shelf") render();
+    for(const b of added){ try{ const r=await apiGet("/api/books",{q:b.isbn||(b.title+" "+(b.authors[0]||""))}), R2=r.results||[], hit=R2.find(x=>key(x.title).includes(key(b.title)))||R2[0];
+      if(hit){ if(/^https?:/.test(hit.cover||"")) b.cover=String(hit.cover).replace(/^http:/,"https:"); if(!b.publisher&&hit.publisher) b.publisher=hit.publisher; if(!b.total&&hit.pages) b.total=+hit.pages||0; if(!b.isbn&&hit.isbn) b.isbn=String(hit.isbn).split(" ").pop(); if(hit.description&&!b.description) b.description=hit.description; } }catch(_){} }
+    if(added.length){ save(); if(tab==="shelf") render(); }
+  }finally{ REC_BUSY=false; } }
+function recStart(id){ const b=S.books.find(x=>x.id===id); if(!b) return; b.status="읽는 중"; b.started=today(); if(!S.settings.currentBook||!S.books.some(x=>x.id===S.settings.currentBook&&bkOpenNow(x))) S.settings.currentBook=id; save(); toast("열람대로 옮겼어요 — 읽은 쪽을 적어 보세요"); render(); openBook(id); }
 // ───────── 초대 암호 (2026-11-22 팀장님 「새 주소를 받는 사람만 쓸 수 있도록」) ─────────
 // 처음 한 번 초대 암호를 넣으면 이 기기에 기억(seojae-gen.inv). 앱은 암호의 SHA-256 지문만 알고, 공개 창구(매일성경·AI·찬송가·책 찾기)도 같은 암호를 확인함.
 const INV_HASH="0bc5d60454ead4db06031b3b9e48ab34ce1fc489d3e13241683063cacf972f80", INV_KEY="seojae-gen.inv";

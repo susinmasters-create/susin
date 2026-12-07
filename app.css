@@ -3756,3 +3756,42 @@ header .streak span{display:block;overflow:hidden;text-overflow:ellipsis;white-s
 .mancard.soon{opacity:.85}
 .soonpill{font-family:var(--ui-font);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line-strong);color:var(--ink-soft)}
 .badmrole select{flex:1;min-width:0;min-height:38px;border-radius:10px;border:1px solid var(--line-strong);background:var(--field-bg);color:var(--ink);font:inherit;padding:0 10px}
+
+/* 쓰는 칸·거울 층: 낱말 가운데서 줄이 바뀌지 않게(원고지는 빼고 — 둘을 함께 바꿔야 겹침이 맞음) */
+body:not([data-dpaper="wongo"]) w-ed,body:not([data-dpaper="wongo"]) .hmirror{word-break:keep-all!important;overflow-wrap:anywhere!important}
+
+/* ───────── 책장 새 디자인(2026-12-07 팀장님 「열람대·서고가 너무 무거워 — 트렌디한 책장으로」): 흰 선반 카드 + 옅은 원목 선반 한 줄, 나무결·처마·놋쇠 걷음 ───────── */
+.libcase{background:var(--paper)!important;background-image:none!important;border:.5px solid var(--line)!important;border-radius:20px!important;box-shadow:var(--sh-sm,0 1px 3px rgba(0,0,0,.06))!important;padding:6px 18px 18px!important;--shelf:#e7d9c4;--shelf-2:#d9c6a8}
+:root[data-theme="dark"] .libcase{--shelf:#4a4038;--shelf-2:#3a322b}
+.libcrown,.libbase{display:none!important}
+.libshelf{padding:14px 0 0!important;background:none!important}
+.libplate{background:var(--fill)!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:999px!important;margin:0 0 6px 2px!important;padding:4px 12px!important;font-family:var(--ui-font)!important;font-size:13px!important;font-weight:700;color:var(--ink)!important;text-shadow:none!important;letter-spacing:0!important}
+.libplate small,.libplate .lnum,.libplate .lbay{color:var(--faint)!important;font-family:var(--ui-font)!important;background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important}
+.libbooks{background:none!important;background-image:none!important;box-shadow:none!important;border:0!important;min-height:150px!important;padding:12px 6px 0!important;gap:3px!important}
+.librow::after{content:""!important;display:block!important;height:8px!important;margin:0!important;border-radius:4px!important;background:linear-gradient(180deg,var(--shelf),var(--shelf-2))!important;box-shadow:0 8px 14px -10px rgba(60,40,20,.35)!important;border:0!important}
+.libempty{min-height:110px!important}
+.libempty p{color:var(--faint)!important;font-family:var(--ui-font)!important;font-size:14px!important;margin:0 0 18px!important;text-shadow:none!important}
+.libnav{border:.5px solid var(--line-strong)!important;background:var(--paper)!important;color:var(--ink)!important;font-family:var(--ui-font)!important;box-shadow:0 2px 8px rgba(0,0,0,.12)!important}
+.libend{background:var(--line-strong)!important;box-shadow:none!important;width:2px!important;border-radius:2px}
+.libmore{font-family:var(--ui-font)!important}
+.libindex{background:var(--paper)!important;border:.5px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important}
+.libindex button{font-family:var(--ui-font)!important}
+.libcase.front .libbooks{gap:16px!important;padding-top:16px!important}
+@media (max-width:600px){ .libcase{padding:4px 12px 14px!important} }
+/* 책등: 가죽·금박 띠 대신 은은한 단색(파스텔) 책등 */
+.libcase .lsp{background:color-mix(in srgb,var(--bg) 48%,#f6f1ea)!important;background-image:none!important;border:0!important;border-radius:3px 3px 2px 2px!important;box-shadow:inset -3px 0 0 rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.08)!important}
+:root[data-theme="dark"] .libcase .lsp{background:color-mix(in srgb,var(--bg) 60%,#2c2c2e)!important}
+.libcase .lsp .bd,.libcase .lsp .rib{display:none!important}
+.libcase .lsp .lsl{background:none!important;border:0!important;box-shadow:none!important}
+.libcase .lsp .lst{color:#2b2620!important;text-shadow:none!important;font-family:var(--ui-font)!important;font-weight:600!important}
+:root[data-theme="dark"] .libcase .lsp .lst{color:#f2ece4!important}
+.libcase .lsp .lcn,.libcase .lsp .lcn *{color:rgba(40,30,20,.6)!important;background:none!important;border:0!important;text-shadow:none!important;font-family:var(--ui-font)!important}
+.libcase .lsp.on{outline:2px solid var(--bible);outline-offset:2px}
+.libcase .bookc .t{font-family:var(--ui-font)!important}
+.title-in.gennotitle{display:none!important}
+.recband{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--accent-soft,rgba(47,79,191,.08))}
+.recband p{margin:0 0 6px;font-family:var(--ui-font)}
+.recband .sub{font-size:13.5px;line-height:1.6;color:var(--ink-soft);word-break:keep-all}
+.libcase .bookc .t{color:var(--ink)!important;text-shadow:none!important;font-family:var(--ui-font)!important}
+.libcase .bookc .pickbtn{background:var(--fill)!important;border:0!important;color:var(--ink)!important;box-shadow:none!important;font-family:var(--ui-font)!important;border-radius:999px!important}
+.libcase .bookc .progress{background:var(--fill)!important}
