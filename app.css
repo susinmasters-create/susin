@@ -3449,3 +3449,11 @@ img.brdart{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow)}
 .vmcard .vmvirtue{margin-top:10px}
 .vmcard .vmid{font-size:clamp(18px,4.8vw,21px);font-weight:700}
 .vmcard .vmmean{font-size:15px}
+/* 감사일기장 책갈피 부드럽게(팀장님 2026-12-07): 은은한 장밋빛 리본 · 둥근 어깨 · 얕은 V 끝 · 옅은 그림자 */
+.dribbon{width:18px!important;height:104px!important;top:0!important;border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg,#d99a9a 0%,#e8b4b0 45%,#f0c4bf 55%,#d99a9a 100%)!important;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 90%,0 100%)!important;
+  filter:drop-shadow(0 2px 3px rgba(150,80,80,.18));box-shadow:none!important;opacity:.95}
+.dribbon::after{content:"";position:absolute;inset:0 3px;border-left:1px dashed rgba(255,255,255,.55);border-right:1px dashed rgba(255,255,255,.55)}
+:root[data-theme="dark"] .dribbon{background:linear-gradient(90deg,#8e5a5f,#a8707a 50%,#8e5a5f)!important}
+@media (max-width:700px){ .dribbon{height:64px!important;width:14px!important} }
