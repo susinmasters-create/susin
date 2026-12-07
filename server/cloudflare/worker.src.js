@@ -1,0 +1,210 @@
+/* 수신록 「함께」 게시판 서버 — Cloudflare Workers + D1 (2026-12-07 팀장님 「게시판 로딩이 너무 느려 — 구글이 아니어도 좋으니」)
+ * 구글 앱스 스크립트(server/Code.js)를 그대로 옮김: 같은 요청 모양 POST text/plain {fn, args:[{…}], tok}, 같은 답 {ok, result|error}
+ * 저장: D1 (schema.sql) · 글쓴이 확인: 앱이 보내는 구글 이용 열쇠를 구글 tokeninfo 로 확인 → 메일 → uid(메일 SHA-256 앞 16자리)
+ * 설정(일꾼 환경 변수): DB(D1 묶음) · ADMINS(관리자 메일, 쉼표) · G_CLIENT_ID(앱의 구글 OAuth 클라이언트) · TEST_TOKENS="1"(시험 일꾼만 — local-* 열쇠 허락)
+ * gTok(구글 자동 잇기)는 비밀번호가 필요해 앱스 스크립트에 그대로 둠 — 앱이 그쪽으로 부름
+ * 이 파일은 공개 저장소에 있으니 메일·열쇠를 적지 말 것(환경 변수로)
+ * 만들기: python3 build.py → worker.js (가상 원우 본보기를 Code.js에서 옮겨 넣음)
+ */
+const REACTS = ["cheer", "thanks", "with"];
+const KINDS = ["thanks", "med", "review", "reading"];
+const MAX_BODY = 6000, MAX_TITLE = 120, MAX_COMMENT = 500, MAX_NICK = 16;
+const DEF_CID = "60266983515-oulnc9kb8lf5ce8l14ogngb2l9b5palm.apps.googleusercontent.com";
+const DEMO = /*DEMO*/null;
+
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" };
+const out = o => new Response(JSON.stringify(o), { headers: { ...CORS, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+class E extends Error { constructor(m, x) { super(m); Object.assign(this, x || {}); } }
+
+const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, n);
+const ZW = /[​-‏‪-‮⁠-⁤﻿ㅤᅟᅠ]/g;
+const nickKey = s => String(s).normalize("NFKC").replace(ZW, "").replace(/\s+/g, "").toLowerCase();
+const now = () => new Date().toISOString();
+const uuid = () => crypto.randomUUID().slice(0, 12);
+async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(s))); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+const isDemo = uid => String(uid).indexOf("demo-") === 0;
+
+// ── 요청이 너무 많을 때(일꾼 하나 안에서 대강 — 구글판과 같은 한도)
+const RT = new Map();
+function rate(key, lim) { const m = Math.floor(Date.now() / 60000), k = key + ":" + m, n = (RT.get(k) || 0) + 1; RT.set(k, n); if (RT.size > 5000) for (const x of RT.keys()) { if (!x.endsWith(":" + m)) RT.delete(x); } return n <= lim; }
+
+export default {
+  async fetch(req, env, ctx) {
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+    if (req.method !== "POST") return out({ ok: true, app: "수신록 게시판", at: "cloudflare" });
+    let q = {}; try { q = JSON.parse(await req.text() || "{}"); } catch (_) { return out({ ok: false, error: "요청을 읽지 못했습니다" }); }
+    const fn = String(q.fn || ""), a = (q.args || [])[0] || {}, tok = typeof q.tok === "string" ? q.tok : "";
+    try {
+      const tk = tok ? (await sha(tok)).slice(0, 16) : "anon:" + (req.headers.get("CF-Connecting-IP") || "");
+      if (!rate("rt:" + tk, tok ? 90 : 200) || !rate("rtall", 3000)) return out({ ok: false, error: "잠시 뒤 다시 해 주세요(요청이 너무 많아요)" });
+      if (fn === "gTok") return out({ ok: false, error: "구글 자동 잇기는 다른 창구에서 해요" });
+      const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole };
+      if (!F[fn]) return out({ ok: false, error: "모르는 요청: " + fn });
+      const PUBLIC = { list: 1, comments: 1 };
+      const me = PUBLIC[fn] && !tok ? null : await who(env, tok, ctx);
+      if (!PUBLIC[fn] && !me) return out({ ok: false, auth: false, error: "구글 연결이 필요해요" });
+      return out({ ok: true, result: await F[fn](env, a, me) });
+    } catch (err) { return out({ ok: false, error: String(err && err.message || err) }); }
+  }
+};
+
+// ── 누구인가(구글 이용 열쇠 → 메일). 확인한 열쇠는 10분 기억(Cloudflare 캐시)
+const TOKC = new Map();
+async function who(env, tok, ctx) {
+  if (!tok || !/^[\w\-.~+\/]{6,2048}$/.test(tok)) return null;
+  let id = null;
+  if (env.TEST_TOKENS === "1" && /^local-[a-z0-9]{1,20}$/.test(tok)) id = { uid: "t-" + tok.slice(6), email: tok + "@test.local", test: tok === "local-a" };
+  else {
+    if (tok.length < 20) return null;
+    const tk = (await sha("tk:" + tok)).slice(0, 32), m = TOKC.get(tk);
+    if (m && m.exp > Date.now()) id = m.id;   // workers.dev 주소에선 caches.default가 안 남을 수 있어 일꾼 기억에도(10분)
+    const ck = new Request("https://tok.cache/" + tk), cache = caches.default;
+    if (!id) { const hit = await cache.match(ck); if (hit) id = await hit.json(); }
+    if (!id) {
+      const r = await fetch("https://oauth2.googleapis.com/tokeninfo?access_token=" + encodeURIComponent(tok)); if (r.status !== 200) return null;
+      const j = await r.json(); if (!j.email || String(j.email_verified) !== "true") return null;
+      const CID = env.G_CLIENT_ID || DEF_CID; if (j.aud !== CID && j.azp !== CID) return null;   // 이 앱에서 받은 열쇠만
+      const email = String(j.email).toLowerCase(); id = { uid: (await sha(email)).slice(0, 16), email };
+      ctx.waitUntil(cache.put(ck, new Response(JSON.stringify(id), { headers: { "Cache-Control": "max-age=600" } })));
+    }
+    if (!(m && m.id === id)) { if (TOKC.size > 500) TOKC.clear(); TOKC.set(tk, { id, exp: Date.now() + 600000 }); }
+  }
+  const u = await env.DB.prepare("SELECT nick FROM users WHERE uid=?").bind(id.uid).first();
+  return { uid: id.uid, email: id.email, nick: u ? String(u.nick || "") : "", admin: !!id.test || admins(env).includes(id.email) };
+}
+const admins = env => String(env.ADMINS || "").toLowerCase().split(/[,\s]+/).filter(Boolean);
+async function roles(env) { const o = {}; const R = await env.DB.prepare("SELECT uid, role FROM users WHERE role<>'' AND uid NOT LIKE 'demo-%'").all(); for (const u of R.results) o[u.uid] = String(u.role); return o; }
+
+// ── 별명 정하기(처음 한 번, 바꾸기도)
+async function join(env, a, me) {
+  const nick = clean(a.nick, MAX_NICK).normalize("NFKC").replace(ZW, "").replace(/\s+/g, " ").trim(); if (nick.length < 2) throw new E("별명은 두 글자 이상으로 지어 주세요");
+  if (!me.admin && /관리자|운영자|수신록|admin|susin/.test(nickKey(nick))) throw new E("쓸 수 없는 별명이에요");
+  const L = (await env.DB.prepare("SELECT uid, email, nick FROM users").all()).results, AD = admins(env);
+  const dup = L.find(x => nickKey(x.nick) === nickKey(nick) && x.uid !== me.uid && !(me.admin && AD.includes(String(x.email || "").toLowerCase())));   // 관리자 계정끼리는 같은 별명 허락
+  if (dup) throw new E("이미 쓰는 별명이에요 — 다른 별명을 골라 주세요");
+  const D = env.DB;
+  await D.batch([
+    D.prepare("INSERT INTO users(uid,email,nick,at,role) VALUES(?,?,?,?,'') ON CONFLICT(uid) DO UPDATE SET nick=excluded.nick").bind(me.uid, me.email, nick, now()),
+    D.prepare("UPDATE posts SET nick=? WHERE uid=?").bind(nick, me.uid),
+    D.prepare("UPDATE comments SET nick=? WHERE uid=?").bind(nick, me.uid)]);
+  return { uid: me.uid, nick, admin: me.admin };
+}
+
+// ── 글
+async function list(env, a, me) {
+  await demoSeed(env);
+  const KS = a.kind === "book" ? ["review", "reading"] : null, kind = KINDS.includes(a.kind) ? a.kind : "", before = String(a.before || ""), lim = Math.max(1, Math.min(+a.limit || 20, 120)),
+    mine = !!a.mine, by = a.sort === "updated" ? "updated" : "created", hid = !!(a.hidden && me && me.admin);
+  const W = [hid ? "hidden<>''" : "hidden=''"], B = [];
+  const ks = KS || (kind ? [kind] : KINDS); W.push("kind IN (" + ks.map(() => "?").join(",") + ")"); B.push(...ks);
+  if (mine) { if (!me) return { posts: [], more: false, me: null }; W.push("uid=?"); B.push(me.uid); }
+  if (before) { W.push(by + "<?"); B.push(before); }
+  const P = (await env.DB.prepare(`SELECT * FROM posts WHERE ${W.join(" AND ")} ORDER BY ${by} DESC LIMIT ?`).bind(...B, lim + 1).all()).results;
+  const page = P.slice(0, lim), ids = page.map(p => p.pid), RO = await roles(env);
+  let R = [], C = [];
+  if (ids.length) {
+    const ph = ids.map(() => "?").join(",");
+    R = (await env.DB.prepare(`SELECT pid, uid, r FROM reacts WHERE pid IN (${ph})`).bind(...ids).all()).results;
+    C = (await env.DB.prepare(`SELECT * FROM comments WHERE hidden='' AND pid IN (${ph}) ORDER BY at`).bind(...ids).all()).results;
+  }
+  return {
+    posts: page.map(p => ({
+      pid: p.pid, nick: p.nick, role: RO[p.uid] || "", kind: p.kind, title: p.title, body: p.body, date: p.date, tag: p.tag, img: p.img || "", demo: isDemo(p.uid), hidden: hid ? String(p.hidden) : "", created: p.created, updated: p.updated, mine: !!(me && p.uid === me.uid),
+      re: REACTS.reduce((o, r) => (o[r] = R.filter(x => x.pid === p.pid && x.r === r).length, o), {}), my: me ? R.filter(x => x.pid === p.pid && x.uid === me.uid).map(x => x.r) : [],
+      nc: C.filter(c => c.pid === p.pid).length, cm: a.cm ? cmView(C.filter(c => c.pid === p.pid), p.uid, me, RO) : undefined
+    })),
+    more: P.length > lim, me: me ? { nick: me.nick, admin: me.admin } : null
+  };
+}
+async function upsert(env, a, me) {
+  if (!me.nick) throw new E("먼저 별명을 정해 주세요");
+  const wid = clean(a.wid, 40), body = clean(a.body, MAX_BODY), title = clean(a.title, MAX_TITLE), t = now(); if (!wid || !body.trim()) throw new E("빈 글은 올리지 않아요");
+  if (!KINDS.includes(a.kind)) throw new E("이 갈래는 게시판에 올리지 않아요");
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(a.date || "")) ? String(a.date) : "", img = /^https:\/\/[^\s"'<>]{4,400}$/.test(String(a.img || "")) ? String(a.img) : "", tag = clean(a.tag, 60);
+  const p = await env.DB.prepare("SELECT pid FROM posts WHERE uid=? AND wid=?").bind(me.uid, wid).first();
+  if (p) { await env.DB.prepare("UPDATE posts SET nick=?,kind=?,title=?,body=?,date=?,tag=?,img=?,updated=? WHERE pid=?").bind(me.nick, a.kind, title, body, date, tag, img, t, p.pid).run(); return { pid: p.pid }; }
+  const n = await env.DB.prepare("SELECT COUNT(*) n FROM posts WHERE uid=? AND substr(created,1,10)=?").bind(me.uid, t.slice(0, 10)).first();
+  if ((n?.n || 0) >= 60) throw new E("오늘은 더 올릴 수 없어요");
+  const pid = uuid();
+  await env.DB.prepare("INSERT INTO posts(pid,uid,nick,wid,kind,title,body,date,tag,created,updated,hidden,img) VALUES(?,?,?,?,?,?,?,?,?,?,?,'',?)").bind(pid, me.uid, me.nick, wid, a.kind, title, body, date, tag, t, t, img).run();
+  return { pid };
+}
+async function remove(env, a, me) {
+  const p = await env.DB.prepare("SELECT pid, hidden FROM posts WHERE uid=? AND (wid=? OR pid=?) LIMIT 1").bind(me.uid, String(a.wid || "\u0000"), String(a.pid || "\u0000")).first(); if (!p) return { gone: true };
+  if (p.hidden) { await env.DB.prepare("UPDATE posts SET body=' ', title='' WHERE pid=?").bind(p.pid).run(); return { gone: true }; }   // 관리자가 가린 글은 줄을 남겨 가림을 이어 감
+  const D = env.DB; await D.batch([D.prepare("DELETE FROM posts WHERE pid=?").bind(p.pid), D.prepare("DELETE FROM reacts WHERE pid=?").bind(p.pid), D.prepare("DELETE FROM comments WHERE pid=?").bind(p.pid)]);
+  return { gone: true };
+}
+const live = async (env, pid) => !!(await env.DB.prepare("SELECT 1 FROM posts WHERE pid=? AND hidden=''").bind(pid).first());
+async function react(env, a, me) {
+  if (!REACTS.includes(a.r)) throw new E("모르는 격려"); const pid = clean(a.pid, 20); if (!(await live(env, pid))) throw new E("없는 글이에요");
+  const x = await env.DB.prepare("SELECT 1 FROM reacts WHERE pid=? AND uid=? AND r=?").bind(pid, me.uid, a.r).first();
+  if (x) { await env.DB.prepare("DELETE FROM reacts WHERE pid=? AND uid=? AND r=?").bind(pid, me.uid, a.r).run(); return { on: false }; }
+  await env.DB.prepare("INSERT OR IGNORE INTO reacts(pid,uid,r,at) VALUES(?,?,?,?)").bind(pid, me.uid, a.r, now()).run(); return { on: true };
+}
+function cmView(L, au, me, RO) { return L.slice().sort((x, y) => String(x.at).localeCompare(String(y.at))).slice(-60).map(c => ({ cid: c.cid, nick: c.nick, role: RO[c.uid] || "", text: c.text, at: c.at, author: !!(au && c.uid === au), demo: isDemo(c.uid), mine: !!(me && c.uid === me.uid) })); }
+async function comments(env, a, me) {
+  const RO = await roles(env), post = await env.DB.prepare("SELECT uid, hidden FROM posts WHERE pid=?").bind(String(a.pid || "")).first(); if (!post || (post.hidden && !(me && me.admin))) return [];
+  const L = (await env.DB.prepare("SELECT * FROM comments WHERE pid=? AND hidden='' ORDER BY at").bind(String(a.pid)).all()).results; return cmView(L, post.uid, me, RO);
+}
+async function comment(env, a, me) {
+  if (!me.nick) throw new E("먼저 별명을 정해 주세요"); const text = clean(a.text, MAX_COMMENT).trim(); if (!text) throw new E("빈 댓글이에요");
+  const pid = clean(a.pid, 20); if (!(await live(env, pid))) throw new E("없는 글이에요");
+  const t = now(), n = await env.DB.prepare("SELECT COUNT(*) n FROM comments WHERE uid=? AND substr(at,1,10)=?").bind(me.uid, t.slice(0, 10)).first();
+  if ((n?.n || 0) >= 150) throw new E("오늘은 댓글을 더 달 수 없어요");
+  const cid = uuid(); await env.DB.prepare("INSERT INTO comments(cid,pid,uid,nick,text,at,hidden) VALUES(?,?,?,?,?,?,'')").bind(cid, pid, me.uid, me.nick, text, t).run(); return { cid };
+}
+async function uncomment(env, a, me) {
+  if (me.admin) await env.DB.prepare("DELETE FROM comments WHERE cid=?").bind(String(a.cid || "")).run();
+  else await env.DB.prepare("DELETE FROM comments WHERE cid=? AND uid=?").bind(String(a.cid || ""), me.uid).run();
+  return { gone: true };
+}
+async function report(env, a, me) {
+  const t = now(), n = await env.DB.prepare("SELECT COUNT(*) n FROM reports WHERE uid=? AND substr(at,1,10)=?").bind(me.uid, t.slice(0, 10)).first(); if ((n?.n || 0) >= 10) throw new E("오늘은 더 알릴 수 없어요");
+  await env.DB.prepare("INSERT INTO reports(at,uid,pid,cid,why) VALUES(?,?,?,?,?)").bind(t, me.uid, clean(a.pid, 20), clean(a.cid, 20), clean(a.why, 300)).run();
+  return { ok: true };   // 관리자에게는 앱의 「관리」 → 신고 목록과 알림으로(메일은 앱스 스크립트에서만 됐음)
+}
+async function hide(env, a, me) { if (!me.admin) throw new E("관리자만 할 수 있어요"); await env.DB.prepare("UPDATE posts SET hidden=? WHERE pid=?").bind(a.on === false ? "" : "관리자", String(a.pid || "")).run(); return { ok: true }; }
+// 내가 올린 글 번호 목록(기기마다 다른 「올린 글」 기억과 맞추려고)
+async function mine(env, a, me) { return (await env.DB.prepare("SELECT wid, pid FROM posts WHERE uid=?").bind(me.uid).all()).results.map(p => ({ wid: p.wid, pid: p.pid })); }
+// 함께하기 그만두기: 내 글·댓글·격려(·회원 줄)를 모두 지움
+async function leave(env, a, me) {
+  const D = env.DB, Q = [D.prepare("DELETE FROM reacts WHERE pid IN (SELECT pid FROM posts WHERE uid=?)").bind(me.uid), D.prepare("DELETE FROM comments WHERE pid IN (SELECT pid FROM posts WHERE uid=?)").bind(me.uid),
+    D.prepare("DELETE FROM posts WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM comments WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM reacts WHERE uid=?").bind(me.uid)];
+  if (a.forget) Q.push(D.prepare("DELETE FROM users WHERE uid=?").bind(me.uid));
+  await D.batch(Q); return { gone: true };
+}
+// ── 관리자
+async function members(env, a, me) {
+  if (!me.admin) throw new E("관리자만 볼 수 있어요"); const A = admins(env);
+  const L = (await env.DB.prepare("SELECT u.*, (SELECT COUNT(*) FROM posts p WHERE p.uid=u.uid) n FROM users u").all()).results;
+  return L.map(u => ({ nick: String(u.nick), role: isDemo(u.uid) ? "" : String(u.role || ""), email: String(u.email || ""), admin: A.includes(String(u.email).toLowerCase()), demo: isDemo(u.uid), at: String(u.at), posts: u.n }))
+    .sort((x, y) => (y.admin - x.admin) || String(x.nick).localeCompare(String(y.nick), "ko"));
+}
+async function reports(env, a, me) {
+  if (!me.admin) throw new E("관리자만 볼 수 있어요");
+  const L = (await env.DB.prepare("SELECT * FROM reports ORDER BY id DESC LIMIT 100").all()).results, res = [];
+  for (const r of L) {
+    const p = r.pid ? await env.DB.prepare("SELECT nick,title,body,hidden FROM posts WHERE pid=?").bind(r.pid).first() : null, c = r.cid ? await env.DB.prepare("SELECT nick,text FROM comments WHERE cid=?").bind(r.cid).first() : null;
+    res.push({ at: String(r.at), why: String(r.why), pid: String(r.pid), cid: String(r.cid), nick: c ? String(c.nick) : p ? String(p.nick) : "", text: String(c ? c.text : p ? (p.title ? p.title + " — " : "") + p.body : "(지워진 글)").slice(0, 200), hidden: p ? String(p.hidden) : "", gone: !p });
+  }
+  return res;
+}
+async function setRole(env, a, me) {
+  if (!me.admin) throw new E("관리자만 할 수 있어요"); const u = await env.DB.prepare("SELECT uid FROM users WHERE nick=?").bind(String(a.nick || "")).first(); if (!u) throw new E("그 별명을 찾지 못했어요");
+  const role = clean(a.role, 12).trim(); await env.DB.prepare("UPDATE users SET role=? WHERE uid=?").bind(role, u.uid).run(); return { ok: true, role };
+}
+
+// ── 베타 본보기: 가상 원우 셋(처음 목록을 볼 때 한 번 — 시트에서 옮겨 왔으면 kv demo=seeded 라 넣지 않음)
+let SEEDED = false;
+async function demoSeed(env) {
+  if (SEEDED || !DEMO) return; const k = await env.DB.prepare("SELECT v FROM kv WHERE k='demo'").first(); if (k) { SEEDED = true; return; }
+  const D = env.DB, t0 = Date.now(), U = k => "demo-" + k, NK = {}; DEMO.users.forEach(([k, n]) => NK[k] = n);
+  const at = (ago, h) => { const d = new Date(t0 + 9 * 36e5 - ago * 864e5).toISOString().slice(0, 10); return { d, iso: new Date(d + "T" + String(h).padStart(2, "0") + ":00:00+09:00").toISOString() }; };
+  const Q = [D.prepare("INSERT INTO kv(k,v) VALUES('demo','seeded') ON CONFLICT(k) DO NOTHING")];
+  DEMO.users.forEach(([k, n]) => Q.push(D.prepare("INSERT OR IGNORE INTO users(uid,email,nick,at,role) VALUES(?,'',?,?,'')").bind(U(k), n, new Date(t0).toISOString())));
+  DEMO.posts.forEach((o, i) => { const t = at(o.ago, o.h); Q.push(D.prepare("INSERT OR IGNORE INTO posts(pid,uid,nick,wid,kind,title,body,date,tag,created,updated,hidden,img) VALUES(?,?,?,?,?,?,?,?,?,?,?,'','')").bind("demop" + i, U(o.u), NK[o.u], "demo" + i, o.kind, o.title || "", o.body, t.d, o.tag || "", t.iso, t.iso)); });
+  DEMO.comments.forEach((c, i) => { const t = at(c.ago, c.h); Q.push(D.prepare("INSERT OR IGNORE INTO comments(cid,pid,uid,nick,text,at,hidden) VALUES(?,?,?,?,?,?,'')").bind("democ" + i, "demop" + c.p, U(c.u), NK[c.u], c.text, t.iso)); });
+  DEMO.reacts.forEach(([pi, u, r]) => Q.push(D.prepare("INSERT OR IGNORE INTO reacts(pid,uid,r,at) VALUES(?,?,?,?)").bind("demop" + pi, U(u), r, new Date(t0).toISOString())));
+  await D.batch(Q); SEEDED = true;
+}

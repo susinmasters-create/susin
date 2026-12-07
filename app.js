@@ -64,6 +64,9 @@ const GQ_QUESTIONS=["오늘 아침 내 마음의 날씨는 어떤가요?","요�
 const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 자기를 아끼고 사랑할 줄 아는 사람만이 남도 사랑하고 이롭게 할 수 있다.","나를 믿고 소중히 아끼는 마음이에요."],["주도성","솔선수범","率先垂範","남보다 앞장서서 행동하여 모범을 보임.","시키기 전에 스스로 먼저 하는 힘이에요."],["용기","외유내강","外柔內剛","겉은 부드러우나 속마음은 단단한 심성.","두려워도 한 번 더 해 보는 마음이에요."],["열정","칠전팔기","七顚八起","실패를 거듭하여도 굴하지 않고 다시 일어섬.","넘어져도 다시 일어나 온 힘을 다하는 마음이에요."],["예의","선례후학","先禮後學","먼저 예의를 배우고 나중에 학문을 배운다.","바른 말과 행동으로 상대를 존중하는 것이에요."],["감사","음수사원","飮水思源","물을 마실 때 그 근원을 생각한다 — 받은 은혜를 잊지 않음.","고마움을 알고 말과 행동으로 전하는 것이에요."],["인내","고진감래","苦盡甘來","고생 끝에 낙이 온다.","힘들어도 참고 끝까지 해내는 힘이에요."],["극기","자승자강","自勝者强","남을 이기는 자는 힘이 있고, 자신을 이기는 자가 진정 강하다.(노자 도덕경)","어제의 나를 이기는 진짜 강한 힘이에요."],["정의","행즉사의","行則思義","행동할 때는 그것이 옳은지를 먼저 생각한다.","옳은 것을 먼저 생각하고 행동하는 것이에요."],["정직","정정당당","正正堂堂","숨기거나 속이지 않아 바르고 떳떳함.","보는 사람이 없어도 바르게 행동하는 것이에요."],["봉사","상애상조","相愛相助","서로 사랑하고 서로 도움. 봉사는 여기서 시작된다.","바라는 것 없이 먼저 돕는 마음이에요."],["사랑","애인여기","愛人如己","남을 내 몸처럼 사랑한다.","마음을 표현해 서로를 아끼는 것이에요."]],"홍익":[["긍지·자부심","우공이산","愚公移山","굳센 의지로 밀고 나가면 산도 옮길 수 있다.","노력한 나를 자랑스럽게 여기는 마음이에요."],["도덕성","대의명분","大義名分","사람으로서 마땅히 지켜야 할 바른 도리.","모두를 위해 지켜야 할 바른 도리예요."],["배려","역지사지","易地思之","다른 사람의 입장에서 생각한다.","다른 사람의 입장에서 생각하는 마음이에요."],["책임감","언행일치","言行一致","말과 행동이 하나가 된다.","말한 것을 끝까지 지키고 해내는 것이에요."],["존경","존사애제","尊師愛弟","스승을 공경하고 제자를 사랑한다.","스승과 친구의 좋은 점을 높이는 마음이에요."],["겸손·겸양","겸양지덕","謙讓之德","자신을 낮추고 남을 존중하는 미덕.","나를 낮추고 남을 높이는 마음이에요."],["용서","서이해지","恕而解之","상대를 이해하고 미움을 품지 않으며, 용서로 마음의 매듭을 푼다.","실수를 이해하고 마음의 매듭을 푸는 것이에요."],["우정","붕우유신","朋友有信","친구 사이에는 믿음이 있어야 한다.","친구와 서로 아끼며 함께 크는 마음이에요."],["정의","사불범정","邪不犯正","그릇된 것은 바름을 이기지 못한다.","모두에게 옳은 쪽을 함께 고르는 것이에요."],["정직","무신불립","無信不立","믿음이 없으면 설 수 없다 — 참말이 믿음을 만든다.","서로 믿을 수 있게 참말을 하는 것이에요."],["공평","아심여칭","我心如秤","내 마음은 저울과 같아 어느 쪽으로도 치우치지 않는다.","어느 쪽으로도 치우치지 않는 마음이에요."],["협동","십시일반","十匙一飯","열 사람이 한 숟가락씩 보태면 한 사람의 밥이 된다 — 작은 힘도 모으면 큰 도움이 됨.","여럿이 힘을 모아 함께 해내는 것이에요."]]};
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
+ {id:"2026-12-07d",date:"2026년 12월 7일",title:"게시판이 4배 빨라졌어요",items:[
+  ["⚡","게시판 서버를 옮겼어요","게시판을 더 빠른 곳으로 옮겼어요. 글을 불러오고 올리는 데 2~4초 걸리던 것이 0.5초 남짓이면 돼요. 지금까지의 글·댓글·격려·별명은 그대로 옮겨 왔어요.",""],
+  ["✓","따로 하실 일은 없어요","앱을 처음 열 때 이 기기에서 올렸던 글을 새 게시판에 한 번 더 맞춰 올려요. 구글 연결과 별명도 그대로예요.",""]]},
  {id:"2026-12-07c",date:"2026년 12월 7일",title:"게시판이 바로 열려요 · 저장이 더 든든해졌어요",items:[
   ["⚡","게시판이 바로 열려요","앱을 열 때 세 게시판을 미리 받아 두어, 「함께」를 누르면 기다리지 않고 바로 보여요. 새 글은 뒤에서 조용히 받아 와요. 내가 올린 글은 저장하자마자 목록 맨 위에 보여요.",""],
   ["✓","못 올린 글은 저절로 다시","인터넷이 끊겨 못 올린 글은 연결되면 저절로 다시 올려요. 다른 기기에서 비밀로 바꿔도 게시판에서 바로 내려가요.",""],
@@ -246,7 +249,7 @@ function gisLoad(){ return GIS_P||(GIS_P=new Promise((ok,no)=>{ if(window.google
 const RT_KEY="seojae-gen.drive.rt", rtGet=()=>{ try{ return localStorage.getItem(RT_KEY)||""; }catch(_){ return ""; } };
 let GTOK_OK=(()=>{ try{ return localStorage.getItem("seojae-gen.gtokOk")==="1"; }catch(_){ return false; } })(), DTOK_P=null;
 // 자동 잇기 창구: 수신록은 게시판 서버(server/Code.js gTok — 스크립트 속성 gClientId·gClientSecret)가 맡음
-async function gtCall(args){ if(!GEN) return gwCall("gTok",args); const url=BOARD_GW(); if(!url||IS_LOCAL) throw new Error("자동 잇기 창구가 아직 없어요");
+async function gtCall(args){ if(!GEN) return gwCall("gTok",args); const url=BOARD_GAS; if(!url||IS_LOCAL) throw new Error("자동 잇기 창구가 아직 없어요");
   const r=await fetch(url,{method:"POST",body:JSON.stringify({fn:"gTok",args}),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined}); const j=await r.json(); if(!j.ok) throw new Error(j.error||"자동 잇기 창구가 답하지 않아요"); return j.result; }
 function gtokCheck(){ gtCall([{op:"ready"}]).then(r=>{ GTOK_OK=!!r?.ready; try{ localStorage.setItem("seojae-gen.gtokOk",GTOK_OK?"1":"0"); }catch(_){} }).catch(()=>{}); }
 async function drvRefresh(){ const rt=rtGet(); if(!rt) return null;
@@ -10046,8 +10049,11 @@ const SI=(n,c="")=>`<svg class="si ${c}" viewBox="0 0 24 24" aria-hidden="true">
 // 서버: server/Code.js(앱스 스크립트 + 구글 시트, susin.masters 계정) — 배포하면 BOARD_URL 에 /exec 주소. 이 맥 시험은 시험/mock_server.py 의 /board
 // 함께 보는 것 = 묵상·감사일기(비밀 체크 뺀 것) + 책읽기(지금 읽는 책·진도·독후감, 책마다 비밀). 글방·큐티는 안 감(2026-12-07 팀장님). 일기장 손글씨·끄적이기·AI 대화·설정은 보내지 않음.
 // 처음 「함께하기」(별명·안내 동의) 전에는 아무것도 올리지 않음 — 별명은 기록 파일 설정 S.settings.brd. 오늘 일기는 늘 비밀, 감사·묵상·글방 글은 비밀 체크한 것만 빼고 함께 보기, 지도 일지(원고 성격 coach)는 기본 비밀(아이 이야기라서, 전문가 검토 2026-12-07)
-const BOARD_URL="https://script.google.com/macros/s/AKfycbyvsAD-PdQO02tjTGAk3C-EoTvAbTmmAsoCbRWP6VEOvl1mhh6XGB8Hmo9gzKJKb97vhA/exec";
-const BOARD_GW=()=>IS_LOCAL&&location.protocol!=="file:"?"board":BOARD_URL;
+// 2026-12-07 게시판 서버를 Cloudflare(Workers + D1, server/cloudflare/)로 옮김 — 앱스 스크립트는 부를 때마다 1.6초 바닥. 구글 자동 잇기(gTok)는 비밀번호가 있는 앱스 스크립트에 그대로
+const BOARD_GAS="https://script.google.com/macros/s/AKfycbyvsAD-PdQO02tjTGAk3C-EoTvAbTmmAsoCbRWP6VEOvl1mhh6XGB8Hmo9gzKJKb97vhA/exec";
+const BOARD_CF="https://susin-board.susindee503.workers.dev";   // Cloudflare 일꾼 주소(비면 앱스 스크립트) — 0.32부터 여기(게시판 4배 빠름)
+const BOARD_URL=BOARD_CF||BOARD_GAS, BOARD_SRV=BOARD_CF?"cf1":"gas";
+const BOARD_GW=()=>{ if(IS_LOCAL&&location.protocol!=="file:"){ try{ const t=localStorage.getItem("seojae-gen.boardTest"); if(t&&/^https:\/\/[\w.-]+\.workers\.dev$/.test(t)) return t; }catch(_){} return "board"; } return BOARD_URL; };   // 이 맥 시험: 시험 일꾼 주소를 기억에 두면 그쪽으로
 const BRD_PUB="seojae-gen.brdPub";   // 이 기기에서 올린 글: {글 번호: 그때 updated}
 const brdJoined=()=>!!(GEN&&S?.settings?.brd);
 const brdOn=()=>brdJoined()&&!!BOARD_GW();
@@ -10101,7 +10107,10 @@ const brdQSave=q=>{ try{ localStorage.setItem(BRD_QK,JSON.stringify(q)); }catch(
 function brdQueue(k){ if(!k) return; const q=brdQ(); q[k]=Date.now(); brdQSave(q); }
 let BRD_T=null, BRD_BUSY=false, BRD_ERR="", BRD_HUMAN=false;
 function brdKick(now){ if(!brdOn()) return; clearTimeout(BRD_T); BRD_T=setTimeout(brdSync,now?600:20000); }
-async function brdSync(){ if(!brdOn()||BRD_BUSY||!READY) return; BRD_BUSY=true; const pub=brdPub(), want=brdWant(); let n=0; BRD_ERR="";
+function brdSrvMove(){ let was=""; try{ was=localStorage.getItem("seojae-gen.brdSrv")||""; }catch(_){} if(was===BOARD_SRV) return; if(!was&&BOARD_SRV==="gas"){ try{ localStorage.setItem("seojae-gen.brdSrv",BOARD_SRV); }catch(_){} return; }
+  const pub=brdPub(), want=brdWant(), q=brdQ(), t=Date.now(); for(const [k,x] of want) if(pub[k]===x.sig||k.startsWith("rd-")) q[k]=q[k]||t; brdQSave(q); brdPubSave({});
+  try{ localStorage.removeItem("seojae-gen.brdRecon"); localStorage.setItem("seojae-gen.brdSrv",BOARD_SRV); }catch(_){} }
+async function brdSync(){ if(!brdOn()||BRD_BUSY||!READY) return; try{ brdSrvMove(); }catch(_){} BRD_BUSY=true; const pub=brdPub(), want=brdWant(); let n=0; BRD_ERR="";
   const q=brdQ(), q0={...q}; for(const k of Object.keys(q)) if(!want.has(k)) delete q[k];   // 비밀·휴지통이 된 것은 올릴 줄에서도 뺌
   try{ for(const [k,x] of want){ if(n>=20) break; if(!(q[k]||k.startsWith("rd-"))) continue; if(pub[k]!==x.sig){ const pl=x.p(), res=await brdCall("upsert",pl); pub[k]=x.sig; n++; try{ brdLocalPut(pl,res&&res.pid); }catch(_){} } delete q[k]; }
     for(const k of Object.keys(pub)){ if(n>=20) break; if(!want.has(k)){ await brdCall("remove",{wid:k}); delete pub[k]; n++; } }

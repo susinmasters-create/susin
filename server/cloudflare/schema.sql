@@ -1,0 +1,14 @@
+-- 수신록 「함께」 게시판 — Cloudflare D1 표(2026-12-07, 구글 시트에서 옮김). 시트의 칸 이름을 그대로 씀
+CREATE TABLE IF NOT EXISTS posts (pid TEXT PRIMARY KEY, uid TEXT NOT NULL, nick TEXT DEFAULT '', wid TEXT DEFAULT '', kind TEXT DEFAULT '', title TEXT DEFAULT '', body TEXT DEFAULT '', date TEXT DEFAULT '', tag TEXT DEFAULT '', created TEXT DEFAULT '', updated TEXT DEFAULT '', hidden TEXT DEFAULT '', img TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS posts_uid_wid ON posts(uid, wid);
+CREATE INDEX IF NOT EXISTS posts_kind_created ON posts(kind, created);
+CREATE INDEX IF NOT EXISTS posts_created ON posts(created);
+CREATE TABLE IF NOT EXISTS reacts (pid TEXT NOT NULL, uid TEXT NOT NULL, r TEXT NOT NULL, at TEXT DEFAULT '', PRIMARY KEY (pid, uid, r));
+CREATE INDEX IF NOT EXISTS reacts_uid ON reacts(uid);
+CREATE TABLE IF NOT EXISTS comments (cid TEXT PRIMARY KEY, pid TEXT NOT NULL, uid TEXT NOT NULL, nick TEXT DEFAULT '', text TEXT DEFAULT '', at TEXT DEFAULT '', hidden TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS comments_pid ON comments(pid, at);
+CREATE INDEX IF NOT EXISTS comments_uid ON comments(uid, at);
+CREATE TABLE IF NOT EXISTS users (uid TEXT PRIMARY KEY, email TEXT DEFAULT '', nick TEXT DEFAULT '', at TEXT DEFAULT '', role TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT DEFAULT '', uid TEXT DEFAULT '', pid TEXT DEFAULT '', cid TEXT DEFAULT '', why TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS reports_uid ON reports(uid, at);
+CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT DEFAULT '');
