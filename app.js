@@ -2840,15 +2840,18 @@ useApply();
 //  안드로이드 크롬은 누르지 않고 만든 기록 칸(뒤로가기 처리 안에서 다시 넣던 pushState)을 뒤로가기 때 건너뛰어 앱을 나감 → 창을 여는 누름 바로 뒤에 칸을 하나 남기고(OV_N),
 //  뒤로가기는 그 칸을 쓰며 한 단계씩 닫음. 창을 ✕로 닫아 남은 칸은 다음 뒤로가기 때 조용히 건너뜀. 묵상 책장은 표지·목록마다 칸을 하나씩 더함(ovPush)
 let OV_N=0;
+let BOOK_Y=0, BOOK_OV=0;
 function ovPush(){ try{ history.pushState({...(SJ_CUR||{sj:++SJ,tab,o:{}}),ov:Date.now()},""); OV_N++; }catch(_){} }
 ["click","keyup"].forEach(ev=>addEventListener(ev,()=>setTimeout(()=>{ try{ if(OV_N===0&&sjOverlay()) ovPush(); }catch(_){} },0),true));
 function sjOverlay(){ const b=document.body.classList;
   if(document.querySelector(".askview,.newsview,#vspop,#tippop,#dictpop,#rfcard,#sugcard,#qksheet")) return "esc";
   if($("#bsview")) return "bs";
+  if(GEN&&tab==="shelf"&&$("#bookdetail")?.firstElementChild) return "book";   // 도서: 펼친 책 정보 → 뒤로 = 책장으로(2026-12-08 팀장님)
   if(brdStep()) return "brd";   // 게시판: 그림·강의록·펼친 글·책·앞 칸을 한 단계씩
   if(b.contains("focus")) return "focus"; if(b.contains("dfull")) return "dfull"; if($("#aipanel")) return "ai"; if(document.querySelector("details.tgrp[open],details.stmore[open],details.stmenu[open]")) return "menu"; return null; }
 function sjCloseOverlay(k){
   if(k==="bs"){ try{ bsBack(); }catch(_){} return; }
+  if(k==="book"){ BOOK_OV=0; const d=$("#bookdetail"); if(d) d.innerHTML=""; try{ REVIEW_OPEN=null; }catch(_){} scrollTo({top:BOOK_Y||0,behavior:"instant"}); return; }
   if(k==="brd"){ try{ brdStepBack(); }catch(_){} return; }
   if(k==="focus"){ try{ toggleFocus(); }catch(_){} return; } if(k==="dfull"){ try{ dFull(false); }catch(_){} return; } if(k==="ai"){ try{ aiClose(); }catch(_){} return; }
   if(k==="menu"){ document.querySelectorAll("details.tgrp[open],details.stmore[open],details.stmenu[open]").forEach(d=>d.open=false); return; }
@@ -5497,6 +5500,7 @@ async function hlImpDo(){ if(!HLIMP) return; const id=HLIMP.id, b=S.books.find(x
 function openBook(id){
   const b=S.books.find(x=>x.id===id); if(!b) return;
   if(!$("#bookdetail")) go("shelf");
+  if(GEN&&!(BOOK_OV&&BOOK_OV===history.state?.ov)){ BOOK_Y=$("#bookdetail")?.firstElementChild?BOOK_Y:scrollY; ovPush(); BOOK_OV=history.state?.ov||1; }   // 책을 펼칠 때 뒤로 한 칸 — 같은 칸에서 다시 그릴 때(간직·책 바꾸기)는 안 쌓음
   const essays=live().filter(w=>w.bookId===id).length, notes=S.notes.filter(n=>n.bookId===id).length;
   $("#bookdetail").innerHTML=`<section class="sheet tape c" style="margin-bottom:30px">${b.status==="추천"?`<div class="recband"><p><b>${b.recYm?+b.recYm.slice(5,7)+"월의 ":""}추천 책</b>${b.recKind?` · ${esc(b.recKind)}`:""}</p>${b.recWhy?`<p class="sub">${esc(b.recWhy)}</p>`:""}<div class="row" style="gap:6px"><button type="button" class="btn small ink" onclick="recStart('${b.id}')">읽기 시작</button>${storeLinks?storeLinks(b.title):""}</div></div>`:""}<div class="nowbook">${coverHtml(b)}<div style="flex:1;min-width:0">
     <div class="big">${esc(b.title)}</div><div class="sub">${esc((b.authors||[]).join(", "))}${b.publisher?" · "+esc(b.publisher):""}${b.isbn?" · ISBN "+esc(b.isbn):""}</div>
@@ -10345,7 +10349,7 @@ function brdStepBack(){ const k=brdStep(); if(!k) return false;
 // 아이폰 홈 화면 앱(사파리 밖)엔 가장자리 쓸어 뒤로가기가 없어 → 왼쪽 가장자리에서 오른쪽으로 쓸면 한 단계 뒤로(게시판·강의록에서만). 사파리·갤럭시는 제 뒤로가기가 그대로 popstate로 옴
 (()=>{ const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1); let x0=null,y0=0,t0=0;
   addEventListener("touchstart",e=>{ x0=null; if(!ios||e.touches.length!==1) return; const t=e.touches[0]; if(t.clientX>28) return; try{ if(!isApp()) return; }catch(_){ return; }
-    if(!(tab==="board"||$(".lecview"))) return; const z=$(".leczin"); if(z&&z.scrollLeft>2) return; x0=t.clientX; y0=t.clientY; t0=Date.now(); },{passive:true});
+    if(!(tab==="board"||$(".lecview")||(tab==="shelf"&&$("#bookdetail")?.firstElementChild))) return; const z=$(".leczin"); if(z&&z.scrollLeft>2) return; x0=t.clientX; y0=t.clientY; t0=Date.now(); },{passive:true});
   addEventListener("touchend",e=>{ if(x0==null) return; const t=e.changedTouches[0], dx=t.clientX-x0, dy=Math.abs(t.clientY-y0); x0=null; if(dx>70&&dy<70&&Date.now()-t0<900) history.back(); },{passive:true});
   addEventListener("touchcancel",()=>{ x0=null; },{passive:true}); })();
 // 보안(2026-12-07 팀장님 「게시글은 절대 다른 곳에서 퍼갈 수 없어야」): 게시글·댓글·강의록은 복사·길게 눌러 저장·끌어 옮기기를 막음(인쇄는 app.css) — 글·댓글을 쓰는 칸은 그대로
