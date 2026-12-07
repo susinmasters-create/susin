@@ -10152,7 +10152,7 @@ const bkCovMap=()=>{ try{ return JSON.parse(localStorage.getItem(BK_COV)||"{}")|
 async function bkCovFill(){ if(BK_COV_BUSY||BRD.board!=="book") return; const m=bkCovMap(), need=brdBooks().filter(b=>!b.img&&!(b.key in m)).slice(0,6); if(!need.length) return; BK_COV_BUSY=true;
   try{ for(const b of need){ let url=""; try{ const r=await apiGet("/api/books",{q:b.title+(b.author?" "+b.author.split(/[,·]/)[0]:"")}); const R=(r.results||[]).filter(x=>/^https?:\/\//.test(x.cover||"")), hit=R.find(x=>bkKey(x)===b.key)||R.find(x=>bkKey(x).includes(b.key))||R[0]; url=hit&&/^https?:\/\//.test(hit.cover||"")?String(hit.cover).replace(/^http:/,"https:"):""; }catch(_){ break; } m[b.key]=url; }
     try{ localStorage.setItem(BK_COV,JSON.stringify(m)); }catch(_){} }finally{ BK_COV_BUSY=false; } if(BRD.board==="book") brdPaint(); }
-function brdPaint(){ const b=$("#brdlist"); if(!b) return; const ht=$(".brdht"); if(ht&&brdJoined()&&brdAdmin()&&!ht.querySelector(".brdadmbtn")) ht.insertAdjacentHTML("beforeend",`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()">${SI("lock")}관리</button>`); b.innerHTML=brdListHtml(); if(BRD.board==="book") setTimeout(bkCovFill,50); const m=$("#brdmore"); if(m) m.hidden=!BRD.more||!!BRD.book;
+function brdPaint(){ const b=$("#brdlist"); if(!b) return; const ht=$(".brdht"); if(ht&&brdJoined()&&brdAdmin()&&!ht.querySelector(".brdadmbtn")){ ht.insertAdjacentHTML("beforeend",`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()" title="관리자: 회원 등급·신고·가린 글">${SI("lock")}관리</button>`); setTimeout(brdAdminHello,400); } b.innerHTML=brdListHtml(); if(BRD.board==="book") setTimeout(bkCovFill,50); const m=$("#brdmore"); if(m) m.hidden=!BRD.more||!!BRD.book;
   const o=BRD.open&&b.querySelector(`.brow[data-pid="${CSS.escape(BRD.open)}"] .bcmts`); if(o) brdCmts(BRD.open,o); }
 const brdFind=pid=>BRD.posts.find(x=>x.pid===pid)||BRD.reading.find(x=>x.pid===pid);
 document.addEventListener("click",async e=>{ const brd=e.target.closest(".brd"); if(!brd) return;
@@ -10184,8 +10184,20 @@ function brdSection(){ const j=brdJoined(); return `<section class="sheet tape c
 const BRD_ROLES=["대사범","원우","후학","가상 원우"];
 let BRDA={tab:"members"};
 const brdAdmin=()=>!!BRD.me?.admin;
+// 관리자가 할 수 있는 일 — 관리자에게만 보임(관리자가 아닌 분께는 관리 이야기를 아예 꺼내지 않음, 팀장님 2026-12-07)
+const BRD_ADM_CAN=[["person","회원 등급 정하기","이름 옆 작은 표지(대사범·원우·후학 등)를 정하고 바꿔요"],["chat","신고 살피기","「알리기」로 들어온 글·댓글과 까닭을 보고, 글을 가려요"],["lock","글 가리기·풀기","펼친 글 아래 「가리기(관리)」로 게시판에서 감추고, 「가린 글」에서 다시 보이게 해요"],["pen","댓글 지우기","어느 글의 댓글이든 「지우기(관리)」로 지울 수 있어요"]];
+const brdAdmCanHtml=()=>`<ul class="badmcan">${BRD_ADM_CAN.map(([ic,t,d])=>`<li>${SI(ic)}<span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul>`;
+const BRD_ADM_HI="seojae-gen.admHello";
+function brdAdminHello(){ if(!brdAdmin()) return; try{ if(localStorage.getItem(BRD_ADM_HI)) return; localStorage.setItem(BRD_ADM_HI,"1"); }catch(_){ return; }
+  $("#brdadmhi")?.remove(); const ov=document.createElement("div"); ov.id="brdadmhi"; ov.className="newsview brdjoinv";
+  ov.innerHTML=`<article class="newscard brdadm" role="dialog" aria-modal="true" aria-labelledby="bahi"><div class="manhead"><div><p class="newsk">함께 · 관리자</p><h3 class="mant" id="bahi">관리자로 들어오셨어요</h3><p class="mansub">이 구글 계정은 「함께」 게시판 관리자예요. 다른 분들께는 이 안내도, 관리 단추도 보이지 않아요.</p></div><button type="button" class="rtx" data-x aria-label="닫기">✕</button></div>
+    <p class="bside-k" style="margin:4px 0 6px">관리자로 할 수 있는 일</p>${brdAdmCanHtml()}<p class="hint">게시판 위쪽 별명 옆 「관리」 단추로 언제든 열 수 있어요.</p>
+    <div class="manacts"><button type="button" class="btn ghost" data-x>닫기</button><button type="button" class="btn ink" data-go>관리 열기</button></div></article>`;
+  document.body.appendChild(ov); const close=()=>ov.remove();
+  ov.onclick=e=>{ if(e.target.closest("[data-go]")){ close(); return brdAdminOpen("members"); } if(e.target===ov||e.target.closest("[data-x]")) close(); }; }
 function brdAdminOpen(t){ if(t) BRDA.tab=t; $("#brdadmin")?.remove(); const ov=document.createElement("div"); ov.id="brdadmin"; ov.className="newsview brdjoinv";
-  ov.innerHTML=`<article class="newscard brdadm" role="dialog" aria-modal="true" aria-labelledby="bah"><div class="manhead"><div><p class="newsk">함께 · 관리자</p><h3 class="mant" id="bah">게시판 관리</h3><p class="mansub">회원 등급을 정하고, 알림 온 글을 살펴요.</p></div><button type="button" class="rtx" data-x aria-label="닫기">✕</button></div>
+  ov.innerHTML=`<article class="newscard brdadm" role="dialog" aria-modal="true" aria-labelledby="bah"><div class="manhead"><div><p class="newsk">함께 · 관리자</p><h3 class="mant" id="bah">게시판 관리</h3><p class="mansub">관리자로 들어와 있어요 — 이 창은 관리자에게만 보여요.</p></div><button type="button" class="rtx" data-x aria-label="닫기">✕</button></div>
+    <details class="badmhelp"><summary>관리자로 할 수 있는 일</summary>${brdAdmCanHtml()}</details>
     <div class="brdsub badmtabs">${[["members","회원 등급"],["reports","신고"],["hidden","가린 글"]].map(([k,n])=>`<button type="button" class="pill ${BRDA.tab===k?"on":""}" aria-pressed="${BRDA.tab===k}" data-t="${k}">${n}</button>`).join("")}</div>
     <datalist id="brdroles">${BRD_ROLES.map(r=>`<option value="${esc(r)}">`).join("")}</datalist><div id="badmbody" class="badmbody"><p class="muted">불러오는 중…</p></div></article>`;
   document.body.appendChild(ov);

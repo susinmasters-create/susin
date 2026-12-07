@@ -3707,3 +3707,10 @@ input,textarea,w-ed,[contenteditable]{text-wrap:wrap;word-break:normal}
 .badmtxt{margin:6px 0 4px;font-size:14px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .badmwhy{margin:0 0 8px;font-size:12.5px;color:var(--ink-soft)}
 .bkreaders .bbr{display:none}
+.badmcan{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}
+.badmcan li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--fill,rgba(0,0,0,.04))}
+.badmcan li .si{flex:none;width:18px;height:18px;margin-top:2px;color:var(--bible)}
+.badmcan b{display:block;font-family:var(--ui-font);font-size:14.5px}
+.badmcan small{display:block;margin-top:2px;font-size:13px;color:var(--ink-soft);line-height:1.5;word-break:keep-all}
+.badmhelp{margin:0 0 10px}
+.badmhelp summary{cursor:pointer;font-family:var(--ui-font);font-size:13.5px;font-weight:700;color:var(--bible);padding:6px 0}
