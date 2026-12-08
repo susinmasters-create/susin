@@ -400,26 +400,28 @@
  },
  {
   "d": "2028-12-18",
-  "q": "개인을 더 낫게 하지 않고서는 더 나은 세상을 만들 수 없다. 그러려면 우리 각자는 자기를 더 낫게 하려고 애쓰면서, 동시에 온 인류에 대한 공동의 책임을 나누어 져야 한다.",
-  "o": "You cannot hope to build a better world without improving the individuals. To that end each of us must work for his own improvement, and at the same time share a general responsibility for all humanity.",
-  "ol": "영어(켈로그 번역)",
-  "who": "마리 퀴리",
-  "whoEn": "Marie Curie (Maria Skłodowska-Curie)",
-  "whoInfo": "1867~1934 · 폴란드 출신 프랑스의 물리학자·화학자, 노벨상을 두 번 받음",
-  "src": "마리 퀴리, 『피에르 퀴리(Pierre Curie)』(1923), 샬럿·버넌 켈로그 영어 번역, 168쪽",
+  "q": "나는 이 발견에서 베스트에게 똑같은 몫이 있다고 봅니다. 노벨상 위원들이 그를 그렇게 인정하지 않아 마음이 아픕니다. 그와 나누겠습니다.",
+  "o": "I ascribe to Best equal share in the discovery. Hurt that he is not so acknowledged by Nobel trustees. Will share with him.",
+  "ol": "영어",
+  "who": "프레더릭 밴팅",
+  "whoEn": "Sir Frederick Grant Banting",
+  "whoInfo": "1891~1941 · 캐나다의 외과 의사·의학자, 인슐린을 찾아내 1923년 노벨 생리의학상을 받음",
+  "src": "1923년 10월, 노벨상 소식을 듣고 미국 보스턴의 엘리엇 조슬린 박사에게 보낸 전보 — 베스트가 함께하는 모임이나 만찬에서 읽어 달라고 부탁함(토론토 대학교 토머스 피셔 희귀본 도서관 소장)",
   "cat": "과학",
-  "story": "마리 퀴리는 남편 피에르와 함께 실험실에서 폴로늄과 라듐을 찾아냈고, 1903년 두 사람은 베크렐과 함께 노벨 물리학상을 받았어요. 1906년 피에르가 사고로 세상을 떠난 뒤 마리는 남편이 맡던 강의를 이어받았고, 1923년 남편의 전기를 펴냈어요. 제1차 세계 대전 때는 엑스선 장비를 실은 차를 마련해 전선의 부상병을 돕는 일에도 나섰지요. 이 구절은 그 전기 안에서 마리가 자신의 생각을 밝히는 대목에 나와요.",
-  "link": "협동은 내가 나를 갈고닦는 일과 남을 함께 책임지는 일이 따로가 아니라는 데서 시작해요. 좋은 숟가락이 되어야 좋은 밥이 돼요.",
+  "story": "1921년 여름 토론토 대학교에서 젊은 외과 의사 밴팅은 의대생 찰스 베스트와 함께, 존 매클라우드 교수의 실험실을 빌려 당뇨병을 다스릴 물질을 찾는 실험을 했어요. 1922년 1월 11일 토론토 종합병원에서 열네 살 소년 레너드 톰슨이 처음으로 인슐린 주사를 맞았고, 화학자 제임스 콜립이 더 깨끗하게 다듬은 추출물로 치료가 이어졌어요. 밴팅·베스트·콜립은 함께 가진 인슐린 특허를 단돈 1달러에 토론토 대학교에 넘겼어요. 1923년 노벨상이 밴팅과 매클라우드에게만 돌아가자, 밴팅은 상금을 베스트와 나누었고 매클라우드도 콜립과 나누었어요.",
+  "link": "밴팅은 상을 혼자 누릴 수 있었지만 「똑같은 몫」이라며 나누었어요. 십시일반은 숟가락을 보탠 사람의 이름을 잊지 않고 불러 줄 때 완성돼요.",
   "ask": [
-   "나는 나를 갈고닦는 수련과 도장 공동체를 함께 책임지는 일을 균형 있게 하고 있나요?",
-   "수련생들에게 「너의 성장이 우리 모두의 힘이 된다」고 말해 준 적이 있나요?"
+   "우리 도장의 성과(대회 입상·승품·행사) 뒤에서 숟가락을 보탠 사람들 — 사범·부모·선배 수련생 — 의 이름을 나는 제대로 불러 주고 있나요?",
+   "칭찬과 공을 받을 때, 나는 함께한 사람에게 「똑같은 몫」을 돌리고 있나요?"
   ],
-  "act": "오늘 수련생들에게 각자 「이번 주 나의 목표 하나」와 「친구를 위해 할 일 하나」를 함께 정하게 해 보세요.",
-  "img": "Marie Curie c1920.jpg",
-  "imgCap": "마리 퀴리 사진(1920년 무렵), 앙리 마뉘엘 촬영",
+  "act": "오늘 최근 행사나 대회를 함께 도운 사람 한 명에게, 그가 보탠 몫을 구체적으로 짚어 고맙다는 말이나 문자를 전해 보세요.",
+  "img": "Photograph of F.G. Banting and C.H. Best with a dog on the roof of the Medical Building (12309019434).jpg",
+  "imgCap": "토론토 대학교 의학관 옥상에서 실험견과 함께한 밴팅과 베스트, 1921년 8월 — 토머스 피셔 희귀본 도서관 소장(CC BY 2.0)",
   "ref": [
-   "https://en.wikiquote.org/wiki/Marie_Curie",
-   "https://commons.wikimedia.org/wiki/File:Marie_Curie_c1920.jpg"
+   "https://fisherdigitus.library.utoronto.ca/exhibits/show/insulin100/the-struggle-for-glory",
+   "https://en.wikipedia.org/wiki/Frederick_Banting",
+   "https://en.wikipedia.org/wiki/Insulin_(medication)",
+   "https://commons.wikimedia.org/wiki/File:Photograph_of_F.G._Banting_and_C.H._Best_with_a_dog_on_the_roof_of_the_Medical_Building_(12309019434).jpg"
   ]
  },
  {

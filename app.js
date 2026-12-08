@@ -3,12 +3,13 @@
 const GEN=true;
 // 창구(무료 AI·책 찾기·통계·의견 보내기·응원 한마디) — 「공개 창구를 빌릴지 / 일반판 전용 창구를 새로 만들지」 정하기 전까지 꺼 둠(기록 2026-12-07_일반판_1단계_계획.md 5절)
 const GW_ON=false;
+const AI_SHARED=true;   // 아침 서재 공개 창구의 「함께 쓰는 무료 AI」를 수신록도(2026-12-08 팀장님 「아침서재에서 세팅해둔 AI를 쓰면 어떨까? 개인도 자신이 설정 가능하도록」) — 창구 수신록 통로에 aiShared, 수신록 몫은 따로 하루 상한
 // 마음 돌아보기 틀(일반판): 짧게 = 세 칸(오늘의 말 → 비추어 보기 → 다짐), 천천히 = 여섯 칸
 // 2026-12-07 팀장님 「수련생에게는 빼고 기본은 세 질문」: 받기(오늘의 말) → 돌아보기(비추어 보기) → 실천(다짐). 수련생·도장은 다짐 안에 담음. 예전 틀(수련생에게 칸)은 GQ_PREV — 틀 줄로 알아보고 칸 옮기기에 씀
 // 0.31(점검): 휴대폰 한 줄에 들어가게 짧게 · 비추어 보기는 구체적인 장면으로 · 다짐에 「누구에게」(수련생에게 칸의 뜻을 살림) · 천천히는 뿌리 → 다짐으로 끝남
-const GQ_SHORT="■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 비추어 보기 — 어제 도장의 한 장면\n\n■ 다짐 — 오늘 누구에게 무엇을 할까\n";
-const GQ_SLOW="■ 숨과 몸 — 숨 셋, 오늘 닦을 동작\n\n■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 이야기에서 — 그 사람에게서 본 것\n\n■ 비추어 보기 — 어제 도장의 한 장면\n\n■ 뿌리 — 요즘 보이지 않게 자라는 것\n\n■ 다짐 — 오늘 누구에게 무엇을 할까\n";
-const GQ_PREV=["■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 비추어 보기 — 이달의 인성 앞에서 나의 수련·지도·삶은?\n\n■ 다짐 — 오늘 도장과 삶에서 해 볼 한 가지\n","■ 숨과 몸 — 세 번 천천히, 오늘 내가 닦을 동작 하나(기본동작·품새)\n\n■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 이야기에서 — 그 사람의 삶에서 본 것\n\n■ 비추어 보기 — 이달의 인성 앞에서 나의 수련·지도·삶은?\n\n■ 다짐 — 오늘 도장과 삶에서 해 볼 한 가지\n\n■ 뿌리 — 아직 보이지 않지만 오늘 땅속에서 자란 것\n","■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 비추어 보기 — 이달의 인성 앞에서 나의 수련·지도·삶은?\n\n■ 수련생에게 — 오늘 누구에게 어떻게 건넬까\n\n■ 다짐 — 오늘 해 볼 한 가지\n","■ 숨과 몸 — 세 번 천천히, 오늘 내가 닦을 동작 하나(기본동작·품새)\n\n■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 이야기에서 — 그 사람의 삶에서 본 것\n\n■ 비추어 보기 — 이달의 인성 앞에서 나의 수련·지도·삶은?\n\n■ 수련생에게 — 오늘 누구에게 어떻게 건넬까\n\n■ 다짐 — 오늘 해 볼 한 가지\n\n■ 뿌리 — 아직 보이지 않지만 오늘 땅속에서 자란 것\n"];
+const GQ_SHORT="■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 비추어 보기 — 요즘 도장의 한 장면\n\n■ 다짐 — 오늘 누구에게 무엇을 할까\n";
+const GQ_SLOW="■ 숨과 몸 — 숨 셋, 오늘 닦을 동작\n\n■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 이야기에서 — 그 사람에게서 본 것\n\n■ 비추어 보기 — 요즘 도장의 한 장면\n\n■ 뿌리 — 요즘 보이지 않게 자라는 것\n\n■ 다짐 — 오늘 누구에게 무엇을 할까\n";
+const GQ_PREV=["■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 비추어 보기 — 어제 도장의 한 장면\n\n■ 다짐 — 오늘 누구에게 무엇을 할까\n","■ 숨과 몸 — 숨 셋, 오늘 닦을 동작\n\n■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 이야기에서 — 그 사람에게서 본 것\n\n■ 비추어 보기 — 어제 도장의 한 장면\n\n■ 뿌리 — 요즘 보이지 않게 자라는 것\n\n■ 다짐 — 오늘 누구에게 무엇을 할까\n","■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 비추어 보기 — 이달의 인성 앞에서 나의 수련·지도·삶은?\n\n■ 다짐 — 오늘 도장과 삶에서 해 볼 한 가지\n","■ 숨과 몸 — 세 번 천천히, 오늘 내가 닦을 동작 하나(기본동작·품새)\n\n■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 이야기에서 — 그 사람의 삶에서 본 것\n\n■ 비추어 보기 — 이달의 인성 앞에서 나의 수련·지도·삶은?\n\n■ 다짐 — 오늘 도장과 삶에서 해 볼 한 가지\n\n■ 뿌리 — 아직 보이지 않지만 오늘 땅속에서 자란 것\n","■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 비추어 보기 — 이달의 인성 앞에서 나의 수련·지도·삶은?\n\n■ 수련생에게 — 오늘 누구에게 어떻게 건넬까\n\n■ 다짐 — 오늘 해 볼 한 가지\n","■ 숨과 몸 — 세 번 천천히, 오늘 내가 닦을 동작 하나(기본동작·품새)\n\n■ 오늘의 말 — 마음에 머문 한 구절\n\n■ 이야기에서 — 그 사람의 삶에서 본 것\n\n■ 비추어 보기 — 이달의 인성 앞에서 나의 수련·지도·삶은?\n\n■ 수련생에게 — 오늘 누구에게 어떻게 건넬까\n\n■ 다짐 — 오늘 해 볼 한 가지\n\n■ 뿌리 — 아직 보이지 않지만 오늘 땅속에서 자란 것\n"];
 // ── 일반판 자료: 오늘의 글귀(옛사람의 말을 쉬운 말로 옮김 — 저작권이 끝난 옛글만) · 오늘의 질문 · 24절기 · 새 소식 · 팁
 const GQ_QUOTES=[
  ["배우고 때때로 익히면 또한 기쁘지 아니한가.","공자, 『논어』"],
@@ -64,28 +65,16 @@ const GQ_QUESTIONS=["오늘 아침 내 마음의 날씨는 어떤가요?","요�
 const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 자기를 아끼고 사랑할 줄 아는 사람만이 남도 사랑하고 이롭게 할 수 있다.","나를 믿고 소중히 아끼는 마음이에요."],["주도성","솔선수범","率先垂範","남보다 앞장서서 행동하여 모범을 보임.","시키기 전에 스스로 먼저 하는 힘이에요."],["용기","외유내강","外柔內剛","겉은 부드러우나 속마음은 단단한 심성.","두려워도 한 번 더 해 보는 마음이에요."],["열정","칠전팔기","七顚八起","실패를 거듭하여도 굴하지 않고 다시 일어섬.","넘어져도 다시 일어나 온 힘을 다하는 마음이에요."],["예의","선례후학","先禮後學","먼저 예의를 배우고 나중에 학문을 배운다.","바른 말과 행동으로 상대를 존중하는 거예요."],["감사","음수사원","飮水思源","물을 마실 때 그 근원을 생각한다 — 받은 은혜를 잊지 않음.","고마움을 알고 말과 행동으로 전하는 거예요."],["인내","고진감래","苦盡甘來","고생 끝에 낙이 온다.","힘들어도 참고 끝까지 해내는 힘이에요."],["극기","자승자강","自勝者强","남을 이기는 자는 힘이 있고, 자신을 이기는 자가 진정 강하다.(노자 도덕경)","어제의 나를 이기는 진짜 강한 힘이에요."],["정의","행즉사의","行則思義","행동할 때는 그것이 옳은지를 먼저 생각한다.","옳은 것을 먼저 생각하고 행동하는 거예요."],["정직","정정당당","正正堂堂","숨기거나 속이지 않아 바르고 떳떳함.","보는 사람이 없어도 바르게 행동하는 거예요."],["봉사","상애상조","相愛相助","서로 사랑하고 서로 도움. 봉사는 여기서 시작된다.","바라는 것 없이 먼저 돕는 마음이에요."],["사랑","애인여기","愛人如己","남을 내 몸처럼 사랑한다.","마음을 표현해 서로를 아끼는 거예요."]],"홍익":[["긍지·자부심","우공이산","愚公移山","굳센 의지로 밀고 나가면 산도 옮길 수 있다.","노력한 나를 자랑스럽게 여기는 마음이에요."],["도덕성","대의명분","大義名分","사람으로서 마땅히 지켜야 할 바른 도리.","모두를 위해 지켜야 할 바른 도리예요."],["배려","역지사지","易地思之","다른 사람의 입장에서 생각한다.","다른 사람의 입장에서 생각하는 마음이에요."],["책임감","언행일치","言行一致","말과 행동이 하나가 된다.","말한 것을 끝까지 지키고 해내는 거예요."],["존경","존사애제","尊師愛弟","스승을 공경하고 제자를 사랑한다.","스승과 친구의 좋은 점을 높이는 마음이에요."],["겸손·겸양","겸양지덕","謙讓之德","자신을 낮추고 남을 존중하는 미덕.","나를 낮추고 남을 높이는 마음이에요."],["용서","서이해지","恕而解之","상대를 이해하고 미움을 품지 않으며, 용서로 마음의 매듭을 푼다.","실수를 이해하고 마음의 매듭을 푸는 거예요."],["우정","붕우유신","朋友有信","친구 사이에는 믿음이 있어야 한다.","친구와 서로 아끼며 함께 크는 마음이에요."],["정의","사불범정","邪不犯正","그릇된 것은 바름을 이기지 못한다.","모두에게 옳은 쪽을 함께 고르는 거예요."],["정직","무신불립","無信不立","믿음이 없으면 설 수 없다 — 참말이 믿음을 만든다.","서로 믿을 수 있게 참말을 하는 거예요."],["공평","아심여칭","我心如秤","내 마음은 저울과 같아 어느 쪽으로도 치우치지 않는다.","어느 쪽으로도 치우치지 않는 마음이에요."],["협동","십시일반","十匙一飯","열 사람이 한 숟가락씩 보태면 한 사람의 밥이 된다 — 작은 힘도 모으면 큰 도움이 됨.","여럿이 힘을 모아 함께 해내는 거예요."]]};
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
- {id:"2026-12-08",date:"2026년 12월 8일",title:"다이어리가 생겼고, 잔잔한 음악이 흘러요",items:[
-  ["📔","「감사일기」가 「다이어리」로","왼쪽 쪽은 오늘의 플래너(오늘의 한 가지·할 일·메모), 오른쪽 쪽은 감사와 일기예요. 플래너 아래에는 그날 읽은 책(작은 표지)과 내가 쓴 글 앞부분이 보이고, 누르면 그 글로 가요. 어제 못 끝낸 일은 「가져오기」로 오늘로 옮겨요. 휴대폰에서는 공책 위 색 인덱스 탭 「플래너」·「감사·일기」로 한 쪽씩 봐요 — 낮에는 플래너, 저녁에는 감사·일기가 먼저 열려요.",""],
-  ["🔔","하루 세 번 알림","설정 맨 위 「하루 세 번 알림」에서 켜면 아침 8시 「살아있음에 감사합니다 🙏 나를 살리는 오늘의 문장」, 낮 12시 도장에서 건넬 한마디, 밤 10시 「오늘을 돌아봐요」(감정·감사·강점·기여·도반에게)가 와요. 시각은 바꿀 수 있고, 알림을 누르면 그 글을 쓰는 곳이 바로 열려요. 아이폰은 홈 화면에 추가한 수신록에서 켜 주세요.",""],
-  ["☕","화면이 한결 따뜻해졌어요","종이·먹 빛깔과 명조 제목으로 다듬고, 안내 말투도 「~해요」로 부드럽게 바꿨어요. 오늘 화면에 「오늘의 플래너」가 생겨 다이어리를 열지 않아도 할 일을 체크할 수 있어요. 도서 분류에 「태권도·무도·체육」·「지도·코칭」을 더했어요.",""],
-  ["🎋","새 얼굴 「대나무와 책」","앱 아이콘과 링크 미리보기 그림이 펼친 책 위에 곧게 선 대나무 한 줄기로 바뀌었어요. 홈 화면 아이콘은 앱을 한 번 지웠다가 다시 「홈 화면에 추가」하면 새 모습으로 바뀌어요.",""],
-  ["🧹","단추와 칸을 정돈했어요","맨 위 음악 단추는 흐르는 동안 「❚❚ 멈춤」으로 보여요. 오늘 화면 「읽고 있는 책」·「오늘의 기록」 단추를 가지런히 줄였고, 휴대폰 다이어리는 플래너·감사일기 두 쪽 높이가 같아졌어요. 일기가 길어지면 글씨를 줄이지 않고 줄 공책째 칸 안에서 스크롤돼요.",""],
-  ["✍️","일기 글씨를 바꿨어요","오늘 일기는 이제 단정한 펜 글씨 「윤 러브레터」로 써져요. 글씨 크기도 조금 줄여 한 줄에 더 많이 들어가요. 공책 줄은 더 옅어졌고, 감사 「저장하고 ‘함께’ 올리기」 단추는 비밀 체크 바로 옆에 순한 색으로 놓였어요.",""],
-  ["🟥","수신록의 낙관","묵상·감사를 저장하는 자리가 대나무와 책을 새긴 주홍 도장, 「오늘의 낙관」으로 바뀌었어요. PC는 오른쪽 칸의 도장 자리를 누르면 저장되고, 그 안에 「‘함께’에도 함께 올라가요」·「나만 보게 저장돼요」처럼 어디로 가는지 보여요. 휴대폰은 글 아래 저장 줄에 작은 도장과 「비밀글」·「저장하고 ‘함께’ 올리기」가 있어요. 단축키 안내도 맥과 윈도 PC에 맞게 따로 보여요.",""],
-  ["📖","긴 밑줄은 「더 보기」로","오늘 남긴 밑줄이 길면 「더 보기」를 눌러 끝까지 읽고, 쪽수와 한 줄 생각도 함께 볼 수 있어요. 묵상에서 다른 날로 옮겨 가면 돌아오는 단추가 「오늘로」예요. PC 오늘 화면은 「이번 주의 아침」과 「오늘의 기록」이 한 줄에 나란히 놓여요.",""],
-  ["◎","별명은 설정 맨 위에서","게시판 별명은 설정 맨 위에서 바로 바꿀 수 있어요(알림은 그 바로 아래). 묵상에서 날짜 ‹ ›·「오늘」을 눌러도 화면이 쓰는 칸으로 내려가지 않고 그 자리에 머물러요.",""],
-  ["✅","끝낸 할 일은 아래로","할 일을 체크하면 목록 맨 아래로, 끝낸 순서대로 내려가요. 할 일이 많아지면 목록 안에서 스크롤돼요.",""],
-  ["☀","날씨·기분은 요일 옆에서","날짜 옆 동그라미를 누르면 날씨·기분 그림이 아래로 펼쳐져요. 하나만 고르고, 다시 누르면 지워져요. 감사의 「비밀」·「저장」은 작게 한 줄로 모았고, 일기 칸은 남는 자리를 모두 써요.",""],
-  ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 음악이 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
-  ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰도 다음에 열면 다시 흘러요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
-  ["🎻","피아노 1·첼로·피아노 2 골라 듣기","맨 위 ▶ 단추 왼쪽의 악기 그림을 누를 때마다 피아노 1 → 첼로 → 피아노 2로 바뀌어요(그림 아래 점 셋이 지금 곡이에요). 고른 곡은 끝나면 처음부터 다시 흐르고, 곡마다 듣던 자리를 기억해요.",""],
-  ["🗃","맨 위가 가벼워졌어요","글씨 크기(「가가」)는 설정 → 화면 꾸미기 「보기 크기」에서, 서랍은 「글방」 홈의 「내 원고」 줄 오른쪽 「서랍」 단추에서 열어요.",""],
-  ["🍅","집중이 도움이 되게","집중 시계를 누르면 「무엇에 집중할까요?」에서 오늘 플래너의 할 일을 고를 수 있어요. 「🔕 방해금지」를 켜 두면 집중하는 동안 음악·알림창이 멈추고 화면이 꺼지지 않아요(휴대폰 방해 금지 켜는 법도 처음 한 번 알려 드려요). 끝나면 그날 플래너에 🍅로 남아요.",""],
-  ["⏱","집중 시간은 맨 위에","오늘 화면의 「집중」 시계를 누르면 작은 창이 톡 부풀어 나와요. 시간을 골라 ▶를 누르면 창이 맨 위 「이어진 날」 자리의 도톰한 시계 속으로 쏙 들어가고, 그 시계를 누르면 다시 나와 멈춤·건너뛰기·그만을 할 수 있어요. 시작할 때 뜨던 알림 허락 창은 없앴어요 — 화면 알림은 설정 → 집중 시간에서 켤 때만 물어봐요.",""],
-  ["‹","「함께」 위 단추는 한 층 위로","「함께」 맨 위 왼쪽 단추는 이제 「‹ 목록」·「‹ 오늘」처럼 갈 곳을 보여 줘요 — 펼친 글·책에서는 목록으로, 목록에서는 오늘 화면으로 가요. 휴대폰 뒤로가기·쓸어 넘기기는 지금처럼 지나온 길을 한 걸음씩 되돌아가요.",""],
-  ["🔑","구글은 한 번만 이으면 돼요","「구글 드라이브에 잇기」를 한 번만 더 누르고 「허용」하면, 그다음부터는 앱을 다시 열어도 저절로 이어져요. 휴대폰에서 로그인 창을 다녀와도 「구글에 잇는 중…」에 멈추지 않아요.",""],
-  ["🔄","새 판은 저절로","수신록이 새로 올라가면 쓰던 글을 먼저 간직하고 저절로 새 판으로 다시 열려요.",""],
-  ["📜","강의록에 5차 모임 수신록 ⑧","소유정 원우의 수신록 「기도를 문에 붙이고, 그릇을 키우는 길」이 강의록에 더해졌어요.",""]]},
+ {id:"2026-12-08b",date:"2026년 12월 8일",title:"AI를 열쇠 없이, 처음은 두 걸음으로",items:[
+  ["✦","열쇠 없이 AI를 써요","맞춤법 살피기·다듬기 같은 AI 도움을 이제 열쇠 없이 함께 쓰는 무료 AI로 쓸 수 있어요(처음 한 번 동의를 여쭤요). 내 제미나이·클로드 열쇠가 있으면 설정 → 쓰기 → 「AI 열쇠」에 넣어 더 좋은 답을 받을 수 있고, 끌 수도 있어요. 감사·일기는 AI로 보내지 않아요.",""],
+  ["👣","처음 오신 분은 두 걸음으로","처음 여는 분께는 「구글에 잇기」와 「‘함께’ 별명 만들기」 두 걸음을 먼저 보여 드려요. 구글은 한 번 「허용」하면 그다음부터 앱을 다시 열어도 저절로 이어져요.",""],
+  ["🍅","집중이 도움이 되게","집중 시계를 누르면 오늘 플래너의 할 일 가운데 무엇에 집중할지 고를 수 있어요. 「🔕 방해금지」를 켜 두면 집중하는 동안 음악·알림창이 멈추고, 끝나면 그날 플래너에 🍅로 남아요. 집중 창은 오른쪽 위 ✕로 닫아요.",""],
+  ["🔒","쓰임 기록은 끌 수 있어요","프로그램을 고치려고 어느 기능을 몇 번 썼는지 숫자만 모아요. 원하지 않으면 설정 맨 아래 「쓰임 기록」에서 끌 수 있어요. 개인정보 처리 방침도 지금 모습에 맞게 고쳤어요.",""]]},
+ {id:"2026-12-08",date:"2026년 12월 8일",title:"다이어리·하루 세 번 알림·배경 음악이 생겼어요",items:[
+  ["📔","「감사일기」가 「다이어리」로","왼쪽은 오늘의 플래너(오늘의 한 가지·할 일·메모), 오른쪽은 감사와 일기예요. 끝낸 할 일은 체크하면 맨 아래로 가고, 어제 못 끝낸 일은 「가져오기」로 옮겨요. 오늘 화면에서도 플래너를 바로 체크할 수 있어요.",""],
+  ["🔔","하루 세 번 알림","설정 맨 위에서 켜면 아침 8시에 오늘의 문장, 낮 12시에 도장에서 건넬 한마디, 밤 10시에 하루 돌아보기가 와요. 알림을 누르면 쓰는 곳이 바로 열려요. 아이폰은 홈 화면에 추가한 수신록에서 켜 주세요.",""],
+  ["🎹","잔잔한 배경 음악","앱을 열면 피아노·첼로 음악이 작게 흘러요. 맨 위 ▶ 단추로 멈추고, 옆 악기 그림으로 곡을 바꿔요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
+  ["🟥","새 얼굴과 「오늘의 낙관」","아이콘이 「대나무와 책」으로 바뀌었어요. 묵상을 저장하는 자리는 주홍 도장 「오늘의 낙관」이 되었고, 도장을 찍으면 어디로 가는지(‘함께’·나만) 그 안에 보여요.",""]]},
  {id:"2026-12-07f",date:"2026년 12월 7일",title:"게시판이 더 단단하고 간편해졌어요",items:[
   ["🔒","게시판 글은 「함께」 원우만 봐요","게시판의 글과 댓글은 이제 구글로 이어 별명을 정한 원우에게만 보여요. 앱 밖에서나 다른 누리집에서는 받아 갈 수 없고, 앱 안에서도 글·강의록은 복사하거나 길게 눌러 저장하거나 인쇄할 수 없어요.",""],
   ["‹","뒤로가기가 한 단계씩","게시판에서 뒤로가기(갤럭시 뒤로·아이폰 왼쪽 가장자리 쓸기)를 하면 바로 앞 단계로 가요 — 그림 크게 보기 → 강의록 → 펼친 글 → 책 → 앞서 보던 칸 순서예요. 위 왼쪽 「‹ 뒤로」 단추도 같아요.",""],
@@ -100,7 +89,7 @@ const GEN_NEWS=[
  {id:"2026-12-07c",date:"2026년 12월 7일",title:"게시판이 바로 열려요 · 저장이 더 든든해졌어요",items:[
   ["⚡","게시판이 바로 열려요","앱을 열 때 세 게시판을 미리 받아 두어, 「함께」를 누르면 기다리지 않고 바로 보여요. 새 글은 뒤에서 조용히 받아 와요. 내가 올린 글은 저장하자마자 목록 맨 위에 보여요.",""],
   ["✓","못 올린 글은 저절로 다시","인터넷이 끊겨 못 올린 글은 연결되면 저절로 다시 올려요. 다른 기기에서 비밀로 바꿔도 게시판에서 바로 내려가요.",""],
-  ["❧","묵상 틀을 짧고 또렷하게","짧게 틀은 「오늘의 말 · 어제 도장의 한 장면 · 오늘 누구에게 무엇을 할까」예요. 「오늘 도장에서」 상자의 ↘ 단추로 실천 한 가지를 다짐 칸에 넣을 수 있어요.",""],
+  ["❧","묵상 틀을 짧고 또렷하게","짧게 틀은 「오늘의 말 · 요즘 도장의 한 장면 · 오늘 누구에게 무엇을 할까」예요. 「오늘 도장에서」 상자의 ↘ 단추로 실천 한 가지를 다짐 칸에 넣을 수 있어요.",""],
   ["♡","감사일기에도 저장 단추","감사일기 화면에도 「저장하고 함께 올리기」가 생겼어요. 비밀로 체크하면 단추가 「저장」으로 바뀌어요.",""],
   ["‹›","날짜 단추를 크게","묵상 날짜 옮기기 단추를 엄지로 누르기 쉽게 키웠어요. 휴대폰에서는 저장 줄이 쓰는 동안 화면 아래에 따라와요.",""]]},
  {id:"2026-12-07b",date:"2026년 12월 7일",title:"저장하면 게시판에 바로 · 묵상 날짜 옮기기",items:[
@@ -380,7 +369,7 @@ async function gwCall(fn,args){
 const AIK="seojae-gen.aikeys", AI_FN=new Set(["coWrite","spellCheck","reviewMs","cmtAuthority"]);
 const aiKeys=()=>{ try{ return JSON.parse(localStorage.getItem(AIK)||"{}")||{}; }catch(_){ return {}; } };
 // AI 길: own = 내 열쇠(켬) · shared = 열쇠 없이 「함께 쓰는 무료 AI」(공개 창구가 만든 사람의 제미나이 무료 열쇠로 대신 부름, 기본) · "" = 끔
-const aiMode=()=>{ const k=aiKeys(); if(k.off) return ""; if(k.ok&&(k.gemini||k.claude)) return "own"; return GW_ON?"shared":""; };   // 일반판: 창구가 정해지기 전엔 함께 쓰는 무료 AI 없음 — 내 열쇠만
+const aiMode=()=>{ const k=aiKeys(); if(k.off) return ""; if(k.ok&&(k.gemini||k.claude)) return "own"; return AI_SHARED?"shared":""; };   // 열쇠 없으면 함께 쓰는 무료 AI(아침 서재 공개 창구) — 내 열쇠를 넣으면 그 열쇠를 먼저
 const aiOn=()=>!!aiMode();
 const devId=()=>{ let d=""; try{ d=localStorage.getItem("seojae-gen.devid")||""; if(!d){ d=Math.random().toString(36).slice(2,12)+Date.now().toString(36); localStorage.setItem("seojae-gen.devid",d); } }catch(_){ d="x"+Math.random().toString(36).slice(2,12); } return d; };
 let AIW=null, AIW_BG=null, AIW_N=0; const AIW_WAIT=new Map();   // AIW_BG: 저절로 하는 AI(오늘의 한 줄·맞춤법 뒷검사) — 단추로 부른 AI가 그 뒤에서 기다리지 않게
@@ -497,17 +486,18 @@ function studioPaint(){ const ov=$("#studioview"); if(!ov) return; const D=STU.d
 
 function aiCall(fn,args){
   if(tab==="diary") return Promise.reject(new Error("일기는 AI로 보내지 않아요"));
+  { const w=editId&&S.writings.find(x=>x.id===editId); if(GEN&&w&&w.type===THX_T) return Promise.reject(new Error("감사일기는 AI로 보내지 않아요")); }   // 2026-12-08 AI 점검
   const bg0=(fn==="coWrite"&&args?.[0]?.mode==="dayline")||(fn==="spellCheck"&&!!args?.[0]?.fast); if(!bg0) statHit("ai");   // 저절로 하는 AI(오늘의 한 줄·맞춤법 뒷검사)는 「AI 부르기」에 세지 않음(2026-11-24)
   const mode=aiMode();
   if(!mode) return Promise.reject(new Error("AI가 꺼져 있어요 — 설정 → 쓰기 → AI 열쇠에서 켜 주세요"));
   if(mode==="shared"){ let ok=false; try{ ok=localStorage.getItem("seojae-gen.aiShareOk")==="1"; }catch(_){}
-    if(!ok){ if(!confirm("함께 쓰는 무료 AI(구글 제미나이)를 써요.\n\nAI 단추를 누른 그때의 글(고른 부분·지금 글)이 수신록 공개 창구를 거쳐 구글로 가요. 창구는 글을 남기지 않아요.\n무료 등급이라 구글이 서비스 개선에 쓸 수 있고, 여러 사람이 나눠 써서 하루에 쓸 수 있는 양이 적어요.\n일기는 AI로 보내지 않아요.\n\n계속할까요? (내 열쇠를 넣으면 더 좋은 답 — 설정 → 쓰기 → AI 열쇠)")) return Promise.reject(new Error("AI를 쓰지 않았어요"));
+    if(!ok){ if(!confirm("함께 쓰는 무료 AI(구글 제미나이)를 써요.\n\nAI 단추를 누른 그때의 글(고른 부분·지금 글)이 아침 서재 공개 창구를 거쳐 구글로 가요. 창구는 글을 남기지 않아요.\n무료 등급이라 구글이 서비스 개선에 쓸 수 있고, 여러 사람이 나눠 써서 하루에 쓸 수 있는 양이 적어요.\n일기는 AI로 보내지 않아요.\n\n계속할까요? (내 열쇠를 넣으면 더 좋은 답 — 설정 → 쓰기 → AI 열쇠)")) return Promise.reject(new Error("AI를 쓰지 않았어요"));
       try{ localStorage.setItem("seojae-gen.aiShareOk","1"); }catch(_){} } }
   const k=mode==="own"?aiKeys():{}, id=++AIW_N; let props={}; try{ props=JSON.parse(localStorage.getItem("seojae-gen.aiprops")||"{}"); }catch(_){}
   const bg=(fn==="coWrite"&&args?.[0]?.mode==="dayline")||(fn==="spellCheck"&&!!args?.[0]?.fast);   // 저절로 하는 일은 따로 줄에
   return new Promise((ok,no)=>{ const t=setTimeout(()=>{ if(AIW_WAIT.has(id)) aiLaneDrop(bg,"AI가 너무 오래 답하지 않아요 — 잠시 뒤 다시 해 주세요"); },150000);
     AIW_WAIT.set(id,{bg,ok:r=>{ clearTimeout(t); ok(r); },no:e=>{ clearTimeout(t); no(e); }});
-    aiWorker(bg).postMessage({id,fn,args,keys:mode==="shared"?{geminiKey:"__SHARED__",claudeKey:""}:{geminiKey:k.gemini||"",claudeKey:k.claude||""},props,gw:PUB_GW,inv:invCode(),dev:devId()}); });
+    aiWorker(bg).postMessage({id,fn,args,keys:mode==="shared"?{geminiKey:"__SHARED__",claudeKey:""}:{geminiKey:k.gemini||"",claudeKey:k.claude||""},props,gw:PUB_GW,inv:invCode(),dev:devId(),app:GEN?"susin":"",xn:!!S.settings?.xn}); });
 }
 let DRV_VER=null;
 async function drvCall(fn,args){
@@ -564,7 +554,8 @@ async function drvStart(btn){ if(GEN&&!G_READY) return toast("구글 연결은 �
 // 이 기기에서 잇기 끊기(2026-11-30 보안 점검 — 「이 기기의 사본은 지웁니다」를 말 그대로): 함께 쓰는 컴퓨터에 글이 남지 않게
 // 지우는 것: 기록 사본·쓰다 만 글·AI 대화·AI 열쇠·날마다 기기 안 사본(IndexedDB 전체) 등 이 판의 이 기기 저장 칸 모두. 남기는 것: 초대 암호·본 소식·화면 모양 같은 글이 없는 칸(WIPE_KEEP)
 const WIPE_KEEP=new Set(["inv","newsSeen","manualShown","movedWelcome","devid","stat","theme","look","use"]);
-function deviceWipe(){ try{ Object.keys(localStorage).forEach(k=>{ if(k.startsWith("seojae-gen.")&&!WIPE_KEEP.has(k.slice(11))) localStorage.removeItem(k); }); }catch(_){}
+async function pushWipe(){ try{ if(!("serviceWorker" in navigator)) return; const reg=await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(r,1500))]); const sub=reg&&await reg.pushManager?.getSubscription(); if(sub){ await Promise.race([pushCall("pushOff",{endpoint:sub.endpoint}).catch(()=>{}),new Promise(r=>setTimeout(r,2000))]); await sub.unsubscribe().catch(()=>{}); } }catch(_){} }   // 연결을 끊으면 이 기기 알림도 거둠(2026-12-08 점검)
+async function deviceWipe(){ await pushWipe(); try{ Object.keys(localStorage).forEach(k=>{ if(k.startsWith("seojae-gen.")&&!WIPE_KEEP.has(k.slice(11))) localStorage.removeItem(k); }); }catch(_){}
   try{ sessionStorage.clear(); }catch(_){}
   return new Promise(ok=>{ const go=()=>{ try{ const r=indexedDB.deleteDatabase("seojae-gen"); r.onsuccess=r.onerror=r.onblocked=()=>ok(); }catch(_){ ok(); } };
     if(IDB) IDB.then(db=>{ try{ db.close(); }catch(_){} go(); },go); else go(); setTimeout(ok,2500); }); }
@@ -607,7 +598,7 @@ function genConnectView(){
   return `<section class="sheet" style="max-width:600px;margin:20px auto;text-align:center">
     <img class="wlmascot" src="icon.svg" alt="" width="96" height="96">
     <h2 style="margin:6px 0 4px">수신록</h2>
-    <p class="sub" style="margin:0 0 18px">사범의 아침 — 몸을 닦고 도를 잇는 하루 한 쪽<br>인성 묵상 · 감사일기 · 독서와 글쓰기</p>
+    <p class="sub" style="margin:0 0 18px">사범의 아침 — 몸을 닦고 도를 잇는 하루 한 쪽<br>인성 묵상 · 다이어리 · 독서와 글쓰기</p>
     ${(()=>{ const E=installEnv(); if(!E.mobile||isApp()||E.inapp) return ""; return `<div class="startcard instfirst" style="text-align:left;margin-bottom:12px"><span class="startbadge">먼저 해 주세요</span>
       <p class="sub" style="margin-top:4px"><b>홈 화면에 앱으로 설치한 뒤, 생긴 「수신록」 아이콘으로 열어 시작하세요.</b>${E.ios?" 아이폰은 사파리와 설치한 앱의 저장 공간이 달라서, 설치한 앱에서 시작해야 글이 한곳에 모여요.":" 바탕화면 아이콘으로 바로 열리고, 앱처럼 화면 가득 쓸 수 있어요."}</p>
       ${E.android?`<button class="btn ink startbtn" onclick="installApp()">앱 설치하기</button><p class="hint" style="margin:4px 0 0">단추가 반응하지 않으면 아래 순서대로 해 주세요.</p>`:""}${instHow(instCur(E))}</div>`; })()}
@@ -1455,9 +1446,9 @@ function aiKeySection(){ const k=aiKeys(), m=aiMode();
     :`<div class="okline"><span class="stamp">꺼짐</span><span class="muted">AI 단추를 눌러도 아무 글도 보내지 않아요</span></div>`;
   return `<section class="sheet tape c compact"><p class="label">AI 열쇠</p>
     ${now}
-    ${GW_ON?`<p class="sub"><b>열쇠를 넣지 않아도 AI를 쓸 수 있어요.</b> 수신록이 마련한 「함께 쓰는 무료 AI」(구글 제미나이)가 글쓰기 도우미·조사·다듬기·피드백·맞춤법 뒷검사를 도와요. 여러 사람이 나눠 쓰는 무료 몫이라, 붐비면 잠시 쉬었다 써야 할 수 있어요.</p>`:`<p class="sub"><b>AI 도우미는 내 AI 열쇠를 넣으면 켜져요.</b> 글쓰기 도우미·조사·다듬기·피드백·맞춤법 뒷검사를 도와요. 구글 제미나이 열쇠는 무료로 받을 수 있어요(아래 3분 안내).</p>`}
+    ${AI_SHARED?`<p class="sub"><b>열쇠를 넣지 않아도 AI를 쓸 수 있어요.</b> 수신록이 마련한 「함께 쓰는 무료 AI」(구글 제미나이)가 글쓰기 도우미·조사·다듬기·피드백·맞춤법 뒷검사를 도와요. 여러 사람이 나눠 쓰는 무료 몫이라, 붐비면 잠시 쉬었다 써야 할 수 있어요.</p>`:`<p class="sub"><b>AI 도우미는 내 AI 열쇠를 넣으면 켜져요.</b> 글쓰기 도우미·조사·다듬기·피드백·맞춤법 뒷검사를 도와요. 구글 제미나이 열쇠는 무료로 받을 수 있어요(아래 3분 안내).</p>`}
     <p class="sub"><b>내 AI 열쇠를 넣으면 더 좋은 답을 받아요</b> — 긴 원고 검토·조사·피드백을 더 깊고 넉넉하게(내 몫의 한도, 클로드 같은 더 좋은 모델). 열쇠는 <b>이 기기에만</b> 두고, 기록 파일·드라이브·수신록을 만든 사람에게 보내지 않아요.</p>
-    <p class="hint">어느 쪽이든 AI는 「적용」이나 「넣기」를 누르기 전에는 글을 바꾸지 않고, <b>일기는 AI로 보내지 않아요</b>. 무료 등급(${GW_ON?"함께 쓰는 AI·":""}무료 제미나이 열쇠)에 보낸 글은 구글이 서비스 개선에 쓸 수 있어요.</p>
+    <p class="hint">어느 쪽이든 AI는 「적용」이나 「넣기」를 누르기 전에는 글을 바꾸지 않고, <b>일기는 AI로 보내지 않아요</b>. 무료 등급(${AI_SHARED?"함께 쓰는 AI·":""}무료 제미나이 열쇠)에 보낸 글은 구글이 서비스 개선에 쓸 수 있어요.</p>
     <details class="more" ${k.gemini||k.claude?"":"open"}><summary>내 제미나이 열쇠(무료) 받는 법 — 3분</summary><ol class="steps sub">
       <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio의 API 키 화면 ↗</a>을 열고 내 구글 계정으로 로그인해요. (처음이면 약관 동의 화면이 한 번 나와요.)</li>
       <li>「API 키 만들기(Create API key)」를 누르고, 나온 열쇠(AIza 또는 AQ.로 시작)를 「키 복사」로 복사해요. 열쇠가 보이는 화면은 사진으로 찍어 남에게 보내지 마세요. 카드 등록은 필요 없어요.</li>
@@ -1467,7 +1458,7 @@ function aiKeySection(){ const k=aiKeys(), m=aiMode();
     <label class="field"><span>클로드 열쇠 (선택 · 유료)</span><input id="aik-c" type="password" autocomplete="off" placeholder="${k.claude?"들어 있음 — 바꾸려면 새 열쇠를 넣으세요":"sk-ant-…"}"></label>
     <label class="chk"><input id="aik-ok" type="checkbox" ${k.ok?"checked":""}> 내 열쇠를 써요 — AI 단추를 누른 글(고른 부분·지금 글)이 그 AI 회사로 보내진다는 것을 알아요</label>
     <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn small ink" onclick="aiKeySave()">저장</button>${k.gemini||k.claude?`<button class="btn small danger" onclick="aiKeyClear()">열쇠 지우기</button>`:""}<button class="btn small ghost" onclick="aiOffToggle()" title="${m?"AI를 아예 꺼요 — AI 단추를 눌러도 글을 보내지 않아요":"AI를 다시 켜요"}">${m?"AI 끄기":"AI 켜기"}</button></div>
-    <p class="hint">내 열쇠가 있으면 그 열쇠를 먼저 써요(클로드 → 제미나이).${GW_ON?" 열쇠를 지우면 함께 쓰는 무료 AI로 돌아가요.":""}</p></section>`; }
+    <p class="hint">내 열쇠가 있으면 그 열쇠를 먼저 써요(클로드 → 제미나이).${AI_SHARED?" 열쇠를 지우면 함께 쓰는 무료 AI로 돌아가요.":""}</p></section>`; }
 function aiKeySave(){ const k=aiKeys(), g=($("#aik-g")?.value||"").trim(), c=($("#aik-c")?.value||"").trim(), ok=!!$("#aik-ok")?.checked;
   if(g&&!/^(AIza[\w-]{20,}|AQ\.[\w.-]{20,})$/.test(g)) return toast("제미나이 열쇠 모양이 아니에요 — AIza나 AQ.로 시작하는 열쇠를 그대로 붙여 넣어 주세요");   // 2026-10 구글 새 열쇠 모양 AQ.… 도 받음
   if(c&&!/^sk-ant-[\w-]{20,}$/.test(c)) return toast("클로드 열쇠 모양이 아니에요 — sk-ant-로 시작하는 열쇠를 붙여 넣어 주세요");
@@ -1517,6 +1508,7 @@ function setGroups(){ const R=S.reminder||{}, rOn=!!(R.on&&R.clock!==false), p=S
      {k:"nl",ic:"☰",t:"목차·쪽수 (국립중앙도서관)",st:CONF.nl?"ok":"off",pill:CONF.nl?"설정됨":"선택",sum:CONF.nl?"인증키 들어 있음 · 목차·쪽수 자동":"인증키 없음",body:nlSection()}]}]),
    {id:"keep",t:"기록 지키기",ic:"☁︎",acc:"var(--book)",rows:[
      {k:"backup",ic:"☁",t:"자동 백업 · 간직된 곳",st:LOCALMODE?(fileBkOld()?"need":"ok"):GAS||SERVER?"ok":"need",pill:LOCALMODE?(fileBkOld()?"백업 받을 때":"이 기기"):"켜짐",sum:bkSum(),body:backupSection()},
+     ...(GEN?[{k:"act",ic:"◔",t:"쓰임 기록",st:actOff()?"off":"ok",pill:actOff()?"보내지 않음":"보냄",sum:"프로그램을 고치기 위해 연 횟수·머문 시간·쓴 기능 숫자만 — 글 내용은 보내지 않아요",body:`<section class="sheet tape c compact"><p class="label">쓰임 기록</p><p class="sub">수신록을 고치는 데 쓰려고, 하루에 몇 번 열었는지·얼마나 머물렀는지·어떤 메뉴를 썼는지 <b>숫자만</b> 수신록 서버로 보내요. 쓴 글·감사·일기 내용은 보내지 않아요. 구글로 이었으면 그 계정과 함께 남고, 「함께」를 그만두며 지우면 함께 지워져요.</p><label class="chk"><input type="checkbox" ${actOff()?"":"checked"} onchange="try{ localStorage.setItem('seojae-gen.actOff',this.checked?'0':'1'); }catch(_){} toast(this.checked?'쓰임 기록을 보내요':'이제 쓰임 기록을 보내지 않아요'); render()"> 쓰임 기록 보내기${navigator.doNotTrack==="1"?" <small class=\"muted\">(브라우저 「추적 안 함」이 켜져 있어 보내지 않아요)</small>":""}</label></section>`}]:[]),
      ...(GW_ON?[{k:"stat",ic:"◔",t:"익명 사용 통계",st:statOn()?"ok":"off",pill:statOn()?"보냄":"보내지 않음",sum:"안전해요 — 프로그램 개선을 위한 접속 숫자만, 글·이름·메일은 보내지 않음",body:statSection()}]:[])]}]; }   // 통계는 설정 맨 아래(2026-11-30 팀장님 「가장 하단, 꼭 안전하다는 문구」)
 // 사용 설명서 두 권 (매뉴얼 원고 → 매뉴얼/build.py 가 웹·PDF로 만들어 manual/ 폴더에 둠). 새 창으로 열어 쓰던 화면은 그대로
 const MANUALS=[["quick","간단 매뉴얼","읽자마자 바로 써 보는 한 장 — 시작하기·하루 한 바퀴·메뉴 한눈에·단축키"],["book","상세 매뉴얼","『한 잔의 아침, 한 줄의 글』 — 책처럼 읽는 안내서. 묵상·독서·일기·글쓰기 이야기에 사용법을 한 스푼 담았어요"]];
@@ -1850,7 +1842,7 @@ function kbFix(root){ if(IS_MAC||!root) return; const at=["title","placeholder",
   if(root.nodeType!==1||root.closest?.(KBF_SKIP)&&!root.matches?.("textarea,input")) return; fixEl(root);
   root.querySelectorAll?.("[title],[placeholder],[aria-label],[data-tip]").forEach(fixEl);
   const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=tw.nextNode())) if(/[⌘⌥]/.test(n.nodeValue)&&!n.parentElement?.closest(KBF_SKIP)) n.nodeValue=kbTxt(n.nodeValue); }
-if(!IS_MAC){ const kbQ=new Set(); let kbR=0; new MutationObserver(L=>{ for(const m of L){ if(m.type==="attributes") kbQ.add(m.target); else m.addedNodes.forEach(x=>kbQ.add(x)); } if(!kbR) kbR=requestAnimationFrame(()=>{ kbR=0; const a=[...kbQ]; kbQ.clear(); a.forEach(kbFix); }); })
+if(!IS_MAC&&!(matchMedia("(pointer:coarse)").matches&&!matchMedia("(any-pointer:fine)").matches)){ const kbQ=new Set(); let kbR=0; new MutationObserver(L=>{ for(const m of L){ if(m.type==="attributes") kbQ.add(m.target); else m.addedNodes.forEach(x=>kbQ.add(x)); } if(!kbR) kbR=requestAnimationFrame(()=>{ kbR=0; const a=[...kbQ]; kbQ.clear(); a.forEach(kbFix); }); })
   .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["title","placeholder","data-tip"]}); addEventListener("DOMContentLoaded",()=>kbFix(document.body)); }
 function tipCardHtml(i){ const [k,ic,t0,b0,h0,m]=TIPS[i], t=kbTxt(t0), b=kbTxt(b0), h=kbTxt(h0); return `<div class="tipbox"><p class="newsk">오늘의 팁 · ${esc(k)}</p><div class="tiprow"><span class="tipic" aria-hidden="true">${ic}</span><div><h3 class="newst">${esc(t)}</h3><p class="tipb">${esc(b)}</p>${h?`<p class="newshint">${esc(h)}</p>`:""}</div></div>
     <div class="tipacts">${m?`<a class="btn small" href="manual/book.html#${m}" target="_blank" rel="noopener" data-tipman>📖 매뉴얼에서 자세히</a>`:""}<button type="button" class="btn small ghost" data-tipnext>다른 팁 ›</button></div></div>`; }
@@ -2824,7 +2816,7 @@ function sjRoot(){ if(history.state&&(history.state.sj||history.state.sjRoot)) r
 //   떠오른 한 줄을 바로 끄적이기에 · 오늘 묵상·일기·끄적이기 판·AI로 한 번에. 휴대폰 아래 메뉴에서 뺀 「AI」도 여기로. 쓰는 화면(글·묵상)과 설정에서는 숨김. 새 저장 칸 없음(끄적임 S.jots 그대로)
 function qkFab(){ let b=$("#qkfab"); if(!b){ b=document.createElement("button"); b.id="qkfab"; b.className="qkfab"; b.type="button"; b.setAttribute("aria-label","빠른 메모 · AI"); b.title="빠른 메모 — 떠오른 한 줄을 바로 끄적여 둬요 · AI에게 묻기";
     b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>`; b.onclick=qkOpen; document.body.appendChild(b); }
-  b.hidden=tab==="write"||tab==="settings"||tab==="diary"; }   // 일기는 쪽 가장자리를 눌러 넘기므로 가리지 않게
+  b.hidden=tab==="write"||tab==="settings"||tab==="diary"||tab==="board"; }   // 「함께」 게시판에선 글·댓글을 가리고 「새 글」로 오해돼 숨김(2026-12-08 점검)   // 일기는 쪽 가장자리를 눌러 넘기므로 가리지 않게
 // 아이폰: 키보드가 올라오면 빠른 메모 판도 키보드 위로(2026-11-30 갤럭시·아이폰 동작 점검 — 「끄적여 두기」 단추가 키보드에 가리던 것)
 function qkFitKb(){ const d=$("#qksheet"), vv=window.visualViewport; if(!d||!vv) return; const gap=Math.max(0,innerHeight-vv.height-vv.offsetTop); d.style.bottom=gap+"px"; d.style.top="auto"; d.style.height=vv.height+"px"; }
 try{ window.visualViewport?.addEventListener("resize",qkFitKb); window.visualViewport?.addEventListener("scroll",qkFitKb); }catch(_){}
@@ -3282,7 +3274,11 @@ function spellLineCalc(l){   // 한 줄의 고칠 곳 [{s,e,from,to,why,src}]
 }
 function spellLines(v){ const out=[]; let memo=false; v.split("\n").forEach(l=>{ const t=l.trim(); if(MEMO_START.test(t)) memo=true; out.push(memo?[]:spellLine(l)); if(MEMO_END.test(t)) memo=false; }); return out; }
 // 인공지능 뒷검사: 5초 쉬면 아직 안 본 문단(25자 이상)만 모아 보냅니다. 결과는 문단 글자 그대로를 열쇠로 기억해, 그 문단을 고치면 자동으로 다시 봅니다
-function spellAutoKick(){ clearTimeout(SPELL_AI_T); if(spellMode()!=="ai"||!GAS||!CONF.ai) return; SPELL_AI_T=setTimeout(spellAuto,5000); }
+let SPELL_SH_AT=0;
+function spellAutoKick(){ clearTimeout(SPELL_AI_T); if(spellMode()!=="ai"||!GAS||!CONF.ai) return;
+  if(typeof aiMode==="function"&&aiMode()==="shared"){ let ok=false; try{ ok=localStorage.getItem("seojae-gen.aiShareOk")==="1"; }catch(_){} if(!ok) return;   // 함께 쓰는 AI: 동의하기 전엔 저절로 부르지 않고(동의 창이 쓰는 중에 되풀이되던 것), 부를 때도 1분에 한 번까지(2026-12-08 AI 점검)
+    const wait=60000-(Date.now()-SPELL_SH_AT); if(wait>0){ SPELL_AI_T=setTimeout(spellAutoKick,wait+500); return; } }
+  SPELL_AI_T=setTimeout(()=>{ SPELL_SH_AT=Date.now(); spellAuto(); },5000); }
 async function spellAuto(force){
   const b=$("#wbody"); if(!b||SPELL_AI_BUSY||tab!=="write") return; if(!force&&spellMode()!=="ai") return;
   let memo=false; const lines=[]; b.value.split("\n").forEach(l=>{ const t=l.trim(); if(MEMO_START.test(t)) memo=true; if(!memo&&chars(l)>=25&&!/^(■|◆)/.test(t)&&(force||!SPELL_AI.has(l))&&!lines.includes(l)) lines.push(l); if(MEMO_END.test(t)) memo=false; });
@@ -3539,7 +3535,7 @@ function tdPlChk(i,on){ const keep=diaryDate; diaryDate=today(); try{ dPlChk(i,o
 function dPlanHtml(d,e,x){ dPlMigrate(d,e); const P=e.plan||{}, T=(P.todo||[]).slice(), J=[], rows=Math.max(DP_TODO,T.filter(t=>(t.t||"").trim()).length+1,T.length);
   while(T.length<rows) T.push({});
   const left=d===today()&&!P.pull?dLeft(dPrevKey(d)):[];
-  return `<div class="dphead"><span class="dpt">플래너</span><span class="dpd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")} ${WEEK[x.getDay()]}</span>${P.pomo?.n?`<span class="dppomo" title="이날 집중한 시간">🍅 ${P.pomo.n}번 · ${P.pomo.min}분</span>`:""}</div>
+  return `<div class="dphead"><span class="dpt">플래너</span><span class="dpd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")} ${WEEK[x.getDay()]}</span>${P.pomo?.n?`<span class="dppomo" title="이날 집중한 시간">🍅 ${P.pomo.n}번<span class="pmn"> · ${P.pomo.min}분</span></span>`:""}</div>
     ${left.length?`<div class="dpcarry"><span>어제에서 이어 갈 일 <b>${left.length}</b>개 — 오늘로 가져올까요?</span><button type="button" class="btn small ink" onclick="dPlPull('${d}',1)">가져오기</button><button type="button" class="btn small ghost" onclick="dPlPull('${d}',0)">괜찮아요</button></div>`:""}
     <div class="dsec dpone"><p class="dl">오늘의 한 가지</p><input class="dpin" data-f="one" value="${esc(P.one||"")}" placeholder="오늘 이것만은 꼭" maxlength="120" enterkeyhint="next" oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="오늘의 한 가지"></div>
     <div class="dsec dptodo"><p class="dl">할 일</p><ul class="dplist${rows>DP_TODO_MAX?" scroll":""}">${T.map((t,i)=>`<li class="${t.d?"done":""} ${t.m?"moved":""}"><input type="checkbox" ${t.d?"checked":""} ${t.m?"disabled":""} onchange="dPlChk(${i},this.checked)" aria-label="할 일 ${i+1} 끝냄"><input class="dpin" data-f="todo" data-i="${i}" value="${esc(t.t||"")}" placeholder="${i===0?"할 일 하나 — 수업 준비·상담·연락도":""}" maxlength="120" enterkeyhint="next" ${t.m?"readonly":""} oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="할 일 ${i+1}">${t.p?`<em class="dptag tom" title="이 일에 집중한 횟수">🍅${t.p>1?t.p:""}</em>`:""}${t.m?`<em class="dptag" title="다음 날로 넘겼어요">→ 넘김</em>`:(t.c>=3?`<em class="dptag warn" title="${t.c}번째 이어 온 일 — 작게 쪼개 보면 한결 가벼워져요">${t.c}번째 이어 옴</em>`:t.c?`<em class="dptag">어제에서</em>`:"")}</li>`).join("")}</ul><button type="button" class="dpadd" onclick="dPlAdd()">＋ 한 줄 더</button></div>
@@ -4179,7 +4175,7 @@ function delNote(id){
 // 본 것은 이 기기에만(seojae-gen.streakBreak = 끊기기 전 마지막으로 연 날)
 const SB_ENC=["끊긴 자리는 실패가 아니라 쉼표예요. 오늘 다시 쓰는 한 줄이 새 문단을 열어요.","작가는 하루도 빠짐없이 쓰는 사람이 아니라, 멈춘 뒤에도 다시 책상으로 돌아오는 사람이에요.","며칠 비었어도 괜찮아요. 아침은 오늘도 새로 왔고, 공책은 그 자리에서 기다리고 있었어요.","지난 아침들은 사라지지 않았어요. 그 위에 오늘 한 장을 더 얹으면 돼요.","다시 시작하는 아침이 처음 시작한 아침보다 더 단단해요. 돌아오는 길을 이미 알고 있으니까요."];
 const SB_SAY=[["이것이 아침마다 새로우니 주의 성실이 크도소이다","예레미야애가 3:23 (개역한글)"],["대저 의인은 일곱번 넘어질지라도 다시 일어나려니와","잠언 24:16 (개역한글)"],["저녁에는 울음이 기숙할지라도 아침에는 기쁨이 오리로다","시편 30:5 (개역한글)"],["오직 여호와를 앙망하는 자는 새 힘을 얻으리니","이사야 40:31 (개역한글)"],["우리가 선을 행하되 낙심하지 말지니 피곤하지 아니하면 때가 이르매 거두리라","갈라디아서 6:9 (개역한글)"],["오직 한 일 즉 뒤에 있는 것은 잊어버리고 앞에 있는 것을 잡으려고","빌립보서 3:13 (개역한글)"],["천 리 길도 한 걸음부터","우리 속담"],["낙숫물이 댓돌을 뚫는다","우리 속담"],["선 하나 긋지 않고 보내는 날이 없게(Nulla dies sine linea)","화가 아펠레스의 버릇 — 플리니우스 『박물지』"]];
-const SB_SAY_GEN=[["천 리 길도 한 걸음부터.","노자"],["넘어질 때마다 일어서는 데 가장 큰 영광이 있다.","올리버 골드스미스"],["배우고 때때로 익히면 또한 기쁘지 아니한가.","공자, 『논어』"],["낙숫물이 댓돌을 뚫는다.","우리 속담"],["우리가 되풀이하는 것이 곧 우리다.","윌 듀랜트"]], SB_SEED_GEN=["쉬는 동안 나는 무엇을 보고 들었나","다시 시작하는 오늘, 나에게 건네고 싶은 한 문장","지난 며칠을 한 낱말로 말하면 …","오늘 수련생에게 꼭 건네고 싶은 말 한마디"];
+const SB_SAY_GEN=[["천 리 길도 발아래 한 걸음에서 시작된다.","노자, 『도덕경』 64장"],["넘어질 때마다 일어서는 데 가장 큰 영광이 있다.","올리버 골드스미스"],["배우고 때때로 익히면 또한 기쁘지 아니한가.","공자, 『논어』"],["낙숫물이 댓돌을 뚫는다.","우리 속담"],["우리가 되풀이하는 것이 곧 우리다.","윌 듀랜트"]], SB_SEED_GEN=["쉬는 동안 나는 무엇을 보고 들었나","다시 시작하는 오늘, 나에게 건네고 싶은 한 문장","지난 며칠을 한 낱말로 말하면 …","오늘 수련생에게 꼭 건네고 싶은 말 한마디"];
 const SB_SEED=["요즘 내 마음을 가장 오래 붙든 말씀은 …","쉬는 동안 나는 무엇을 보고 들었나","다시 시작하는 오늘, 하나님께 드리고 싶은 한 문장","지난 며칠을 한 낱말로 말하면 …"];
 function streakBreakCheck(){ if(NEED_CONNECT||AUTH_FAIL) return; if($("#newsview")){ if((streakBreakCheck.n=(streakBreakCheck.n||0)+1)<90) setTimeout(streakBreakCheck,1000); return; }   // 새 소식 창을 닫은 뒤에
   if(actDay(today())||streak()>0) return;   // 아직 이어지는 중(또는 오늘 이미 시작)
@@ -7695,8 +7691,8 @@ function chatPut(k,msgs){ msgs=msgs.slice(-30);
 function aiLoad(){ AI_KEY=aiKeyNow(); AI_MSGS=chatGet(AI_KEY); }
 function aiStore(){ chatPut(AI_KEY,AI_MSGS); }
 function aiGenre(){ const w=editId&&S.writings.find(x=>x.id===editId), m=w?wMs(w):null, g=G(m), type=$("#wtype")?.value||w?.type||"";
-  const sermon=/설교/.test(type)||m?.genre==="sermon", poem=m?.genre==="poem", meditation=type==="묵상"&&!m;
-  return {w,m,g,name:m?g.n:(type||"글"),item:m?g.item:"",focus:m?g.focus:(sermon?GENRES.sermon.focus:""),noContinue:sermon||poem||meditation||m?.genre==="paper",sermon,poem,meditation,kind:m?.genre||(sermon?"sermon":"free")}; }
+  const sermon=/설교/.test(type)||m?.genre==="sermon", poem=m?.genre==="poem", meditation=(type==="묵상"||type==="큐티")&&!m;   // 큐티도 아침 서재 묵상처럼 「질문만」(2026-12-08 AI 점검)
+  return {w,m,g,name:m?g.n:(type||"글"),item:m?g.item:"",focus:m?g.focus:(sermon?GENRES.sermon.focus:""),noContinue:sermon||poem||meditation||m?.genre==="paper",sermon,poem,meditation,kind:m?.genre||(sermon?"sermon":type==="큐티"?"큐티":"free")}; }
 const aiAsk=()=>{ if(aiGenre().meditation) return "ask"; try{ return localStorage.getItem("seojae-gen.aiAsk")==="suggest"?"suggest":"ask"; }catch(_){ return "ask"; } };
 function aiSetAsk(v){ try{ localStorage.setItem("seojae-gen.aiAsk",v); }catch(_){} aiDraw(); $("#aiin")?.focus(); }
 function aiQuick(sel){ const k=aiGenre(); const q=[];
@@ -9999,6 +9995,7 @@ function pomoCardHtml(sz=188){
 }
 // ───────── 집중 섬: 읽기·쓰기 중에는 화면 위 가운데의 작은 유리 알약 하나 (누르면 펼쳐 조작, 글을 쓰는 동안은 더 작고 옅게) ─────────
 let PI=null, PI_OPEN=false, PI_AT="hdr";   // PI_AT: 조작 창을 어디 아래에 여나 — "hdr" 머리 줄 시계 · "tg" 오늘 인사 띠의 「집중」 시계(멈춰 있을 때, 2026-12-08 팀장님 「집중을 누르면 처음부터 팝업 시계」)
+function piClose(e){ e?.stopPropagation(); PI_OPEN=false; if(PI) PI.dataset.k=""; tgClockPaint?.(); pomoMini(); }   // 집중 창 ✕(2026-12-08 팀장님 「닫는 걸 모르는 분도 있으니 닫기 단추」)
 function piToggle(e){ e?.stopPropagation(); PI_OPEN=!(PI_OPEN&&PI_AT==="hdr"); PI_AT="hdr"; if(PI) PI.dataset.k=""; pomoMini(); }
 // 바깥을 누르면 닫음 — 누른 시계는 그리는 사이 안쪽이 새로 바뀌어 e.target 이 떨어져 나가므로, 눌렀던 순간의 경로(composedPath)로 봄(2026-12-08 「누르면 바로 꺼져」 고침)
 document.addEventListener("click",e=>{ if(!PI_OPEN||!PI) return; const path=e.composedPath?e.composedPath():[e.target]; if(path.some(n=>n===PI||n.id==="tgclock"||n.classList?.contains("hpomo"))) return; PI_OPEN=false; PI.dataset.k=""; pomoMini(); });
@@ -10020,12 +10017,12 @@ function pomoMini(){ const act=pomoActive();
   if(!show){ if(wasPop&&!STAGE) return piShut(act&&inHdr); PI.hidden=true; PI.dataset.k=""; return; }
   PI.hidden=false;
   const hb=(tgB||(inHdr?$("#pomomini .hpomo"):null))?.getBoundingClientRect();   // 조작 창은 누른 시계 바로 아래, 오른쪽 끝을 맞춤
-  PI.style.top=hb?Math.round(hb.bottom+8)+"px":""; PI.style.right=hb?Math.max(8,Math.round(innerWidth-hb.right-8))+"px":"";
+  PI.style.top=hb?Math.round(hb.bottom+8)+"px":""; PI.style.right=hb?Math.max(8,Math.round(innerWidth-hb.right-8))+"px":""; PI.style.maxWidth=hb?Math.max(240,innerWidth-8-Math.max(8,Math.round(innerWidth-hb.right-8)))+"px":"";   // 휴대폰에서 창 왼쪽이 화면 밖으로 나가지 않게
   const cls=P.phase+(P.on?"":" paused")+(P.waiting?" waiting":"")+(PI_OPEN?" open":"")+(hb?" hdrpop":"")+(act?"":" idle"), tm=tm0, pc=pomoSet().focus;
   if(PI.dataset.k===cls+pc){ PI.querySelector(".pi-dial").innerHTML=pomoClock(24); PI.querySelector(".pi-tm").textContent=tm; const pd=PI.querySelector(".pi-pdial"); if(pd) pd.innerHTML=pomoClock(PI&&PI.classList.contains("hdrpop")?76:132); const pt=PI.querySelector(".pi-ptm"); if(pt) pt.textContent=tm; return; }
   PI.dataset.k=cls+pc; PI.className="pisle glass "+cls;
   PI.innerHTML=`<button class="pi-main" onclick="piToggle(event)" title="${PH_LBL()} ${tm} — 눌러서 조작" aria-expanded="${PI_OPEN}"><span class="pi-dial">${pomoClock(24)}</span><span class="pi-ph">${PH_LBL()}</span><b class="pi-tm">${tm}</b></button>
-    ${PI_OPEN?`<div class="pi-pop"><div class="pi-pdial">${pomoClock(PI&&PI.classList.contains("hdrpop")?76:132)}</div><div class="pi-pinfo"><span class="pph ${P.phase}">${PH_LBL()}</span><b class="pi-ptm">${tm}</b><span class="prounds">${pomoRounds()}</span></div>
+    ${PI_OPEN?`<div class="pi-pop"><button type="button" class="pi-x" onclick="piClose(event)" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><div class="pi-pdial">${pomoClock(PI&&PI.classList.contains("hdrpop")?76:132)}</div><div class="pi-pinfo"><span class="pph ${P.phase}">${PH_LBL()}</span><b class="pi-ptm">${tm}</b><span class="prounds">${pomoRounds()}</span></div>
       <div class="pctl">${pomoPlayBtn("sm")}${act?pomoIcoBtn("pomoSkip()","건너뛰기",PI_SKIP)+pomoIcoBtn("pomoStop()","그만",PI_STOP):""}${pomoIcoBtn("PI_OPEN=false;pomoStageOpen()","집중 화면",PI_FULL)}</div>
       ${act?"":`<div class="pills plen pi-len">${[15,25,45,50].map(n=>`<button class="pill ${pc===n?"on":""}" onclick="event.stopPropagation();pomoSetSave('focus',${n})">${n}분</button>`).join("")}</div>${piCtxHtml()}<label class="pi-dnd" onclick="event.stopPropagation()"><input type="checkbox" ${pomoSet().quiet?"checked":""} onchange="pomoQuietSet(this.checked)"><span>🔕 방해금지</span><small>음악·알림창 멈춤 · 화면 켜 둠</small></label>`}</div>`:""}`;
   if(hb&&PI_OPEN&&!wasPop) piMorph(true,tgB||$("#pomomini .hpomo")); }
@@ -10087,7 +10084,7 @@ setTimeout(()=>{ if(P.on&&Date.now()>=P.endsAt) pomoEnd(false); pomoPaint(true);
 document.addEventListener("focusin",e=>{ if(e.target.matches?.("textarea,input:not([type=checkbox]):not([type=file]),select,[contenteditable]:not([contenteditable=false])")) document.body.classList.add("typing"); });
 document.addEventListener("focusout",()=>setTimeout(()=>{ if(!document.activeElement?.matches?.("textarea,input,select,[contenteditable]:not([contenteditable=false])")) document.body.classList.remove("typing"); },60));
 document.addEventListener("keydown",e=>{
-  if((e.metaKey||e.ctrlKey)&&e.key==="s"&&tab==="write"){ e.preventDefault(); saveWriting(); }
+  if((e.metaKey||e.ctrlKey)&&(e.code==="KeyS"||e.key.toLowerCase()==="s")&&tab==="write"){ e.preventDefault(); saveWriting(); }   // 대문자 고정·한글 입력 상태에서도(e.code)
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="s"&&tab==="room"&&ROOM_CODEX&&$(".codexpage")){ e.preventDefault(); codexSave(ROOM_CODEX,true); }   // 노트 화면 「간직」 (⌘S·Ctrl+S) — 화면을 다시 그리지 않아 커서 그대로
   if(e.ctrlKey&&!e.metaKey&&e.key==="y"&&tab==="write"&&e.target.matches?.("#wbody")){ e.preventDefault(); tUndo(true); }   // 윈도우식 다시 하기 (⌘Z·⇧⌘Z·Ctrl+Z 는 브라우저가 그대로 처리)
   if(e.key==="Escape"&&document.body.classList.contains("focus")) toggleFocus();
@@ -10170,7 +10167,7 @@ function thxSection(){ const n=thxStreak(), L=thxAll(); return `<section class="
   <p class="sub">오늘 화면 맨 위 「오늘의 감사 세 가지」에 적으면 그날의 감사일기로 저절로 간직돼요. ${n?`지금 <b>${n}일째</b> 이어 쓰고 있어요.`:""} 모두 <b>${L.length}날</b>의 감사가 있어요.</p>
   <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn small" onclick="thxAllOpen()">감사 모아 보기</button><button type="button" class="btn small ghost" onclick="go('today');setTimeout(thxFocus,300)">오늘 감사 쓰기</button></div>
   <p class="hint">감사는 서랍·달력에도 「감사」 꼬리표로 모여요. 한 주 전·한 달 전·한 해 전 같은 날의 감사는 오늘 카드 아래에 다시 떠올라요.</p></section>`; }
-function genTplSection(){ const m=qtMode(), L=[["short","짧게","오늘의 말·비추어 보기·다짐 — 바쁜 날 세 칸"],["slow","천천히","숨과 몸·오늘의 말·이야기에서·비추어 보기·다짐·뿌리 — 여유 있는 날"],["none","틀 없이","빈 종이로 시작해요"]];
+function genTplSection(){ const m=qtMode(), L=[["short","짧게","오늘의 말·비추어 보기·다짐 — 바쁜 날 세 칸"],["slow","천천히","숨과 몸·오늘의 말·이야기에서·비추어 보기·뿌리·다짐 — 여유 있는 날"],["none","틀 없이","빈 종이로 시작해요"]];
   return `<section class="sheet tape c compact"><p class="label">묵상 틀</p><p class="sub">새 인성 묵상을 열 때 들어갈 틀이에요. 모든 기기에 같게 따라가요.</p><div class="usegrid">${L.map(([k,n,d])=>`<button type="button" class="useopt ${m===k?"on":""}" aria-pressed="${m===k}" onclick="qtModeSet('${k}');render()"><span class="ut"><b>${n}</b><small>${d}</small></span><span class="uc" aria-hidden="true">${m===k?"✓":""}</span></button>`).join("")}</div></section>`; }
 
 // 24절기·계절 인사(교회 절기 대신): 절기 날엔 이름, 그 밖엔 「○○ 무렵」
@@ -10180,17 +10177,30 @@ function genCal(dk){ dk=dk||today(); const m=+dk.slice(5,7), day=+dk.slice(8,10)
   return {k:exact?"term":null,F,chip:exact?cur[2]:`${cur[2]} 무렵`,desc:exact?F.desc:`${MO[m][0]} · ${MO[m][1]} — 지금은 ${cur[2]} 무렵(${cur[3]})`,season:MO[m][0],m,sdood:TG_SEASON_DOOD[m]}; }
 
 // 처음 오신 분 환영 창·간단 안내(매뉴얼 전체는 다음 단계 — 그때까지 앱 안 안내로)
+// 처음 오신 분(2026-12-08 팀장님 「처음 사용하는 사람들은 구글 연결, 별명 만들기를 처음에 하도록」): 환영 창 안에서 ① 구글에 잇기 ② 「함께」 별명 만들기를 차례로 — 둘 다 마치면 「시작하기」, 나중에 해도 됨(설정 맨 위 별명 띠·기록 지키기)
 function genWelcome(){ $("#wlview")?.remove(); const ov=document.createElement("div"); ov.id="wlview"; ov.className="newsview wlview";
-  const it=(ic,b,s)=>`<div class="wlit"><span class="wlic" aria-hidden="true">${ic}</span><div class="wltx"><b>${b}</b><span>${s}</span></div></div>`;
-  ov.innerHTML=`<article class="newscard wlcard" role="dialog" aria-modal="true" aria-labelledby="wlh"><img class="wlmascot" src="icon.svg" alt="" width="88" height="88" aria-hidden="true"><p class="newsk">처음 오셨군요</p><h3 class="newst" id="wlh">수신록에 오신 것을 환영해요</h3>
-  <p class="wlsub">이달의 인성 묵상, 감사 세 가지, 그리고 수신록·지도 일지 글쓰기 — 사범님의 아침 수신(修身)을 돕는 기록장이에요. 모소대나무가 땅속에서 뿌리를 내리듯, 하루 한 쪽이 쌓이면 어느 날 쑥 자란 나를 만나요.</p>
-  <div class="wlbox">${it(SI("spark"),"인성 묵상","「묵상」에서 이달의 인성과 오늘의 말로 하루를 열어요")}${it(SI("heart"),"감사 세 가지","고마웠던 일 세 가지를 날마다")}${it(SI("book"),"도서·글방","이달의 추천 책, 수신록·지도 일지 원고까지")}</div>
-  <div class="newsacts"><button type="button" class="btn ghost" data-q>간단 안내 읽기</button><button type="button" class="btn ink newsok" data-x>시작하기</button></div><p class="newsfoot">안내는 설정 맨 앞 「도움 → 사용 설명서」에서 언제든 다시 볼 수 있어요.</p></article>`;
-  document.body.appendChild(ov); const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } };
-  ov.onclick=e=>{ if(e.target.closest("[data-q]")){ close(); return genGuideOpen(true); } if(e.target===ov||e.target.closest("[data-x]")) close(); }; addEventListener("keydown",k,true);
-  setTimeout(()=>{ ov.querySelector(".newsok")?.focus({preventScroll:true}); const c=ov.querySelector(".newscard"); if(c) c.scrollTop=0; },50); }
+  const paint=()=>{ const g=!!DRV||IS_LOCAL, j=brdJoined(), sug=S.settings.brd||"";
+    const step=(n,st,t,d,extra)=>`<div class="obstep ${st}"><span class="obn" aria-hidden="true">${st==="done"?"✓":n}</span><div class="obtx"><b>${t}</b><span>${d}</span>${extra||""}</div></div>`;
+    ov.innerHTML=`<article class="newscard wlcard" role="dialog" aria-modal="true" aria-labelledby="wlh"><img class="wlmascot" src="icon.svg" alt="" width="80" height="80" aria-hidden="true"><p class="newsk">처음 오셨군요</p><h3 class="newst" id="wlh">수신록에 오신 것을 환영해요</h3>
+    <p class="wlsub">이달의 인성 묵상, 감사 세 가지, 다이어리와 책읽기 — 사범님의 아침 수신(修身)을 돕는 기록장이에요. 시작하기 전에 두 가지만 함께 해요.</p>
+    <div class="obsteps">
+      ${step(1,g?"done":"now","구글에 잇기",g?"글이 내 구글 드라이브 「수신록」 폴더에 간직돼요":"휴대폰을 바꾸거나 잃어도 글이 남고, 「함께」 게시판에 들어가는 열쇠가 돼요. 수신록은 이 앱이 만든 파일만 봐요.",g?"":`<button type="button" class="btn ink obbtn" data-g>구글로 잇기</button>`)}
+      ${step(2,j?"done":g?"now":"wait","「함께」 별명 만들기",j?`「${esc(S.settings.brd)}」${jp(S.settings.brd,"으로","로")} 원우들과 함께해요`:"원우들 게시판에 보일 이름이에요. 메일 주소는 보이지 않아요.",!j&&g?`<div class="obnick"><input id="obnick" maxlength="16" value="${esc(sug)}" placeholder="예: 분당 김사범 · 새벽발차기" aria-label="게시판 별명"><button type="button" class="btn ink obbtn" data-n>만들기</button></div><p class="hint obmsg" id="obmsg"></p><p class="hint">묵상·감사·책은 「저장하고 ‘함께’ 올리기」를 누른 것만 올라가고, 「비밀글」로 뺄 수 있어요. 일기는 늘 나만 봐요.</p>`:!j?`<p class="hint">구글에 이은 뒤 만들 수 있어요.</p>`:"")}
+    </div>
+    <div class="newsacts"><button type="button" class="btn ghost" data-q>간단 안내 읽기</button><button type="button" class="btn ${g&&j?"ink":"ghost"} newsok" data-x>${g&&j?"시작하기":"나중에 할게요"}</button></div><p class="newsfoot">${g&&j?"안내는 설정 맨 앞 「도움 → 사용 설명서」에서 언제든 다시 볼 수 있어요.":"나중에는 설정 맨 위 「게시판 별명」과 「기록 지키기 → 구글 드라이브」에서 할 수 있어요."}</p></article>`;
+    setTimeout(()=>{ (ov.querySelector("#obnick")||ov.querySelector("[data-g]")||ov.querySelector(".newsok"))?.focus({preventScroll:true}); },50); };
+  paint(); document.body.appendChild(ov);
+  const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } else if(e.key==="Enter"&&e.target?.id==="obnick"&&!e.isComposing){ e.preventDefault(); ov.querySelector("[data-n]")?.click(); } };
+  ov.onclick=async e=>{ const gb=e.target.closest("[data-g]"), nb=e.target.closest("[data-n]");
+    if(gb){ await drvStart(gb); if(DRV) paint(); return; }
+    if(nb){ const nick=(ov.querySelector("#obnick")?.value||"").trim(), msg=ov.querySelector("#obmsg"); if(nick.length<2){ msg.textContent="별명은 두 글자 이상으로 지어 주세요"; return; }
+      nb.disabled=true; msg.textContent="만드는 중…"; try{ await brdCall("join",{nick},{ask:true}); }catch(err){ nb.disabled=false; msg.textContent=brdDupMsg(nick,err.message); return; }
+      S.settings.brd=nick; save(); brdKick(true); try{ actHit("join"); }catch(_){} toast(`「${nick}」${jp(nick,"으로","로")} 함께해요`); paint(); return; }
+    if(e.target.closest("[data-q]")){ close(); return genGuideOpen(true); } if(e.target===ov||e.target.closest("[data-x]")){ close(); render(); } };
+  addEventListener("keydown",k,true); }
 const GEN_GUIDE=`<h4>하루 한 바퀴</h4><ol class="steps"><li><b>아침 — 묵상</b> · 「묵상」에서 이달의 인성 덕목과 오늘의 말을 읽고, 틀(짧게·천천히·틀 없이)을 따라 적어요.</li><li><b>낮 — 플래너</b> · 오늘 화면이나 「다이어리」 왼쪽 쪽에 오늘의 한 가지와 할 일을 적고, 끝낸 일은 체크해요(맨 아래로 내려가요).</li><li><b>밤 — 감사와 일기</b> · 고마운 일 세 가지와 짧은 일기. 쓰는 대로 저절로 간직돼요.</li><li><b>틈틈이 — 책</b> · 「도서」에서 읽는 책의 쪽수와 밑줄을 남겨요.</li></ol>
   <h4>메뉴 한눈에</h4><ul class="steps"><li><b>오늘</b> — 인사·오늘의 플래너·감사 세 가지·이달의 인성·읽는 책·집중 시간</li><li><b>묵상</b> — 이달의 인성과 오늘의 말, 묵상 노트</li><li><b>도서</b> — 이달의 추천 책·읽는 책·밑줄·독후감</li><li><b>다이어리</b> — 왼쪽은 플래너, 오른쪽은 감사·날씨·기분·일기(휴대폰은 위쪽 색 탭으로 넘겨요)</li><li><b>함께</b> — 원우들과 묵상·감사·책 이야기를 나누는 게시판(비밀로 둔 글은 올라가지 않아요)</li><li><b>글방</b> — 원고(수신록·지도 일지·에세이·자기계발서 등)를 부·장·꼭지로. 쓴 글을 모두 모아 보는 「서랍」도 여기에</li><li><b>＋</b> — 어디서든 한 줄 메모</li><li><b>✝ 성경읽기·큐티</b> — 설정 → 아침 → 「기독교 메뉴」를 켠 분만</li></ul>
+  <h4>쓰고, 간직하고, 나누기</h4><ul class="steps"><li><b>간직</b> — 쓰는 동안 내 기록에 저절로 남아요(「✓ 간직됨」).</li><li><b>나누기</b> — 묵상은 도장(오늘의 낙관)이나 「저장하고 ‘함께’ 올리기」, 감사는 「저장하고 ‘함께’ 올리기」를 누른 것만 「함께」 게시판에 올라가요.</li><li><b>비밀</b>에 체크하면 눌러도 나만 봐요. 일기·플래너·글방 원고는 늘 나만 봐요.</li></ul>
   <h4>알림과 별명</h4><ul class="steps"><li>설정 맨 위에서 <b>게시판 별명</b>을 바꾸고, 그 아래 <b>하루 세 번 알림</b>(아침 문장·낮 명언·밤 돌아보기)을 켤 수 있어요.</li></ul>
   <h4>기록 지키기</h4><ul class="steps"><li><b>구글로 시작</b>했다면 글은 내 구글 드라이브 「수신록」 폴더에 간직돼요(이 앱이 만든 파일만 볼 수 있는 권한).</li><li><b>이 기기에서만</b> 쓴다면 글은 이 브라우저에만 있어요. 설정 → 기록 지키기에서 가끔 「백업 파일 받기」를 눌러 두세요.</li><li>일기는 AI로 보내지 않아요.</li></ul>`;
 function genGuideOpen(first){ $("#manview")?.remove(); const ov=document.createElement("div"); ov.id="manview"; ov.className="newsview manview";
@@ -10319,9 +10329,9 @@ const bkCover=b=>/^https?:\/\//.test(b?.cover||"")?String(b.cover).replace(/^htt
 const brdSig=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36);
 async function brdTok(ask){ if(IS_LOCAL){ try{ return localStorage.getItem("seojae-gen.testTok")||"local-a"; }catch(_){ return "local-a"; } } if(!DRV) return ""; try{ return await drvToken(!!ask); }catch(_){ return ""; } }
 // ───── 하루 세 번 알림(웹 푸시, 2026-12-08 팀장님 — 어느 사범님이 하루 세 번 알림을 받고 글을 쓰는 방식) ─────
-// 아침 「살아있음에 감사합니다 🙏 나를 살리는 오늘의 문장」 · 낮 「도장에서 건넬 한마디」(명언) · 밤 「오늘을 돌아봐요」(감정·감사·강점·기여·도반에게)
+// 아침 「살아 있음에 감사합니다 🙏 나를 살리는 오늘의 문장」 · 낮 「도장에서 건넬 한마디」(명언) · 밤 「오늘을 돌아봐요」(감정·감사·강점·기여·도반에게)
 // 기기마다(구독이 기기마다라서) seojae-gen.push = {on, h:{m,n,e}} · 보내는 것은 게시판 일꾼의 매시 정각 시계(pushTick) · 일꾼에는 알림 주소·열쇠·시각만(글·이름 없음)
-const PUSH_K="seojae-gen.push", PUSH_SLOTS=[["m","아침","살아있음에 감사합니다 🙏 — 나를 살리는 오늘의 문장",8],["n","낮","도장에서 건넬 한마디 — 수련생을 만나기 전 명언",12],["e","밤","오늘을 돌아봐요 — 감정·감사·강점·기여·도반에게",22]];
+const PUSH_K="seojae-gen.push", PUSH_SLOTS=[["m","아침","살아 있음에 감사합니다 🙏 — 나를 살리는 오늘의 문장",8],["n","낮","도장에서 건넬 한마디 — 수련생을 만나기 전 명언",12],["e","밤","오늘을 돌아봐요 — 감정·감사·강점·기여·도반에게",22]];
 const pushGet=()=>{ try{ return JSON.parse(localStorage.getItem(PUSH_K)||"null")||{}; }catch(_){ return {}; } };
 const pushPut=o=>{ try{ localStorage.setItem(PUSH_K,JSON.stringify(o)); }catch(_){} };
 const pushHours=()=>{ const h=pushGet().h||{}; return Object.fromEntries(PUSH_SLOTS.map(([k,,,d])=>[k,Number.isInteger(h[k])?h[k]:d])); };
@@ -10359,7 +10369,7 @@ function pushSection(){ const o=pushGet(), h=pushHours(), on=!!o.on, perm=("Noti
   <p class="hint">이 기기에만 켜져요. 다른 휴대폰에서도 받으려면 그 기기에서도 켜 주세요. 알림에는 글 내용이 담기지 않아요.</p></section>`; }
 async function brdCall(fn,a,o={}){ const url=BOARD_GW(); if(!url) throw new Error("게시판 서버를 준비하고 있어요");
   const tok=await brdTok(o.ask); if(!tok) throw new Error("구글에 다시 이어 주세요 (설정 → 기록 지키기 → 구글 드라이브)");   // 게시판은 열쇠 없이 볼 수 있는 것이 없음(2026-12-07 보안 — 서버도 같은 규칙)
-  let r; try{ r=await fetch(url,{method:"POST",body:JSON.stringify({fn,args:[a||{}],tok}),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined}); }catch(e){ throw new Error(navigator.onLine===false?"인터넷에 연결되지 않았어요":e?.name==="TimeoutError"?"게시판이 오래 답하지 않아요":"게시판에 닿지 못했어요 — 인터넷 연결을 살펴 주세요"); }
+  let r; try{ r=await fetch(url,{method:"POST",body:JSON.stringify({fn,args:[a||{}],tok,...(IS_LOCAL?{ts:(()=>{ try{ return localStorage.getItem("seojae-gen.testSecret")||""; }catch(_){ return ""; } })()}:{})}),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined}); }catch(e){ throw new Error(navigator.onLine===false?"인터넷에 연결되지 않았어요":e?.name==="TimeoutError"?"게시판이 오래 답하지 않아요":"게시판에 닿지 못했어요 — 인터넷 연결을 살펴 주세요"); }
   let j; try{ j=await r.json(); }catch(_){ throw new Error("게시판 답을 읽지 못했어요 ("+r.status+") — 잠시 뒤 다시 해 주세요"); }
   if(!j.ok&&!o.again&&fn!=="join"&&/먼저 별명/.test(j.error||"")&&S.settings.brd&&(o.ask||BRD_HUMAN)){ await brdAutoJoin(); return brdCall(fn,a,{...o,again:true}); }   // 별명은 한곳(설정 「함께」)에서만 — 이 구글 계정이 아직 별명이 없으면 그 별명으로 저절로(2026-12-07 팀장님)
   if(!j.ok) throw new Error(j.error||"게시판이 답하지 않아요"); return j.result; }
@@ -10451,7 +10461,7 @@ function bkSecToggle(id){ const b=S.books.find(x=>x.id===id); if(!b) return; if(
 function brdJoinOpen(){ $("#brdjoin")?.remove(); const ov=document.createElement("div"); ov.id="brdjoin"; ov.className="newsview brdjoinv"; const can=IS_LOCAL||!!DRV, cur=S.settings.brd||"", sug=cur||String(S.settings.callName||"").trim();
   ov.innerHTML=`<article class="newscard brdjoin" role="dialog" aria-modal="true" aria-labelledby="bjh"><div class="manhead"><div><p class="newsk">함께</p><h3 class="mant" id="bjh">${cur?"함께하기 설정":"함께 걷는 아침에 오신 것을 환영해요"}</h3><p class="mansub">서로의 묵상·감사·책읽기를 보고 격려를 건네는 곳이에요.</p></div><button type="button" class="rtx" data-x aria-label="닫기">✕</button></div>
     ${can?`<label class="field"><span>게시판에 보일 별명</span><input id="bjnick" maxlength="16" value="${esc(sug)}" placeholder="예: 분당 김사범 · 새벽발차기"><small class="hint">한 번 정하면 내 글·댓글·격려에 모두 이 별명이 쓰여요. 같은 구글 계정으로 이어진 기기에서는 저절로 이어져요.</small></label>
-<div class="brdnote"><b>묵상</b>은 「저장하고 함께 올리기」를 누른 글만 올라가요 — 노트 아래 「비밀글」에 체크하면 그 글은 내려가요.<br><b>오늘의 감사</b>도 함께 보여요 — 그날 「🔒 오늘 감사는 비밀」에 체크하면 올라가지 않아요. <b>오늘 일기</b>는 언제나 나만 봐요.<br><b>책읽기</b>는 지금 읽는 책과 진도, 독후감이 보여요 — 책마다 「🔒 비밀」로 뺄 수 있어요.<br>글방 원고·큐티·끄적이기·AI 대화·메일 주소는 가지 않아요. 게시판에 보이는 이름은 <b>별명</b>뿐이에요.</div>
+<div class="brdnote"><b>묵상</b>은 도장(오늘의 낙관)이나 「저장하고 ‘함께’ 올리기」를 누른 글만 올라가요 — 노트 아래 「비밀글」에 체크하면 그 글은 내려가요.<br><b>오늘의 감사</b>는 「저장하고 ‘함께’ 올리기」를 누른 날만 올라가요 — 그날 「오늘 감사는 비밀」에 체크하면 올라가지 않아요.<br><b>책읽기</b>는 지금 읽는 책과 진도, 독후감이 보여요 — 책마다 「🔒 비밀」로 뺄 수 있어요.<br>글방 원고·큐티·끄적이기·AI 대화·메일 주소는 가지 않아요. 게시판에 보이는 이름은 <b>별명</b>뿐이에요.</div>
     <p class="hint" id="bjmsg" style="min-height:1.3em"></p>
     <div class="manacts">${cur?`<button type="button" class="btn ghost" data-leave>함께하기 그만두기</button>`:""}<button type="button" class="btn ink" data-go>${cur?"저장":"동의하고 함께하기"}</button></div>`
     :`<p class="sub">함께하려면 구글로 이어야 해요. 글쓴이를 확인해 서로 안심하고 격려를 나누기 위해서예요(게시판에는 별명만 보여요).</p>${G_READY?`<div class="manacts"><button type="button" class="btn ink" onclick="drvStart(this)">구글로 잇기</button></div>`:`<p class="hint">구글 연결은 곧 열려요.</p>`}`}</article>`;
@@ -10861,7 +10871,7 @@ function bgmStop(sec){
 function bgmArm(){
   if(BGM_WAIT) return; BGM_WAIT=true; const ev=["click","keydown","touchend","pointerup"];
   const off=()=>ev.forEach(k=>removeEventListener(k,go,true));
-  const go=e=>{ if(e?.target?.closest?.("#bgmbtn,#bgmpick")){ off(); BGM_WAIT=false; return; } off(); BGM_WAIT=false;
+  const go=e=>{ if(e?.target?.closest?.("#bgmbtn,#bgmpick,#bgmhint")){ off(); BGM_WAIT=false; return; } off(); BGM_WAIT=false;
     if(bgmWant()&&!BGM_PLAY&&!BGM_HOLD.size) bgmPlay().then(ok=>{ if(!ok&&!BGM_PLAY&&bgmWant()) bgmArm(); }); };
   ev.forEach(k=>addEventListener(k,go,true));
 }
@@ -10925,11 +10935,15 @@ function actOpen(){ const h=String(new Date().getHours()); actBump(b=>{ b.o++; b
 function actMeta(){ const coarse=matchMedia("(pointer:coarse)").matches, mn=Math.min(screen.width,screen.height), ua=navigator.userAgent||"";
   return { m:coarse?(mn<=700?"phone":"tablet"):"pc", app:isApp()?"app":"web", os:/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&coarse)?"ios":/Android/.test(ua)?"android":/Mac/.test(ua)?"mac":/Windows/.test(ua)?"win":"etc",
     ver:typeof APP_VER==="string"?APP_VER:"", mode:NEED_CONNECT?"wait":LOCALMODE?"local":DRV?"drive":"etc" }; }
-function actSend(leaving){ if(!GEN||ACT_BUSY) return; const url=BOARD_GW(); if(!url) return; const p=actGet(), D=p.days||{}, keys=Object.keys(D).filter(d=>{ const b=D[d]; return b&&(b.o||b.s||Object.keys(b.f||{}).length); });
-  if(!keys.length) return; p.days={}; actPut(p); ACT_BUSY=!leaving; const meta=actMeta(), dev=actDev();
-  const back=()=>{ const q=actGet(); q.days=q.days||{}; keys.forEach(d=>{ const a=D[d], b=q.days[d]||(q.days[d]={o:0,s:0,f:{},h:{}}); b.o+=a.o||0; b.s+=a.s||0; for(const k in a.f||{}) b.f[k]=(b.f[k]||0)+a.f[k]; for(const k in a.h||{}) b.h[k]=(b.h[k]||0)+a.h[k]; }); actPut(q); };
-  Promise.all(keys.map(d=>fetch(url,{method:"POST",keepalive:!!leaving,body:JSON.stringify({fn:"act",tok:ACT_TOK||undefined,args:[{dev,d,o:D[d].o,s:Math.round(D[d].s),f:D[d].f,h:D[d].h,...meta}]})}).then(r=>r.json()).then(j=>{ if(!j||!j.ok) throw 0; }).catch(()=>{ const one={}; one[d]=1; throw d; })))
-    .catch(()=>back()).finally(()=>{ ACT_BUSY=false; }); }
+// 끄기(2026-12-08 점검): 설정 맨 아래 「쓰임 기록」에서 끄거나 브라우저 「추적 안 함」이면 보내지 않음
+const actOff=()=>{ try{ if(localStorage.getItem("seojae-gen.actOff")==="1") return true; }catch(_){} return navigator.doNotTrack==="1"||window.doNotTrack==="1"; };
+function actSend(leaving){ if(!GEN||ACT_BUSY) return; const url=BOARD_GW(); if(!url) return; const p=actGet(), D=p.days||{};
+  if(actOff()){ if(Object.keys(D).length){ p.days={}; actPut(p); } return; }
+  const t0=Date.parse(today()), keys=Object.keys(D).filter(d=>{ const b=D[d]; return b&&(b.o||b.s||Object.keys(b.f||{}).length)&&Math.abs(t0-Date.parse(d))<=2*864e5; });   // 서버는 이틀 넘게 지난 날을 받지 않음 — 그런 날은 버림(점검: 실패한 날이 남아 오늘 몫이 거듭 더해지던 것)
+  p.days={}; actPut(p); if(!keys.length) return; ACT_BUSY=!leaving; const meta=actMeta(), dev=actDev();
+  const back=L=>{ if(!L.length) return; const q=actGet(); q.days=q.days||{}; L.forEach(d=>{ const a=D[d], b=q.days[d]||(q.days[d]={o:0,s:0,f:{},h:{}}); b.o+=a.o||0; b.s+=a.s||0; for(const k in a.f||{}) b.f[k]=(b.f[k]||0)+a.f[k]; for(const k in a.h||{}) b.h[k]=(b.h[k]||0)+a.h[k]; }); actPut(q); };
+  Promise.allSettled(keys.map(d=>fetch(url,{method:"POST",keepalive:!!leaving,body:JSON.stringify({fn:"act",tok:ACT_TOK||undefined,args:[{dev,d,o:D[d].o,s:Math.round(D[d].s),f:D[d].f,h:D[d].h,...meta}]})}).then(r=>r.json()).then(j=>{ if(!j||!j.ok) throw j; })))
+    .then(R=>back(keys.filter((d,i)=>R[i].status==="rejected"&&!(R[i].reason&&R[i].reason.ok===false&&/날짜/.test(R[i].reason.error||""))))).finally(()=>{ ACT_BUSY=false; }); }
 async function actTick(){ if(!GEN) return; try{ ACT_TOK=DRV||IS_LOCAL?await brdTok(false):""; }catch(_){ ACT_TOK=""; } actSend(false); }
 if(GEN){
   actOpen();

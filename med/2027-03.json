@@ -560,25 +560,28 @@
  },
  {
   "d": "2027-03-25",
-  "q": "삶은 우리 누구에게도 쉽지 않다. 하지만 그게 어떻단 말인가? 우리에게는 끈기, 그리고 무엇보다 자신에 대한 믿음이 있어야 한다. 우리는 무언가에 재능을 받았으며, 그것을 어떤 대가를 치르더라도 이루어 내야 한다고 믿어야 한다.",
-  "o": "La vie n’est facile pour aucun de nous. Mais quoi, il faut avoir de la persévérance, et surtout de la confiance en soi. Il faut croire que l’on est doué pour quelque chose, et que, cette chose, il faut l'atteindre coûte que coûte.",
-  "ol": "프랑스어",
-  "who": "마리 퀴리",
-  "whoEn": "Marie Curie (Maria Skłodowska-Curie)",
-  "whoInfo": "1867–1934 · 폴란드 태생 프랑스의 물리학자·화학자, 노벨상 2회(1903 물리학, 1911 화학)",
-  "src": "이브 퀴리 『마담 퀴리(Madame Curie)』(1937) 2부 116쪽에 실린 말",
+  "q": "삶이 아무리 나빠 보여도, 할 수 있는 일, 그리고 해낼 수 있는 일은 언제나 있습니다. 살아 있는 한 희망이 있습니다.",
+  "o": "However bad life may seem, there is always something you can do, and succeed at. While there's life, there is hope.",
+  "ol": "영어",
+  "who": "스티븐 호킹",
+  "whoEn": "Stephen Hawking",
+  "whoInfo": "1942~2018 · 영국의 이론물리학자, 케임브리지 대학교 루카스 석좌교수(1979~2009)",
+  "src": "2006년 6월 13일 홍콩 기자회견 질의응답 — 홍콩 교육국 인성교육 자료 「霍金語錄 – 香港篇」에 실림",
   "cat": "과학",
-  "story": "마리 퀴리(본명 마리아 스크워도프스카)는 러시아의 지배를 받던 바르샤바에서 태어났어요. 여성이 대학에 들어갈 수 없던 고향을 떠나 1891년 파리 소르본에서 공부를 시작했고, 가난 속에서 학업을 이어 갔어요. 남편 피에르 퀴리와 함께 폴로늄과 라듐을 발견했고, 1903년 노벨 물리학상과 1911년 노벨 화학상을 받아 두 분야에서 노벨상을 받은 첫 사람이 되었어요. 이 말은 딸 이브 퀴리가 쓴 전기에 실려 있어요.",
-  "link": "끈기와 자기 믿음은 화려하지 않지만 가장 오래가는 용기예요. 막힌 길 앞에서도 한 번 더 문을 두드리는 마음이에요.",
+  "story": "호킹은 스물한 살이던 1963년 운동신경세포병 진단을 받았고, 의사들은 그가 2년쯤 살 수 있으리라고 내다봤어요. 병은 예상보다 천천히 진행되었지만 몸은 해마다 굳어 갔고, 1985년 폐렴으로 기관 절개 수술을 받은 뒤로는 목소리마저 잃어 음성 합성 장치로 말했어요. 그래도 그는 1979년부터 30년 동안 케임브리지 대학교 루카스 석좌교수로 일했고, 『시간의 역사』는 영국 『선데이 타임스』 베스트셀러 목록에 237주 동안 올랐어요. 2006년 홍콩을 찾았을 때, 안락사를 호소하던 한 전신 마비 환자에 대해 묻는 기자에게 그는 「그럴 권리는 있다고 보지만 큰 잘못일 것」이라고 답하며 이 말을 덧붙였어요. 그는 진단 뒤 50년 넘게 살다가 2018년 3월 14일 일흔여섯에 세상을 떠났어요.",
+  "link": "몸은 의자에 묶였지만 생각은 우주 끝까지 갔어요. 겉은 한없이 약해 보여도 속은 꺾이지 않는 것 — 외유내강의 용기는 「그래도 할 수 있는 일」을 찾아 계속하는 데 있어요.",
   "ask": [
-   "나는 나 자신과 내 도장의 쓰임을 얼마나 믿고 있나요?",
-   "수련생 한 명 한 명이 ‘잘하는 것’을 나는 알고, 말해 주고 있나요?"
+   "나는 「이 형편에서는 안 된다」며 미뤄 둔 일이 있나요? 지금 할 수 있는 작은 한 가지는 무엇인가요?",
+   "몸이 불편하거나 운동 신경이 늦은 수련생에게, 나는 「할 수 없는 것」보다 「할 수 있는 것」을 먼저 보여 주고 있나요?"
   ],
-  "act": "오늘 수련생 세 명에게 ‘너는 ○○를 정말 잘해’라고 구체적인 재능을 짚어 말해 주세요.",
-  "img": "Marie Curie c1920.jpg",
-  "imgCap": "마리 퀴리(1920년 무렵)",
+  "act": "오늘 다쳤거나 자신 없어 하는 수련생 한 명에게 「지금 네가 할 수 있는 동작」 하나를 정해 주고, 그것을 해냈을 때 모두 앞에서 크게 인정해 주세요.",
+  "img": "Stephen Hawking.StarChild.jpg",
+  "imgCap": "스티븐 호킹 — 미국 항공우주국(NASA) 자료 사진, 1980년 무렵(퍼블릭 도메인)",
   "ref": [
-   "https://en.wikiquote.org/wiki/Marie_Curie"
+   "https://en.wikiquote.org/wiki/Stephen_Hawking",
+   "https://www.edb.gov.hk/attachment/tc/curriculum-development/4-key-tasks/moral-civic/NewWebsite/hawking/02.doc",
+   "https://en.wikipedia.org/wiki/Stephen_Hawking",
+   "https://commons.wikimedia.org/wiki/File:Stephen_Hawking.StarChild.jpg"
   ]
  },
  {
@@ -702,26 +705,28 @@
  },
  {
   "d": "2027-03-31",
-  "q": "한 사람의 삶은, 그것이 다른 사람들의 삶에 미친 영향 말고는 중요하지 않다.",
-  "o": "A life is not important except in the impact it has on other lives.",
+  "q": "손에 잡히는 것은 그것이 전부였다. 그러나 기억으로는 우리는 부유했다. 우리는 겉모습의 껍데기를 뚫고 들어갔다. 우리는 「고통받고 굶주리고 이겨 냈으며, 엎드려 기면서도 영광을 움켜쥐었고, 온 세상의 크기 속에서 더 커졌다.」 우리는 장엄함 가운데 계신 하나님을 보았고, 자연이 들려주는 말씀을 들었다. 우리는 사람의 벌거벗은 영혼에 닿았다.",
+  "o": "That was all of tangible things; but in memories we were rich. We had pierced the veneer of outside things. We had “suffered, starved, and triumphed, grovelled down yet grasped at glory, grown bigger in the bigness of the whole.” We had seen God in His splendours, heard the text that Nature renders. We had reached the naked soul of man.",
   "ol": "영어",
-  "who": "재키 로빈슨",
-  "whoEn": "Jackie Robinson",
-  "whoInfo": "1919–1972 · 미국의 야구 선수, 근대 메이저리그의 첫 흑인 선수",
-  "src": "자서전 『I Never Had It Made』(1972, 앨프리드 덕킷 정리)",
+  "who": "어니스트 섀클턴",
+  "whoEn": "Sir Ernest Shackleton",
+  "whoInfo": "1874~1922 · 아일랜드 태생 영국의 남극 탐험가, 인듀어런스호 탐험대 대장",
+  "src": "『사우스(South)』(1919) 10장 「사우스조지아를 가로질러(Across South Georgia)」 — 따옴표 안은 로버트 서비스의 시 「야생의 부름」 구절",
   "cat": "스포츠",
-  "story": "1945년 8월 28일, 브루클린 다저스 단장 브랜치 리키는 로빈슨을 만나 인종 차별의 욕설과 공격에 맞받아치지 않고 견딜 수 있겠느냐고 물었어요. 로빈슨이 ‘맞서 싸우기를 두려워하는 선수를 찾느냐’고 되묻자, 리키는 ‘맞서 싸우지 않을 만큼 배짱 있는 선수’가 필요하다고 답했어요. 로빈슨은 그 약속을 지키며 1947년 4월 15일 다저스의 1루수로 메이저리그 경기에 나섰어요. 지금도 메이저리그는 해마다 4월 15일, 모든 선수가 그의 등번호 42번을 달고 경기해요.",
-  "link": "주먹을 쥐지 않고 견디는 것이 맞서 싸우는 것보다 더 큰 용기일 때가 있어요. 그의 참음은 수많은 사람의 길을 열었어요. 3월을 마무리하는 외유내강의 본보기예요.",
+  "story": "1914년 섀클턴은 남극 대륙을 걸어서 가로지르겠다며 인듀어런스호를 이끌고 떠났지만, 배는 웨들해의 얼음에 갇혔다가 끝내 부서져 가라앉았어요. 28명의 대원은 얼음 위에서 몇 달을 버틴 뒤 구명보트를 타고 사람이 살지 않는 엘리펀트섬에 닿았어요. 섀클턴은 다섯 대원과 작은 보트 제임스 케어드호로 약 1,300km의 거친 바다를 건너 사우스조지아섬에 닿았고, 다시 두 대원과 함께 이름 없는 산과 빙하를 넘어 1916년 5월 20일 고래잡이 기지에 이르렀어요. 그 뒤 칠레 해군의 작은 증기선 옐초호를 빌려, 엘리펀트섬에 남아 있던 대원들을 한 사람도 잃지 않고 데려왔어요. 이 글은 기지를 눈앞에 두고, 남극에서 가지고 나온 것이 젖은 옷과 몇 가지 물건뿐이었다고 적은 바로 뒤에 나와요.",
+  "link": "가진 것을 다 잃고도 섀클턴은 「기억으로는 부유했다」고 썼어요. 겉은 다 깎여 나가도 속은 더 단단해지는 것 — 3월을 마무리하며 돌아보는 외유내강의 용기예요.",
   "ask": [
-   "나의 삶과 지도는 수련생들의 삶에 어떤 흔적을 남기고 있나요?",
-   "참는 것이 용기였던 순간, 나는 그 무게를 어떻게 견뎠나요?"
+   "이번 달, 겉으로는 잃은 것 같지만 속으로는 얻은 것이 있다면 무엇인가요?",
+   "어려운 고비에서 나는 수련생들에게 「끝까지 함께 간다」는 믿음을 주는 지도자인가요?"
   ],
-  "act": "이달을 마무리하며, 3월에 가장 용기를 낸 수련생 한 명에게 그 장면을 구체적으로 말해 주며 칭찬해 주세요.",
-  "img": "Jackie Robinson, Brooklyn Dodgers, 1954.jpg",
-  "imgCap": "브루클린 다저스 시절의 재키 로빈슨(1954)",
+  "act": "이달을 마무리하며, 3월 한 달 동안 가장 힘든 고비를 넘긴 수련생 한 명을 찾아 그 고비를 어떻게 넘겼는지 모두 앞에서 구체적으로 이야기해 주세요.",
+  "img": "Ernest Shackleton before 1909.jpg",
+  "imgCap": "어니스트 섀클턴 — 조지 찰스 베리스퍼드가 찍은 사진, 1909년 이전(퍼블릭 도메인)",
   "ref": [
-   "https://en.wikiquote.org/wiki/Jackie_Robinson",
-   "https://en.wikipedia.org/wiki/Jackie_Robinson"
+   "https://www.gutenberg.org/ebooks/5199",
+   "https://en.wikiquote.org/wiki/Ernest_Shackleton",
+   "https://en.wikipedia.org/wiki/Imperial_Trans-Antarctic_Expedition",
+   "https://commons.wikimedia.org/wiki/File:Ernest_Shackleton_before_1909.jpg"
   ]
  }
 ]

@@ -4251,7 +4251,7 @@ html.pomo-quiet .qkfab{opacity:0;pointer-events:none}
 .pisle.hdrpop.open{max-width:calc(100vw - 16px);box-sizing:border-box}
 
 /* 할 일 — 많아지면 목록 안에서 스크롤 (2026-12-08) */
-html.dark .dplist.scroll{max-height:calc(var(--dprow,31px)*8);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;mask-image:linear-gradient(#000 calc(100% - 18px),transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);padding-bottom:12px}
+.dplist.scroll{max-height:calc(var(--dprow,31px)*8);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;mask-image:linear-gradient(#000 calc(100% - 18px),transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);padding-bottom:12px}
 .dplist li{border-radius:6px}
 
 /* 설정 맨 위 게시판 별명 (2026-12-08) */
@@ -4596,3 +4596,62 @@ nav.bottom,header{--glass:var(--glass)}
 html[data-theme="dark"] .sjcard .sjpad,:root.dark .sjcard .sjpad{background:color-mix(in srgb,#b5523b 10%,transparent)}
 html[data-theme="dark"] .sjcard .sjtx b,:root.dark .sjcard .sjtx b{color:#e79a83}
 @media (max-width:880px){ .sjcard{display:none!important} }
+
+/* 2026-12-08 전문가 팀 점검 반영 — 디자인·실사용 */
+@media (max-width:760px){ .grid{grid-template-columns:minmax(0,1fr)!important} .grid>*{min-width:0} .bkacts,.trgo{flex-wrap:wrap} }   /* 375·344px에서 오늘 화면이 옆으로 넘치던 것 */
+:root{--faint:#766c61}   /* 안내 글자 대비 4.5:1 넘게 */
+:root[data-theme="dark"] .thxsave.btn.ink,:root[data-theme="dark"] .brdsavebtn.btn.ink{color:#c9d6ee!important;background:color-mix(in srgb,#7f9bd0 16%,transparent)!important;border-color:color-mix(in srgb,#7f9bd0 40%,transparent)!important}
+:root[data-theme="dark"] .brdseck input,:root[data-theme="dark"] .sjsec input,:root[data-theme="dark"] .thxsec input{color-scheme:dark}
+.bgmbtn#bgmbtn{width:36px;height:36px;position:relative}
+.bgmbtn#bgmbtn::after,#bgmpick::after{content:"";position:absolute;inset:-5px}   /* 누르는 자리 44px 가까이 */
+#bgmpick{position:relative}
+@media (max-width:700px){ .dppomo{margin-right:34px} .dswitch{min-height:36px} .dswitch button:not(.on){opacity:.78} }
+:root{--card:var(--paper);--soft:var(--ink-soft);--muted:var(--faint);--accent:var(--book)}   /* 정의 안 된 변수 때문에 어두운 화면에서 흰 상자가 되던 것(점검) */
+:root[data-theme="dark"] .sjcard[data-to="all"] .sjchip{color:#8fd0bd}
+:root[data-theme="dark"] .sjcard[data-to="me"] .sjchip{color:#e2b37f}
+/* 처음 오신 분 두 걸음(2026-12-08): 구글에 잇기 → 「함께」 별명 만들기 */
+.wlcard .obsteps{display:flex;flex-direction:column;gap:10px;margin:14px 0 6px;text-align:left}
+.obstep{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid var(--line,rgba(92,70,40,.12));background:var(--paper-2,#faf6ef)}
+.obstep.now{border-color:color-mix(in srgb,var(--bible) 40%,transparent);background:color-mix(in srgb,var(--bible) 5%,var(--paper,#fffdf8))}
+.obstep.wait{opacity:.6}
+.obstep .obn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--ui-font);background:var(--bible);color:#fff}
+.obstep.done .obn{background:var(--book)}
+.obstep.wait .obn{background:var(--faint)}
+.obstep .obtx{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.obstep .obtx>b{font:700 15px/1.35 var(--ui-font);color:var(--ink)}
+.obstep .obtx>span{font:13.5px/1.5 var(--ui-font);color:var(--ink-soft)}
+.obstep .obbtn{align-self:flex-start;margin-top:6px;min-height:42px}
+.obstep .obnick{display:flex;gap:6px;margin-top:6px}
+.obstep .obnick input{flex:1;min-width:0;font-size:16px;min-height:42px}
+.obstep .obnick .obbtn{margin-top:0;flex:none}
+.obstep .hint{margin:2px 0 0;font-size:12.5px}
+.obstep .obmsg:empty{display:none}
+:root[data-theme="dark"] .obstep{background:rgba(255,255,255,.03)}
+
+/* 집중 창 닫기 ✕ (0.68 — 눌러 보고 싶게: 바탕 원이 늘 보이게) */
+.pisle .pi-pop{position:relative}
+.pisle .pi-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;padding:0;border:1px solid var(--line,rgba(0,0,0,.12));background:var(--fill,rgba(0,0,0,.05));color:var(--ink-soft,#5b5249);cursor:pointer;z-index:2}
+.pisle .pi-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.pisle .pi-x:hover{background:var(--accent-soft,rgba(0,0,0,.09));color:var(--ink)}
+.pisle .pi-x:active{transform:scale(.92)}
+.pisle .pi-x::after{content:"";position:absolute;inset:-7px}
+.pisle.hdrpop .pi-pop{padding-top:34px}
+.pisle.hdrpop{max-width:calc(100vw - 16px);box-sizing:border-box}
+
+/* 일기 목록 — 좁은 휴대폰(폴드 접은 화면 344px)에서 날짜가 「12.0 / 7」로 끊기던 것(0.68) */
+@media (max-width:700px){
+  .dlist .dli{grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:3px;align-items:start;padding:12px 4px}
+  .dlist .dd{grid-column:1;grid-row:1;white-space:nowrap;font-size:19px;line-height:1.3;font-variant-numeric:tabular-nums}
+  .dlist .dw{display:block!important;grid-column:1;grid-row:2;font-size:12px}
+  .dlist .dt{grid-column:2;grid-row:1;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
+  .dlist .dn{grid-column:2;grid-row:2;font-size:12px;white-space:nowrap}
+}
+/* 좁은 휴대폰(폴드 접은 화면) — 플래너 머리 줄이 두 줄로 끊기지 않게(0.68) */
+.dphead .dpd,.dppomo{white-space:nowrap}
+@media (max-width:400px){
+  .dphead{gap:7px;flex-wrap:nowrap;min-width:0}
+  .dphead .dpt{font-size:20px!important}
+  .dphead .dpd{font-size:13px!important;letter-spacing:.04em!important}
+  .dppomo{font-size:11px;padding:2px 7px;margin-right:28px}
+}
+@media (max-width:360px){ .dppomo .pmn{display:none} }

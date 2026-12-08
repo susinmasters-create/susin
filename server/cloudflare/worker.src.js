@@ -113,18 +113,18 @@ const NOON = [
   ["세 사람이 길을 가면 그 가운데 반드시 나의 스승이 있다.", "공자, 『논어』"],
   ["가르치고 배우며 함께 자란다(교학상장).", "『예기』 학기"],
   ["푸른색은 쪽에서 나왔지만 쪽보다 더 푸르다(청출어람).", "순자"],
-  ["천 리 길도 한 걸음부터.", "노자"],
-  ["남을 이기는 사람은 힘이 있고, 자기를 이기는 사람은 강하다.", "노자"],
+  ["천 리 길도 발아래 한 걸음에서 시작된다.", "노자, 『도덕경』 64장"],
+  ["남을 이기는 사람은 힘이 있고, 자기를 이기는 사람은 강하다.", "노자, 『도덕경』 33장"],
   ["백 번 듣는 것이 한 번 보는 것만 못하다.", "『한서』"],
   ["가장 큰 영광은 한 번도 넘어지지 않는 데 있지 않고, 넘어질 때마다 일어서는 데 있다.", "올리버 골드스미스"],
-  ["평범한 교사는 말하고, 좋은 교사는 설명하고, 훌륭한 교사는 보여 주고, 위대한 교사는 영감을 준다.", "윌리엄 아서 워드"],
+  ["가르침으로 가는 길은 멀지만, 본보기로 가는 길은 짧고 확실하다.", "세네카, 『루킬리우스에게 보낸 도덕 서한』 6"],
   ["본보기는 다른 사람에게 영향을 주는 데 중요한 것이 아니라 유일한 것이다.", "알베르트 슈바이처"],
   ["마음은 채워야 할 그릇이 아니라 지펴야 할 불이다.", "플루타르코스"],
   ["우리가 되풀이하는 것이 곧 우리다. 탁월함은 행동이 아니라 습관이다.", "윌 듀랜트"],
-  ["할 수 있다고 믿든 할 수 없다고 믿든, 믿는 대로 된다.", "헨리 포드"],
+  ["아는 사람은 좋아하는 사람만 못하고, 좋아하는 사람은 즐기는 사람만 못하다.", "공자, 『논어』 옹야"],
   ["성공은 날마다 되풀이한 작은 노력의 합이다.", "로버트 콜리어"],
-  ["칭찬은 고래도 춤추게 한다.", "켄 블랜차드"],
-  ["인내는 쓰다. 그러나 그 열매는 달다.", "장 자크 루소"],
+  ["칭찬은 고래도 춤추게 한다.", "켄 블랜차드 책의 한국어판 제목(원제 Whale Done!)"],
+  ["물방울이 돌을 뚫는다.", "오비디우스, 『흑해에서 보낸 편지』"],
   ["낙숫물이 댓돌을 뚫는다.", "우리 속담"],
   ["아는 것을 안다 하고 모르는 것을 모른다 하는 것, 이것이 아는 것이다.", "공자, 『논어』"]
 ];
@@ -133,23 +133,22 @@ async function pushMsg(slot, t) {
   if (slot === "e") return { slot, title: "오늘을 돌아봐요 🌙", body: "지금 감정 · 감사한 일/다행인 일 · 나의 강점 · 오늘의 기여 · 도반에게 전하고 싶은 마음 — 하나 이상 적어 보세요", url: APP_URL + "?go=thx" };
   let line = "";
   try { const r = await fetch(`${APP_URL}med/${t.key.slice(0, 7)}.json`, { cf: { cacheTtl: 3600 } }); if (r.ok) { const L = await r.json(), x = (L || []).find(v => v && v.d === t.key); if (x && x.q) line = x.q + (x.who ? " — " + x.who : ""); } } catch (_) {}
-  return { slot, title: "살아있음에 감사합니다 🙏", body: "나를 살리는 오늘의 문장" + (line ? "\n" + line : " — 「묵상」에서 만나요"), url: APP_URL + "?go=qt" };
+  return { slot, title: "살아 있음에 감사합니다 🙏", body: "나를 살리는 오늘의 문장" + (line ? "\n" + line : " — 「묵상」에서 만나요"), url: APP_URL + "?go=qt" };
 }
 // 일꾼 시계(매시 정각): 서울 시각으로 그 시를 고른 기기에 — 사라진 구독(404·410)은 지우고, 열 번 넘게 실패하면 지움
 async function pushTick(env) {
   const t = kstNow(), rows = (await env.DB.prepare("SELECT * FROM push WHERE m=?1 OR n=?1 OR e=?1").bind(t.h).all()).results || [];
-  const cache = {};
-  for (const row of rows) {
-    for (const slot of ["m", "n", "e"]) {
-      if (row[slot] !== t.h) continue;
-      try {
-        const msg = cache[slot] || (cache[slot] = await pushMsg(slot, t)), st = await pushSend(env, row, msg);
-        if (st === 404 || st === 410) { await env.DB.prepare("DELETE FROM push WHERE ep=?").bind(row.ep).run(); break; }
-        await env.DB.prepare("UPDATE push SET fail=? WHERE ep=?").bind(st >= 300 ? (row.fail || 0) + 1 : 0, row.ep).run();
-      } catch (_) { await env.DB.prepare("UPDATE push SET fail=? WHERE ep=?").bind((row.fail || 0) + 1, row.ep).run(); }
-    }
+  const cache = {}, jobs = [];
+  for (const row of rows) for (const slot of ["m", "n", "e"]) if (row[slot] === t.h) { jobs.push({ row, slot }); break; }
+  const gone = [], bad = [], ok = [];
+  for (let i = 0; i < jobs.length; i += 40) {   // 한 번에 40개씩(바깥 요청 한도 안에서) — 하나가 실패해도 나머지는 그대로
+    const part = jobs.slice(i, i + 40), res = await Promise.allSettled(part.map(async j => pushSend(env, j.row, cache[j.slot] || (cache[j.slot] = await pushMsg(j.slot, t)))));
+    res.forEach((r, k) => { const ep = part[k].row.ep; if (r.status !== "fulfilled") return console.error("push", r.reason);
+      const st = r.value; if (st === 404 || st === 410) gone.push(ep); else if (st >= 400 && st < 500) bad.push(ep); else if (st < 300) ok.push(ep); });
   }
-  await env.DB.prepare("DELETE FROM push WHERE fail>10").run();
+  const D = env.DB, Q = [...gone.map(ep => D.prepare("DELETE FROM push WHERE ep=?").bind(ep)), ...bad.map(ep => D.prepare("UPDATE push SET fail=fail+1 WHERE ep=?").bind(ep)), ...ok.map(ep => D.prepare("UPDATE push SET fail=0 WHERE ep=? AND fail>0").bind(ep))];
+  for (let i = 0; i < Q.length; i += 50) await D.batch(Q.slice(i, i + 50));
+  await D.prepare("DELETE FROM push WHERE fail>10").run();
 }
 const PUSH_F = { pushKey: async env => ({ key: (await vapid(env)).pub }), pushSub, pushOff, pushTest };
 
@@ -161,23 +160,25 @@ export default {
     if ((req.method === "GET" || req.method === "HEAD") && new URL(req.url).pathname === "/bgm") return bgm(req, env, ctx, org);   // 배경 음악(2026-12-08) — 앱 주소에서 온 것만
     if (req.method !== "POST") return deny();
     const out1 = o => out(o, org);
-    let q = {}; try { q = JSON.parse(await req.text() || "{}"); } catch (_) { return out1({ ok: false, error: "요청을 읽지 못했습니다" }); }
+    const body = await req.text(); if (body.length > 65536) return out1({ ok: false, error: "한 번에 보내는 글이 너무 길어요" });
+    let q = {}; try { q = JSON.parse(body || "{}"); } catch (_) { return out1({ ok: false, error: "요청을 읽지 못했습니다" }); }
     const fn = String(q.fn || ""), a = (q.args || [])[0] || {}, tok = typeof q.tok === "string" ? q.tok : "";
     try {
       const tk = tok ? (await sha(tok)).slice(0, 16) : "anon:" + (req.headers.get("CF-Connecting-IP") || "");
-      if (!rate("rt:" + tk, tok ? 90 : 30) || !rate("rtall", 3000)) return out1({ ok: false, error: "잠시 뒤 다시 해 주세요(요청이 너무 많아요)" });
+      const ip = req.headers.get("CF-Connecting-IP") || "";   // 열쇠를 바꿔 가며 보내도 IP로 함께 막음(2026-12-08 보안 점검)
+      if (!rate("rt:" + tk, tok ? 90 : 30) || !rate("ip:" + ip, 150) || !rate("rtall", 3000) || ((PUSH_F[fn] || fn === "act") && !rate("ipw:" + ip, 20))) return out1({ ok: false, error: "잠시 뒤 다시 해 주세요(요청이 너무 많아요)" });
       if (fn === "gTok") return out1({ ok: true, result: await gTok(env, a) });
       if (PUSH_F[fn]) return out1({ ok: true, result: await PUSH_F[fn](env, a) });
       if (fn === "act") return out1({ ok: true, result: await act(env, a, tok, ctx) });   // 관리자 스튜디오 쓰임 기록(2026-12-08) — 구글 열쇠가 없어도 기기 번호로   // 알림(2026-12-08) — 구글 연결 없이도, 앱 주소에서 온 것만   // 구글 자동 잇기(2026-12-08 앱스 스크립트에서 옮김) — 회원 열쇠 없이, 앱 주소에서 온 것만
       const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg, studio };
       if (!F[fn]) return out1({ ok: false, error: "모르는 요청: " + fn });
-      const me = await who(env, tok, ctx);   // 열쇠 없이 볼 수 있는 것은 없음
+      const me = await who(env, tok, ctx, q.ts);   // 열쇠 없이 볼 수 있는 것은 없음
       if (!me) return out1({ ok: false, auth: false, error: "구글 연결이 필요해요" });
       if ((fn === "list" || fn === "comments") && !me.nick) return out1({ ok: false, error: "먼저 별명을 정해 주세요 — 게시판 글은 「함께」 원우만 볼 수 있어요" });
       return out1({ ok: true, result: await F[fn](env, a, me) });
-    } catch (err) { return out1({ ok: false, error: String(err && err.message || err), ...(err && err.lec === false ? { lec: false } : {}) }); }
+    } catch (err) { if (!(err instanceof E)) console.error(fn, err); return out1({ ok: false, error: err instanceof E ? String(err.message) : "서버에서 잠시 문제가 생겼어요 — 조금 뒤 다시 해 주세요", ...(err && err.lec === false ? { lec: false } : {}) }); }
   },
-  async scheduled(ev, env, ctx) { ctx.waitUntil(pushTick(env)); }
+  async scheduled(ev, env, ctx) { ctx.waitUntil(pushTick(env).catch(e => console.error("pushTick", e))); if (kstNow().h === 4) ctx.waitUntil(env.DB.prepare("DELETE FROM uact WHERE day < ?").bind(new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10)).run().catch(e => console.error("uact prune", e))); }   // 쓰임 기록은 1년 지나면 지움(방침 3절)
 };
 
 // ── 구글 자동 잇기(2026-12-08 팀장님 「Cloudflare로 합쳐 줘」 — 예전 앱스 스크립트 gTok_과 같은 일): 로그인 코드·다시 받기 열쇠 → 이용 열쇠
@@ -199,10 +200,10 @@ async function gTok(env, o) {
 
 // ── 누구인가(구글 이용 열쇠 → 메일). 확인한 열쇠는 10분 기억(Cloudflare 캐시)
 const TOKC = new Map();
-async function who(env, tok, ctx) {
+async function who(env, tok, ctx, ts) {
   if (!tok || !/^[\w\-.~+\/]{6,2048}$/.test(tok)) return null;
   let id = null;
-  if (env.TEST_TOKENS === "1" && /^local-[a-z0-9]{1,20}$/.test(tok)) id = { uid: "t-" + tok.slice(6), email: tok + "@test.local", test: tok === "local-a" };
+  if (/^local-/.test(tok)) { if (env.TEST_TOKENS !== "1" || !env.TEST_SECRET || ts !== env.TEST_SECRET || !/^local-[a-z0-9]{1,20}$/.test(tok)) return null; id = { uid: "t-" + tok.slice(6), email: tok + "@test.local", test: tok === "local-a" }; }
   else {
     if (tok.length < 20) return null;
     const tk = (await sha("tk:" + tok)).slice(0, 32), m = TOKC.get(tk);
@@ -269,7 +270,7 @@ async function upsert(env, a, me) {
   if (!me.nick) throw new E("먼저 별명을 정해 주세요");
   const wid = clean(a.wid, 40), body = clean(a.body, MAX_BODY), title = clean(a.title, MAX_TITLE), t = now(); if (!wid || !body.trim()) throw new E("빈 글은 올리지 않아요");
   if (!KINDS.includes(a.kind)) throw new E("이 갈래는 게시판에 올리지 않아요");
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(a.date || "")) ? String(a.date) : "", img = /^https:\/\/[^\s"'<>]{4,400}$/.test(String(a.img || "")) ? String(a.img) : "", tag = clean(a.tag, 60);
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(a.date || "")) ? String(a.date) : "", img = /^https:\/\/([\w-]+\.)*(kakaocdn\.net|daumcdn\.net|nl\.go\.kr|aladin\.co\.kr|yes24\.com|kyobobook\.co\.kr|googleusercontent\.com|books\.google\.com|wikimedia\.org)\/[^\s"'<>]{1,380}$/.test(String(a.img || "")) ? String(a.img) : "", tag = clean(a.tag, 60);
   const p = await env.DB.prepare("SELECT pid FROM posts WHERE uid=? AND wid=?").bind(me.uid, wid).first();
   if (p) { await env.DB.prepare("UPDATE posts SET nick=?,kind=?,title=?,body=?,date=?,tag=?,img=?,updated=? WHERE pid=?").bind(me.nick, a.kind, title, body, date, tag, img, t, p.pid).run(); return { pid: p.pid }; }
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM posts WHERE uid=? AND substr(created,1,10)=?").bind(me.uid, t.slice(0, 10)).first();
@@ -320,7 +321,7 @@ async function mine(env, a, me) { return (await env.DB.prepare("SELECT wid, pid 
 async function leave(env, a, me) {
   const D = env.DB, Q = [D.prepare("DELETE FROM reacts WHERE pid IN (SELECT pid FROM posts WHERE uid=?)").bind(me.uid), D.prepare("DELETE FROM comments WHERE pid IN (SELECT pid FROM posts WHERE uid=?)").bind(me.uid),
     D.prepare("DELETE FROM posts WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM comments WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM reacts WHERE uid=?").bind(me.uid)];
-  if (a.forget) Q.push(D.prepare("DELETE FROM users WHERE uid=?").bind(me.uid));
+  if (a.forget) Q.push(D.prepare("DELETE FROM users WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM uact WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM uacc WHERE uid=?").bind(me.uid));
   await D.batch(Q); return { gone: true };
 }
 // ── 관리자
@@ -353,7 +354,7 @@ const addMap = (a, b, cap) => { for (const k in b) a[k] = Math.min(cap, (a[k] ||
 async function act(env, a, tok, ctx) {
   const dev = String(a.dev || ""); if (!/^[a-z0-9]{8,24}$/.test(dev)) throw new E("기기 번호 모양이 아니에요");
   const day = String(a.d || ""), k = kstNow().key; if (!DAY.test(day) || Math.abs(Date.parse(day) - Date.parse(k)) > 2 * 864e5) throw new E("날짜가 맞지 않아요");
-  const me = tok ? await who(env, tok, ctx) : null, uid = me ? me.uid : "d-" + dev;
+  const me = tok ? await who(env, tok, ctx, a.ts) : null, uid = me ? me.uid : "d-" + dev;
   if (isDemo(uid)) return { ok: true };
   const opens = Math.max(0, Math.min(50, Math.floor(+a.o || 0))), secs = Math.max(0, Math.min(14400, Math.floor(+a.s || 0)));
   const f = cleanMap(a.f, x => ACT_F.test(x), 60, 500), h = cleanMap(a.h, x => /^([01]?\d|2[0-3])$/.test(x), 24, 50);

@@ -50,7 +50,11 @@ def deploy(which):
     os.system(f'python3 "{os.path.join(H, "build.py")}" > /dev/null')
     src = open(os.path.join(H, "worker.js"), "rb").read()
     binds = [{"type": "d1", "name": "DB", "id": db}, {"type": "plain_text", "name": "ADMINS", "text": admins()}]
-    if which == "test": binds.append({"type": "plain_text", "name": "TEST_TOKENS", "text": "1"})
+    if which == "test":   # 시험 일꾼: local-* 열쇠는 이 맥에만 있는 시험 비밀값(~/.susin_test_secret)과 함께 와야 받음(2026-12-08 보안 점검)
+        tp = os.path.expanduser("~/.susin_test_secret")
+        if not os.path.exists(tp):
+            import secrets; open(tp, "w").write(secrets.token_hex(16)); os.chmod(tp, 0o600)
+        binds += [{"type": "plain_text", "name": "TEST_TOKENS", "text": "1"}, {"type": "secret_text", "name": "TEST_SECRET", "text": open(tp).read().strip()}]
     meta = {"main_module": "worker.js", "compatibility_date": "2026-11-01", "bindings": binds, "keep_bindings": ["secret_text"]}   # 비밀 칸(G_CLIENT_SECRET)은 올릴 때 지우지 않고 남김
     bd = "----susin" + uuid.uuid4().hex
     body = (f"--{bd}\r\nContent-Disposition: form-data; name=\"metadata\"\r\nContent-Type: application/json\r\n\r\n{json.dumps(meta)}\r\n"

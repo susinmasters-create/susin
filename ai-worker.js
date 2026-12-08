@@ -3,7 +3,7 @@
 // ───────── 구글 앱스 스크립트 흉내(이 일꾼 안에서만) ─────────
 // 개인용 서버의 AI 코드를 고치지 않고 그대로 돌리려고, 그 코드가 쓰는 구글 서버 도구를 브라우저 것으로 바꿔 둡니다.
 // 웹 워커 안이라 「기다렸다 받기」(동기 요청)를 써도 화면이 멈추지 않습니다.
-let KEYS_ = {}, PROPS_ = {}, OUTPROPS_ = {}, GW_ = "", DEV_ = "", INV_ = "";   // INV_: 초대 암호(2026-11-22 — 공개 창구가 확인)
+let KEYS_ = {}, PROPS_ = {}, OUTPROPS_ = {}, GW_ = "", DEV_ = "", INV_ = "", APP_ = "", XN_ = false;   // APP_ "susin" = 수신록(태권도 사범) · XN_ 기독교 메뉴를 켰는지   // INV_: 초대 암호(2026-11-22 — 공개 창구가 확인)
 const SHARED_ = () => KEYS_.geminiKey === "__SHARED__";   // 열쇠 없이 「함께 쓰는 무료 AI」 — 제미나이 요청을 공개 창구로 보내 창구의 열쇠로 부름
 const userProps_ = {
   getProperty: k => (k in KEYS_ ? KEYS_[k] : (k in PROPS_ ? PROPS_[k] : null)),
@@ -36,11 +36,12 @@ function sharedFetch_(url, o) {   // 공개 창구(aiShared)에 맡김: 모델 �
   const x = new XMLHttpRequest();
   x.open("POST", GW_, false); x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
   x.timeout = op === "gen" ? 40000 : 15000;   // 붐비는 모델이 답을 끝내 주지 않으면 일꾼이 멈춰 다른 AI 일까지 막힘 → 끊고 다른 모델로 (2026-11-08)
-  try { x.send(JSON.stringify({ fn: "aiShared", inv: INV_, args: [{ op, model: m ? m[1] : "", body: op === "gen" ? String(o.payload || "") : "", dev: DEV_ }] })); }
+  try { x.send(JSON.stringify({ fn: "aiShared", inv: INV_, ...(APP_ ? { app: APP_ } : {}), args: [{ op, model: m ? m[1] : "", body: op === "gen" ? String(o.payload || "") : "", dev: DEV_ }] })); }
   catch (e) { return /timeout/i.test(String(e && (e.name || e.message))) ? fail(504, "이 모델이 너무 오래 걸려 다른 모델로 바꿉니다") : fail(0, "함께 쓰는 무료 AI 창구에 닿지 못했습니다 — 인터넷을 확인해 주세요"); }
   let j = null; try { j = JSON.parse(x.responseText); } catch (e) {}
   if (!j) return fail(502, "함께 쓰는 무료 AI 창구가 알아볼 수 없는 답을 보냈습니다");
-  if (!j.ok) return fail(429, j.error || "함께 쓰는 무료 AI가 지금 답하지 않습니다");
+  if (!j.ok) throw new Error(j.error || "함께 쓰는 무료 AI가 지금 답하지 않습니다");   // 창구가 거절하면 다른 모델로 거듭 두드리지 않고 바로 멈춤(2026-12-08 AI 점검 — 한 번 누르면 수십 번 부르던 것)
+  if (j.result && j.result.code === 429) { let m = ""; try { m = JSON.parse(j.result.text).error.message; } catch (e) {} throw new Error(m || "함께 쓰는 무료 AI가 지금 붐벼요 — 조금 뒤 다시 해 주세요"); }
   return { getResponseCode: () => j.result.code, getContentText: () => j.result.text, getHeaders: () => ({}) };
 }
 const UrlFetchApp = {
@@ -68,7 +69,7 @@ const AI_MSG_ = m => { m = String(m || "").replace(/설정 → 주석 서재(에
   return SHARED_() && m && !/내 열쇠/.test(m) && /한도|429|붐빕|몫|준비되지|닿지|답하지|혼잡|많이 썼/.test(m) ? m + " — 함께 쓰는 무료 AI는 여러 사람이 나눠 써서 한도가 작습니다. 설정 → 쓰기 → AI 열쇠에 내 열쇠를 넣으면 넉넉하고 더 좋은 답을 받습니다." : m; };
 self.onmessage = e => {
   const d = e.data || {};
-  KEYS_ = d.keys || {}; PROPS_ = d.props || {}; OUTPROPS_ = {}; GW_ = d.gw || ""; DEV_ = d.dev || ""; INV_ = d.inv || "";
+  KEYS_ = d.keys || {}; PROPS_ = d.props || {}; OUTPROPS_ = {}; GW_ = d.gw || ""; DEV_ = d.dev || ""; INV_ = d.inv || ""; APP_ = d.app || ""; XN_ = !!d.xn;
   let out;
   try {
     if (!AI_ENTRY_[d.fn]) throw new Error("공개판에서는 아직 쓰지 않는 AI 기능입니다: " + d.fn);
@@ -172,6 +173,7 @@ function aiText_(prompt, opts) {
     const order = l => l.slice().sort((a, b) => fast ? (/lite/.test(b) ? 1 : 0) - (/lite/.test(a) ? 1 : 0) : 0);   // 빠른 일(맞춤법)은 lite 모델부터
     const skip = geminiSkip_();
     let models = order(geminiModels_(gk)).filter(m => !skip[m]), refreshed = false, quota = 0, gone = 0;
+    if (typeof SHARED_ === "function" && SHARED_()) models = models.slice(0, 3);   // 함께 쓰는 무료 AI는 후보 셋까지만(몫을 아낌)
     if (!models.length) quota = 1;   // 후보가 모두 방금 막혔거나 한도 — 다시 두드리지 않음 (클로드 열쇠가 있으면 그쪽으로)
     for (let i = 0; i < models.length; i++) {   // 혼잡(503)·한도(429)·없는 모델(404)이면 다음 후보로
       const model = models[i];
@@ -435,17 +437,17 @@ function dayLine_(body) {
     // 교회력·계절(2026-11-24): 앱이 정한 그날의 절기(feast — 관례 주일이면 feastConv)·계절 말(seasonWord)·그 그림만 더해 받음
     const feast = clip(d.feast, 12), fdesc = clip(d.feastDesc, 60), sw = clip(d.seasonWord, 6);
     [d.feastIcon, feast ? "" : d.seasonIcon].forEach(x => { x = String(x || ""); if (x && DAYLINE_ICONS_.indexOf(x) >= 0 && icons.indexOf(x) < 0) icons.push(x); });
-    const hint = topics[(+seed.slice(-3) || 0) % topics.length];
-    const prompt = "말씀을 읽고 묵상과 글을 쓰는 사람의 다이어리 앱입니다. 오늘 화면 맨 위 인사 아래에 손글씨로 적힐 한 문장을 씁니다."
+    const SU_ = APP_ === "susin", T2 = SU_ ? topics.map(x => x === "기도" ? "다짐" : x) : topics, hint = T2[(+seed.slice(-3) || 0) % T2.length];
+    const prompt = (SU_ ? "태권도 사범이 아침마다 인성 묵상·감사·수련 일지를 쓰는 다이어리 앱(수신록)입니다." : "말씀을 읽고 묵상과 글을 쓰는 사람의 다이어리 앱입니다.") + " 오늘 화면 맨 위 인사 아래에 손글씨로 적힐 한 문장을 씁니다."
       + "\n오늘: " + clip(d.date, 10) + " (" + clip(d.season, 4) + ") · 지금은 " + P[1] + " · 오늘의 주제 씨앗: " + hint + " (꼭 이 낱말을 쓰지 않아도 됨)"
       + "\n가장 중요: 지금 시간대(" + P[0] + ")에 읽는 사람에게 어울리는 문장. 지금과 다른 때를 가리키는 말(" + Object.keys(DAYLINE_PART_).filter(k => DAYLINE_PART_[k] !== P).map(k => DAYLINE_PART_[k][0]).join("·") + " — 또 그때에만 어울리는 햇살·노을 같은 말)은 쓰지 않습니다."
       + (sw ? "\n계절: " + sw + " — 계절감은 은은하게만(날씨를 단정하지 않음)." : "")
-      + (feast ? "\n교회력: 오늘은 " + feast + (fdesc ? "(" + fdesc + ")" : "") + "입니다. 이 절기의 뜻이 문장에 은은히 스미게 쓰되, 설교·교리 설명은 하지 않습니다."
+      + (feast && SU_ && !XN_ ? "\n절기: 오늘은 24절기·계절 " + feast + "입니다. 그 결이 은은히 스미게만 씁니다." : "") + (feast && !(SU_ && !XN_) ? "\n교회력: 오늘은 " + feast + (fdesc ? "(" + fdesc + ")" : "") + "입니다. 이 절기의 뜻이 문장에 은은히 스미게 쓰되, 설교·교리 설명은 하지 않습니다."
           + (+d.feastConv ? " 이 날은 교회마다 지키는 날짜가 다를 수 있으니 「오늘 ○○주일을 지키시죠」처럼 그 사람의 교회 일정을 단정하지 말고, 감사·말씀 같은 그날의 마음만 담습니다." : "")
           + (+d.feastSolemn ? " 오늘은 주님의 고난을 기억하는 엄숙한 날이니 기쁨·축하·설렘의 말은 쓰지 말고 잠잠하고 경건하게 씁니다." : " 절기의 결을 따릅니다 — 성탄·부활은 기쁘게, 대림절은 기다림으로.")
           + " 절기 이름을 꼭 넣을 필요는 없습니다. 그래도 지금 시간대에 어긋나는 말은 쓰지 않습니다." : "")
       + (d.avoid ? "\n어제 문장과 겹치지 않게: " + clip(d.avoid, 60) : "")
-      + "\n\n조건: 말씀 앞에 앉거나 한 줄을 쓰려는 사람에게 건네는 따뜻한 한 문장. 18~30자, 해요체(~요)로 끝맺음 — 「~을」로 끊거나 명사로 끝내지 않음, 「~하세요」 같은 권유보다 곁에서 건네는 말. 호칭(목사님·성도님 등)은 넣지 않음(인사에 이미 붙음). 한국어."
+      + "\n\n조건: " + (SU_ ? "수련과 하루를 열며 한 줄을 쓰려는 사범에게" : "말씀 앞에 앉거나 한 줄을 쓰려는 사람에게") + " 건네는 따뜻한 한 문장. 18~30자, 해요체(~요)로 끝맺음 — 「~을」로 끊거나 명사로 끝내지 않음, 「~하세요」 같은 권유보다 곁에서 건네는 말. 호칭(목사님·성도님 등)은 넣지 않음(인사에 이미 붙음). 한국어."
       + " 성경 구절·인용·사람 이름·숫자는 넣지 않습니다. 이모지·따옴표 없이. 설교하지 말고 다정하게. 날마다 다른 느낌으로."
       + "\n그리고 문장에 어울리는 그림 하나를 이 가운데서 고릅니다(지금 시간대에 맞는 것만): " + icons.join(", ") + " (cup=찻잔, sun2=해, partly=해와 구름, cloud=구름, rain=비, snow=눈, fog=안개, pot=새싹 화분, pencil=연필, sun=떠오르는 해, moon=달, candle=촛불, star=별, cross=십자가, lily=백합, dove=비둘기, leaf=잎, blossom=꽃)"
       + '\n답은 JSON 하나만: {"line":"문장","icon":"그림 이름"}';
@@ -659,6 +661,7 @@ function aroundCtx_(d) {
 }
 
 function genreKind_(d) { d = d || {}; const g = String(d.kind || "") + " " + String(d.genre || "");
+  if (APP_ === "susin") { if (d.sermon || /큐티|신앙|sermon|설교|faith/.test(g)) return "faith"; if (/novel|소설/.test(g)) return "fiction"; if (/paper|논문/.test(g)) return "paper"; return "other"; }   // 수신록: 「묵상」은 인성 묵상(신앙 글 아님) — 큐티만 신앙 글(2026-12-08 AI 점검)
   if (d.sermon || /sermon|meditation|essay|설교|묵상|에세이|신앙/.test(g)) return "faith";
   if (/novel|소설/.test(g)) return "fiction"; if (/paper|논문/.test(g)) return "paper"; return "other"; }
 
