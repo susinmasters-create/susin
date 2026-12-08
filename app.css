@@ -4274,3 +4274,96 @@ html.dark .dplist.scroll{max-height:calc(var(--dprow,31px)*8);overflow-y:auto;ov
 .pushpanel{margin:0 0 14px;border:1px solid var(--line,#e4ddd2);border-top:0;border-radius:0 0 var(--r-lg,16px) var(--r-lg,16px);background:var(--card,#fff);padding:4px 14px 12px}
 .pushpanel .pushset{margin:0;border:0;box-shadow:none;background:none;padding:0}
 .pushpanel .pushset>.label{display:none}
+
+/* ═════════ 따뜻한 결(2026-12-08 팀장님 「전체적으로 너무 딱딱해 — 아날로그 감성」, 디자인·플래너·독서·글쓰기·인문학·심리학 전문가 점검) ═════════
+   아이폰 결의 깔끔함(시스템 글꼴·여백·둥근 카드)은 두고, 차가운 회색·검정을 종이·먹 빛으로 · 제목과 날짜는 명조로 · 아주 옅은 종이결
+   새 색을 쓸 때도 아래 토큰으로 · 진한 바탕 단추는 화면마다 하나(.btn.ink) · 이 층은 파일 맨 끝에 둘 것 */
+:root{
+  --serif-ui:"Nanum Myeongjo","Gowun Batang","AppleMyungjo",serif;
+  --desk:#f5f1ea; --paper:#fffdf8; --paper-2:#faf6ef; --ink:#2b2622; --ink-soft:#6c6359; --faint:#8a8075; --deco:#d9d0c3;
+  --edge:rgba(92,70,40,.13); --line:rgba(92,70,40,.12); --line-strong:rgba(92,70,40,.24); --fill:rgba(120,92,56,.07); --field-bg:#fffdf9;
+  --sepia:#3a5683; --bible:#3a5683; --bible-wash:rgba(58,86,131,.08); --book:#3e7465; --book-wash:rgba(62,116,101,.09); --stamp:#b5523b;
+  --accent-soft:rgba(58,86,131,.09); --ink-pill:#4a4139; --ink-pill-t:#fffaf2; --warm:#b5523b; --warm-soft:rgba(181,82,59,.09);
+  --shadow:0 1px 2px rgba(70,48,20,.05),0 8px 24px -14px rgba(70,48,20,.18);
+  --glass:rgba(255,251,244,.78); --glass-line:rgba(255,255,255,.65); --glass-shadow:0 0 0 .5px rgba(70,48,20,.1),0 10px 30px -12px rgba(70,48,20,.22);
+  --grain-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --desk:#13110f; --paper:#1e1b18; --paper-2:#27231f; --ink:#efe8dd; --ink-soft:#b3a99b; --faint:#968c80; --deco:#4a443d;
+  --edge:rgba(240,222,196,.12); --line:rgba(240,222,196,.12); --line-strong:rgba(240,222,196,.22); --fill:rgba(240,222,196,.07); --field-bg:#27231f;
+  --sepia:#a3b8e0; --bible:#a3b8e0; --bible-wash:rgba(163,184,224,.12); --book:#86c4b0; --book-wash:rgba(134,196,176,.1); --stamp:#e0907a; --accent-soft:rgba(163,184,224,.13);
+  --ink-pill:#e9e1d4; --ink-pill-t:#1e1b18; --warm:#e0907a; --warm-soft:rgba(224,144,122,.13);
+  --glass:rgba(30,27,24,.78); --glass-line:rgba(255,255,255,.07); --shadow:0 0 0 .5px rgba(240,222,196,.07); --grain-img:none; } }
+:root[data-theme="dark"]{
+  --desk:#13110f; --paper:#1e1b18; --paper-2:#27231f; --ink:#efe8dd; --ink-soft:#b3a99b; --faint:#968c80; --deco:#4a443d;
+  --edge:rgba(240,222,196,.12); --line:rgba(240,222,196,.12); --line-strong:rgba(240,222,196,.22); --fill:rgba(240,222,196,.07); --field-bg:#27231f;
+  --sepia:#a3b8e0; --bible:#a3b8e0; --bible-wash:rgba(163,184,224,.12); --book:#86c4b0; --book-wash:rgba(134,196,176,.1); --stamp:#e0907a; --accent-soft:rgba(163,184,224,.13);
+  --ink-pill:#e9e1d4; --ink-pill-t:#1e1b18; --warm:#e0907a; --warm-soft:rgba(224,144,122,.13);
+  --glass:rgba(30,27,24,.78); --glass-line:rgba(255,255,255,.07); --shadow:0 0 0 .5px rgba(240,222,196,.07); --grain-img:none; }
+body{background:var(--desk) var(--grain-img)!important;background-size:160px 160px!important}
+::selection{background:rgba(181,82,59,.18)}
+/* 카드 = 책상 위 종이 한 장: 옅은 테두리·낮은 그림자 */
+.sheet{border:1px solid var(--line)!important;border-radius:16px!important}
+.tgreet,.vmtoday,.bpost,.nickband{border:1px solid var(--line)!important}
+/* 제목·이름표·날짜는 명조로(손으로 쓴 공책 머리처럼), 칸 안 글·단추는 고딕 그대로 */
+.brand{font-family:var(--serif-ui)!important;font-weight:800;letter-spacing:-.02em}
+.sheet>.label,.setgrp>h3,.sethead h2,.calhead .t,.newst,.mant,.dphead .dpt{font-family:var(--serif-ui)!important;font-weight:800!important;letter-spacing:-.01em}
+.sheet>.label,.sheet>div>.label{font-size:14.5px!important;color:var(--ink)!important}
+.sheet>div>.label{font-family:var(--serif-ui)!important;font-weight:800!important;letter-spacing:-.01em}
+.sheet .label.bible{color:var(--bible)!important}.sheet .label.book{color:var(--book)!important}
+.tg-date b,.dphead .dpd,.vmtitle b{font-family:var(--serif-ui)!important;font-weight:800;letter-spacing:-.02em}
+.tg-hi{font-family:var(--serif-ui)!important;font-weight:800;letter-spacing:-.02em}
+.tg-line{font-family:"Gamja Flower",var(--ui-font)!important;font-size:18px!important;line-height:1.45;color:var(--ink-soft)!important}
+/* 고른 알약 = 검정 대신 부드러운 먹색 · 메뉴 켜짐도 같은 결 */
+.pill.on,.navxn button.on,.vmact b{background:var(--ink-pill)!important;color:var(--ink-pill-t)!important;border-color:var(--ink-pill)!important}
+.pill{border-color:var(--line-strong)}
+.btn.ink{box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 4px 12px -6px rgba(58,86,131,.6)}
+.btn.ghost{background:var(--paper)!important;border-color:var(--line-strong)!important}
+/* 감사 세 줄 = 공책 밑줄 위에 쓰기 */
+.thxlist input{background:transparent!important;border-radius:0!important;border:0!important;border-bottom:1px dashed var(--line-strong)!important;font-family:"Gowun Batang",var(--serif-ui)!important;font-size:16px!important;padding-left:2px!important}
+.thxlist input:focus{border-bottom-style:solid!important;border-bottom-color:var(--sepia)!important;outline:none}
+/* 플래너 꼬리표 — 탓하지 않는 빛깔 */
+.dptag.warn{background:var(--warm-soft)!important;color:var(--warm)!important;border-color:transparent!important}
+/* 아래 메뉴·머리 줄 유리도 종이 빛 */
+nav.bottom,header{--glass:var(--glass)}
+/* 오늘 화면 플래너 미리 보기 */
+.tdplan .tdph{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tdplan .tdph .label{margin:0!important}
+.tdplan .tdpn{font:600 12px/1 var(--ui-font);color:var(--ink-soft);background:var(--fill);padding:4px 8px;border-radius:999px}
+.tdplan .tdpgo{margin-left:auto;border:0;background:none;font:600 13px/1 var(--ui-font);color:var(--sepia);cursor:pointer;padding:6px 0}
+.tdplan .tdpone{margin:4px 0 8px;padding:8px 12px;border-left:3px solid var(--warm);background:var(--warm-soft);border-radius:0 10px 10px 0;font-family:"Gowun Batang",var(--serif-ui);font-size:16px;font-weight:700;line-height:1.45}
+.tdplan .tdpone small{display:block;font:600 11.5px/1.3 var(--ui-font);color:var(--warm);margin-bottom:2px}
+.tdplist{list-style:none;margin:0;padding:0}
+.tdplist li{border-bottom:1px dashed var(--line)}
+.tdplist li:last-child{border-bottom:0}
+.tdplist label{display:flex;align-items:center;gap:10px;padding:8px 2px;cursor:pointer;font-family:"Gowun Batang",var(--serif-ui);font-size:15.5px;line-height:1.4}
+.tdplist input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--sepia)}
+.tdplist li.done span{text-decoration:line-through;color:var(--faint)}
+.tdpmore,.tdpempty{display:block;width:100%;margin-top:6px;border:1px dashed var(--line-strong);background:transparent;border-radius:12px;padding:10px;font:600 13.5px/1.3 var(--ui-font);color:var(--ink-soft);cursor:pointer;text-align:center}
+.tdpempty b{color:var(--sepia)}
+/* 빠른 메모 ＋ 단추도 먹색 */
+.qkfab{background:var(--ink-pill)!important;color:var(--ink-pill-t)!important}
+/* 배경 음악 고르기 단추 — 눌러 보고 싶게(2026-12-08): 테두리 알약 + 곡 차례 점 셋, 세 번째 곡(처음 피아노)은 주홍 피아노 */
+.bgmpick{position:relative;width:auto!important;min-width:34px;height:30px;padding:0 8px!important;margin-right:2px!important;border:1px solid var(--line-strong)!important;border-radius:999px!important;background:var(--paper)!important;box-shadow:0 1px 3px rgba(70,48,20,.08);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink)!important;cursor:pointer}
+.bgmpick:hover{border-color:var(--sepia)!important}
+.bgmpick:active{transform:scale(.94)}
+.bgmpick>svg{width:16px!important;height:16px!important}
+.bgmpick .ic-vc{display:none} .bgmpick[data-t="1"] .ic-pf{display:none} .bgmpick[data-t="1"] .ic-vc{display:block}
+.bgmpick[data-t="0"] .ic-pf{color:var(--sepia)}
+.bgmpick[data-t="1"] .ic-vc{color:var(--book)}
+.bgmpick[data-t="2"] .ic-pf{color:var(--warm)}
+.bgmpick.lit{opacity:1!important}
+.bgmdots{display:flex;gap:2px;line-height:0}
+.bgmdots i{width:3px;height:3px;border-radius:50%;background:var(--deco)}
+.bgmpick[data-t="0"] .bgmdots i:nth-child(1){background:var(--sepia)}
+.bgmpick[data-t="1"] .bgmdots i:nth-child(2){background:var(--book)}
+.bgmpick[data-t="2"] .bgmdots i:nth-child(3){background:var(--warm)}
+.bgmpick.hinting{animation:bgmnudge 1.6s ease-in-out 3}
+@keyframes bgmnudge{0%,60%,100%{transform:none}10%{transform:rotate(-10deg) scale(1.06)}20%{transform:rotate(9deg) scale(1.06)}30%{transform:rotate(-6deg)}40%{transform:rotate(3deg)}}
+.bgmhint{position:fixed;z-index:9000;max-width:240px;padding:9px 13px;border-radius:14px;background:var(--ink-pill);color:var(--ink-pill-t);box-shadow:0 10px 28px -10px rgba(40,25,10,.45);font:500 12.5px/1.4 var(--ui-font);display:flex;flex-direction:column;gap:1px;cursor:pointer;animation:bgmhin .35s ease both}
+.bgmhint b{font-weight:700;font-size:13.5px}
+.bgmhint span{opacity:.8}
+.bgmhint::before{content:"";position:absolute;top:-6px;left:calc(var(--ax,50%) - 6px);border:6px solid transparent;border-top:0;border-bottom-color:var(--ink-pill)}
+.bgmhint.bye{opacity:0;transform:translateY(-4px);transition:.35s}
+@keyframes bgmhin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .bgmpick.hinting{animation:none} .bgmhint{animation:none} }
