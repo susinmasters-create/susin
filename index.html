@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://susinmasters-create.github.io/susin/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="도복에 검정띠를 맨 모소대나무 캐릭터와 「수신록」 글자">
+<meta property="og:image:alt" content="펼친 책 위에 곧게 선 대나무 한 줄기와 「수신록」 글자">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://susinmasters-create.github.io/susin/og-image.jpg">
@@ -29,9 +29,9 @@
 <meta name="twitter:description" content="이달의 인성 묵상·감사일기·독서·글쓰기를 한곳에서.">
 <link rel="canonical" href="https://susinmasters-create.github.io/susin/">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-small.svg?v=20261207" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=20261207" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261207">
+<link rel="icon" href="icon-small.svg?v=20261208" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=20261208" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261208">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="수신록">
@@ -85,12 +85,12 @@ applyLook();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" href="app.js?v=5d3b79d188" as="script">
+<link rel="preload" href="app.js?v=f8ec6a0e79" as="script">
 <link rel="stylesheet" href="app.css?v=d9d5cb2e9e">
 </head>
 <body>
-<!-- 앱 시작 화면(2026-11-14): 설치한 앱으로 열 때만, 한 번 켤 때 한 번 — 아침 상 사진 + 「수신록」 도장, 첫 화면을 그리면 곧 사라짐(splashOff — 드라이브를 기다리지 않음). 휴대폰이 먼저 띄우는 시작 화면은 manifest 바탕색 #f7a929 + 아이콘 -->
-<div id="appsplash" aria-hidden="true" style="position:fixed;inset:0;z-index:99999;background:#e6f5ec;display:grid;place-items:center;transition:opacity .45s ease"><i style="position:absolute;inset:0;background:url(splash.jpg) center top/cover no-repeat;opacity:0;transition:opacity .5s ease"></i><img data-src="icon-512.png?v=20261207" alt="" style="position:relative;width:128px;height:128px;border-radius:22px;filter:drop-shadow(0 6px 18px rgba(80,40,0,.35))"></div>
+<!-- 앱 시작 화면(2026-11-14): 설치한 앱으로 열 때만, 한 번 켤 때 한 번 — 아침 상 사진 + 「수신록」 도장, 첫 화면을 그리면 곧 사라짐(splashOff — 드라이브를 기다리지 않음). 휴대폰이 먼저 띄우는 시작 화면은 manifest 바탕색 #f6f1e7(종이) + 아이콘 「대나무와 책」(2026-12-08) -->
+<div id="appsplash" aria-hidden="true" style="position:fixed;inset:0;z-index:99999;background:#f6f1e7;display:grid;place-items:center;transition:opacity .45s ease"><i style="position:absolute;inset:0;background:url(splash.jpg) center top/cover no-repeat;opacity:0;transition:opacity .5s ease"></i><img data-src="icon-512.png?v=20261208" alt="" style="position:relative;width:128px;height:128px;border-radius:22px;filter:drop-shadow(0 6px 18px rgba(80,60,30,.22))"></div>
 <script>(function(){ var s=document.getElementById("appsplash"), t0=Date.now(), app=false, seen=false;
   try{ app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true; }catch(e){}
   try{ seen=sessionStorage.getItem("sjSplash")==="1"; sessionStorage.setItem("sjSplash","1"); }catch(e){}
@@ -119,8 +119,8 @@ addEventListener("DOMContentLoaded",function(){ var d=new Date(document.lastModi
 <div class="toast" id="toast"></div>
 
 <script src="plans.js"></script>
-<script>const APP_BUILD="0e2ee25581"; const APP_VER="0.55";   // 판 번호: 배포할 때마다 도구/판올리기.py 가 0.1씩 올림 (1.9 다음은 2.0) — 손으로 고치지 말 것</script>
-<script src="app.js?v=5d3b79d188"></script>
+<script>const APP_BUILD="ca73cc1f76"; const APP_VER="0.56";   // 판 번호: 배포할 때마다 도구/판올리기.py 가 0.1씩 올림 (1.9 다음은 2.0) — 손으로 고치지 말 것</script>
+<script src="app.js?v=f8ec6a0e79"></script>
 <script>
 /* 앱 안 브라우저(카카오톡·네이버·인스타그램 등) 안내 (2026-10-30): 여기서는 설치·구글 로그인이 막히고 저장 공간이 지워지기 쉬움
    ① 카카오톡이면 「외부 브라우저로 열기」(kakaotalk://web/openExternal)로 한 번 저절로 넘김 ② 그래도 남아 있거나 다른 앱이면 화면 가득 안내 */

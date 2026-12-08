@@ -4,33 +4,33 @@
   "description": "태권도 사범·관장님의 아침 수신록 — 이달의 인성 묵상, 감사일기, 독서와 글쓰기",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f2f2f7",
+  "background_color": "#f6f1e7",
   "theme_color": "#f2f2f7",
   "lang": "ko",
   "icons": [
     {
-      "src": "icon.svg?v=20261207",
+      "src": "icon.svg?v=20261208",
       "sizes": "any",
       "type": "image/svg+xml"
     },
     {
-      "src": "icon-192.png?v=20261207",
+      "src": "icon-192.png?v=20261208",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png?v=20261207",
+      "src": "icon-512.png?v=20261208",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "icon-maskable-192.png?v=20261207",
+      "src": "icon-maskable-192.png?v=20261208",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon-maskable-512.png?v=20261207",
+      "src": "icon-maskable-512.png?v=20261208",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
