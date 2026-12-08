@@ -167,8 +167,9 @@ export default {
       const tk = tok ? (await sha(tok)).slice(0, 16) : "anon:" + (req.headers.get("CF-Connecting-IP") || "");
       if (!rate("rt:" + tk, tok ? 90 : 30) || !rate("rtall", 3000)) return out1({ ok: false, error: "잠시 뒤 다시 해 주세요(요청이 너무 많아요)" });
       if (fn === "gTok") return out1({ ok: true, result: await gTok(env, a) });
-      if (PUSH_F[fn]) return out1({ ok: true, result: await PUSH_F[fn](env, a) });   // 알림(2026-12-08) — 구글 연결 없이도, 앱 주소에서 온 것만   // 구글 자동 잇기(2026-12-08 앱스 스크립트에서 옮김) — 회원 열쇠 없이, 앱 주소에서 온 것만
-      const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg };
+      if (PUSH_F[fn]) return out1({ ok: true, result: await PUSH_F[fn](env, a) });
+      if (fn === "act") return out1({ ok: true, result: await act(env, a, tok, ctx) });   // 관리자 스튜디오 쓰임 기록(2026-12-08) — 구글 열쇠가 없어도 기기 번호로   // 알림(2026-12-08) — 구글 연결 없이도, 앱 주소에서 온 것만   // 구글 자동 잇기(2026-12-08 앱스 스크립트에서 옮김) — 회원 열쇠 없이, 앱 주소에서 온 것만
+      const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg, studio };
       if (!F[fn]) return out1({ ok: false, error: "모르는 요청: " + fn });
       const me = await who(env, tok, ctx);   // 열쇠 없이 볼 수 있는 것은 없음
       if (!me) return out1({ ok: false, auth: false, error: "구글 연결이 필요해요" });
@@ -341,6 +342,48 @@ async function reports(env, a, me) {
 async function setRole(env, a, me) {
   if (!me.admin) throw new E("관리자만 할 수 있어요"); const u = await env.DB.prepare("SELECT uid FROM users WHERE nick=?").bind(String(a.nick || "")).first(); if (!u) throw new E("그 별명을 찾지 못했어요");
   const role = clean(a.role, 12).trim(); await env.DB.prepare("UPDATE users SET role=? WHERE uid=?").bind(role, u.uid).run(); return { ok: true, role };
+}
+
+// ── 관리자 스튜디오(2026-12-08 팀장님): 앱이 쓰는 동안 2분마다·떠날 때 보낸 쓰임(열기·머문 시간·기능 횟수·시간대)을 계정마다 하루 한 줄로 모음
+//    구글 열쇠가 있으면 그 계정(게시판과 같은 메일 지문 uid), 없으면 기기 번호(d-…). 읽기는 관리자만(studio). 글·제목 같은 내용은 받지 않음
+const ACT_F = /^[a-z][a-z0-9_]{0,15}$/, DAY = /^\d{4}-\d{2}-\d{2}$/;
+const jparse = (s, d) => { try { const o = JSON.parse(s || ""); return o && typeof o === "object" ? o : d; } catch (_) { return d; } };
+function cleanMap(o, keyOk, max, cap) { const r = {}; let n = 0; for (const k in (o || {})) { if (n >= max) break; const v = Math.floor(Number(o[k])); if (!keyOk(k) || !(v > 0)) continue; r[k] = Math.min(cap, v); n++; } return r; }
+const addMap = (a, b, cap) => { for (const k in b) a[k] = Math.min(cap, (a[k] || 0) + b[k]); return a; };
+async function act(env, a, tok, ctx) {
+  const dev = String(a.dev || ""); if (!/^[a-z0-9]{8,24}$/.test(dev)) throw new E("기기 번호 모양이 아니에요");
+  const day = String(a.d || ""), k = kstNow().key; if (!DAY.test(day) || Math.abs(Date.parse(day) - Date.parse(k)) > 2 * 864e5) throw new E("날짜가 맞지 않아요");
+  const me = tok ? await who(env, tok, ctx) : null, uid = me ? me.uid : "d-" + dev;
+  if (isDemo(uid)) return { ok: true };
+  const opens = Math.max(0, Math.min(50, Math.floor(+a.o || 0))), secs = Math.max(0, Math.min(14400, Math.floor(+a.s || 0)));
+  const f = cleanMap(a.f, x => ACT_F.test(x), 60, 500), h = cleanMap(a.h, x => /^([01]?\d|2[0-3])$/.test(x), 24, 50);
+  const D = env.DB, row = await D.prepare("SELECT f, h FROM uact WHERE uid=? AND day=?").bind(uid, day).first();
+  const F = addMap(jparse(row && row.f, {}), f, 5000), Hh = addMap(jparse(row && row.h, {}), h, 200), t = now();
+  const acc = await D.prepare("SELECT first, devs FROM uacc WHERE uid=?").bind(uid).first(), devs = jparse(acc && acc.devs, {});
+  devs[dev] = { m: clean(a.m, 8), app: clean(a.app, 4), os: clean(a.os, 8), last: day };
+  const keep = Object.keys(devs).sort((x, y) => String(devs[y].last).localeCompare(String(devs[x].last))).slice(0, 12), dv = {}; keep.forEach(x => dv[x] = devs[x]);
+  await D.batch([
+    D.prepare("INSERT INTO uact(uid,day,opens,secs,f,h,last) VALUES(?,?,?,?,?,?,?) ON CONFLICT(uid,day) DO UPDATE SET opens=uact.opens+excluded.opens, secs=MIN(86400,uact.secs+excluded.secs), f=excluded.f, h=excluded.h, last=excluded.last").bind(uid, day, opens, secs, JSON.stringify(F), JSON.stringify(Hh), t),
+    D.prepare("INSERT INTO uacc(uid,email,first,last,devs,ver,mode) VALUES(?,?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET email=CASE WHEN excluded.email<>'' THEN excluded.email ELSE uacc.email END, first=MIN(uacc.first,excluded.first), last=excluded.last, devs=excluded.devs, ver=excluded.ver, mode=excluded.mode")
+      .bind(uid, me ? me.email : "", acc && acc.first && acc.first < day ? acc.first : day, t, JSON.stringify(dv), clean(a.ver, 12), clean(a.mode, 8))]);
+  return { ok: true, who: me ? "g" : "d" };
+}
+async function studio(env, a, me) {
+  if (!me.admin) throw new E("관리자만 볼 수 있어요");
+  const days = Math.max(7, Math.min(400, Math.floor(+a.days || 180))), since = new Date(Date.parse(kstNow().key) - (days - 1) * 864e5).toISOString().slice(0, 10), D = env.DB, AD = admins(env);
+  const [acc, users, act, posts, cms, rcs] = await Promise.all([
+    D.prepare("SELECT * FROM uacc").all(), D.prepare("SELECT uid, email, nick, role, at FROM users WHERE uid NOT LIKE 'demo-%'").all(),
+    D.prepare("SELECT uid, day, opens, secs, f, h FROM uact WHERE day>=? ORDER BY day").bind(since).all(),
+    D.prepare("SELECT uid, kind, substr(created,1,10) d, hidden FROM posts WHERE uid NOT LIKE 'demo-%' AND created>=? ORDER BY created").bind(since).all(),
+    D.prepare("SELECT uid, substr(at,1,10) d FROM comments WHERE uid NOT LIKE 'demo-%' AND at>=?").bind(since).all(),
+    D.prepare("SELECT uid, r, substr(at,1,10) d FROM reacts WHERE uid NOT LIKE 'demo-%' AND at>=?").bind(since).all()]);
+  const A = {};
+  for (const u of acc.results) A[u.uid] = { uid: u.uid, email: String(u.email || ""), first: String(u.first || ""), last: String(u.last || ""), devs: jparse(u.devs, {}), ver: String(u.ver || ""), mode: String(u.mode || "") };
+  for (const u of users.results) { const x = A[u.uid] || (A[u.uid] = { uid: u.uid, email: "", first: "", last: "", devs: {}, ver: "", mode: "" }); x.email = x.email || String(u.email || ""); x.nick = String(u.nick || ""); x.role = String(u.role || ""); x.joined = String(u.at || "").slice(0, 10); }
+  for (const x of Object.values(A)) x.admin = !!x.email && AD.includes(x.email.toLowerCase());
+  return { today: kstNow().key, since, days, accounts: Object.values(A),
+    act: act.results.map(r => [r.uid, r.day, r.opens | 0, r.secs | 0, jparse(r.f, {}), jparse(r.h, {})]),
+    posts: posts.results.map(p => [p.uid, String(p.kind), String(p.d), p.hidden ? 1 : 0]), comments: cms.results.map(c => [c.uid, String(c.d)]), reacts: rcs.results.map(r => [r.uid, String(r.r), String(r.d)]) };
 }
 
 // ── 베타 본보기: 가상 원우 셋(처음 목록을 볼 때 한 번 — 시트에서 옮겨 왔으면 kv demo=seeded 라 넣지 않음)

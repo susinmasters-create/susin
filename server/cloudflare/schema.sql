@@ -23,3 +23,8 @@ CREATE TABLE IF NOT EXISTS push (ep TEXT PRIMARY KEY, p256dh TEXT NOT NULL, auth
 CREATE INDEX IF NOT EXISTS push_m ON push(m);
 CREATE INDEX IF NOT EXISTS push_n ON push(n);
 CREATE INDEX IF NOT EXISTS push_e ON push(e);
+-- 관리자 스튜디오(2026-12-08 팀장님 「어떤 구글 계정이 몇 번 들어왔는지·날짜별로, 누가 잘 쓰는지」): 계정(구글 연결이 없으면 기기)마다 하루 한 줄
+-- uid = 게시판과 같은 메일 지문(구글) 또는 'd-기기번호'. f = {기능:횟수}, h = {시:열기 횟수}. 글 내용은 받지 않음
+CREATE TABLE IF NOT EXISTS uact (uid TEXT NOT NULL, day TEXT NOT NULL, opens INTEGER DEFAULT 0, secs INTEGER DEFAULT 0, f TEXT DEFAULT '{}', h TEXT DEFAULT '{}', last TEXT DEFAULT '', PRIMARY KEY (uid, day));
+CREATE INDEX IF NOT EXISTS uact_day ON uact(day);
+CREATE TABLE IF NOT EXISTS uacc (uid TEXT PRIMARY KEY, email TEXT DEFAULT '', first TEXT DEFAULT '', last TEXT DEFAULT '', devs TEXT DEFAULT '{}', ver TEXT DEFAULT '', mode TEXT DEFAULT '');

@@ -69,6 +69,7 @@ const GEN_NEWS=[
   ["🔔","하루 세 번 알림","설정 맨 위 「하루 세 번 알림」에서 켜면 아침 8시 「살아있음에 감사합니다 🙏 나를 살리는 오늘의 문장」, 낮 12시 도장에서 건넬 한마디, 밤 10시 「오늘을 돌아봐요」(감정·감사·강점·기여·도반에게)가 와요. 시각은 바꿀 수 있고, 알림을 누르면 그 글을 쓰는 곳이 바로 열려요. 아이폰은 홈 화면에 추가한 수신록에서 켜 주세요.",""],
   ["☕","화면이 한결 따뜻해졌어요","종이·먹 빛깔과 명조 제목으로 다듬고, 안내 말투도 「~해요」로 부드럽게 바꿨어요. 오늘 화면에 「오늘의 플래너」가 생겨 다이어리를 열지 않아도 할 일을 체크할 수 있어요. 도서 분류에 「태권도·무도·체육」·「지도·코칭」을 더했어요.",""],
   ["🎋","새 얼굴 「대나무와 책」","앱 아이콘과 링크 미리보기 그림이 펼친 책 위에 곧게 선 대나무 한 줄기로 바뀌었어요. 홈 화면 아이콘은 앱을 한 번 지웠다가 다시 「홈 화면에 추가」하면 새 모습으로 바뀌어요.",""],
+  ["🧹","단추와 칸을 정돈했어요","맨 위 음악 단추는 흐르는 동안 「❚❚ 멈춤」으로 보여요. 오늘 화면 「읽고 있는 책」·「오늘의 기록」 단추를 가지런히 줄였고, 휴대폰 다이어리는 플래너·감사일기 두 쪽 높이가 같아졌어요. 일기가 길어지면 글씨를 줄이지 않고 줄 공책째 칸 안에서 스크롤돼요.",""],
   ["◎","별명은 설정 맨 위에서","게시판 별명은 설정 맨 위에서 바로 바꿀 수 있어요(알림은 그 바로 아래). 묵상에서 날짜 ‹ ›·「오늘」을 눌러도 화면이 쓰는 칸으로 내려가지 않고 그 자리에 머물러요.",""],
   ["✅","끝낸 할 일은 아래로","할 일을 체크하면 목록 맨 아래로, 끝낸 순서대로 내려가요. 할 일이 많아지면 목록 안에서 스크롤돼요.",""],
   ["☀","날씨·기분은 요일 옆에서","날짜 옆 동그라미를 누르면 날씨·기분 그림이 아래로 펼쳐져요. 하나만 고르고, 다시 누르면 지워져요. 감사의 「비밀」·「저장」은 작게 한 줄로 모았고, 일기 칸은 남는 자리를 모두 써요.",""],
@@ -402,7 +403,7 @@ async function statMeCheck(){ try{ const e=String(DRV?.email||"").trim().toLower
 const statOn=()=>{ if(!GW_ON) return false; if(statMe()) return false; const c=statCfg(); return c.off==null?!statDnt():!c.off; };
 // 2026-11-30 고침(팀장님 「어제 클릭수가 많았을 텐데 열어본 수가 안 잡혀」): ① 「구글로 시작/이 기기에서」를 고르기 전(s:"wait")에도 하루 한 번 셈 ② 기능 횟수는 쓰는 동안 2분마다·화면을 떠날 때 그날 몫을 바로(예전: 다음에 열 때 하루 늦게, 다시 안 열면 사라짐) ③ 창구가 받지 못했으면 보낸 것으로 치지 않음 ④ 초대 암호 창이 뜬 날은 statDoor(암호 없이 「문 앞」 숫자만)
 // c.f = {d:날짜, c:{기능:횟수}, sc:{보낸 횟수}, su:[보낸 기능]} · c.p = 지난날 것 중 아직 못 보낸 몫
-function statHit(n){ if(!ST_FEATS.has(n)||!statOn()) return; const c=statCfg(), d=today(); let f=c.f;
+function statHit(n){ if(GEN) try{ actHit(n); }catch(_){} if(!ST_FEATS.has(n)||!statOn()) return; const c=statCfg(), d=today(); let f=c.f;
   if(f&&f.d!==d){ if(statDelta(f)) c.p=f; f=null; } f=f||{d,c:{}}; f.c[n]=Math.min(500,(f.c[n]||0)+1); statSet({f,p:c.p||null}); }
 function statDelta(f){ if(!f||!f.c) return null; const c={}, u=[], sc=f.sc||{}, su=f.su||[]; let any=false;
   for(const n in f.c){ const x=(f.c[n]||0)-(sc[n]||0); if(x>0){ c[n]=x; any=true; } if(f.c[n]>0&&!su.includes(n)) u.push(n); }
@@ -3670,8 +3671,7 @@ function dInput(ed){ dLine(dSerChars(dWalk(ed,{},[]))); dGrow(ed); dBoxFit(ed); 
 // 일기 칸 맞추기: 칸(크레파스 테두리) 크기는 그대로 두고, 글이 넘치면 글씨를 한 단계씩 작게(DL_SCALE, 가장 작게 66%) → 그래도 넘치면 칸 안에서만 스크롤
 function dBoxFit(ed){ ed=ed||$(".crayon .dline"); if(!ed) return; ed.classList.remove("dscroll"); ed.style.setProperty("--dls",1);
   const over=()=>ed.scrollHeight>ed.clientHeight+1;
-  for(const k of DL_SCALE){ if(!over()) break; ed.style.setProperty("--dls",k); }
-  if(over()) ed.classList.add("dscroll"); }
+  if(over()) ed.classList.add("dscroll"); }   // 2026-12-08 팀장님 「일기가 길어지면 스크롤 — 아날로그 감성은 그대로」: 글씨를 줄이지 않고 줄 공책째 칸 안에서 스크롤
 // ───── 일기장은 스크롤 없는 공책: 책 크기를 고정하고, 쪽에 넘치면 ① 끼워 둔 쪽지·밑줄을 「＋n 더」로 접고 ② 일기 글씨를 손으로 쓰듯 조금씩 작게 (PC·책만 보기) ─────
 let DFIT_RAF=0; function dFitSoon(){ if(!DFIT_RAF) DFIT_RAF=requestAnimationFrame(()=>{ DFIT_RAF=0; dFit(); }); }
 const DL_SCALE=[1,.92,.85,.78,.72,.66];
@@ -3892,10 +3892,10 @@ today(){
       ${b?`<div class="nowbook"><div class="book3d" onclick="book3dTap(this)" title="${esc(b.title)}"><div class="b3in">${coverHtml(b)}<i class="b3pg" aria-hidden="true"></i><i class="b3bk" aria-hidden="true"></i></div></div><div style="flex:1;min-width:0">
         <div class="big" style="font-size:19px">${esc(b.title)}</div><div class="sub">${esc((b.authors||[]).join(", "))}</div>
         ${b.total?`<div class="progress"><i style="width:${Math.min(100,b.page/b.total*100)}%"></i></div><div class="muted">${b.unit==="pct"?`${b.page||0}%`:`${+b.page||0} / ${+b.total||0}쪽`}</div>`:`<div class="muted">${pgText(b,b.page)}까지</div>`}
-        <div class="row" style="margin-top:8px"><input id="pg" type="number" placeholder="${b.unit==="pct"?"몇 %까지?":"몇 쪽까지?"}" style="width:120px" inputmode="numeric" ${b.unit==="pct"?'max="100"':""}><button class="btn small" onclick="updatePage()">여기까지 읽음</button></div>
+        <div class="nowpg"><input id="pg" type="number" placeholder="${b.unit==="pct"?"몇 %까지?":"몇 쪽까지?"}" inputmode="numeric" aria-label="오늘 읽은 자리" ${b.unit==="pct"?'max="100"':""} onkeydown="if(event.key==='Enter'){event.preventDefault();updatePage()}"><button type="button" onclick="updatePage()">기록</button></div>
       </div></div>
       ${(()=>{ const o=S.books.filter(x=>bkOpenNow(x)&&x.id!==b.id); return o.length?`<div class="otherbooks"><span class="muted" style="font-size:13px">함께 읽는 책 · 누르면 그 책으로</span>${o.map(x=>`<button class="minibook" onclick="pickBook('${x.id}')" title="이 책으로 바꾸기">${coverHtml(x,"cover mini")}<span>${esc(x.title)}</span></button>`).join("")}</div>`:""; })()}
-      <div class="row" style="margin-top:12px"><button class="btn" onclick="toggleNoteForm('book')">${ICO.pen}밑줄 남기기</button><button class="btn ghost pfocus" onclick="pomoStageOpen({ctx:${jsArg("『"+b.title+"』 · "+pgText(b,b.page)+"부터")},start:true})" title="집중 시간을 시작하고 시계만 크게 띄워요">${pomoFocusIco()}집중해서 읽기</button><button class="btn ghost" onclick="go('shelf')">책장 보기</button></div>
+      <div class="bkacts"><button type="button" onclick="toggleNoteForm('book')" title="이 책에서 마음에 남은 문장을 적어요">${ICO.pen}밑줄</button><button type="button" class="pfocus" onclick="pomoStageOpen({ctx:${jsArg("『"+b.title+"』 · "+pgText(b,b.page)+"부터")},start:true})" title="집중 시간을 시작하고 시계만 크게 띄워요">${pomoFocusIco()}집중 읽기</button><button type="button" onclick="go('shelf')" title="책장으로">${ICO.book||""}책장 <span aria-hidden="true">›</span></button></div>
       ${noteOpen==="book"?noteForm("book"):""}${todayNotes("book")}`
       :`<div class="tempty">${TG_EMPTY.shelf}<div><p class="te-say">책꽂이 한 칸이 비어 있어요. 요즘 곁에 둔 책이 있으면 꽂아 두세요.</p><button class="btn ink" onclick="go('shelf')">＋ 책 한 권 꽂기</button><p class="te-hint">제목만 적어도 표지를 찾아 드려요</p></div></div>`}
     </section>
@@ -3904,12 +3904,13 @@ today(){
   <div class="grid tgrid2" style="margin-top:30px">
     <section class="sheet trec ${tn.length||tw.length?"":"isempty"}">
       <p class="label">오늘의 기록</p>
-      
-      ${tn.length||tw.length?`<div class="sub" style="margin-top:12px">오늘 밑줄 ${tn.length}개 · 글 ${tw.length}편 · ${tw.reduce((a,w)=>a+chars(w.body),0).toLocaleString()}자</div>`:`<div class="tempty sm">${TG_EMPTY.note}<p class="te-say">아직 하얀 쪽이에요. 한 줄이면 충분해요.</p></div>`}
-      ${tw.length?`<div style="margin-top:6px">${tw.map(w=>`<div class="row" style="gap:8px;padding:3px 0"><span class="label ${w.track}" style="margin:0;font-size:17px">[${esc(wTag(w))}]</span><a href="#" class="myeongjo" style="color:var(--ink)" onclick="go('write',{edit:'${w.id}'});return false"><b>${esc(w.title||w.passage||"(제목 없음)")}</b></a>${nState(w)}</div>`).join("")}</div>`:""}
-      <div class="row" style="margin-top:12px;gap:8px"><input id="jotin" style="font-family:var(--memo-font)" placeholder="떠오른 한 문장을 적어 보세요" title="떠오른 생각을 한 줄 적어 두면 글방 「끄적이기」에 모여요" style="flex:1;min-width:200px;font-size:21px" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();jotAdd()}"><button class="btn small" onclick="jotAdd()">끄적여 두기</button></div>
-      <div class="row" style="margin-top:14px"><button class="btn ink" onclick="go('write',{track:'bible'})">묵상 쓰기</button><button class="btn ink" onclick="go('room')">글방으로</button></div>
-      <div class="row" style="margin-top:10px"><button class="btn" onclick="diaryDate=today();go('diary')">${ICO.diary}오늘의 독서 일기 꾸미기</button></div>
+      <div class="trecin"><div class="trecl">
+      ${tn.length||tw.length?`<div class="sub">오늘 밑줄 ${tn.length}개 · 글 ${tw.length}편 · ${tw.reduce((a,w)=>a+chars(w.body),0).toLocaleString()}자</div>`:`<div class="tempty sm">${TG_EMPTY.note}<p class="te-say">아직 하얀 쪽이에요. 한 줄이면 충분해요.</p></div>`}
+      ${tw.length?`<div style="margin-top:6px">${tw.map(w=>`<div class="row" style="gap:8px;padding:3px 0"><span class="label ${w.track}" style="margin:0;font-size:15px">[${esc(wTag(w))}]</span><a href="#" class="myeongjo" style="color:var(--ink)" onclick="go('write',{edit:'${w.id}'});return false"><b>${esc(w.title||w.passage||"(제목 없음)")}</b></a>${nState(w)}</div>`).join("")}</div>`:""}
+      </div><div class="trecr">
+      <div class="trjot"><input id="jotin" placeholder="떠오른 한 문장을 적어 보세요" title="떠오른 생각을 한 줄 적어 두면 글방 「끄적이기」에 모여요" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();jotAdd()}"><button type="button" onclick="jotAdd()">끄적여 두기</button></div>
+      <div class="trgo"><button type="button" onclick="go('write',{track:'bible'})">${ICO.pen}묵상 쓰기</button><button type="button" onclick="go('room')">${ICO.book||""}글방으로</button><button type="button" onclick="diaryDate=today();go('diary')">${ICO.diary}${GEN?"다이어리":"독서 일기"}</button></div>
+      </div></div>
     </section>
     ${(()=>{ const past=S.notes.filter(n=>n.date&&daysBetween(n.date,t)>=7); if(!past.length) return ""; const n=pick(past,1,t+"n")[0];
       return `<section class="sheet tape c"><p class="label ${n.track}">다시 만나는 밑줄</p><div class="quote ${n.track}">${esc(n.text)}</div><div class="muted" style="margin-top:6px">${esc(noteSrc(n))} · ${n.date}</div>
@@ -4099,7 +4100,7 @@ drawer(){
 },
 settings(){ if(GEN) setTimeout(brdAdminProbe,300); const g=setGroups(), need=g.flatMap(x=>x.rows).filter(r=>r.st==="need"&&r.body);
   return `<div class="setpage"><div class="sethead"><h2>설정</h2><span class="spacer"></span>${need.length?`<a href="#" class="setneed" onclick="setJump('${need[0].k}');return false">설정 필요 ${need.length}곳 →</a>`:""}<button class="setall" onclick="setAll()">${g.flatMap(x=>x.rows).filter(r=>r.body).some(r=>!(r.k in SET_OPEN?SET_OPEN[r.k]:r.st==="need"))?"모두 펼치기":"모두 접기"}</button></div>
-  ${GEN?nickBand()+pushBand():donateBand()}
+  ${GEN?studioBand()+nickBand()+pushBand():donateBand()}
   ${GEN?"":bookBand()}
   <div class="setlay"><nav class="setnav" aria-label="설정 갈래">${g.map(x=>`<a href="#setg-${x.id}" data-g="${x.id}" style="--acc:${x.acc}" onclick="setGo('${x.id}');return false"><span>${x.ic}</span>${x.t}</a>`).join("")}</nav>
   <div class="setlist">${g.map(x=>{ const rows=x.rows.map(r=>setItem(r)).join(""); return rows?`<section class="setgrp" id="setg-${x.id}" style="--acc:${x.acc}"><h3>${x.t}</h3><div class="setpanel">${rows}</div></section>`:""; }).join("")}</div></div></div>`;
@@ -5486,7 +5487,7 @@ function reviewBox(b){
 // 독후감은 치는 대로 이 기기·구글에 저절로 간직 (노션 독서 노트에는 단추를 눌렀을 때만)
 let RV_T=0; function reviewKick(id,now){ clearTimeout(RV_T); const run=()=>{ const b=S.books.find(x=>x.id===id), o=$("#rv-one"), t=$("#rv-text"); if(!b||!o||!t) return; const one=o.value.trim(), rv=t.value.trim(); if(one===(b.oneLine||"")&&rv===(b.review||"")) return; b.oneLine=one; b.review=rv; b.reviewAt=new Date().toISOString(); save(); const st=$("#rvstate"); if(st) st.textContent="✓ 간직됨 "+new Date().toTimeString().slice(0,5); }; if(now) run(); else RV_T=setTimeout(run,1200); }
 function bkRevBtnPaint(b){ const x=document.querySelector(`button[onclick="saveReview('${b.id}')"]`); if(x&&GEN) x.textContent=brdJoined()&&!bkSecret(b)?"저장하고 함께 올리기":"저장"; }
-function saveReview(id){ const b=S.books.find(x=>x.id===id); if(!b) return; b.oneLine=($("#rv-one")?.value||"").trim(); b.review=($("#rv-text")?.value||"").trim(); b.reviewAt=new Date().toISOString(); save(); if(GEN){ if(bkReviewOk(b)||bkSecret(b)) brdPublishNow("bk-"+b.id,bkSecret(b)); else toast("독후감을 간직했어요"); return; } toast("독후감을 간직했어요"); syncReview(b).then(()=>openBook(id)); }
+function saveReview(id){ try{ actHit("review"); }catch(_){} const b=S.books.find(x=>x.id===id); if(!b) return; b.oneLine=($("#rv-one")?.value||"").trim(); b.review=($("#rv-text")?.value||"").trim(); b.reviewAt=new Date().toISOString(); save(); if(GEN){ if(bkReviewOk(b)||bkSecret(b)) brdPublishNow("bk-"+b.id,bkSecret(b)); else toast("독후감을 간직했어요"); return; } toast("독후감을 간직했어요"); syncReview(b).then(()=>openBook(id)); }
 async function syncReview(b){
   if(!canSync()||!b.review) return;
   try{ const r=await gcall("notionReview",{book:{...b,cat:bookCat(b)}}); if(r.ok){ b.reviewNotion={page:r.page,url:r.url,marker:r.marker,blocks:r.blocks}; b.reviewErr=null; toast("노션 독서 노트에 실었어요"); } else { b.reviewErr=r.error; toast("노션에 올리지 못했어요: "+r.error); } }
@@ -9911,7 +9912,7 @@ function dndGuideOpen(){ const ios=isIOSdev(), c=pomoSet();
 function pomoLog(min){ try{ const d=today(), e=dEntry(d,true), Q=e.plan||(e.plan={}); Q.pomo={n:(Q.pomo?.n||0)+1,min:(Q.pomo?.min||0)+min};
   let lab=""; const hit=P.ctx&&P.ctxI!=null&&P.ctxI>=0?(Q.todo||[]).find(t=>(t.t||"").trim()===P.ctx):null; if(hit){ hit.p=(hit.p||0)+1; lab=P.ctx; } else if(P.ctx&&P.ctxI===-1) lab=P.ctx;
   dTouch(d); if(lab) setTimeout(()=>toast(`🍅 「${lab.length>16?lab.slice(0,15)+"…":lab}」에 집중 한 번이 쌓였어요`),2600); if(tab==="diary"&&!document.activeElement?.closest?.(".dplan,.ddy")) render(); }catch(_){} }
-function pomoStart(){
+function pomoStart(){ try{ actHit("pomo"); }catch(_){}
   const c=pomoSet(); if(P.waiting){ P.waiting=false; }
   const left=P.left!=null&&P.left>0?P.left:pomoLen(P.phase)*60000;
   P.on=true; P.endsAt=Date.now()+left; P.left=null; pomoSave();
@@ -10132,7 +10133,7 @@ function thxSecHtml(d){ const w=thxOf(d), on=!!w&&wSecret(w); return `<label cla
 function thxFootHtml(d){ return `<div class="thxfoot">${thxSecHtml(d)}${thxSaveBtn(d)}</div>`; }
 function thxSecSet(on,d){ let w=thxOf(d); if(!w){ w={id:uid(),date:d,track:"bible",type:THX_T,title:d===today()?"오늘의 감사":"감사일기",body:thxBody(["","",""]),updated:new Date().toISOString()}; S.writings.push(w); }
   metaSet(w.id,"sec",on?"1":"0"); save(); document.querySelectorAll(".thxsec").forEach(l=>{ l.classList.toggle("on",on); const c=l.querySelector("input"); if(c) c.checked=on; }); toast(on?"🔒 이날 감사는 나만 보고 게시판에서 내려요":"함께 보기로 바꿨어요 — 「저장」을 누르면 게시판에 올라가요"); thxBtnPaint(d); if(on) brdTakeDown(); else brdKick(true); }
-function thxSaveNow(){ thxSave(); const d=$("#thxcard")?.dataset.d||today(), w=thxOf(d); if(!w||!thxDone(d)) return toast("감사를 한 가지라도 적어 주세요"); brdPublishNow(w.id,wSecret(w)); }
+function thxSaveNow(){ try{ actHit("thx"); }catch(_){} thxSave(); const d=$("#thxcard")?.dataset.d||today(), w=thxOf(d); if(!w||!thxDone(d)) return toast("감사를 한 가지라도 적어 주세요"); brdPublishNow(w.id,wSecret(w)); }
 function thxFocus(){ const e=$("#thx1"); if(!e) return; $("#thxcard")?.scrollIntoView({block:"center",behavior:"smooth"}); const L=[1,2,3].map(i=>$("#thx"+i)); (L.find(x=>!x.value.trim())||L[0]).focus({preventScroll:true}); }
 function thxAllOpen(){ $("#thxview")?.remove(); const L=thxAll(), cnt=L.reduce((a,w)=>a+thxItems(w).filter(x=>x.trim()).length,0); const ov=document.createElement("div"); ov.id="thxview"; ov.className="newsview thxview";
   ov.innerHTML=`<article class="newscard thxall" role="dialog" aria-modal="true" aria-labelledby="thxh"><div class="manhead"><div><p class="newsk">감사일기</p><h3 class="mant" id="thxh">감사 모아 보기</h3><p class="mansub">${L.length?`모두 ${L.length}날 · 감사 ${cnt}가지${thxStreak()?` · ${thxStreak()}일째 이어 쓰는 중`:""}`:"아직 적은 감사가 없어요. 오늘 화면 맨 위에서 시작해 보세요."}</p></div><button type="button" class="rtx" data-x aria-label="닫기" title="닫기 (Esc)">✕</button></div>
@@ -10250,7 +10251,7 @@ async function brecPaint(){ const R=await brecLoad(), box=$("#brecbody"); if(!bo
 function thxDiaryHtml(d){ const w=thxOf(d), L=thxItems(w);
   return `<div id="thxcard" class="thxdiary" data-d="${d}"><ol class="thxlist">${[0,1,2].map(i=>`<li><input id="thx${i+1}" value="${esc(String(L[i]||"").replace(/\s*\n\s*/g," "))}" placeholder="${THX_PH[i]}" maxlength="300" enterkeyhint="${i<2?"next":"done"}" aria-label="감사 ${["하나","둘","셋"][i]}" oninput="thxInput()" onblur="thxSave()" onkeydown="thxKey(event,${i+1})"></li>`).join("")}</ol><p class="hint thxst" id="thxst">${thxDone(d)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요"}</p>${GEN?thxFootHtml(d):thxSecHtml(d)}</div>`; }
 // 선 그림(SF 심볼 결, 2026-12-07 「아이폰처럼 세련되게」) — 이모지 대신
-const SI_P={check:"M5 12.6l4.3 4.3L19 7.2",flame:"M12 3.2c.6 3 4.6 4.9 4.6 9.3a4.6 4.6 0 0 1-9.2 0c0-2 1-3.5 2.3-4.5.1 1.5.8 2.5 1.8 3 .2-2.7-.2-5.2.5-7.8z",heart:"M12 19.6s-7-4.4-7-9.5a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 5.1-7 9.5-7 9.5z",bolt:"M13.2 3 5.8 13.2h5.6l-.9 7.8 7.7-10.4h-5.8z",with:"M8.5 10.5a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM15.8 10.5a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8zM3.8 18.5c.4-3.2 2.3-5 4.7-5s4.3 1.8 4.7 5M13.6 13.8c.7-.3 1.4-.5 2.2-.5 2.1 0 3.8 1.6 4.2 4.6",spark:"M12 3.5l1.7 5.3 5.3 1.7-5.3 1.7L12 17.5l-1.7-5.3L5 10.5l5.3-1.7z",pen:"M4.2 19.8l1.1-4.1L16.4 4.6a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L8.3 18.7l-4.1 1.1zM14.4 6.6l3 3",book:"M12 6.2c-2.2-1.6-5.2-1.9-8.3-1.1v13.4c3.1-.8 6.1-.5 8.3 1.1 2.2-1.6 5.2-1.9 8.3-1.1V5.1c-3.1-.8-6.1-.5-8.3 1.1zM12 6.2v13.4",chat:"M5 5.5h14a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1H10l-4.5 3.5V16H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z",lock:"M7.5 11V8.2a4.5 4.5 0 0 1 9 0V11M6.5 11h11v9h-11z",globe:"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c2.3 2.5 3.5 5.3 3.5 8.5s-1.2 6-3.5 8.5M12 3.5C9.7 6 8.5 8.8 8.5 12s1.2 6 3.5 8.5",cross:"M12 4v16M7.5 8.8h9",person:"M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c.6-4 3.3-6 7-6s6.4 2 7 6",bamboo:"M10 21V3M7.8 7.6h4.4M7.8 13.6h4.4M10 9.5c2.2-2.4 5.3-3.3 8.5-2.6-1.6 2.7-4.5 3.8-8.5 2.6zM10 15c-1.9-1.8-4.4-2.4-7-1.8 1.4 2.2 3.8 3 7 1.8z"};
+const SI_P={chart:"M4.5 19.5h15M7.5 16.5v-5M12 16.5V7.5M16.5 16.5v-8",check:"M5 12.6l4.3 4.3L19 7.2",flame:"M12 3.2c.6 3 4.6 4.9 4.6 9.3a4.6 4.6 0 0 1-9.2 0c0-2 1-3.5 2.3-4.5.1 1.5.8 2.5 1.8 3 .2-2.7-.2-5.2.5-7.8z",heart:"M12 19.6s-7-4.4-7-9.5a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 5.1-7 9.5-7 9.5z",bolt:"M13.2 3 5.8 13.2h5.6l-.9 7.8 7.7-10.4h-5.8z",with:"M8.5 10.5a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM15.8 10.5a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8zM3.8 18.5c.4-3.2 2.3-5 4.7-5s4.3 1.8 4.7 5M13.6 13.8c.7-.3 1.4-.5 2.2-.5 2.1 0 3.8 1.6 4.2 4.6",spark:"M12 3.5l1.7 5.3 5.3 1.7-5.3 1.7L12 17.5l-1.7-5.3L5 10.5l5.3-1.7z",pen:"M4.2 19.8l1.1-4.1L16.4 4.6a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L8.3 18.7l-4.1 1.1zM14.4 6.6l3 3",book:"M12 6.2c-2.2-1.6-5.2-1.9-8.3-1.1v13.4c3.1-.8 6.1-.5 8.3 1.1 2.2-1.6 5.2-1.9 8.3-1.1V5.1c-3.1-.8-6.1-.5-8.3 1.1zM12 6.2v13.4",chat:"M5 5.5h14a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1H10l-4.5 3.5V16H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z",lock:"M7.5 11V8.2a4.5 4.5 0 0 1 9 0V11M6.5 11h11v9h-11z",globe:"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c2.3 2.5 3.5 5.3 3.5 8.5s-1.2 6-3.5 8.5M12 3.5C9.7 6 8.5 8.8 8.5 12s1.2 6 3.5 8.5",cross:"M12 4v16M7.5 8.8h9",person:"M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c.6-4 3.3-6 7-6s6.4 2 7 6",bamboo:"M10 21V3M7.8 7.6h4.4M7.8 13.6h4.4M10 9.5c2.2-2.4 5.3-3.3 8.5-2.6-1.6 2.7-4.5 3.8-8.5 2.6zM10 15c-1.9-1.8-4.4-2.4-7-1.8 1.4 2.2 3.8 3 7 1.8z"};
 const SI=(n,c="")=>`<svg class="si ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${SI_P[n]||""}"/></svg>`;
 // ───────── 「함께」 게시판(2026-12-07 팀장님 「비밀글로 하지 않은 글은 함께 볼 수 있는 게시판 — 커뮤니티, 서로 격려」) ─────────
 // 서버: server/Code.js(앱스 스크립트 + 구글 시트, susin.masters 계정) — 배포하면 BOARD_URL 에 /exec 주소. 이 맥 시험은 시험/mock_server.py 의 /board
@@ -10380,7 +10381,7 @@ async function brdSync(){ if(!brdOn()||BRD_BUSY||!READY) return; try{ brdSrvMove
   }catch(err){ BRD_ERR=err.message; }finally{ brdPubSave(pub); const q2=brdQ(); for(const k of Object.keys(q0)) if(!(k in q)&&q2[k]===q0[k]) delete q2[k]; brdQSave(q2); BRD_BUSY=false; }
   if(n>=20) BRD_T=setTimeout(brdSync,15000); else if(tab==="board"&&(n||BRD_ERR)) brdLoad(true); }
 // 「저장」을 눌렀을 때: 올릴 줄에 넣고 바로 올림 → 결과를 알려 줌(비밀·함께하기 전이면 내 기록에만)
-async function brdPublishNow(key,secret){ if(!GEN) return; if(secret){ toast("저장했어요 · 🔒 비밀글이라 게시판에는 올리지 않아요"); brdKick(true); return; }
+async function brdPublishNow(key,secret){ try{ actHit("post"); }catch(_){} if(!GEN) return; if(secret){ toast("저장했어요 · 🔒 비밀글이라 게시판에는 올리지 않아요"); brdKick(true); return; }
   if(!brdJoined()){ toast("저장했어요 · 「함께하기」를 하면 게시판에도 올라가요"); return; } if(!BOARD_GW()) return toast("저장했어요");
   brdQueue(key); clearTimeout(BRD_T); toast("저장했어요 · 「함께」 게시판에 올리는 중…"); for(let i=0;BRD_BUSY&&i<75;i++) await new Promise(r=>setTimeout(r,200));
   BRD_HUMAN=true; try{ await brdSync(); }finally{ BRD_HUMAN=false; } const x=brdWant().get(key);
@@ -10828,7 +10829,7 @@ function bgmArm(){
     if(bgmWant()&&!BGM_PLAY&&!BGM_HOLD.size) bgmPlay().then(ok=>{ if(!ok&&!BGM_PLAY&&bgmWant()) bgmArm(); }); };
   ev.forEach(k=>addEventListener(k,go,true));
 }
-function bgmToggle(){
+function bgmToggle(){ try{ actHit("bgmplay"); }catch(_){}
   if(BGM_PLAY){ BGM_OFF=true; BGM_HOLD.clear(); bgmStop(); return; }
   BGM_OFF=false; BGM_HOLD.clear();
   const b=$("#bgmbtn"); b&&b.classList.add("wait");
@@ -10839,7 +10840,7 @@ function bgmHold(k,on){
   if(BGM_HOLD.delete(k)&&!BGM_HOLD.size&&bgmWant()&&!BGM_PLAY) bgmPlay(2.5);
 }
 let BGM_PICKING=0;
-function bgmPick(){   // 악기 단추: 다른 곡으로 바꾸고 곧바로 그 곡을 (그 곡에서 듣던 자리부터) 틂
+function bgmPick(){ try{ actHit("bgm"); }catch(_){}   // 악기 단추: 다른 곡으로 바꾸고 곧바로 그 곡을 (그 곡에서 듣던 자리부터) 틂
   try{ localStorage.setItem(BGM_HINT,"9"); }catch(_){} document.getElementById("bgmhint")?.remove(); document.getElementById("bgmpick")?.classList.remove("hinting");
   if(!BGM) BGM_TI=bgmTrackGet();
   bgmSavePos(); const next=(BGM_TI+1)%BGM_TRACKS.length, my=++BGM_PICKING;
@@ -10864,7 +10865,7 @@ function bgmHintShow(){ const k=$("#bgmpick"); if(!k||k.offsetParent===null) ret
 function bgmPaint(flip){ const k=$("#bgmpick"); if(k){ const t=BGM?BGM_TI:bgmTrackGet(), o=BGM_NAME[(t+1)%BGM_TRACKS.length]||"";
     k.dataset.t=String(t); k.classList.toggle("lit",BGM_PLAY); k.title="지금 "+BGM_NAME[t]+" — 누르면 "+o+jp(o,"으로","로"); k.setAttribute("aria-label","배경 음악 고르기 — 지금 "+BGM_NAME[t]);
     if(flip===true){ k.classList.remove("bgmswap"); void k.offsetWidth; k.classList.add("bgmswap"); } }
-  const b=$("#bgmbtn"); if(!b) return; b.classList.toggle("on",BGM_PLAY); b.setAttribute("aria-pressed",BGM_PLAY?"true":"false"); b.title=BGM_PLAY?"배경 음악 멈추기":"배경 음악 틀기"; }
+  const b=$("#bgmbtn"); if(!b) return; b.classList.toggle("on",BGM_PLAY); b.setAttribute("aria-pressed",BGM_PLAY?"true":"false"); b.title=BGM_PLAY?"음악이 흐르는 중 — 누르면 멈춰요":"배경 음악 틀기"; b.setAttribute("aria-label",BGM_PLAY?"배경 음악 멈추기":"배경 음악 틀기"); }
 if(GEN){
   document.addEventListener("play",e=>{ const t=e.target; if(t!==BGM&&t instanceof HTMLMediaElement) bgmHold(t,true); },true);
   ["pause","ended"].forEach(k=>document.addEventListener(k,e=>{ const t=e.target; if(t!==BGM&&t instanceof HTMLMediaElement) bgmHold(t,false); },true));
@@ -10873,3 +10874,157 @@ if(GEN){
   setTimeout(bgmHintShow,3200);
   setTimeout(()=>{ bgmPaint(); if(bgmWant()&&bgmSrc()) bgmPlay().then(ok=>{ if(!ok&&!BGM_PLAY) bgmArm(); }); },700);
 }
+
+// ───────── 관리자 스튜디오(2026-12-08 팀장님 「어떤 구글 계정이 몇 번 들어왔는지, 날짜별로, 누가 잘 쓰는지 — 개인정보와 상관없는 앱」) ─────────
+// 쓰임 기록: 앱을 연 횟수·시간대·머문 시간(손을 댄 동안만)·화면/기능 횟수를 이 기기에 모았다가 2분마다·떠날 때 게시판 일꾼 act 로
+// 구글에 이어 있으면 그 계정으로, 아니면 기기 번호로 모임(나중에 구글로 이으면 스튜디오가 같은 기기를 그 계정에 합쳐 봄). 글·제목 같은 내용은 보내지 않음
+const ACT_K="seojae-gen.act", ACT_DEVK="seojae-gen.dev";
+let ACT_TOK="", ACT_IN=Date.now(), ACT_HID=0, ACT_BUSY=false;
+function actDev(){ let d=""; try{ d=localStorage.getItem(ACT_DEVK)||""; }catch(_){} if(!/^[a-z0-9]{8,24}$/.test(d)){ d=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>(b%36).toString(36)).join(""); try{ localStorage.setItem(ACT_DEVK,d); }catch(_){} } return d; }
+const actGet=()=>{ try{ return JSON.parse(localStorage.getItem(ACT_K)||"null")||{}; }catch(_){ return {}; } };
+const actPut=o=>{ try{ localStorage.setItem(ACT_K,JSON.stringify(o)); }catch(_){} };
+function actBump(fn){ if(!GEN) return; const p=actGet(), d=today(); p.days=p.days||{}; const b=p.days[d]||(p.days[d]={o:0,s:0,f:{},h:{}}); fn(b); actPut(p); }
+function actHit(n){ n=String(n||"").toLowerCase(); if(!/^[a-z][a-z0-9_]{0,15}$/.test(n)) return; actBump(b=>{ b.f[n]=Math.min(500,(b.f[n]||0)+1); }); }
+function actOpen(){ const h=String(new Date().getHours()); actBump(b=>{ b.o++; b.h[h]=(b.h[h]||0)+1; }); }
+function actMeta(){ const coarse=matchMedia("(pointer:coarse)").matches, mn=Math.min(screen.width,screen.height), ua=navigator.userAgent||"";
+  return { m:coarse?(mn<=700?"phone":"tablet"):"pc", app:isApp()?"app":"web", os:/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&coarse)?"ios":/Android/.test(ua)?"android":/Mac/.test(ua)?"mac":/Windows/.test(ua)?"win":"etc",
+    ver:typeof APP_VER==="string"?APP_VER:"", mode:NEED_CONNECT?"wait":LOCALMODE?"local":DRV?"drive":"etc" }; }
+function actSend(leaving){ if(!GEN||ACT_BUSY) return; const url=BOARD_GW(); if(!url) return; const p=actGet(), D=p.days||{}, keys=Object.keys(D).filter(d=>{ const b=D[d]; return b&&(b.o||b.s||Object.keys(b.f||{}).length); });
+  if(!keys.length) return; p.days={}; actPut(p); ACT_BUSY=!leaving; const meta=actMeta(), dev=actDev();
+  const back=()=>{ const q=actGet(); q.days=q.days||{}; keys.forEach(d=>{ const a=D[d], b=q.days[d]||(q.days[d]={o:0,s:0,f:{},h:{}}); b.o+=a.o||0; b.s+=a.s||0; for(const k in a.f||{}) b.f[k]=(b.f[k]||0)+a.f[k]; for(const k in a.h||{}) b.h[k]=(b.h[k]||0)+a.h[k]; }); actPut(q); };
+  Promise.all(keys.map(d=>fetch(url,{method:"POST",keepalive:!!leaving,body:JSON.stringify({fn:"act",tok:ACT_TOK||undefined,args:[{dev,d,o:D[d].o,s:Math.round(D[d].s),f:D[d].f,h:D[d].h,...meta}]})}).then(r=>r.json()).then(j=>{ if(!j||!j.ok) throw 0; }).catch(()=>{ const one={}; one[d]=1; throw d; })))
+    .catch(()=>back()).finally(()=>{ ACT_BUSY=false; }); }
+async function actTick(){ if(!GEN) return; try{ ACT_TOK=DRV||IS_LOCAL?await brdTok(false):""; }catch(_){ ACT_TOK=""; } actSend(false); }
+if(GEN){
+  actOpen();
+  ["pointerdown","keydown","wheel","touchstart","scroll"].forEach(k=>addEventListener(k,()=>{ ACT_IN=Date.now(); },{passive:true,capture:true}));
+  setInterval(()=>{ if(document.visibilityState==="visible"&&Date.now()-ACT_IN<180000) actBump(b=>{ b.s+=15; }); },15000);   // 손을 댄 지 3분 안일 때만 머문 시간으로
+  setTimeout(actTick,6000); setInterval(actTick,120000);
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ ACT_HID=Date.now(); actSend(true); } else { if(ACT_HID&&Date.now()-ACT_HID>30*60000) actOpen(); ACT_HID=0; ACT_IN=Date.now(); } });   // 30분 넘게 떠났다 돌아오면 한 번 더 연 것으로
+  addEventListener("pagehide",()=>actSend(true));
+}
+
+// 스튜디오 화면 — 설정 맨 위 단추(관리자만) → 화면 가득. 숫자는 일꾼 studio(관리자 확인)에서 받아 이 기기 안에서만 셈
+const SS_FN={today:"오늘",qt:"묵상",shelf:"도서",diary:"다이어리",board:"함께",drawer:"서랍",write:"글방",room:"원고",settings:"설정",save:"간직",read:"읽음",rt:"읽기표",rtcheck:"읽기 체크",ai:"AI",also:"함께 읽기",install:"설치",guide:"길잡이",listen:"듣기",hymn:"찬송가",qk:"빠른 메모",bs:"책장",book:"매뉴얼 책",fb:"의견",donate:"후원",open:"열기",tip:"팁",post:"저장·올림",pomo:"집중 시작",bgm:"음악 바꿈",bgmplay:"음악 틀기",thx:"감사 저장",review:"독후감",med:"묵상 날짜"};
+const SS_KIND={thanks:"감사",med:"묵상",review:"책",reading:"읽는 책"}, SS_REACT={cheer:"응원",thanks:"고마워요",with:"함께해요"};
+let SS={days:30,tab:"sum",adm:true,who:null,sort:"score",data:null,err:"",busy:false,feat:""};
+function studioBand(){ if(!GEN||!brdAdminKnown()) return "";
+  return `<button type="button" class="ssband" onclick="ssOpen()"><span class="ssbic" aria-hidden="true">${SI("chart")||"▦"}</span><span class="ssbtx"><small>관리자만 보여요</small><b>관리자 스튜디오</b><em>누가 언제 얼마나 쓰는지 — 계정·날짜·기능·시간대</em></span><span class="ssbgo" aria-hidden="true">›</span></button>`; }
+function ssOpen(){ if(!brdAdminKnown()) return toast("관리자만 볼 수 있어요"); $("#ssview")?.remove(); const ov=document.createElement("div"); ov.id="ssview"; ov.className="newsview ssview"; document.body.appendChild(ov); try{ ovPush(); }catch(_){}
+  const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"&&$("#ssview")){ e.preventDefault(); e.stopImmediatePropagation(); if(SS.who){ SS.who=null; ssPaint(); } else close(); } };
+  addEventListener("keydown",k,true);
+  ov.addEventListener("click",e=>{ if(e.target===ov||e.target.closest("[data-x]")) return close(); const t=e.target.closest("[data-tab]"); if(t){ SS.tab=t.dataset.tab; SS.who=null; return ssPaint(); }
+    const dd=e.target.closest("[data-days]"); if(dd){ SS.days=+dd.dataset.days; return ssPaint(); } const w=e.target.closest("[data-who]"); if(w){ SS.who=w.dataset.who; ov.scrollTop=0; return ssPaint(); }
+    if(e.target.closest("[data-back]")){ SS.who=null; return ssPaint(); } const so=e.target.closest("[data-sort]"); if(so){ SS.sort=so.dataset.sort; return ssPaint(); } const fe=e.target.closest("[data-feat]"); if(fe){ SS.feat=fe.dataset.feat; return ssPaint(); } });
+  ov.addEventListener("change",e=>{ if(e.target.id==="ssadm"){ SS.adm=e.target.checked; ssPaint(); } });
+  ov.addEventListener("pointermove",ssHover); ov.addEventListener("pointerleave",()=>ssHover(null));
+  ssPaint(); ssLoad(); }
+async function ssLoad(){ SS.busy=true; SS.err=""; ssPaint(); try{ SS.data=await brdCall("studio",{days:400},{ask:true}); }catch(e){ SS.err=e.message||String(e); } SS.busy=false; ssPaint(); }
+const ssDays=(end,n)=>{ const r=[], e=new Date(end+"T00:00:00"); for(let i=n-1;i>=0;i--){ const d=new Date(e); d.setDate(e.getDate()-i); r.push(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")); } return r; };
+const ssMin=s=>{ s=Math.round(s/60); return s<60?s+"분":Math.floor(s/60)+"시간"+(s%60?" "+s%60+"분":""); };
+const ssMd=d=>d?`${+d.slice(5,7)}.${+d.slice(8,10)}`:"—";
+function ssModel(){ const D=SS.data; if(!D) return null; const all=ssDays(D.today,Math.min(D.days,400)), days=all.slice(-SS.days), inW=new Set(days), A={}, owner={};
+  for(const a of D.accounts) if(a.email) for(const dv in a.devs||{}) owner["d-"+dv]=a.uid;   // 구글로 이은 기기는 그 계정에 합침
+  const acc=uid=>{ uid=owner[uid]||uid; if(!A[uid]){ const src=D.accounts.find(x=>x.uid===uid)||{uid}; A[uid]={...src,label:src.nick||src.email||("기기 "+String(uid).slice(2,7)),dev:!src.email,o:0,s:0,act:new Set(),allAct:new Set(),f:{},h:{},byDay:{},secDay:{},posts:{},pn:0,cm:0,rc:0,devsAll:{...(src.devs||{})}}; } return A[uid]; };
+  for(const a of D.accounts) acc(a.uid); for(const uid in owner){ const a=D.accounts.find(x=>x.uid===uid); if(a){ const o=acc(uid); Object.assign(o.devsAll,a.devs||{}); if(a.first&&(!o.first||a.first<o.first)) o.first=a.first; } }
+  for(const [uid,d,o,s,f,h] of D.act){ const x=acc(uid); x.allAct.add(d); if(!inW.has(d)) continue; x.o+=o; x.s+=s; x.act.add(d); x.byDay[d]=(x.byDay[d]||0)+o; x.secDay[d]=(x.secDay[d]||0)+s; for(const k in f) x.f[k]=(x.f[k]||0)+f[k]; const wd=new Date(d+"T00:00:00").getDay(); for(const k in h){ x.h[k]=(x.h[k]||0)+h[k]; x.wh=x.wh||{}; x.wh[wd+"-"+k]=(x.wh[wd+"-"+k]||0)+h[k]; } }
+  for(const [uid,k,d] of D.posts){ const x=acc(uid); x.allAct.add(d); if(!inW.has(d)) continue; x.posts[k]=(x.posts[k]||0)+1; x.pn++; }
+  for(const [uid,d] of D.comments){ const x=acc(uid); if(inW.has(d)) x.cm++; } for(const [uid,,d] of D.reacts){ const x=acc(uid); if(inW.has(d)) x.rc++; }
+  let L=Object.values(A).filter(x=>!x.uid.startsWith("demo-")&&(SS.adm||!x.admin)).filter(x=>x.allAct.size||x.nick);
+  for(const x of L){ const ad=[...x.allAct].sort(); x.lastDay=ad[ad.length-1]||""; x.firstDay=[x.first,x.joined,ad[0]].filter(Boolean).sort()[0]||""; x.ad=x.act.size;
+    let st=0; for(let i=all.length-1;i>=0;i--){ if(x.allAct.has(all[i])) st++; else if(i<all.length-1||st) break; } x.streak=st;
+    x.score=x.ad*3+x.o+x.pn*5+x.cm*2+x.rc+Math.round(x.s/600); x.idle=x.lastDay?daysBetween(x.lastDay,D.today):999; }
+  return {D,all,days,L}; }
+function ssKpi(t,v,s){ return `<div class="sskpi"><small>${t}</small><b>${v}</b>${s?`<span>${s}</span>`:""}</div>`; }
+// 꺾은선(여러 줄) — 마우스·누름 자리의 날을 쪽지로
+let SS_CH={};
+function ssLine(id,days,series,h=170){ const W=640,P=30,mx=Math.max(1,...series.flatMap(s=>s.v)), X=i=>P+(W-P-10)*(days.length<2?.5:i/(days.length-1)), Y=v=>h-22-(h-38)*(v/mx);
+  SS_CH[id]={days,series,X,Y,W,h};
+  const g=[0,Math.round(mx/2),mx].filter((v,i,a)=>a.indexOf(v)===i).map(v=>`<line x1="${P}" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" class="ssgl"/><text x="${P-6}" y="${Y(v)+4}" class="sstx" text-anchor="end">${v}</text>`).join("");
+  const lab=[0,Math.floor((days.length-1)/2),days.length-1].filter((v,i,a)=>a.indexOf(v)===i).map(i=>`<text x="${X(i)}" y="${h-5}" class="sstx" text-anchor="middle">${ssMd(days[i])}</text>`).join("");
+  return `<div class="sschw" data-ch="${id}"><svg class="sschart" viewBox="0 0 ${W} ${h}" role="img" aria-label="${series.map(s=>s.n).join(", ")} 날마다">${g}${lab}${series.map((s,k)=>`<path class="ssln l${k}" d="${s.v.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("")}"/>`).join("")}<g class="sshov" style="display:none"><line class="ssvl" y1="8" y2="${h-22}"/>${series.map((s,k)=>`<circle r="4" class="ssdot l${k}"/>`).join("")}</g></svg><div class="sstip" hidden></div>
+  <p class="sslegend">${series.map((s,k)=>`<span><i class="l${k}"></i>${s.n}</span>`).join("")}</p></div>`; }
+function ssHover(e){ const w=e&&e.target.closest?.(".sschw"); document.querySelectorAll("#ssview .sschw").forEach(x=>{ if(x!==w){ const g=x.querySelector(".sshov"); if(g) g.style.display="none"; const t=x.querySelector(".sstip"); if(t) t.hidden=true; } }); if(!w) return;
+  const C=SS_CH[w.dataset.ch], svg=w.querySelector("svg"), r=svg.getBoundingClientRect(), vx=(e.clientX-r.left)/r.width*C.W; let i=0,b=1e9; C.days.forEach((_,j)=>{ const d=Math.abs(C.X(j)-vx); if(d<b){ b=d; i=j; } });
+  const g=w.querySelector(".sshov"), px=C.X(i), [vl,...dots]=g.children; vl.setAttribute("x1",px); vl.setAttribute("x2",px); dots.forEach((c,k)=>{ c.setAttribute("cx",px); c.setAttribute("cy",C.Y(C.series[k].v[i])); }); g.style.display="";
+  const dt=new Date(C.days[i]+"T00:00:00"), tip=w.querySelector(".sstip"); tip.innerHTML=`<b>${dt.getMonth()+1}월 ${dt.getDate()}일 (${"일월화수목금토"[dt.getDay()]})</b>${C.series.map((s,k)=>`<span><i class="l${k}"></i>${s.n} ${s.v[i]}${s.u||""}</span>`).join("")}`; tip.hidden=false;
+  const k=r.width/C.W, cx=px*k, tw=tip.offsetWidth; tip.style.left=Math.max(0,Math.min(r.width-tw,cx+(cx>r.width/2?-tw-12:12)))+"px"; tip.style.top="6px"; }
+const ssBars=(L,unit="")=>{ const mx=Math.max(1,...L.map(x=>x[1])); return L.length?`<div class="ssbars">${L.map(([n,v,sub,who])=>`<div class="ssbar"${who?` data-who="${esc(who)}"`:""}><span class="ssbn">${n}</span><span class="ssbt"><i style="width:${Math.max(2,v/mx*100)}%"></i></span><b>${v}${unit}</b>${sub?`<small>${sub}</small>`:""}</div>`).join("")}</div>`:`<p class="muted">아직 기록이 없어요</p>`; };
+function ssHeat(wh){ const mx=Math.max(1,...Object.values(wh||{})), WD="일월화수목금토";
+  return `<div class="ssheat"><div class="sshr"><span></span>${Array.from({length:24},(_,h)=>`<em>${h%3?"":h}</em>`).join("")}</div>${[1,2,3,4,5,6,0].map(d=>`<div class="sshr"><span>${WD[d]}</span>${Array.from({length:24},(_,h)=>{ const v=(wh||{})[d+"-"+h]||0; return `<i style="--a:${v?.15+.85*v/mx:0}" title="${WD[d]}요일 ${h}시 · ${v}번"></i>`; }).join("")}</div>`).join("")}</div>`; }
+function ssCal(x,all){ const days=all.slice(-84), mx=Math.max(1,...days.map(d=>x.byDay[d]||0)), first=new Date(days[0]+"T00:00:00").getDay();
+  return `<div class="sscal">${Array.from({length:first},()=>`<i class="pad"></i>`).join("")}${days.map(d=>{ const v=x.byDay[d]||0, act=x.allAct.has(d); return `<i style="--a:${v?.25+.75*v/mx:act?.18:0}" title="${ssMd(d)} · 열기 ${v}번${act&&!v?" (게시판 활동)":""}"></i>`; }).join("")}</div>`; }
+function ssWhoRow(x){ return `<button type="button" class="sswho" data-who="${esc(x.uid)}"><span class="ssav ${x.dev?"dev":""}">${esc(String(x.label).slice(0,1))}</span><span class="sswt"><b>${esc(x.label)}${x.admin?` <i class="sstag">관리자</i>`:""}${x.role?` <i class="sstag r">${esc(x.role)}</i>`:""}</b><small>${x.dev?"구글 연결 없이 쓰는 기기":esc(x.email||"")}</small></span></button>`; }
+function ssPaint(){ const ov=$("#ssview"); if(!ov) return; SS_CH={}; const M=ssModel();
+  const top=`<div class="sshead"><div><p class="newsk">관리자 스튜디오 · 수신록</p><h3>${SS.who?"사람 자세히":"누가 언제 얼마나"}</h3></div><button class="rtx" data-x aria-label="닫기" title="닫기 (Esc)">✕</button></div>
+  <div class="sstool"><div class="ssseg">${[[7,"7일"],[30,"30일"],[90,"90일"],[180,"180일"],[400,"전체"]].map(([n,t])=>`<button type="button" data-days="${n}" class="${SS.days===n?"on":""}">${t}</button>`).join("")}</div>
+  <label class="sschk"><input type="checkbox" id="ssadm" ${SS.adm?"checked":""}> 관리자 포함</label><button type="button" class="btn small ghost" onclick="ssLoad()" title="새로 받기">↻ 새로 받기</button>${M?`<button type="button" class="btn small ghost" onclick="ssCsv()">CSV 받기</button>`:""}</div>
+  ${SS.who?"":`<nav class="sstabs" aria-label="스튜디오 보기">${[["sum","한눈에"],["people","사람별"],["feat","기능"],["time","시간대"],["board","함께"],["ret","머무름"]].map(([k,t])=>`<button type="button" data-tab="${k}" class="${SS.tab===k?"on":""}">${t}</button>`).join("")}</nav>`}`;
+  let body="";
+  if(!M) body=`<p class="sub ssmsg">${SS.busy?"숫자를 받는 중…":SS.err?`받지 못했어요 — ${esc(SS.err)}`:""}</p>`;
+  else if(SS.who) body=ssPerson(M); else body=({sum:ssSum,people:ssPeople,feat:ssFeat,time:ssTime,board:ssBoard,ret:ssRet}[SS.tab]||ssSum)(M);
+  ov.innerHTML=`<article class="newscard sscard" role="dialog" aria-modal="true" aria-label="관리자 스튜디오">${top}<div class="ssbody">${body}</div>${M?`<p class="ssfoot">기록은 2026년 12월 8일부터 쌓여요 · 구글로 이은 기기는 그 계정으로, 아니면 기기마다 · 머문 시간은 손을 댄 지 3분 안일 때만 셈 · 오늘 ${esc(M.D.today)}</p>`:""}</article>`; }
+function ssDaily(M){ const {days,L,D}=M, dau=days.map(d=>L.filter(x=>x.allAct.has(d)).length), op=days.map(d=>L.reduce((a,x)=>a+(x.byDay[d]||0),0)), nw=days.map(d=>L.filter(x=>x.firstDay===d).length); return {dau,op,nw}; }
+function ssSum(M){ const {D,days,L}=M, t=D.today, last7=new Set(days.slice(-7)), act=L.filter(x=>x.ad||x.pn), {dau,op,nw}=ssDaily(M);
+  const todayN=L.filter(x=>x.allAct.has(t)).length, w7=L.filter(x=>[...last7].some(d=>x.allAct.has(d))).length, opens=L.reduce((a,x)=>a+x.o,0), secs=L.reduce((a,x)=>a+x.s,0), pd=L.reduce((a,x)=>a+x.ad,0);
+  const top=[...L].sort((a,b)=>b.score-a.score).filter(x=>x.score).slice(0,6), sleep=L.filter(x=>x.idle>=7&&x.idle<999).sort((a,b)=>a.idle-b.idle).slice(0,6);
+  return `<div class="sskpis">${ssKpi("오늘 들어온 사람",todayN,`열기 ${op[op.length-1]||0}번`)}${ssKpi("최근 7일 쓴 사람",w7,`전체 ${L.length}명(기기 포함)`)}${ssKpi(`${days.length===400?"전체":days.length+"일"} 쓴 사람`,act.length,`새로 ${nw.reduce((a,b)=>a+b,0)}명`)}${ssKpi("앱 연 횟수",opens,`하루 평균 ${days.length?Math.round(opens/days.length*10)/10:0}번`)}${ssKpi("머문 시간",ssMin(secs),`한 사람·하루 평균 ${pd?ssMin(secs/pd):"0분"}`)}${ssKpi("게시판 글",L.reduce((a,x)=>a+x.pn,0),`댓글 ${L.reduce((a,x)=>a+x.cm,0)} · 반응 ${L.reduce((a,x)=>a+x.rc,0)}`)}</div>
+  <section class="sssec"><h4>날마다</h4>${ssLine("sum",days,[{n:"들어온 사람",v:dau,u:"명"},{n:"앱 연 횟수",v:op,u:"번"},{n:"새로 온 사람",v:nw,u:"명"}])}</section>
+  <div class="sscols"><section class="sssec"><h4>잘 쓰는 사람 <small>활동 점수 순</small></h4>${top.length?top.map((x,i)=>`<div class="ssrank" data-who="${esc(x.uid)}"><em>${i+1}</em>${ssWhoRow(x)}<span class="ssrv"><b>${x.ad}일</b><small>열기 ${x.o} · 글 ${x.pn}</small></span></div>`).join(""):`<p class="muted">아직 기록이 없어요</p>`}</section>
+  <section class="sssec"><h4>요즘 뜸한 사람 <small>7일 넘게 안 옴</small></h4>${sleep.length?sleep.map(x=>`<div class="ssrank" data-who="${esc(x.uid)}">${ssWhoRow(x)}<span class="ssrv"><b>${x.idle}일 전</b><small>마지막 ${ssMd(x.lastDay)}</small></span></div>`).join(""):`<p class="muted">뜸한 사람이 없어요</p>`}</section></div>
+  <p class="hint">활동 점수 = 쓴 날×3 + 연 횟수 + 게시글×5 + 댓글×2 + 반응 + 머문 10분마다 1</p>`; }
+function ssPeople(M){ const S2=SS.sort, L=[...M.L].sort((a,b)=>S2==="name"?String(a.label).localeCompare(String(b.label),"ko"):S2==="last"?String(b.lastDay).localeCompare(String(a.lastDay)):S2==="first"?String(a.firstDay).localeCompare(String(b.firstDay)):(b[S2]||0)-(a[S2]||0));
+  const th=(k,t)=>`<th><button type="button" data-sort="${k}" class="${S2===k?"on":""}">${t}${S2===k?" ▾":""}</button></th>`;
+  return `<p class="hint">이름을 누르면 그 사람의 날마다 쓰임·기능·시간대를 자세히 봐요. 머리 칸을 누르면 그 순서로 줄 세워요.</p><div class="sstw"><table class="sstable"><thead><tr>${th("name","사람")}${th("score","점수")}${th("ad","쓴 날")}${th("o","열기")}${th("s","머문 시간")}${th("pn","글")}${th("cm","댓글")}${th("streak","연속")}${th("last","마지막")}${th("first","처음")}</tr></thead>
+  <tbody>${L.map(x=>`<tr data-who="${esc(x.uid)}"><td>${ssWhoRow(x)}</td><td class="n">${x.score}</td><td class="n">${x.ad}</td><td class="n">${x.o}</td><td class="n">${ssMin(x.s)}</td><td class="n">${x.pn}</td><td class="n">${x.cm}</td><td class="n">${x.streak?x.streak+"일":"—"}</td><td class="n">${x.idle===0?"오늘":x.idle<999?x.idle+"일 전":"—"}</td><td class="n">${ssMd(x.firstDay)}</td></tr>`).join("")}</tbody></table></div>`; }
+function ssPerson(M){ const x=M.L.find(y=>y.uid===SS.who); if(!x) return `<button type="button" class="btn small ghost" data-back>‹ 돌아가기</button><p class="muted">이 기간에 보이지 않는 사람이에요(관리자 빼기를 켰거나 기간 밖)</p>`;
+  const {days}=M, devs=Object.entries(x.devsAll||{}).sort((a,b)=>String(b[1].last).localeCompare(String(a[1].last))), OS={ios:"아이폰·아이패드",android:"안드로이드",mac:"맥",win:"윈도",etc:"그 밖"}, MD={phone:"휴대폰",tablet:"태블릿",pc:"컴퓨터"};
+  const f=Object.entries(x.f).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,v])=>[SS_FN[k]||k,v]), hrs=Array.from({length:24},(_,h)=>[h+"시",x.h[h]||0]).filter(r=>r[1]);
+  return `<button type="button" class="btn small ghost" data-back>‹ 사람 목록</button>
+  <div class="ssperson"><span class="ssav big ${x.dev?"dev":""}">${esc(String(x.label).slice(0,1))}</span><div><h3>${esc(x.label)}${x.admin?` <i class="sstag">관리자</i>`:""}${x.role?` <i class="sstag r">${esc(x.role)}</i>`:""}</h3><p class="sub">${x.dev?"구글 연결 없이 쓰는 기기":esc(x.email||"")}${x.nick&&x.email?"":""} · 처음 ${ssMd(x.firstDay)} · 마지막 ${x.idle===0?"오늘":x.idle<999?x.idle+"일 전("+ssMd(x.lastDay)+")":"—"}</p></div></div>
+  <div class="sskpis">${ssKpi("쓴 날",x.ad+"일",`연속 ${x.streak}일`)}${ssKpi("앱 연 횟수",x.o,`쓴 날 하루 ${x.ad?Math.round(x.o/x.ad*10)/10:0}번`)}${ssKpi("머문 시간",ssMin(x.s),`쓴 날 하루 ${x.ad?ssMin(x.s/x.ad):"0분"}`)}${ssKpi("게시판",`글 ${x.pn}`,`댓글 ${x.cm} · 반응 ${x.rc}`)}${ssKpi("활동 점수",x.score,"")}</div>
+  <section class="sssec"><h4>최근 12주 <small>칸이 진할수록 많이 연 날</small></h4>${ssCal(x,M.all)}</section>
+  <section class="sssec"><h4>날마다</h4>${ssLine("p",days,[{n:"앱 연 횟수",v:days.map(d=>x.byDay[d]||0),u:"번"},{n:"머문 분",v:days.map(d=>Math.round((x.secDay[d]||0)/60)),u:"분"}],150)}</section>
+  <div class="sscols"><section class="sssec"><h4>많이 쓴 화면·기능</h4>${ssBars(f,"번")}</section><section class="sssec"><h4>여는 시간</h4>${ssBars(hrs,"번")}</section></div>
+  <div class="sscols"><section class="sssec"><h4>게시판에 올린 글</h4>${ssBars(Object.entries(x.posts).map(([k,v])=>[SS_KIND[k]||k,v]),"편")}</section>
+  <section class="sssec"><h4>쓰는 기기 <small>${devs.length}대</small></h4>${devs.length?`<ul class="ssdevs">${devs.map(([id,d])=>`<li><b>${MD[d.m]||"기기"}</b> · ${OS[d.os]||"—"} · ${d.app==="app"?"홈 화면 앱":"브라우저"}<small>마지막 ${ssMd(d.last)}</small></li>`).join("")}</ul>`:`<p class="muted">기기 기록이 아직 없어요</p>`}${x.ver?`<p class="hint">마지막 판 ${esc(x.ver)} · ${({drive:"구글 드라이브",local:"이 기기만",wait:"시작 전"})[x.mode]||esc(x.mode||"")}</p>`:""}</section></div>`; }
+function ssFeat(M){ const {L,days}=M, T={}; for(const x of L) for(const k in x.f) T[k]=(T[k]||0)+x.f[k]; const ks=Object.keys(T).sort((a,b)=>T[b]-T[a]); const cur=SS.feat&&T[SS.feat]?SS.feat:ks[0];
+  const who=cur?L.filter(x=>x.f[cur]).sort((a,b)=>b.f[cur]-a.f[cur]).slice(0,8):[];
+  return `<section class="sssec"><h4>화면·기능별 횟수 <small>막대를 누르면 누가 많이 썼는지</small></h4><div class="ssbars">${ks.map(k=>`<div class="ssbar ${k===cur?"on":""}" data-feat="${k}"><span class="ssbn">${SS_FN[k]||k}</span><span class="ssbt"><i style="width:${Math.max(2,T[k]/T[ks[0]]*100)}%"></i></span><b>${T[k]}</b><small>${L.filter(x=>x.f[k]).length}명</small></div>`).join("")||`<p class="muted">아직 기록이 없어요</p>`}</div></section>
+  ${cur?`<section class="sssec"><h4>「${SS_FN[cur]||cur}」 많이 쓴 사람</h4>${ssBars(who.map(x=>[esc(x.label),x.f[cur],"",x.uid]),"번")}</section>`:""}`; }
+function ssTime(M){ const {L,days}=M, wh={}, hr={}, wd={}; for(const x of L){ for(const k in x.wh||{}) wh[k]=(wh[k]||0)+x.wh[k]; for(const k in x.h) hr[k]=(hr[k]||0)+x.h[k]; } for(const k in wh){ const d=k.split("-")[0]; wd[d]=(wd[d]||0)+wh[k]; }
+  const WD="일월화수목금토", best=Object.entries(hr).sort((a,b)=>b[1]-a[1])[0];
+  return `<section class="sssec"><h4>요일 × 시간 <small>앱을 연 때 · 진할수록 많이</small></h4>${ssHeat(wh)}${best?`<p class="hint">가장 많이 여는 때는 <b>${best[0]}시</b>예요.</p>`:""}</section>
+  <div class="sscols"><section class="sssec"><h4>시간대</h4>${ssBars([["새벽(0–5시)",[0,1,2,3,4,5]],["아침(6–9시)",[6,7,8,9]],["낮(10–17시)",[10,11,12,13,14,15,16,17]],["저녁(18–21시)",[18,19,20,21]],["밤(22–23시)",[22,23]]].map(([n,hs])=>[n,hs.reduce((a,h)=>a+(hr[h]||0),0)]),"번")}</section>
+  <section class="sssec"><h4>요일</h4>${ssBars([1,2,3,4,5,6,0].map(d=>[WD[d]+"요일",wd[d]||0]),"번")}</section></div>`; }
+function ssBoard(M){ const {D,days,L}=M, inW=new Set(days), P=D.posts.filter(p=>inW.has(p[2])), byK={}, byR={}; P.forEach(p=>byK[p[1]]=(byK[p[1]]||0)+1); D.reacts.filter(r=>inW.has(r[2])).forEach(r=>byR[r[1]]=(byR[r[1]]||0)+1);
+  const series=Object.keys(SS_KIND).map(k=>({n:SS_KIND[k],v:days.map(d=>P.filter(p=>p[1]===k&&p[2]===d).length),u:"편"})).filter(s=>s.v.some(Boolean));
+  return `<div class="sskpis">${ssKpi("올린 글",P.length,`가린 글 ${P.filter(p=>p[3]).length}`)}${ssKpi("댓글",D.comments.filter(c=>inW.has(c[1])).length,"")}${ssKpi("반응",Object.values(byR).reduce((a,b)=>a+b,0),Object.entries(byR).map(([k,v])=>`${SS_REACT[k]||k} ${v}`).join(" · "))}${ssKpi("글 쓴 사람",L.filter(x=>x.pn).length+"명",`별명 있는 사람 ${L.filter(x=>x.nick).length}명`)}</div>
+  ${series.length?`<section class="sssec"><h4>날마다 올린 글</h4>${ssLine("brd",days,series,150)}</section>`:""}
+  <div class="sscols"><section class="sssec"><h4>칸별</h4>${ssBars(Object.entries(byK).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[SS_KIND[k]||k,v]),"편")}</section>
+  <section class="sssec"><h4>많이 쓴 사람</h4>${ssBars(L.filter(x=>x.pn||x.cm).sort((a,b)=>(b.pn*3+b.cm)-(a.pn*3+a.cm)).slice(0,10).map(x=>[esc(x.label),x.pn,`댓글 ${x.cm}`,x.uid]),"편")}</section></div>`; }
+function ssRet(M){ const {D,all,L}=M, wk=d=>{ const t=new Date(d+"T00:00:00"); t.setDate(t.getDate()-((t.getDay()+6)%7)); return t.toISOString().slice(0,10); };
+  const C={}; for(const x of L){ if(!x.firstDay) continue; const w=wk(x.firstDay); (C[w]=C[w]||[]).push(x); }
+  const weeks=Object.keys(C).sort().slice(-10), tw=wk(D.today);
+  const rows=weeks.map(w=>{ const L2=C[w], cells=[1,2,3,4].map(n=>{ const s=new Date(w+"T00:00:00"); s.setDate(s.getDate()+7*n); const ws=s.toISOString().slice(0,10); if(ws>tw) return `<td class="n mute">—</td>`; const e=new Date(s); e.setDate(e.getDate()+6); const we=e.toISOString().slice(0,10), k=L2.filter(x=>[...x.allAct].some(d=>d>=ws&&d<=we)).length, p=Math.round(k/L2.length*100); return `<td class="n" style="--a:${p/100}">${p}%<small>${k}명</small></td>`; }).join(""); return `<tr><td>${ssMd(w)} 주</td><td class="n">${L2.length}명</td>${cells}</tr>`; }).join("");
+  const days30=all.slice(-30), mau=L.filter(x=>days30.some(d=>x.allAct.has(d))).length, dauAvg=days30.reduce((a,d)=>a+L.filter(x=>x.allAct.has(d)).length,0)/30;
+  const groups=[["오늘·어제",x=>x.idle<=1],["2–6일 전",x=>x.idle>=2&&x.idle<=6],["1–2주 전",x=>x.idle>=7&&x.idle<=13],["2–4주 전",x=>x.idle>=14&&x.idle<=29],["한 달 넘게",x=>x.idle>=30&&x.idle<999]];
+  return `<div class="sskpis">${ssKpi("30일 쓴 사람",mau+"명","")}${ssKpi("하루 평균",Math.round(dauAvg*10)/10+"명","")}${ssKpi("꾸준함",mau?Math.round(dauAvg/mau*100)+"%":"—","하루 평균 ÷ 30일 쓴 사람")}${ssKpi("연속 쓰는 중",L.filter(x=>x.streak>=3).length+"명","3일 넘게 이어서")}</div>
+  <section class="sssec"><h4>처음 온 주마다 — 다음 주에도 왔나</h4><div class="sstw"><table class="sstable ssret"><thead><tr><th>처음 온 주</th><th>사람</th><th>1주 뒤</th><th>2주 뒤</th><th>3주 뒤</th><th>4주 뒤</th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="muted">아직 기록이 없어요</td></tr>`}</tbody></table></div></section>
+  <div class="sscols"><section class="sssec"><h4>마지막으로 온 때</h4>${ssBars(groups.map(([n,f])=>[n,L.filter(f).length]),"명")}</section>
+  <section class="sssec"><h4>이어서 쓰는 사람</h4>${ssBars(L.filter(x=>x.streak).sort((a,b)=>b.streak-a.streak).slice(0,10).map(x=>[esc(x.label),x.streak,"",x.uid]),"일")}</section></div>`; }
+function ssCsv(){ const M=ssModel(); if(!M) return; const q=v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`;
+  const rows=[["별명","메일","등급","관리자","점수","쓴 날","앱 연 횟수","머문 분","게시글","댓글","반응","연속","마지막","처음","많이 쓴 기능"]].concat(M.L.map(x=>[x.nick||"",x.email||(x.dev?"(기기)":""),x.role||"",x.admin?"예":"",x.score,x.ad,x.o,Math.round(x.s/60),x.pn,x.cm,x.rc,x.streak,x.lastDay,x.firstDay,Object.entries(x.f).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>(SS_FN[k]||k)+" "+v).join(" / ")]));
+  const blob=new Blob(["﻿"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}), a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`수신록_스튜디오_${M.D.today}_${SS.days===400?"전체":SS.days+"일"}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
+
+// 새 얼굴(2026-12-08) — 예전에 홈 화면에 설치한 안드로이드 앱: 아이콘·시작 화면은 크롬이 앱 정보(manifest)를 다시 읽을 때(앱을 연 뒤 하루 안쯤) 바꿈
+// 웹이 직접 바꿀 수는 없어서, 설치한 안드로이드 앱으로 열면 한 번 알려 드림(크롬이 「앱 아이콘이 바뀌었어요」 창을 띄우면 「업데이트」/「허용」)
+const ICON_NOTE="seojae-gen.iconNote", ICON_VER="20261208";
+function iconNote(){ try{ if(!GEN||!isApp()||!/Android/i.test(navigator.userAgent)||localStorage.getItem(ICON_NOTE)===ICON_VER||$(".newsview")) return; }catch(_){ return; }
+  const ov=document.createElement("div"); ov.className="newsview iconnote"; ov.innerHTML=`<article class="newscard" role="dialog" aria-modal="true" aria-labelledby="icnh"><img src="icon-192.png?v=${ICON_VER}" alt="" width="64" height="64" style="display:block;margin:0 auto 10px;border-radius:16px;box-shadow:var(--shadow)"><p class="newsk">새 얼굴 「대나무와 책」</p><h3 class="newst" id="icnh">홈 화면 아이콘도 곧 바뀌어요</h3>
+  <p class="sub">휴대폰 홈 화면의 아이콘과 처음 뜨는 화면은 <b>크롬이 앱 정보를 다시 읽을 때</b> 새 모습으로 바뀌어요. 보통 오늘·내일 사이 앱을 열면 바뀌고, 크롬이 <b>「앱 아이콘이 바뀌었어요」</b> 창을 띄우면 <b>「업데이트」(또는 「허용」)</b>를 눌러 주세요.</p>
+  <p class="hint">하루가 지나도 그대로면 아이콘을 길게 눌러 지운 뒤, 크롬에서 수신록을 열어 「홈 화면에 추가」(앱 설치)로 다시 깔아 주세요. 쓰신 기록은 그대로예요.</p>
+  <div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn ink" data-x>알겠어요</button></div></article>`;
+  document.body.appendChild(ov); try{ ovPush(); }catch(_){}
+  ov.onclick=e=>{ if(e.target===ov||e.target.closest("[data-x]")){ try{ localStorage.setItem(ICON_NOTE,ICON_VER); }catch(_){} ov.remove(); } }; }
+if(GEN) setTimeout(iconNote,5000);
