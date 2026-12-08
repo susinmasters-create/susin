@@ -62,6 +62,8 @@ def deploy(which):
         sub = "susin" + uuid.uuid4().hex[:6]
         call("PUT", f"/accounts/{acc}/workers/subdomain", {"subdomain": sub})
     call("POST", f"/accounts/{acc}/workers/scripts/{script}/subdomain", {"enabled": True, "previews_enabled": False})
+    if which == "prod":   # 하루 세 번 알림(2026-12-08) — 매시 정각 시계(pushTick), 시험 일꾼에는 걸지 않음
+        call("PUT", f"/accounts/{acc}/workers/scripts/{script}/schedules", [{"cron": "0 * * * *"}])
     url = f"https://{script}.{sub}.workers.dev"
     print("올림:", url, "· D1", dbname)
     return url

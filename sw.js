@@ -36,3 +36,20 @@ self.addEventListener("fetch", e => {
     net.then(res => { clearTimeout(t); give(res); }).catch(() => { clearTimeout(t); fromCache(true).then(m => give(m || Response.error())); });
   }));
 });
+
+// 하루 세 번 알림(2026-12-08) — 게시판 일꾼이 보낸 것을 띄우고, 누르면 그 글을 쓰는 곳으로(이미 열린 수신록이 있으면 그 창으로)
+self.addEventListener("push", e => {
+  let m = {}; try { m = e.data ? e.data.json() : {}; } catch (_) { m = { title: "수신록", body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(m.title || "수신록", { body: m.body || "", icon: "icon-192.png", badge: "icon-maskable-192.png", tag: "susin-" + (m.slot || "x"), renotify: true, data: { url: m.url || "./" } }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const want = new URL((e.notification.data && e.notification.data.url) || "./", self.registration.scope);
+  if (want.origin !== location.origin) return;
+  e.waitUntil((async () => {
+    const L = await clients.matchAll({ type: "window", includeUncontrolled: true });
+    const w = L.find(c => new URL(c.url).origin === location.origin);
+    if (w) { try { await w.focus(); return w.navigate ? w.navigate(want.href) : null; } catch (_) {} }
+    return clients.openWindow(want.href);
+  })());
+});

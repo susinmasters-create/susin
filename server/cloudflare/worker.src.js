@@ -35,6 +35,124 @@ const isDemo = uid => String(uid).indexOf("demo-") === 0;
 const RT = new Map();
 function rate(key, lim) { const m = Math.floor(Date.now() / 60000), k = key + ":" + m, n = (RT.get(k) || 0) + 1; RT.set(k, n); if (RT.size > 5000) for (const x of RT.keys()) { if (!x.endsWith(":" + m)) RT.delete(x); } return n <= lim; }
 
+// ── 하루 세 번 알림(웹 푸시, 2026-12-08 팀장님 — 한 사범님의 「아침 8시·낮 12시·밤 10시」 루틴)
+// 기기마다 구독 하나(push 표). 일꾼 시계(cron 매시 정각)가 서울 시각으로 그 시에 고른 기기에 보냄. 글 내용은 공개 자료(이달의 인성 묵상·명언)만 — 기록은 보내지 않음
+// 서명 열쇠(VAPID)는 처음 한 번 일꾼이 스스로 만들어 kv 'vapid'에 둠(사람 손을 거치는 비밀값 없음). 암호화 = RFC 8291(aes128gcm)
+const APP_URL = "https://susinmasters-create.github.io/susin/";
+const b64u = u8 => btoa(String.fromCharCode(...new Uint8Array(u8))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64d = s => { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); s += "===".slice((s.length + 3) % 4); return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+const cat = (...a) => { const n = a.reduce((x, y) => x + y.length, 0), o = new Uint8Array(n); let i = 0; for (const y of a) { o.set(y, i); i += y.length; } return o; };
+const te = s => new TextEncoder().encode(s);
+async function hkdf(salt, ikm, info, len) { const k = await crypto.subtle.importKey("raw", ikm, "HKDF", false, ["deriveBits"]); return new Uint8Array(await crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt, info }, k, len * 8)); }
+let VAPID = null;
+async function vapid(env) {
+  if (VAPID) return VAPID;
+  const r = await env.DB.prepare("SELECT v FROM kv WHERE k='vapid'").first();
+  let o = r && JSON.parse(r.v);
+  if (!o) {
+    const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    o = { pub: b64u(await crypto.subtle.exportKey("raw", kp.publicKey)), jwk: await crypto.subtle.exportKey("jwk", kp.privateKey) };
+    await env.DB.prepare("INSERT INTO kv(k,v) VALUES('vapid',?) ON CONFLICT(k) DO NOTHING").bind(JSON.stringify(o)).run();
+    const again = await env.DB.prepare("SELECT v FROM kv WHERE k='vapid'").first(); o = JSON.parse(again.v);   // 동시에 둘이 만들었으면 먼저 넣은 것
+  }
+  o.key = await crypto.subtle.importKey("jwk", o.jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  return VAPID = o;
+}
+async function vapidAuth(env, endpoint) {
+  const v = await vapid(env), aud = new URL(endpoint).origin;
+  const h = b64u(te(JSON.stringify({ typ: "JWT", alg: "ES256" }))), c = b64u(te(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: APP_URL })));
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, v.key, te(h + "." + c));
+  return `vapid t=${h}.${c}.${b64u(sig)}, k=${v.pub}`;
+}
+// RFC 8291: 받는 기기의 공개 열쇠(p256dh)·auth 로 한 번 쓰는 열쇠를 만들어 감쌈
+async function pushEncrypt(p256dh, auth, text) {
+  const ua = b64d(p256dh), au = b64d(auth);
+  const kp = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const as = new Uint8Array(await crypto.subtle.exportKey("raw", kp.publicKey));
+  const uaKey = await crypto.subtle.importKey("raw", ua, { name: "ECDH", namedCurve: "P-256" }, false, []);
+  const secret = new Uint8Array(await crypto.subtle.deriveBits({ name: "ECDH", public: uaKey }, kp.privateKey, 256));
+  const ikm = await hkdf(au, secret, cat(te("WebPush: info\0"), ua, as), 32);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const cek = await hkdf(salt, ikm, te("Content-Encoding: aes128gcm\0"), 16), nonce = await hkdf(salt, ikm, te("Content-Encoding: nonce\0"), 12);
+  const key = await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["encrypt"]);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, key, cat(te(text), new Uint8Array([2]))));
+  return cat(salt, new Uint8Array([0, 0, 16, 0]), new Uint8Array([as.length]), as, ct);   // 머리: salt·기록 크기 4096·열쇠 길이·열쇠
+}
+async function pushSend(env, row, msg) {
+  const body = await pushEncrypt(row.p256dh, row.auth, JSON.stringify(msg));
+  const r = await fetch(row.ep, { method: "POST", headers: { Authorization: await vapidAuth(env, row.ep), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "21600", Urgency: "normal", Topic: "susin-" + msg.slot }, body });
+  return r.status;
+}
+const PUSH_HOST = /^https:\/\/([\w-]+\.)*(googleapis\.com|mozilla\.com|mozaws\.net|push\.apple\.com|notify\.windows\.com)\//;
+const hourOk = h => (h === -1 || (Number.isInteger(h) && h >= 0 && h <= 23));
+async function pushSub(env, a) {
+  const s = a.sub || {}, ep = String(s.endpoint || ""), k = s.keys || {};
+  if (!PUSH_HOST.test(ep) || ep.length > 800) throw new E("알림 주소가 올바르지 않아요");
+  if (!/^[\w-]{80,100}$/.test(k.p256dh || "") || !/^[\w-]{16,30}$/.test(k.auth || "")) throw new E("알림 열쇠가 올바르지 않아요");
+  const H = a.h || {}, m = +H.m, n = +H.n, e = +H.e;
+  if (![m, n, e].every(hourOk)) throw new E("시각이 올바르지 않아요");
+  await env.DB.prepare("INSERT INTO push(ep,p256dh,auth,m,n,e,at,fail) VALUES(?,?,?,?,?,?,?,0) ON CONFLICT(ep) DO UPDATE SET p256dh=excluded.p256dh,auth=excluded.auth,m=excluded.m,n=excluded.n,e=excluded.e,at=excluded.at,fail=0").bind(ep, k.p256dh, k.auth, m, n, e, now()).run();
+  return { saved: true };
+}
+async function pushOff(env, a) { await env.DB.prepare("DELETE FROM push WHERE ep=?").bind(String(a.endpoint || "")).run(); return { off: true }; }
+async function pushTest(env, a) {
+  const row = await env.DB.prepare("SELECT * FROM push WHERE ep=?").bind(String(a.endpoint || "")).first();
+  if (!row) throw new E("이 기기는 아직 알림을 켜지 않았어요");
+  const slot = ["m", "n", "e"].includes(a.slot) ? a.slot : "m";
+  const st = await pushSend(env, row, await pushMsg(slot, kstNow()));
+  if (st === 404 || st === 410) { await env.DB.prepare("DELETE FROM push WHERE ep=?").bind(row.ep).run(); throw new E("이 기기의 알림이 끊겼어요 — 「알림 끄기」 뒤 다시 켜 주세요"); }
+  if (st >= 300) throw new E("알림을 보내지 못했어요(" + st + ")");
+  return { sent: true };
+}
+const kstNow = () => { const d = new Date(Date.now() + 9 * 3600e3); return { y: d.getUTCFullYear(), mo: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), key: d.toISOString().slice(0, 10), doy: Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5) }; };
+// 낮 12시 — 도장에서 수련생을 만나기 전에 건넬 만한 말(출처가 분명한 것만)
+const NOON = [
+  ["교육은 세상을 바꿀 수 있는 가장 강력한 무기입니다.", "넬슨 만델라"],
+  ["가르치는 것은 두 번 배우는 것이다.", "조제프 주베르"],
+  ["배우고 때때로 익히면 또한 기쁘지 아니한가.", "공자, 『논어』"],
+  ["세 사람이 길을 가면 그 가운데 반드시 나의 스승이 있다.", "공자, 『논어』"],
+  ["가르치고 배우며 함께 자란다(교학상장).", "『예기』 학기"],
+  ["푸른색은 쪽에서 나왔지만 쪽보다 더 푸르다(청출어람).", "순자"],
+  ["천 리 길도 한 걸음부터.", "노자"],
+  ["남을 이기는 사람은 힘이 있고, 자기를 이기는 사람은 강하다.", "노자"],
+  ["백 번 듣는 것이 한 번 보는 것만 못하다.", "『한서』"],
+  ["가장 큰 영광은 한 번도 넘어지지 않는 데 있지 않고, 넘어질 때마다 일어서는 데 있다.", "올리버 골드스미스"],
+  ["평범한 교사는 말하고, 좋은 교사는 설명하고, 훌륭한 교사는 보여 주고, 위대한 교사는 영감을 준다.", "윌리엄 아서 워드"],
+  ["본보기는 다른 사람에게 영향을 주는 데 중요한 것이 아니라 유일한 것이다.", "알베르트 슈바이처"],
+  ["마음은 채워야 할 그릇이 아니라 지펴야 할 불이다.", "플루타르코스"],
+  ["우리가 되풀이하는 것이 곧 우리다. 탁월함은 행동이 아니라 습관이다.", "윌 듀랜트"],
+  ["할 수 있다고 믿든 할 수 없다고 믿든, 믿는 대로 된다.", "헨리 포드"],
+  ["성공은 날마다 되풀이한 작은 노력의 합이다.", "로버트 콜리어"],
+  ["칭찬은 고래도 춤추게 한다.", "켄 블랜차드"],
+  ["인내는 쓰다. 그러나 그 열매는 달다.", "장 자크 루소"],
+  ["낙숫물이 댓돌을 뚫는다.", "우리 속담"],
+  ["아는 것을 안다 하고 모르는 것을 모른다 하는 것, 이것이 아는 것이다.", "공자, 『논어』"]
+];
+async function pushMsg(slot, t) {
+  if (slot === "n") { const [q, w] = NOON[t.doy % NOON.length]; return { slot, title: "도장에서 건넬 한마디", body: q + " — " + w, url: APP_URL + "?go=today" }; }
+  if (slot === "e") return { slot, title: "오늘을 돌아봐요 🌙", body: "지금 감정 · 감사한 일/다행인 일 · 나의 강점 · 오늘의 기여 · 도반에게 전하고 싶은 마음 — 하나 이상 적어 보세요", url: APP_URL + "?go=thx" };
+  let line = "";
+  try { const r = await fetch(`${APP_URL}med/${t.key.slice(0, 7)}.json`, { cf: { cacheTtl: 3600 } }); if (r.ok) { const L = await r.json(), x = (L || []).find(v => v && v.d === t.key); if (x && x.q) line = x.q + (x.who ? " — " + x.who : ""); } } catch (_) {}
+  return { slot, title: "살아있음에 감사합니다 🙏", body: "나를 살리는 오늘의 문장" + (line ? "\n" + line : " — 「묵상」에서 만나요"), url: APP_URL + "?go=qt" };
+}
+// 일꾼 시계(매시 정각): 서울 시각으로 그 시를 고른 기기에 — 사라진 구독(404·410)은 지우고, 열 번 넘게 실패하면 지움
+async function pushTick(env) {
+  const t = kstNow(), rows = (await env.DB.prepare("SELECT * FROM push WHERE m=?1 OR n=?1 OR e=?1").bind(t.h).all()).results || [];
+  const cache = {};
+  for (const row of rows) {
+    for (const slot of ["m", "n", "e"]) {
+      if (row[slot] !== t.h) continue;
+      try {
+        const msg = cache[slot] || (cache[slot] = await pushMsg(slot, t)), st = await pushSend(env, row, msg);
+        if (st === 404 || st === 410) { await env.DB.prepare("DELETE FROM push WHERE ep=?").bind(row.ep).run(); break; }
+        await env.DB.prepare("UPDATE push SET fail=? WHERE ep=?").bind(st >= 300 ? (row.fail || 0) + 1 : 0, row.ep).run();
+      } catch (_) { await env.DB.prepare("UPDATE push SET fail=? WHERE ep=?").bind((row.fail || 0) + 1, row.ep).run(); }
+    }
+  }
+  await env.DB.prepare("DELETE FROM push WHERE fail>10").run();
+}
+const PUSH_F = { pushKey: async env => ({ key: (await vapid(env)).pub }), pushSub, pushOff, pushTest };
+
 export default {
   async fetch(req, env, ctx) {
     const org = req.headers.get("Origin") || "";
@@ -48,7 +166,8 @@ export default {
     try {
       const tk = tok ? (await sha(tok)).slice(0, 16) : "anon:" + (req.headers.get("CF-Connecting-IP") || "");
       if (!rate("rt:" + tk, tok ? 90 : 30) || !rate("rtall", 3000)) return out1({ ok: false, error: "잠시 뒤 다시 해 주세요(요청이 너무 많아요)" });
-      if (fn === "gTok") return out1({ ok: true, result: await gTok(env, a) });   // 구글 자동 잇기(2026-12-08 앱스 스크립트에서 옮김) — 회원 열쇠 없이, 앱 주소에서 온 것만
+      if (fn === "gTok") return out1({ ok: true, result: await gTok(env, a) });
+      if (PUSH_F[fn]) return out1({ ok: true, result: await PUSH_F[fn](env, a) });   // 알림(2026-12-08) — 구글 연결 없이도, 앱 주소에서 온 것만   // 구글 자동 잇기(2026-12-08 앱스 스크립트에서 옮김) — 회원 열쇠 없이, 앱 주소에서 온 것만
       const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg };
       if (!F[fn]) return out1({ ok: false, error: "모르는 요청: " + fn });
       const me = await who(env, tok, ctx);   // 열쇠 없이 볼 수 있는 것은 없음
@@ -56,7 +175,8 @@ export default {
       if ((fn === "list" || fn === "comments") && !me.nick) return out1({ ok: false, error: "먼저 별명을 정해 주세요 — 게시판 글은 「함께」 원우만 볼 수 있어요" });
       return out1({ ok: true, result: await F[fn](env, a, me) });
     } catch (err) { return out1({ ok: false, error: String(err && err.message || err), ...(err && err.lec === false ? { lec: false } : {}) }); }
-  }
+  },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(pushTick(env)); }
 };
 
 // ── 구글 자동 잇기(2026-12-08 팀장님 「Cloudflare로 합쳐 줘」 — 예전 앱스 스크립트 gTok_과 같은 일): 로그인 코드·다시 받기 열쇠 → 이용 열쇠

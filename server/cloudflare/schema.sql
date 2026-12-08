@@ -18,3 +18,8 @@ CREATE INDEX IF NOT EXISTS lectures_grp ON lectures(grp, ord);
 CREATE TABLE IF NOT EXISTS lecimgs (lid TEXT NOT NULL, n INTEGER NOT NULL, mime TEXT DEFAULT 'image/png', data TEXT DEFAULT '', PRIMARY KEY (lid, n));
 -- 배경 음악(2026-12-08): 소리 파일을 512KB 조각으로. 크기·판은 kv 'bgm' = {size,chunk,mime,v,n}
 CREATE TABLE IF NOT EXISTS bgm (n INTEGER PRIMARY KEY, data BLOB);
+-- 하루 세 번 알림(2026-12-08): 기기마다 구독 하나. m·n·e = 아침·낮·밤에 받을 시(서울 시각 0~23, 끔 = -1)
+CREATE TABLE IF NOT EXISTS push (ep TEXT PRIMARY KEY, p256dh TEXT NOT NULL, auth TEXT NOT NULL, m INTEGER DEFAULT -1, n INTEGER DEFAULT -1, e INTEGER DEFAULT -1, at TEXT DEFAULT '', fail INTEGER DEFAULT 0);
+CREATE INDEX IF NOT EXISTS push_m ON push(m);
+CREATE INDEX IF NOT EXISTS push_n ON push(n);
+CREATE INDEX IF NOT EXISTS push_e ON push(e);

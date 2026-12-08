@@ -66,7 +66,9 @@ const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵�
 const GEN_NEWS=[
  {id:"2026-12-08",date:"2026년 12월 8일",title:"다이어리가 생겼고, 잔잔한 음악이 흘러요",items:[
   ["📔","「감사일기」가 「다이어리」로","왼쪽 쪽은 오늘의 플래너(오늘의 한 가지·할 일·메모), 오른쪽 쪽은 감사와 일기예요. 플래너 아래에는 그날 읽은 책(작은 표지)과 내가 쓴 글 앞부분이 보이고, 누르면 그 글로 가요. 어제 못 끝낸 일은 「가져오기」로 오늘로 옮겨요. 휴대폰에서는 공책 위 색 인덱스 탭 「플래너」·「감사·일기」로 한 쪽씩 봐요 — 낮에는 플래너, 저녁에는 감사·일기가 먼저 열려요.",""],
-  ["✅","끝낸 할 일은 아래로","할 일을 체크하면 목록 맨 아래로, 끝낸 순서대로 내려가요. 할 일이 많아지면 목록 안에서 스크롤돼요. 「할 일」 옆 「＋ 구글 태스크」를 누르면 할 일이 구글 태스크 「수신록」 목록에도 그날 날짜로 들어가고, 체크도 서로 맞춰져요.",""],
+  ["🔔","하루 세 번 알림","설정 → 아침 → 「하루 세 번 알림」을 켜면 아침 8시 「살아있음에 감사합니다 🙏 나를 살리는 오늘의 문장」, 낮 12시 도장에서 건넬 한마디, 밤 10시 「오늘을 돌아봐요」(감정·감사·강점·기여·도반에게)가 와요. 시각은 바꿀 수 있고, 알림을 누르면 그 글을 쓰는 곳이 바로 열려요. 아이폰은 홈 화면에 추가한 수신록에서 켜 주세요.",""],
+  ["◎","별명은 설정 맨 위에서","게시판 별명은 설정 맨 위에서 바로 바꿀 수 있어요. 묵상에서 날짜 ‹ ›·「오늘」을 눌러도 화면이 쓰는 칸으로 내려가지 않고 그 자리에 머물러요.",""],
+  ["✅","끝낸 할 일은 아래로","할 일을 체크하면 목록 맨 아래로, 끝낸 순서대로 내려가요. 할 일이 많아지면 목록 안에서 스크롤돼요.",""],
   ["☀","날씨·기분은 요일 옆에서","날짜 옆 동그라미를 누르면 날씨·기분 그림이 아래로 펼쳐져요. 하나만 고르고, 다시 누르면 지워져요. 감사의 「비밀」·「저장」은 작게 한 줄로 모았고, 일기 칸은 남는 자리를 모두 써요.",""],
   ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 음악이 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
   ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰도 다음에 열면 다시 흘러요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
@@ -286,8 +288,8 @@ function gisGuard(no){ let done=false, t=null;
   const vis=()=>{ if(document.visibilityState!=="visible"||done) return; clearTimeout(t); t=setTimeout(()=>fail("구글 로그인이 끝나지 않았어요 — 한 번 더 눌러 주세요"),8000); };
   const all=setTimeout(()=>fail("구글 로그인 창이 답하지 않아요 — 한 번 더 눌러 주세요"),180000);
   document.addEventListener("visibilitychange",vis); return ()=>{ if(done) return false; done=true; off(); return true; }; }
-function drvCode(extra){   // 「코드」 방식 로그인 창 → 창구가 열쇠 두 개(이용·새로 받기)로 바꿈 · extra = 더 받을 허락(구글 태스크 등)
-  return new Promise((ok,no)=>{ const end=gisGuard(no); const c=google.accounts.oauth2.initCodeClient({client_id:GCLIENT,scope:"https://www.googleapis.com/auth/drive.file email"+(extra?" "+extra:""),include_granted_scopes:true,ux_mode:"popup",login_hint:DRV?.email||undefined,select_account:!DRV?.email,
+function drvCode(){   // 「코드」 방식 로그인 창 → 창구가 열쇠 두 개(이용·새로 받기)로 바꿈
+  return new Promise((ok,no)=>{ const end=gisGuard(no); const c=google.accounts.oauth2.initCodeClient({client_id:GCLIENT,scope:"https://www.googleapis.com/auth/drive.file email",ux_mode:"popup",login_hint:DRV?.email||undefined,select_account:!DRV?.email,
     callback:async r=>{ if(!end()) return; if(r.error||!r.code) return no(new Error(r.error==="access_denied"?"구글이 허락을 받지 못했습니다 — 「허용」을 눌러야 내 드라이브에 간직할 수 있습니다":"구글 로그인이 끝나지 않았습니다 ("+(r.error||"알 수 없음")+")"));
       if(r.scope&&!/auth\/drive\.file/.test(r.scope)) return no(new Error("구글 허락 화면에서 「Google Drive 파일」 칸에 체크해야 내 드라이브에 간직할 수 있습니다 — 다시 눌러 체크해 주세요"));
       try{ const t=await gtCall([{op:"code",code:r.code}]); if(t.refresh_token){ try{ localStorage.setItem(RT_KEY,t.refresh_token); }catch(_){} }
@@ -1482,7 +1484,7 @@ function setGroups(){ const R=S.reminder||{}, rOn=!!(R.on&&R.clock!==false), p=S
      {k:"manual",ic:"❧",t:"사용 설명서",st:"",sum:GEN?"간단 안내 · 상세 매뉴얼은 정식판(1.0)과 함께 나와요":"간단 매뉴얼 · 상세 매뉴얼 — 웹으로 보기 · PDF 받기",body:manualSection()},
      ...(isAdmin()&&!GEN?[{k:"studio",ic:"▤",t:"관리 스튜디오",st:"",sum:"관리자만 — 방문 기기·기능 사용·판 번호를 한눈에",body:`<section class="sheet tape c compact"><p class="label">관리 스튜디오</p><p class="sub">공개판을 쓰는 기기들이 보낸 익명 합계를 유튜브 스튜디오처럼 한눈에 봅니다. 관리자(${ST_ADMIN})로 이은 때만 보입니다.</p><div class="row" style="margin-top:8px"><button class="btn ink" onclick="studioOpen()">관리 스튜디오 열기</button></div></section>`}]:[])]},
    {id:"morning",t:"아침",ic:"☀︎",acc:"var(--bible)",rows:[
-     ...(GEN?[{k:"qttpl",ic:"❧",t:"묵상 틀",st:"",sum:({short:"짧게 — 오늘의 말·비추어 보기·다짐",slow:"천천히 — 여섯 칸",none:"틀 없이 — 빈 종이로"})[qtMode()],body:genTplSection()},{k:"brd",ic:"◎",t:"함께(게시판)",st:brdJoined()?"ok":"off",pill:brdJoined()?"함께하는 중":"아직",sum:brdJoined()?`「${esc(S.settings.brd)}」${jp(S.settings.brd,"으로","로")} 함께하는 중`:"함께하기 전에는 아무 글도 올라가지 않아요",body:brdSection()},{k:"xn",ic:"✝",t:"기독교 메뉴",st:XN()?"ok":"off",pill:XN()?"켜짐":"꺼짐",sum:XN()?"위 메뉴에 성경읽기·큐티":"꺼짐 — 켜면 성경읽기·큐티가 위 메뉴에",body:xnSection()},{k:"thx",ic:"♡",t:"감사일기",st:"",sum:`${thxStreak()?`${thxStreak()}일째 이어 쓰는 중`:"오늘 화면 맨 위에서 세 가지"} · 지금까지 ${thxAll().length}일`,body:thxSection()}]:[
+     ...(GEN?[{k:"qttpl",ic:"❧",t:"묵상 틀",st:"",sum:({short:"짧게 — 오늘의 말·비추어 보기·다짐",slow:"천천히 — 여섯 칸",none:"틀 없이 — 빈 종이로"})[qtMode()],body:genTplSection()},{k:"brd",ic:"◎",t:"함께(게시판)",st:brdJoined()?"ok":"off",pill:brdJoined()?"함께하는 중":"아직",sum:brdJoined()?`「${esc(S.settings.brd)}」${jp(S.settings.brd,"으로","로")} 함께하는 중`:"함께하기 전에는 아무 글도 올라가지 않아요",body:brdSection()},{k:"xn",ic:"✝",t:"기독교 메뉴",st:XN()?"ok":"off",pill:XN()?"켜짐":"꺼짐",sum:XN()?"위 메뉴에 성경읽기·큐티":"꺼짐 — 켜면 성경읽기·큐티가 위 메뉴에",body:xnSection()},{k:"push",ic:"🔔",t:"하루 세 번 알림",st:pushGet().on?"ok":"",sum:pushSum(),body:pushSection()},{k:"thx",ic:"♡",t:"감사일기",st:"",sum:`${thxStreak()?`${thxStreak()}일째 이어 쓰는 중`:"오늘 화면 맨 위에서 세 가지"} · 지금까지 ${thxAll().length}일`,body:thxSection()}]:[
      {k:"qtbook",ic:"❧",t:"묵상지",st:"ok",pill:qbN(),sum:`${esc(qbN())} · ${esc(QB[qbK()].org)} — 묵상 화면이 늘 이 묵상지로 열립니다`,body:qtBookSection()},
      {k:"plan",ic:"✚",t:"성경 통독",st:"",sum:`${esc(cur.name)}${plansAlso().length?` + ${plansAlso().map(x=>esc(planName(x.id))).join(" + ")}`:""} · ${p.mode==="date"?"달력대로":"이어 읽기"} · ${(p.day||0)+1}일째`,body:planSettings()},
      {k:"devo",ic:"❦",t:"오늘의 묵상 자료",st:"",sum:`${esc(QB[qbK()].n)} 따라 · 해설은 수신록 길잡이`,body:devoSection()},
@@ -1854,8 +1856,8 @@ function newsOpen(list){ list=(list&&list.length?list:NEWS.slice(0,1)); $("#news
 const FROM_OLD=(()=>{ try{ const q=new URLSearchParams(location.search); if(q.get("from")!=="old") return null; const r={g:q.get("g")==="1",app:q.get("app")==="1"};
   ["from","g","app"].forEach(k=>q.delete(k)); history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); return r; }catch(_){ return null; } })();
 // 주소로 화면 바로 열기(2026-11-14 — 오픈채팅방 아침 7시 알림 링크용): ?go=qt(묵상)·diary(일기)·shelf(책장)·today. 읽은 뒤 주소 줄에서 지움
-const GO_TO=(()=>{ try{ const q=new URLSearchParams(location.search), g=q.get("go"); if(!g) return null; q.delete("go"); history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); return /^(qt|diary|shelf|today)$/.test(g)?g:null; }catch(_){ return null; } })();
-function goToStart(){ if(!GO_TO||NEED_CONNECT) return; try{ if(GO_TO==="qt") go("write",{track:"bible"}); else if(GO_TO!=="today") go(GO_TO); }catch(_){} }
+const GO_TO=(()=>{ try{ const q=new URLSearchParams(location.search), g=q.get("go"); if(!g) return null; q.delete("go"); history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); return /^(qt|diary|shelf|today|thx)$/.test(g)?g:null; }catch(_){ return null; } })();
+function goToStart(){ if(!GO_TO||NEED_CONNECT) return; try{ if(GO_TO==="qt") go("write",{track:"bible"}); else if(GO_TO==="thx"){ diaryDate=today(); DIARY_SIDE="r"; go("diary"); } else if(GO_TO!=="today") go(GO_TO); }catch(_){} }
 function moveWelcome(){ if(!FROM_OLD) return; let seen=""; try{ seen=localStorage.getItem("seojae-gen.movedWelcome")||""; localStorage.setItem("seojae-gen.movedWelcome","1"); localStorage.setItem("seojae-gen.manualShown","1"); }catch(_){} if(seen) return;
   newsMark(); const NEWU="https://morningseojae.github.io/seojae-open/sj7k2/";   // 쓰시던 분이라 새 소식·간단 매뉴얼 창은 띄우지 않음
   const cloud=["☁","구글로 쓰셨다면","「구글로 시작하기」를 한 번만 누르시면 내 구글 드라이브의 기록이 그대로 이어져요.",""],
@@ -2269,8 +2271,10 @@ function suGo(k){ const box=$("#sucard"); if(!box) return;
   const cur=editId&&S.writings.find(w=>w.id===editId);
   if(cur?cur.date===k:(NEW_DATE||today())===k){ box.dataset.date=k; paintSu(); return; }
   const ws=live().filter(w=>w.track==="bible"&&w.date===k), w=ws.find(x=>x.type==="묵상"&&!wEmpty(x))||ws.find(x=>!wEmpty(x))||ws.find(x=>x.type==="묵상")||ws[0], lb=`${+k.slice(5,7)}월 ${+k.slice(8,10)}일`;
-  if(w){ go("write",{edit:w.id}); toast(`${lb}에 쓴 묵상을 펼쳤습니다`); return; }
-  go("write",{track:"bible",new:true,date:k}); toast(k===today()?"오늘 묵상 노트로 돌아왔습니다":`${lb} 묵상 노트를 펼쳤습니다 — 쓰면 그날 묵상으로 간직됩니다`); }
+  // 날짜를 넘겨도 화면은 그 자리(묵상 카드)에 머묾 — 휴대폰에서 쓰는 칸으로 내려가지 않게(2026-12-08 팀장님)
+  const top=box.getBoundingClientRect().top, stay=()=>{ const b=$("#sucard"); if(b) scrollTo(0,Math.max(0,b.getBoundingClientRect().top+scrollY-top)); };
+  if(w){ go("write",{edit:w.id,keep:true}); stay(); requestAnimationFrame(stay); setTimeout(stay,120); toast(`${lb}에 쓴 묵상을 펼쳤습니다`); return; }
+  go("write",{track:"bible",new:true,date:k,keep:true}); stay(); requestAnimationFrame(stay); setTimeout(stay,120); toast(k===today()?"오늘 묵상 노트로 돌아왔습니다":`${lb} 묵상 노트를 펼쳤습니다 — 쓰면 그날 묵상으로 간직됩니다`); }
 function suMove(n){ const box=$("#sucard"); if(!box) return; const d=new Date(box.dataset.date+"T00:00"); d.setDate(d.getDate()+n); suGo(dkey(d)); }
 let SUGEN=0;
 async function paintSu(){
@@ -2907,7 +2911,7 @@ function goInner(t,o){ if(t==="write"&&o.qt){ const qw=live().find(x=>x.track===
   if(t!=="diary"&&document.body.classList.contains("dfull")) dFull(false);
   tab=t; if(o.track) track=o.track; { const ew=o.edit&&S.writings.find(x=>x.id===o.edit); if(ew) track=ew.track; }   // 글을 열면 그 글의 갈래로 (위 메뉴 표시도 묵상/글쓰기로 맞춤)
   editId=o.edit||null; fromNote=o.fromNote||null; fromWriting=o.fromWriting||(o.fromWritings||[])[0]||null; FROMS=o.fromWritings||(fromWriting?[fromWriting]:null); SEL_PLACE=o.place; SEL_MS=o.ms||null; NEW_TPL=o.new&&o.tpl?o.tpl:""; NEW_TYPE=o.new&&o.type?o.type:null; NEW_DATE=t==="write"&&!editId&&o.date&&o.date!==today()?o.date:null; PEND_SEC=null; selLen=undefined; promoAsk=null; if(o.sub) drawerSub=o.sub; wStk=[]; STK_SEL=null; STK_OPEN=false; READVIEW=false; $("#stkpal")?.remove(); selTopics=[]; selSits=[]; draft=null; noteOpen=null; document.body.classList.remove("focus"); render(); scrollTo(0,0);
-  if(t==="write"&&innerWidth<=700&&(o.edit||o.new||o.fromWritings)) setTimeout(()=>$(".toolbar")?.scrollIntoView({block:"start"}),60); }   // 휴대폰: 글을 열면 쓰는 자리로
+  if(t==="write"&&innerWidth<=700&&!o.keep&&(o.edit||o.new||o.fromWritings)) setTimeout(()=>$(".toolbar")?.scrollIntoView({block:"start"}),60); }   // 휴대폰: 글을 열면 쓰는 자리로
 const FLOW=`<div class="flow"><span><b>묵상</b> ${GEN?"날마다 마음을 돌아보며 쓴 글":"날마다 말씀 앞에서 쓴 글"}</span><i>→</i><span><b>끄적이기</b> 수시로 적어 두는 글감</span><i>→</i><span><b>글쓰기</b> 책을 읽고, 생각을 엮어 쓴 글</span><i>→</i><span><b>원고</b> 글을 모아 엮는 한 권의 책</span></div>`;
 // 화면 넘김 (2026-10-31 팀장님: 「모든 화면이 넘어갈 때 페이드 인·아웃」): 화면 이름이 바뀔 때만 — 같은 화면을 다시 그릴 때·일기장 넘기기·동작 줄이기면 안 함
 let FADE_K=null;
@@ -3512,7 +3516,7 @@ function dPlanHtml(d,e,x){ dPlMigrate(d,e); const P=e.plan||{}, T=(P.todo||[]).s
   return `<div class="dphead"><span class="dpt">플래너</span><span class="dpd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")} ${WEEK[x.getDay()]}</span>${P.pomo?.n?`<span class="dppomo" title="이날 집중한 시간">🍅 ${P.pomo.n}번 · ${P.pomo.min}분</span>`:""}</div>
     ${left.length?`<div class="dpcarry"><span>어제 못 끝낸 일 <b>${left.length}</b>개 — 오늘로 가져올까요?</span><button type="button" class="btn small ink" onclick="dPlPull('${d}',1)">가져오기</button><button type="button" class="btn small ghost" onclick="dPlPull('${d}',0)">괜찮아요</button></div>`:""}
     <div class="dsec dpone"><p class="dl">오늘의 한 가지</p><input class="dpin" data-f="one" value="${esc(P.one||"")}" placeholder="오늘 이것만은 꼭" maxlength="120" enterkeyhint="next" oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="오늘의 한 가지"></div>
-    <div class="dsec dptodo"><p class="dl">할 일 ${gtChip()}</p><ul class="dplist${rows>DP_TODO_MAX?" scroll":""}">${T.map((t,i)=>`<li class="${t.d?"done":""} ${t.m?"moved":""}"><input type="checkbox" ${t.d?"checked":""} ${t.m?"disabled":""} onchange="dPlChk(${i},this.checked)" aria-label="할 일 ${i+1} 끝냄"><input class="dpin" data-f="todo" data-i="${i}" value="${esc(t.t||"")}" placeholder="${i===0?"할 일 하나 — 수업 준비·상담·연락도":""}" maxlength="120" enterkeyhint="next" ${t.m?"readonly":""} oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="할 일 ${i+1}">${t.p?`<em class="dptag tom" title="이 일에 집중한 횟수">🍅${t.p>1?t.p:""}</em>`:""}${t.m?`<em class="dptag" title="다음 날로 넘겼어요">→ 넘김</em>`:(t.c>=3?`<em class="dptag warn" title="${t.c}번 넘어온 일 — 쪼개거나 정리해 보세요">계속 미뤄짐</em>`:t.c?`<em class="dptag">어제에서</em>`:"")}</li>`).join("")}</ul><button type="button" class="dpadd" onclick="dPlAdd()">＋ 한 줄 더</button></div>
+    <div class="dsec dptodo"><p class="dl">할 일</p><ul class="dplist${rows>DP_TODO_MAX?" scroll":""}">${T.map((t,i)=>`<li class="${t.d?"done":""} ${t.m?"moved":""}"><input type="checkbox" ${t.d?"checked":""} ${t.m?"disabled":""} onchange="dPlChk(${i},this.checked)" aria-label="할 일 ${i+1} 끝냄"><input class="dpin" data-f="todo" data-i="${i}" value="${esc(t.t||"")}" placeholder="${i===0?"할 일 하나 — 수업 준비·상담·연락도":""}" maxlength="120" enterkeyhint="next" ${t.m?"readonly":""} oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="할 일 ${i+1}">${t.p?`<em class="dptag tom" title="이 일에 집중한 횟수">🍅${t.p>1?t.p:""}</em>`:""}${t.m?`<em class="dptag" title="다음 날로 넘겼어요">→ 넘김</em>`:(t.c>=3?`<em class="dptag warn" title="${t.c}번 넘어온 일 — 쪼개거나 정리해 보세요">계속 미뤄짐</em>`:t.c?`<em class="dptag">어제에서</em>`:"")}</li>`).join("")}</ul><button type="button" class="dpadd" onclick="dPlAdd()">＋ 한 줄 더</button></div>
     <div class="dsec dpmemo"><p class="dl">메모</p><textarea class="dpin" data-f="memo" rows="2" placeholder="떠오르는 것 아무거나" maxlength="1000" oninput="dPlIn(this)">${esc(P.memo||"")}</textarea></div>`; }
 // 아래 두 칸: 왼쪽 읽은 책(작은 표지) · 오른쪽 쓴 글(앞부분) — 보기만(팀장님 2026-12-08)
 // 「쓴 글」은 내가 쓴 글 앞부분만(제목·틀·오늘의 문장 없이) 짧게 — 누르면 그 글로(팀장님 2026-12-08)
@@ -3522,64 +3526,12 @@ function dRecHtml(d,L,books,notes,ws,DW){ const W=ws.filter(w=>w.type!==THX_T&&!
 // 「도장 일」 칸은 할 일에 합침(2026-12-08 팀장님 「도장 일도 할 일 범주」) — 0.48~0.50에 적어 둔 것은 할 일 끝에 옮김
 function dPlMigrate(d,e){ const J=e.plan?.dojo; if(!J) return; const add=J.filter(j=>(j.t||"").trim()).map(j=>({t:((j.h||"")+" "+j.t).trim()})); const P=e.plan; delete P.dojo;
   if(add.length){ P.todo=(P.todo||[]).filter(t=>(t.t||"").trim()||t.m).concat(add); } setTimeout(()=>dTouch(d),0); }
-// ───── 플래너 할 일 → 구글 태스크(2026-12-08 팀장님 「할 일 체크박스는 구글과 연결 — 바로 구글 태스크로 들어가도록」) ─────
-// 켜면(기기마다 seojae-gen.gtasks) 구글 태스크에 「수신록」 목록을 만들고, 그날 할 일을 그 날짜로 넣고 체크도 맞춤. 구글 쪽에서 체크·제목을 바꾼 것·그날 날짜로 새로 만든 할 일도 다이어리를 열 때 받아 옴
-// 할 일마다 구글 태스크 번호 gt·맞춘 모양 gs(제목|끝냄)를 plan.todo 칸에 둠. 허락(scope)은 켤 때만 더 받음(드라이브 허락과 함께 새로 받기 열쇠에 묶임)
-const GT_SCOPE="https://www.googleapis.com/auth/tasks", GT_API="https://tasks.googleapis.com/tasks/v1", GT_K="seojae-gen.gtasks";
-const gtGet=()=>{ try{ return JSON.parse(localStorage.getItem(GT_K)||"null")||{}; }catch(_){ return {}; } };
-const gtPut=o=>{ try{ localStorage.setItem(GT_K,JSON.stringify(o)); }catch(_){} };
-const gtOn=()=>!!gtGet().on;
-function gtChip(){ const on=gtOn(); return `<button type="button" class="gtchip ${on?"on":""}" onclick="gtToggle()" title="${on?"구글 태스크 「수신록」 목록과 이어져 있어요 — 누르면 끊어요":"할 일을 구글 태스크에도 저절로 넣어요"}">${on?"✓ 구글 태스크":"＋ 구글 태스크"}</button>`; }
-async function gtFetch(path,opt={}){ const t=await drvToken(false);
-  const r=await fetch(GT_API+path,{method:opt.method||"GET",body:opt.body,headers:{Authorization:"Bearer "+t,...(opt.body?{"Content-Type":"application/json"}:{})}});
-  if(r.status===401){ DTOK=null; dtokSave(); if(!opt._again) return gtFetch(path,{...opt,_again:1}); }
-  if(!r.ok){ let m=""; try{ m=(await r.json()).error?.message||""; }catch(_){}
-    const scope=/insufficient|scope/i.test(m), off=/has not been used|disabled|not enabled/i.test(m);
-    const e=new Error(scope?"구글 태스크 허락이 없어요 — 「구글 태스크」를 다시 눌러 허락해 주세요":off?"구글 태스크 창구가 아직 꺼져 있어요(관리자가 켜야 해요)":"구글 태스크가 답하지 않아요 ("+r.status+")"); e.status=r.status; e.loud=scope||off; throw e; }
-  return r.status===204?null:r.json(); }
-async function gtList(){ const o=gtGet(); if(o.list) return o.list;
-  const L=(await gtFetch("/users/@me/lists?maxResults=100")).items||[], f=L.find(x=>x.title==="수신록");
-  o.list=f?f.id:(await gtFetch("/users/@me/lists",{method:"POST",body:JSON.stringify({title:"수신록"})})).id; gtPut(o); return o.list; }
-function gtAsk(){ return new Promise((ok,no)=>{ const end=gisGuard(no);
-  google.accounts.oauth2.initTokenClient({client_id:GCLIENT,scope:"https://www.googleapis.com/auth/drive.file email "+GT_SCOPE,include_granted_scopes:true,hint:DRV?.email||undefined,
-    callback:r=>{ if(!end()) return; if(r.error||!r.access_token) return no(new Error("구글이 허락을 받지 못했어요")); DTOK=r.access_token; DTOK_EXP=Date.now()+(+r.expires_in||3600)*1000; dtokSave(); ok(); },
-    error_callback:()=>{ if(end()) no(new Error("구글 허락 창을 열지 못했어요")); } }).requestAccessToken(); }); }
-async function gtToggle(){ const o=gtGet();
-  if(o.on){ if(!confirm("구글 태스크와 잇기를 끌까요?\n(이미 들어간 할 일은 구글 태스크에 그대로 남아요)")) return; o.on=false; gtPut(o); render(); return toast("구글 태스크 잇기를 껐어요"); }
-  if(!(DRV&&DRV.ok)) return toast("먼저 설정에서 구글에 이어 주세요");
-  try{ toast("구글 허락 창을 열어요 — 「Google Tasks」에도 체크하고 계속을 눌러 주세요"); await gisLoad(); DTOK=null;
-    if(GTOK_OK) await drvCode(GT_SCOPE); else await gtAsk();
-    o.on=true; delete o.list; gtPut(o); await gtList(); toast("✓ 구글 태스크 「수신록」 목록과 이었어요"); render(); gtSyncSoon(diaryDate||today(),0);
-  }catch(e){ o.on=false; gtPut(o); toast(e.message||"구글 태스크에 잇지 못했어요"); render(); } }
-let GT_T=null, GT_BUSY=false, GT_AGAIN=null; const GT_SEEN={};
-function gtSyncSoon(d,ms=1500){ if(!gtOn()||!d) return; clearTimeout(GT_T); GT_T=setTimeout(()=>gtSync(d),ms); }
-async function gtSync(d){ if(!gtOn()) return; if(GT_BUSY){ GT_AGAIN=d; return; } GT_BUSY=true; let changed=false;
-  try{ const list=await gtList(), e=dEntry(d,true), Q=e.plan||(e.plan={}), T=Q.todo||(Q.todo=[]);
-    // ① 구글 쪽에서 바뀐 것 받기 — 앱에서 손대지 않은 것만 구글 것을 따름 + 구글에서 그날 날짜로 새로 만든 할 일 들여오기
-    const day=new Date(d+"T00:00:00Z"), nx=new Date(day.getTime()+864e5);
-    const G=(await gtFetch(`/lists/${list}/tasks?showCompleted=true&showHidden=true&maxResults=100&dueMin=${encodeURIComponent(day.toISOString())}&dueMax=${encodeURIComponent(nx.toISOString())}`)).items||[];
-    const byId=new Map(G.map(x=>[x.id,x]));
-    T.forEach(t=>{ const g=t.gt&&byId.get(t.gt); if(!g) return; const gt=(g.title||"").trim(), gd=g.status==="completed"?1:0, gs=gt+"|"+gd;
-      if(gs!==t.gs&&((t.t||"").trim()+"|"+(t.d?1:0))===t.gs&&gt){ t.t=gt; t.d=gd; t.gs=gs; changed=true; } });
-    G.forEach(g=>{ const gt=(g.title||"").trim(); if(g.deleted||!gt||T.some(t=>t.gt===g.id)) return; const gd=g.status==="completed"?1:0, slot=T.findIndex(t=>!(t.t||"").trim()&&!t.m&&!t.gt);
-      const it={t:gt,d:gd,gt:g.id,gs:gt+"|"+gd}; if(slot>=0) T[slot]=it; else T.push(it); changed=true; });
-    // ② 앱 것을 구글로 — 새 것 넣기·바뀐 것 고치기·글을 비웠거나 다음 날로 넘긴 것은 구글에서 빼기
-    for(const t of T){ const txt=(t.t||"").trim(), want=txt+"|"+(t.d?1:0);
-      if(t.gt&&(!txt||t.m)){ try{ await gtFetch(`/lists/${list}/tasks/${t.gt}`,{method:"DELETE"}); }catch(_){} delete t.gt; delete t.gs; changed=true; continue; }
-      if(!txt||t.m) continue;
-      if(!t.gt){ const g=await gtFetch(`/lists/${list}/tasks`,{method:"POST",body:JSON.stringify({title:txt,due:d+"T00:00:00.000Z",status:t.d?"completed":"needsAction"})}); t.gt=g.id; t.gs=want; changed=true; }
-      else if(t.gs!==want){ try{ await gtFetch(`/lists/${list}/tasks/${t.gt}`,{method:"PATCH",body:JSON.stringify(t.d?{title:txt,status:"completed"}:{title:txt,status:"needsAction",completed:null})}); }
-        catch(err){ if(err.status!==404) throw err; const g=await gtFetch(`/lists/${list}/tasks`,{method:"POST",body:JSON.stringify({title:txt,due:d+"T00:00:00.000Z",status:t.d?"completed":"needsAction"})}); t.gt=g.id; }
-        t.gs=want; changed=true; } }
-    if(changed){ dTouch(d); if(tab==="diary"&&diaryDate===d&&!document.activeElement?.closest?.(".dplan")) render(); }
-  }catch(err){ if(err.status===404){ const o=gtGet(); delete o.list; gtPut(o); } if(err.loud) toast(err.message); }
-  finally{ GT_BUSY=false; if(GT_AGAIN){ const a=GT_AGAIN; GT_AGAIN=null; gtSyncSoon(a,200); } } }
 let DPL_T=null;
 function dPlIn(el){ const d=diaryDate, P=dPl(d,true), f=el.dataset.f, i=+el.dataset.i, v=el.value;
   if(f==="one"||f==="memo") P[f]=v;
   else if(f==="todo"){ P.todo=P.todo||[]; while(P.todo.length<=i) P.todo.push({t:""}); P.todo[i].t=v; }
   else { P.dojo=P.dojo||[]; while(P.dojo.length<=i) P.dojo.push({}); P.dojo[i][f==="dojoh"?"h":"t"]=v; }
-  clearTimeout(DPL_T); DPL_T=setTimeout(()=>{ DPL_T=null; dPlTidy(P); dTouch(d); if(f==="todo") gtSyncSoon(d); },600); }
+  clearTimeout(DPL_T); DPL_T=setTimeout(()=>{ DPL_T=null; dPlTidy(P); dTouch(d); },600); }
 function dPlTidy(P){ if(P.todo){ while(P.todo.length&&!(P.todo[P.todo.length-1].t||"").trim()&&!P.todo[P.todo.length-1].m) P.todo.pop(); }
   if(P.dojo){ while(P.dojo.length&&!(P.dojo[P.dojo.length-1].t||"").trim()&&!P.dojo[P.dojo.length-1].h) P.dojo.pop(); } }
 addEventListener("pagehide",()=>{ if(DPL_T){ clearTimeout(DPL_T); DPL_T=null; try{ dTouch(diaryDate); }catch(_){} } });
@@ -3589,7 +3541,7 @@ const dPlFilled=t=>(t.t||"").trim()||t.m;
 function dPlChk(i,on){ const d=diaryDate, P=dPl(d,true), T=P.todo=P.todo||[]; while(T.length<=i) T.push({t:""}); const it=T[i]; it.d=on?1:0;
   if((it.t||"").trim()){ T.splice(i,1); const filled=T.filter(dPlFilled), rest=T.filter(t=>!dPlFilled(t)), open=filled.filter(t=>!t.d&&!t.m), shut=filled.filter(t=>t.d||t.m);
     P.todo=on?[...open,...shut,it,...rest]:[...open,it,...shut,...rest]; }
-  dTouch(d); gtSyncSoon(d,300);
+  dTouch(d);
   const ul=document.querySelector(".dplist"), y=ul?.scrollTop||0; const R=[...document.querySelectorAll(".dplist>li")].map(li=>li.getBoundingClientRect().top);
   render(); const ul2=document.querySelector(".dplist"); if(ul2){ ul2.scrollTop=y; if(!matchMedia("(prefers-reduced-motion: reduce)").matches){ const L=[...ul2.children], j=P.todo.indexOf(it), li=L[j]; if(li&&R[i]!=null){ const dy=R[i]-li.getBoundingClientRect().top; li.animate([{transform:`translateY(${dy}px)`,background:"var(--accent-soft,#f3ead9)"},{transform:"none",background:"transparent"}],{duration:420,easing:"cubic-bezier(.2,.7,.2,1)"}); } } } }
 function dPlAdd(){ const d=diaryDate, P=dPl(d,true), T=P.todo=P.todo||[]; const n=Math.max(DP_TODO,T.filter(t=>(t.t||"").trim()).length+1,T.length); while(T.length<n) T.push({t:""}); T.push({t:""}); dTouch(d); render(); setTimeout(()=>{ const L=[...document.querySelectorAll('.dplist .dpin')]; L[L.length-1]?.focus(); },60); }
@@ -3597,7 +3549,7 @@ function dPlAdd(){ const d=diaryDate, P=dPl(d,true), T=P.todo=P.todo||[]; const 
 function dPlPull(d,yes){ const P=dPl(d,true); P.pull=1;
   if(yes){ const y=dPrevKey(d), Y=dPl(y,true), left=dLeft(y); P.todo=(P.todo||[]).filter(t=>(t.t||"").trim()||t.m);
     left.forEach(t=>{ t.m=1; P.todo.push({t:t.t,c:(t.c||0)+1}); }); dTouch(y); toast(`어제 일 ${left.length}개를 오늘로 가져왔어요`); }
-  dTouch(d); render(); if(yes){ gtSyncSoon(d,300); gtSyncSoon(dPrevKey(d),900); } }
+  dTouch(d); render(); }
 // 바형 휴대폰(700px 아래)은 한 번에 한 쪽만 — 「플래너 | 감사·일기」 탭(2026-12-08 팀장님). 처음은 시간 따라: 새벽 4시~오후 6시 플래너, 저녁·밤 감사·일기(플래너 전문가 의견)
 let DIARY_SIDE=null;
 const dSideNow=()=>DIARY_SIDE||((h=>h>=4&&h<18)(new Date().getHours())?"l":"r");
@@ -3605,7 +3557,6 @@ function dSide(k){ DIARY_SIDE=k; const D=document.querySelector(".dbook>.diary")
   document.querySelectorAll(".dswitch [data-s]").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===k)); const t=document.querySelector(".dswitch"); if(t&&t.getBoundingClientRect().top<0) t.scrollIntoView({block:"start"}); dFitSoon(); }
 function dJump(side){ const p=document.querySelector(".dbook .pg."+side); if(!p) return; const top=p.getBoundingClientRect().top+scrollY-70; scrollTo({top,behavior:"smooth"}); }
 function diaryPage(){
-  if(gtOn()){ const k=diaryDate||today(); if(Date.now()-(GT_SEEN[k]||0)>60000){ GT_SEEN[k]=Date.now(); gtSyncSoon(k,700); } }   // 구글 태스크에서 체크한 것 받아 오기(1분에 한 번)
   setTimeout(()=>{ const t=$(".dline"); if(t){ dGrow(t); dBoxFit(t); } dFit(); },0); setTimeout(()=>{ dBoxFit(); dFit(); },350);
   if(diaryDate&&diaryDate<dMin()) diaryDate=dMin();
   const d=diaryDate=diaryDate||today(), x=new Date(d+"T00:00"), L=S.log[d]||{}, e=dEntry(d); dcalY=x.getFullYear(); dcalM=x.getMonth();
@@ -4137,7 +4088,7 @@ drawer(){
 },
 settings(){ if(GEN) setTimeout(brdAdminProbe,300); const g=setGroups(), need=g.flatMap(x=>x.rows).filter(r=>r.st==="need"&&r.body);
   return `<div class="setpage"><div class="sethead"><h2>설정</h2><span class="spacer"></span>${need.length?`<a href="#" class="setneed" onclick="setJump('${need[0].k}');return false">설정 필요 ${need.length}곳 →</a>`:""}<button class="setall" onclick="setAll()">${g.flatMap(x=>x.rows).filter(r=>r.body).some(r=>!(r.k in SET_OPEN?SET_OPEN[r.k]:r.st==="need"))?"모두 펼치기":"모두 접기"}</button></div>
-  ${GEN?"":donateBand()}
+  ${GEN?nickBand():donateBand()}
   ${GEN?"":bookBand()}
   <div class="setlay"><nav class="setnav" aria-label="설정 갈래">${g.map(x=>`<a href="#setg-${x.id}" data-g="${x.id}" style="--acc:${x.acc}" onclick="setGo('${x.id}');return false"><span>${x.ic}</span>${x.t}</a>`).join("")}</nav>
   <div class="setlist">${g.map(x=>{ const rows=x.rows.map(r=>setItem(r)).join(""); return rows?`<section class="setgrp" id="setg-${x.id}" style="--acc:${x.acc}"><h3>${x.t}</h3><div class="setpanel">${rows}</div></section>`:""; }).join("")}</div></div></div>`;
@@ -10242,7 +10193,9 @@ function vmAskAdd(i){ const e=vmEntry(gqDate()), q=e?.ask?.[i], b=$("#wbody"); i
 // 묵상 날짜 옮기기(2026-12-07 팀장님 「날짜를 눌러 다른 날로 · 좌우 단추로 전날·다음 날 — 쓴 글이 없어도 그날 묵상 보기」): 그날 쓴 묵상이 있으면 그 글, 없으면 그날 묵상 노트(빈 노트는 간직되지 않음)
 const medShift=(d,n)=>{ const t=new Date(d+"T12:00:00"); t.setDate(t.getDate()+n); return dkey(t); };
 function medGoDate(k){ if(!/^\d{4}-\d{2}-\d{2}$/.test(String(k||""))) return; try{ autoKeepNow(); }catch(_){} const ws=live().filter(w=>w.date===k&&w.track==="bible"&&!wEmpty(w)&&w.type!==THX_T&&w.type!=="큐티"), w=ws.find(x=>x.type==="묵상")||ws[0];
-  if(w) return go("write",{edit:w.id}); go("write",{track:"bible",new:true,date:k}); }
+  // 날짜·「오늘」을 눌러도 화면은 그 자리(묵상 머리)에 머묾 — 휴대폰에서 쓰는 칸으로 내려가지 않게(2026-12-08 팀장님)
+  const h0=document.querySelector(".gqhead"), top=h0?h0.getBoundingClientRect().top:null, stay=()=>{ const h=document.querySelector(".gqhead"); if(h&&top!=null) scrollTo(0,Math.max(0,h.getBoundingClientRect().top+scrollY-top)); };
+  if(w) go("write",{edit:w.id,keep:true}); else go("write",{track:"bible",new:true,date:k,keep:true}); stay(); requestAnimationFrame(stay); setTimeout(stay,120); }
 function vmHeadHtml(d){ const V=vmVirtue(d), x=new Date(d+"T12:00");
   return `<div class="gqhead vmhead"><p class="vmtitle"><span class="vmk">${V.m}월의 인성</span><b>${esc(V.v)}</b></p><span class="gqdnav">${d!==today()?`<button type="button" class="gqdtoday" onclick="medGoDate(today())" title="오늘 묵상으로">오늘</button>`:""}<button type="button" class="gqdarr" onclick="medGoDate(medShift(${jsArg(d)},-1))" aria-label="전날 묵상" title="전날 묵상">‹</button><label class="gqdate gqdpick" title="날짜를 눌러 다른 날 묵상 보기"><span>${x.getMonth()+1}월 ${x.getDate()}일 ${"일월화수목금토"[x.getDay()]}요일${d!==today()?"":""}</span><input type="date" value="${d}" aria-label="다른 날짜의 묵상 보기" onclick="try{this.showPicker()}catch(_){}" onkeydown="if(!/^(Tab|Escape|Enter)$/.test(event.key))event.preventDefault()" onchange="if(this.value)medGoDate(this.value)"></label><button type="button" class="gqdarr" onclick="medGoDate(medShift(${jsArg(d)},1))" aria-label="다음 날 묵상" title="다음 날 묵상">›</button></span></div>
     <p class="vmvirtue"><span class="vmtrack">${V.tr==="극기"?"극기(克己)의 해 — 나의 가치":"홍익(弘益)의 해 — 우리·모두의 가치"}</span><span class="vmid">${esc(V.id)} <span lang="zh-Hant">${esc(V.hj)}</span></span></p>
@@ -10296,6 +10249,9 @@ const BOARD_URL=BOARD_CF||BOARD_GAS, BOARD_SRV=BOARD_CF?"cf1":"gas";
 const BOARD_GW=()=>{ if(IS_LOCAL&&location.protocol!=="file:"){ try{ const t=localStorage.getItem("seojae-gen.boardTest"); if(t&&/^https:\/\/[\w.-]+\.workers\.dev$/.test(t)) return t; }catch(_){} return "board"; } return BOARD_URL; };   // 이 맥 시험: 시험 일꾼 주소를 기억에 두면 그쪽으로
 const BRD_PUB="seojae-gen.brdPub";   // 이 기기에서 올린 글: {글 번호: 그때 updated}
 const brdJoined=()=>!!(GEN&&S?.settings?.brd);
+// 설정 맨 위 — 게시판 별명 보기·바꾸기(2026-12-08 팀장님 「별명 바꾸기는 설정에 들어가면 상단에」)
+function nickBand(){ if(!BOARD_GW()) return ""; const j=brdJoined();
+  return `<div class="nickband"><span class="nbic" aria-hidden="true">◎</span><div class="nbtx"><small>게시판 별명</small><b>${j?esc(S.settings.brd):"아직 정하지 않았어요"}</b></div><button type="button" class="btn small ${j?"ghost":"ink"}" onclick="brdJoinOpen()">${j?"별명 바꾸기":"별명 정하기"}</button></div>`; }
 const brdOn=()=>brdJoined()&&!!BOARD_GW();
 const wSecret=w=>{ const v=w?.meta?.sec; if(v==="1") return true; if(v==="0") return false; try{ return wMs(w)?.genre==="coach"; }catch(_){ return false; } };   /* 오늘 일기(S.diary)는 늘 비밀(게시판에 안 감) · 감사·묵상·글방 글은 비밀로 체크한 것만 빼고 함께 보기(팀장님 2026-12-07) */
 const BRD_KIND={med:["묵상","spark"],thanks:["감사일기","heart"],review:["독후감","book"],reading:["읽는 중","book"]};
@@ -10319,6 +10275,45 @@ function bkProgText(b){ return b.unit==="pct"?`${bkPct(b)}%`:b.total?`${b.page||
 const bkCover=b=>/^https?:\/\//.test(b?.cover||"")?String(b.cover).replace(/^http:/,"https:").slice(0,400):"";   /* 카카오 표지는 http 주소로 옴 → https로 */
 const brdSig=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7).toString(36);
 async function brdTok(ask){ if(IS_LOCAL){ try{ return localStorage.getItem("seojae-gen.testTok")||"local-a"; }catch(_){ return "local-a"; } } if(!DRV) return ""; try{ return await drvToken(!!ask); }catch(_){ return ""; } }
+// ───── 하루 세 번 알림(웹 푸시, 2026-12-08 팀장님 — 어느 사범님이 하루 세 번 알림을 받고 글을 쓰는 방식) ─────
+// 아침 「살아있음에 감사합니다 🙏 나를 살리는 오늘의 문장」 · 낮 「도장에서 건넬 한마디」(명언) · 밤 「오늘을 돌아봐요」(감정·감사·강점·기여·도반에게)
+// 기기마다(구독이 기기마다라서) seojae-gen.push = {on, h:{m,n,e}} · 보내는 것은 게시판 일꾼의 매시 정각 시계(pushTick) · 일꾼에는 알림 주소·열쇠·시각만(글·이름 없음)
+const PUSH_K="seojae-gen.push", PUSH_SLOTS=[["m","아침","살아있음에 감사합니다 🙏 — 나를 살리는 오늘의 문장",8],["n","낮","도장에서 건넬 한마디 — 수련생을 만나기 전 명언",12],["e","밤","오늘을 돌아봐요 — 감정·감사·강점·기여·도반에게",22]];
+const pushGet=()=>{ try{ return JSON.parse(localStorage.getItem(PUSH_K)||"null")||{}; }catch(_){ return {}; } };
+const pushPut=o=>{ try{ localStorage.setItem(PUSH_K,JSON.stringify(o)); }catch(_){} };
+const pushHours=()=>{ const h=pushGet().h||{}; return Object.fromEntries(PUSH_SLOTS.map(([k,,,d])=>[k,Number.isInteger(h[k])?h[k]:d])); };
+const pushCan=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&location.protocol==="https:";
+const pushIOSweb=()=>isIOSdev()&&!(matchMedia("(display-mode: standalone)").matches||navigator.standalone);
+async function pushCall(fn,a){ const url=BOARD_GW(); if(!url||!/^https:/.test(url)) throw new Error("알림 창구가 아직 없어요");
+  let r; try{ r=await fetch(url,{method:"POST",body:JSON.stringify({fn,args:[a||{}]})}); }catch(_){ throw new Error(navigator.onLine===false?"인터넷에 연결되지 않았어요":"알림 창구에 닿지 못했어요"); }
+  const j=await r.json().catch(()=>({})); if(!j.ok) throw new Error(j.error||"알림 창구가 답하지 않아요"); return j.result; }
+const pushU8=s=>{ s=String(s).replace(/-/g,"+").replace(/_/g,"/"); s+="===".slice((s.length+3)%4); return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); };
+async function pushSubscribe(){ const reg=await navigator.serviceWorker.ready; let sub=await reg.pushManager.getSubscription();
+  if(!sub){ const {key}=await pushCall("pushKey"); sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushU8(key)}); }
+  await pushCall("pushSub",{sub:sub.toJSON(),h:pushHours()}); const o=pushGet(); o.on=true; o.at=Date.now(); pushPut(o); return sub; }
+async function pushToggle(on){ const o=pushGet();
+  if(!on){ try{ const reg=await navigator.serviceWorker.ready, sub=await reg.pushManager.getSubscription(); if(sub){ await pushCall("pushOff",{endpoint:sub.endpoint}).catch(()=>{}); await sub.unsubscribe().catch(()=>{}); } }catch(_){}
+    o.on=false; pushPut(o); renderSettingsKeep(); return toast("알림을 껐어요"); }
+  if(!pushCan()) return toast(pushIOSweb()?"아이폰은 홈 화면에 추가한 수신록에서만 알림을 받을 수 있어요":"이 브라우저는 알림을 받을 수 없어요");
+  try{ const p=await Notification.requestPermission(); if(p!=="granted") return toast(p==="denied"?"알림이 막혀 있어요 — 휴대폰 설정에서 수신록 알림을 허용해 주세요":"알림 허락을 받지 못했어요");
+    await pushSubscribe(); renderSettingsKeep(); toast("✓ 하루 세 번 알림을 켰어요"); }
+  catch(e){ o.on=false; pushPut(o); renderSettingsKeep(); toast(e.message||"알림을 켜지 못했어요"); } }
+async function pushHourSet(k,v){ const o=pushGet(); o.h={...pushHours(),[k]:+v}; pushPut(o); if(o.on){ try{ await pushSubscribe(); toast("알림 시각을 바꿨어요"); }catch(e){ toast(e.message); } } renderSettingsKeep(); }
+async function pushTestNow(slot){ try{ const reg=await navigator.serviceWorker.ready, sub=await reg.pushManager.getSubscription(); if(!sub) throw new Error("이 기기는 아직 알림을 켜지 않았어요");
+  await pushCall("pushTest",{endpoint:sub.endpoint,slot}); toast("알림을 보냈어요 — 몇 초 안에 와요"); }catch(e){ toast(e.message||"보내지 못했어요"); } }
+// 열 때 한 번: 켜 둔 기기는 구독이 사라졌으면 다시 맺고, 일주일에 한 번 시각을 다시 알림(휴대폰이 구독을 바꾸는 때가 있음)
+async function pushKeep(){ const o=pushGet(); if(!o.on||!pushCan()||Notification.permission!=="granted") return;
+  try{ const reg=await navigator.serviceWorker.ready, sub=await reg.pushManager.getSubscription(); if(!sub||Date.now()-(o.at||0)>7*864e5) await pushSubscribe(); }catch(_){} }
+function renderSettingsKeep(){ if(tab==="settings"){ const y=scrollY; render(); scrollTo(0,y); } }
+const pushSum=()=>{ const o=pushGet(), h=pushHours(); return o.on?PUSH_SLOTS.filter(([k])=>h[k]>=0).map(([k,n])=>`${n} ${h[k]}시`).join(" · ")||"시각을 모두 껐어요":"꺼져 있어요"; };
+function pushSection(){ const o=pushGet(), h=pushHours(), on=!!o.on, perm=("Notification" in window)?Notification.permission:"";
+  const hrs=v=>`<option value="-1" ${v<0?"selected":""}>받지 않음</option>`+Array.from({length:19},(_,i)=>i+5).map(x=>`<option value="${x}" ${x===v?"selected":""}>${x<12?"오전 "+x:x===12?"낮 12":"오후 "+(x-12)}시</option>`).join("");
+  return `<section class="sheet tape c compact pushset"><p class="label">하루 세 번 알림</p>
+  <p class="sub">정한 시각에 휴대폰으로 짧은 알림이 와요. 누르면 그 글을 쓰는 곳이 바로 열려요.</p>
+  ${!pushCan()?`<p class="hint">${pushIOSweb()?"아이폰은 Safari의 공유 단추 → 「홈 화면에 추가」로 수신록을 설치한 뒤, 홈 화면의 수신록에서 켤 수 있어요.":"이 브라우저에서는 알림을 받을 수 없어요. 휴대폰의 크롬이나 홈 화면에 추가한 수신록에서 켜 주세요."}</p>`:""}
+  <div class="pushrows">${PUSH_SLOTS.map(([k,n,d])=>`<label class="pushrow"><span class="pushn">${n}</span><span class="pushd">${esc(d)}</span><select onchange="pushHourSet('${k}',this.value)" aria-label="${n} 알림 시각">${hrs(h[k])}</select>${on&&h[k]>=0?`<button type="button" class="btn small ghost" onclick="event.preventDefault();pushTestNow('${k}')" title="지금 이 알림을 하나 받아 봐요">받아 보기</button>`:""}</label>`).join("")}</div>
+  ${pushCan()?`<div class="row" style="gap:6px"><button type="button" class="btn small ${on?"ghost":"ink"}" onclick="pushToggle(${!on})">${on?"알림 끄기":"알림 켜기"}</button>${perm==="denied"?`<small class="hint">알림이 막혀 있어요 — 휴대폰 설정 → 앱(또는 크롬) → 알림에서 허용해 주세요</small>`:""}</div>`:""}
+  <p class="hint">이 기기에만 켜져요. 다른 휴대폰에서도 받으려면 그 기기에서도 켜 주세요. 알림에는 글 내용이 담기지 않아요.</p></section>`; }
 async function brdCall(fn,a,o={}){ const url=BOARD_GW(); if(!url) throw new Error("게시판 서버를 준비하고 있어요");
   const tok=await brdTok(o.ask); if(!tok) throw new Error("구글에 다시 이어 주세요 (설정 → 기록 지키기 → 구글 드라이브)");   // 게시판은 열쇠 없이 볼 수 있는 것이 없음(2026-12-07 보안 — 서버도 같은 규칙)
   let r; try{ r=await fetch(url,{method:"POST",body:JSON.stringify({fn,args:[a||{}],tok}),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined}); }catch(e){ throw new Error(navigator.onLine===false?"인터넷에 연결되지 않았어요":e?.name==="TimeoutError"?"게시판이 오래 답하지 않아요":"게시판에 닿지 못했어요 — 인터넷 연결을 살펴 주세요"); }
@@ -10747,7 +10742,7 @@ async function invReady(force){ if(GEN&&!force) return;   // 수신록: 앱은 �
       if(!ok){ msg.textContent="암호가 맞지 않습니다. 초대해 주신 분께 다시 확인해 주세요"; inp.select(); return; }
       try{ localStorage.setItem(INV_KEY,v); }catch(_){}
       ov.remove(); done(); }; }); }
-invReady().then(()=>load()).then(()=>{ ensurePlan(); ensureMs(); try{ qtTplMigrate(); }catch(_){} render(); try{ splashOff(); }catch(_){} goToStart(); setTimeout(checkUpdate,1500); setTimeout(moveWelcome,1200); setTimeout(newsCheck,1800); setTimeout(manualFirst,2200); setTimeout(streakBreakCheck,2600); statHit("open"); setTimeout(statPing,5000); });
+invReady().then(()=>load()).then(()=>{ ensurePlan(); ensureMs(); try{ qtTplMigrate(); }catch(_){} render(); try{ splashOff(); }catch(_){} goToStart(); setTimeout(()=>{ try{ pushKeep(); }catch(_){} },4000); setTimeout(checkUpdate,1500); setTimeout(moveWelcome,1200); setTimeout(newsCheck,1800); setTimeout(manualFirst,2200); setTimeout(streakBreakCheck,2600); statHit("open"); setTimeout(statPing,5000); });
 
 
 /* ── 배경 음악(2026-12-08 팀장님 「수신록을 열면 배경 음악 — 페이드 인, 들었던 자리부터, 끝나면 처음부터 반복, 위에 은은한 재생 단추」)
