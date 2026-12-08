@@ -65,12 +65,13 @@ const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
  {id:"2026-12-08",date:"2026년 12월 8일",title:"다이어리가 생겼고, 잔잔한 음악이 흘러요",items:[
-  ["📔","「감사일기」가 「다이어리」로","왼쪽 쪽은 오늘의 플래너(오늘의 한 가지·할 일·도장 일·메모), 오른쪽 쪽은 감사와 일기예요. 플래너 아래에는 그날 읽은 책(작은 표지)과 내가 쓴 글 앞부분이 보이고, 누르면 그 글로 가요. 어제 못 끝낸 일은 「가져오기」로 오늘로 옮겨요. 휴대폰에서는 공책 위 색 인덱스 탭 「플래너」·「감사·일기」로 한 쪽씩 봐요 — 낮에는 플래너, 저녁에는 감사·일기가 먼저 열려요.",""],
+  ["📔","「감사일기」가 「다이어리」로","왼쪽 쪽은 오늘의 플래너(오늘의 한 가지·할 일·메모), 오른쪽 쪽은 감사와 일기예요. 플래너 아래에는 그날 읽은 책(작은 표지)과 내가 쓴 글 앞부분이 보이고, 누르면 그 글로 가요. 어제 못 끝낸 일은 「가져오기」로 오늘로 옮겨요. 휴대폰에서는 공책 위 색 인덱스 탭 「플래너」·「감사·일기」로 한 쪽씩 봐요 — 낮에는 플래너, 저녁에는 감사·일기가 먼저 열려요.",""],
   ["☀","날씨·기분은 요일 옆에서","날짜 옆 동그라미를 누르면 날씨·기분 그림이 아래로 펼쳐져요. 하나만 고르고, 다시 누르면 지워져요. 감사의 「비밀」·「저장」은 작게 한 줄로 모았고, 일기 칸은 남는 자리를 모두 써요.",""],
   ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 음악이 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
   ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰도 다음에 열면 다시 흘러요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
   ["🎻","피아노·첼로 골라 듣기","맨 위 ▶ 단추 왼쪽의 작은 악기 그림을 누르면 피아노 모음과 첼로 모음이 서로 바뀌어요. 곡마다 듣던 자리를 기억해서, 바꾸면 그 자리부터 서서히 커지며 이어져요.",""],
   ["🗃","맨 위가 가벼워졌어요","글씨 크기(「가가」)는 설정 → 화면 꾸미기 「보기 크기」에서, 서랍은 「글방」 홈의 「내 원고」 줄 오른쪽 「서랍」 단추에서 열어요.",""],
+  ["🍅","집중이 도움이 되게","집중 시계를 누르면 「무엇에 집중할까요?」에서 오늘 플래너의 할 일을 고를 수 있어요. 「🔕 방해금지」를 켜 두면 집중하는 동안 음악·알림창이 멈추고 화면이 꺼지지 않아요(휴대폰 방해 금지 켜는 법도 처음 한 번 알려 드려요). 끝나면 그날 플래너에 🍅로 남아요.",""],
   ["⏱","집중 시간은 맨 위에","오늘 화면의 「집중」 시계를 누르면 작은 창이 톡 부풀어 나와요. 시간을 골라 ▶를 누르면 창이 맨 위 「이어진 날」 자리의 도톰한 시계 속으로 쏙 들어가고, 그 시계를 누르면 다시 나와 멈춤·건너뛰기·그만을 할 수 있어요. 시작할 때 뜨던 알림 허락 창은 없앴어요 — 화면 알림은 설정 → 집중 시간에서 켤 때만 물어봐요.",""],
   ["‹","「함께」 위 단추는 한 층 위로","「함께」 맨 위 왼쪽 단추는 이제 「‹ 목록」·「‹ 오늘」처럼 갈 곳을 보여 줘요 — 펼친 글·책에서는 목록으로, 목록에서는 오늘 화면으로 가요. 휴대폰 뒤로가기·쓸어 넘기기는 지금처럼 지나온 길을 한 걸음씩 되돌아가요.",""],
   ["🔑","구글은 한 번만 이으면 돼요","「구글 드라이브에 잇기」를 한 번만 더 누르고 「허용」하면, 그다음부터는 앱을 다시 열어도 저절로 이어져요. 휴대폰에서 로그인 창을 다녀와도 「구글에 잇는 중…」에 멈추지 않아요.",""],
@@ -1838,7 +1839,7 @@ function tipOpen(list){ list=list||[]; $("#newsview")?.remove(); let i=tipNext()
   ov.onclick=e=>{ if(e.target.closest("[data-tipnext]")){ statHit("tip"); i=tipNext(); ov.querySelector(".tipslot").innerHTML=tipCardHtml(i); ov.querySelector("[data-tipnext]")?.focus(); return; } if(e.target.closest("[data-tipoff]")){ try{ localStorage.setItem(TIP_OFF,"1"); }catch(_){} close(); return toast("팁 창을 띄우지 않아요 · 설정 → 도움 → 「새 소식」에서 다시 켤 수 있어요"); } if(e.target.closest("[data-tipman]")){ statHit("tip"); return; } if(e.target===ov||e.target.closest("[data-x]")) close(); }; addEventListener("keydown",k,true);
   setTimeout(()=>{ ov.querySelector(".newsok")?.focus({preventScroll:true}); const c=ov.querySelector(".newscard"); if(c) c.scrollTop=0; },50); }
 function tipSet(on){ try{ on?localStorage.removeItem(TIP_OFF):localStorage.setItem(TIP_OFF,"1"); }catch(_){} render(); toast(on?"들어오실 때마다 팁을 보여 드려요":"팁 창을 띄우지 않아요"); }
-function newsCheck(){ if(NEED_CONNECT||AUTH_FAIL||!NEWS.length) return; const seen=newsSeen();
+function newsCheck(){ if(NEED_CONNECT||AUTH_FAIL||!NEWS.length||document.documentElement.classList.contains("pomo-quiet")) return; const seen=newsSeen();
   if(!seen){ newsMark(); if(!hasRecords()) manualFirst(); return; }   // 처음 여는 기기(2026-11-30 팀장님 「처음 여는 사람에게 변경 내용은 의미 없어, 두 번째부터」): 새 소식은 띄우지 않고 지금 것까지 본 것으로 — 기록이 없으면 환영 창 welcomeOpen, 다른 기기에서 쓰던 분이면 조용히
   const fresh=NEWS.filter(n=>n.id>seen); let shown=false; try{ shown=sessionStorage.getItem("sj.tipShown")==="1"; sessionStorage.setItem("sj.tipShown","1"); }catch(_){}
   if(tipOn()&&!shown) return tipOpen(fresh);   // 다시 오신 분: 맨 위 팁 + 새 소식(있으면) — 같은 탭에서 새로 고칠 때는 다시 띄우지 않음
@@ -3504,20 +3505,22 @@ function dPl(d,make){ const e=dEntry(d,make); if(make&&!e.plan) e.plan={}; retur
 const dPrevKey=d=>{ const x=new Date(d+"T00:00"); x.setDate(x.getDate()-1); return dkey(x); };
 const dLeft=d=>(S.diary?.[d]?.plan?.todo||[]).filter(t=>(t.t||"").trim()&&!t.d&&!t.m);
 const dPrompt=d=>{ if(d!==today()) return "그날의 마음을 떠올리며 한 줄 적어 보세요."; const Q=["오늘 하루는 어땠나요? 마음에 남은 장면 하나, 편하게 적어 보세요.","오늘 수련생에게 해 주고 싶었던 말이 있나요?","오늘 나를 웃게 한 순간은?","오늘 힘들었던 일, 여기에만 털어놓아도 괜찮아요.","오늘 도장에서 본 작은 성장 하나.","내일의 나에게 한마디 남긴다면?","오늘 몸과 마음은 어땠나요?"], n=Math.floor(new Date(d+"T12:00")/864e5); return Q[n%Q.length]+" 한 줄이어도 충분해요."; };
-function dPlanHtml(d,e,x){ const P=e.plan||{}, T=(P.todo||[]).slice(), J=(P.dojo||[]).slice(), rows=Math.min(DP_TODO_MAX,Math.max(DP_TODO,T.filter(t=>(t.t||"").trim()).length+1,T.length));
-  while(T.length<rows) T.push({}); while(J.length<DP_DOJO) J.push({});
+function dPlanHtml(d,e,x){ dPlMigrate(d,e); const P=e.plan||{}, T=(P.todo||[]).slice(), J=[], rows=Math.min(DP_TODO_MAX,Math.max(DP_TODO,T.filter(t=>(t.t||"").trim()).length+1,T.length));
+  while(T.length<rows) T.push({});
   const left=d===today()&&!P.pull?dLeft(dPrevKey(d)):[];
-  return `<div class="dphead"><span class="dpt">플래너</span><span class="dpd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")} ${WEEK[x.getDay()]}</span></div>
+  return `<div class="dphead"><span class="dpt">플래너</span><span class="dpd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")} ${WEEK[x.getDay()]}</span>${P.pomo?.n?`<span class="dppomo" title="이날 집중한 시간">🍅 ${P.pomo.n}번 · ${P.pomo.min}분</span>`:""}</div>
     ${left.length?`<div class="dpcarry"><span>어제 못 끝낸 일 <b>${left.length}</b>개 — 오늘로 가져올까요?</span><button type="button" class="btn small ink" onclick="dPlPull('${d}',1)">가져오기</button><button type="button" class="btn small ghost" onclick="dPlPull('${d}',0)">괜찮아요</button></div>`:""}
     <div class="dsec dpone"><p class="dl">오늘의 한 가지</p><input class="dpin" data-f="one" value="${esc(P.one||"")}" placeholder="오늘 이것만은 꼭" maxlength="120" enterkeyhint="next" oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="오늘의 한 가지"></div>
-    <div class="dsec dptodo"><p class="dl">할 일</p><ul class="dplist">${T.map((t,i)=>`<li class="${t.d?"done":""} ${t.m?"moved":""}"><input type="checkbox" ${t.d?"checked":""} ${t.m?"disabled":""} onchange="dPlChk(${i},this.checked)" aria-label="할 일 ${i+1} 끝냄"><input class="dpin" data-f="todo" data-i="${i}" value="${esc(t.t||"")}" placeholder="${i===0?"할 일 하나":""}" maxlength="120" enterkeyhint="next" ${t.m?"readonly":""} oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="할 일 ${i+1}">${t.m?`<em class="dptag" title="다음 날로 넘겼어요">→ 넘김</em>`:(t.c>=3?`<em class="dptag warn" title="${t.c}번 넘어온 일 — 쪼개거나 정리해 보세요">계속 미뤄짐</em>`:t.c?`<em class="dptag">어제에서</em>`:"")}</li>`).join("")}</ul>${rows<DP_TODO_MAX?`<button type="button" class="dpadd" onclick="dPlAdd()">＋ 한 줄 더</button>`:""}</div>
-    <div class="dsec dpdojo"><p class="dl">도장 일 <small>수업·상담·차량</small></p>${J.map((j,i)=>`<div class="dpj"><input type="time" class="dptime" data-f="dojoh" data-i="${i}" value="${esc(j.h||"")}" step="600" oninput="dPlIn(this)" aria-label="도장 일 ${i+1} 시각"><input class="dpin" data-f="dojot" data-i="${i}" value="${esc(j.t||"")}" placeholder="${["예: 유단자반 품새","예: 신입 학부모 상담",""][i]}" maxlength="100" enterkeyhint="next" oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="도장 일 ${i+1}"></div>`).join("")}</div>
+    <div class="dsec dptodo"><p class="dl">할 일</p><ul class="dplist">${T.map((t,i)=>`<li class="${t.d?"done":""} ${t.m?"moved":""}"><input type="checkbox" ${t.d?"checked":""} ${t.m?"disabled":""} onchange="dPlChk(${i},this.checked)" aria-label="할 일 ${i+1} 끝냄"><input class="dpin" data-f="todo" data-i="${i}" value="${esc(t.t||"")}" placeholder="${i===0?"할 일 하나 — 수업 준비·상담·연락도":""}" maxlength="120" enterkeyhint="next" ${t.m?"readonly":""} oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="할 일 ${i+1}">${t.p?`<em class="dptag tom" title="이 일에 집중한 횟수">🍅${t.p>1?t.p:""}</em>`:""}${t.m?`<em class="dptag" title="다음 날로 넘겼어요">→ 넘김</em>`:(t.c>=3?`<em class="dptag warn" title="${t.c}번 넘어온 일 — 쪼개거나 정리해 보세요">계속 미뤄짐</em>`:t.c?`<em class="dptag">어제에서</em>`:"")}</li>`).join("")}</ul>${rows<DP_TODO_MAX?`<button type="button" class="dpadd" onclick="dPlAdd()">＋ 한 줄 더</button>`:""}</div>
     <div class="dsec dpmemo"><p class="dl">메모</p><textarea class="dpin" data-f="memo" rows="2" placeholder="떠오르는 것 아무거나" maxlength="1000" oninput="dPlIn(this)">${esc(P.memo||"")}</textarea></div>`; }
 // 아래 두 칸: 왼쪽 읽은 책(작은 표지) · 오른쪽 쓴 글(앞부분) — 보기만(팀장님 2026-12-08)
 // 「쓴 글」은 내가 쓴 글 앞부분만(제목·틀·오늘의 문장 없이) 짧게 — 누르면 그 글로(팀장님 2026-12-08)
 function dRecHtml(d,L,books,notes,ws,DW){ const W=ws.filter(w=>w.type!==THX_T&&!wEmpty(w));
   return `<div class="dprec"><div class="dprc"><p class="dl">${DW} 읽은 책</p>${books||`<p class="muted">아직 없어요${tipHtml("「도서」에서 「여기까지 읽음」을 남기면 여기에 쌓여요.")}</p>`}${notes.length?`<button type="button" class="dpnote" onclick="dSlipNotes('${d}')">밑줄 ${notes.length}개 보기</button>`:""}</div>
     <div class="dprc"><p class="dl">${DW} 쓴 글</p>${W.length?`<div class="dwlist">${W.map(w=>{ const t=pv({...w,body:String(w.body||"").split("\n").filter(x=>!/^\s*■/.test(x)).join("\n")},120); return `<button type="button" class="dw-slip dpw ${w.track}" onclick="go('write',{edit:'${w.id}'})" title="눌러서 이 글로 갑니다 — ${esc(wTag(w))}"><span class="dpex">${esc(t)}${t.length>=120?"…":""}</span></button>`; }).join("")}<button type="button" class="dw-more" hidden onclick="dSlipList('${d}')"></button></div>`:`<p class="muted">아직 없어요${tipHtml("「묵상」이나 「글방」에서 글을 쓰면 여기에 쪽지처럼 끼워져요.")}</p>`}</div></div>`; }
+// 「도장 일」 칸은 할 일에 합침(2026-12-08 팀장님 「도장 일도 할 일 범주」) — 0.48~0.50에 적어 둔 것은 할 일 끝에 옮김
+function dPlMigrate(d,e){ const J=e.plan?.dojo; if(!J) return; const add=J.filter(j=>(j.t||"").trim()).map(j=>({t:((j.h||"")+" "+j.t).trim()})); const P=e.plan; delete P.dojo;
+  if(add.length){ P.todo=(P.todo||[]).filter(t=>(t.t||"").trim()||t.m).concat(add); } setTimeout(()=>dTouch(d),0); }
 let DPL_T=null;
 function dPlIn(el){ const d=diaryDate, P=dPl(d,true), f=el.dataset.f, i=+el.dataset.i, v=el.value;
   if(f==="one"||f==="memo") P[f]=v;
@@ -9828,7 +9831,7 @@ function restore(input){ const f=input.files[0]; if(!f) return; const r=new File
 // ───────── 집중 시간 (뽀모도로) ─────────
 // 집중 → 짧은 쉼 → … → 네 번째 뒤 긴 쉼. 끝나는 시각(endsAt)으로 세므로 화면을 옮기거나 새로 고쳐도 이어집니다(이 기기 localStorage seojae.pomo).
 // 머리의 날 수 아래에 작은 시계가 모든 화면에서 보입니다. 맥·아이폰 방해금지는 웹앱이 직접 못 켜서 「단축어」를 불러 켭니다(설정 → 쓰는 동안 조용히).
-const POMO_DEF={focus:25,short:5,long:15,rounds:4,dnd:false,sOn:"수신록 집중 시작",sOff:"수신록 집중 끝",sound:true,autoBreak:true,idle:false,endNote:true,notify:false};
+const POMO_DEF={focus:25,short:5,long:15,rounds:4,quiet:true,dnd:false,sOn:"수신록 집중 시작",sOff:"수신록 집중 끝",sound:true,autoBreak:true,idle:false,endNote:true,notify:false};
 const pomoSet=()=>{ let o={}; try{ o=JSON.parse(localStorage.getItem("seojae-gen.pomoSet")||"{}"); }catch(_){} return Object.assign({},POMO_DEF,o); };
 async function pomoNotify(el){ if(!el.checked){ pomoSetSave("notify",false); return; }   // 켤 때만 브라우저에 허락을 물음
   let p="denied"; try{ p=Notification.permission==="default"?await Notification.requestPermission():Notification.permission; }catch(_){}
@@ -9848,23 +9851,59 @@ function pomoDayAdd(min){ const o=pomoDay(); o.n++; o.min+=min; try{ localStorag
 // 단축어 부르기 (맥·아이폰): shortcuts://run-shortcut?name=…&input=text&text=…
 function runShortcut(name,text){ if(!name) return; const a=document.createElement("a"); a.href="shortcuts://run-shortcut?name="+encodeURIComponent(name)+(text!=null?"&input=text&text="+encodeURIComponent(text):""); a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); }
 function pomoDnd(on,min){ const c=pomoSet(); if(!c.dnd) return; if(on) runShortcut(c.sOn,String(min)); else runShortcut(c.sOff); }
+// ───── 집중이 도움이 되게(2026-12-08 팀장님 「뽀모도로 시계는 도움이 되도록 · 켜면 방해금지도 함께」) ─────
+// ① 무엇에 집중할지: 오늘 플래너의 「오늘의 한 가지」·남은 할 일에서 고름(P.ctx 글·P.ctxI 할 일 번호, -1 = 오늘의 한 가지)
+// ② 방해금지(앱 안): 배경 음악 멈춤 · 새 소식 같은 창을 띄우지 않음 · 화면 꺼짐 막기(Wake Lock) — 휴대폰 자체의 방해 금지는 웹앱이 켤 수 없어
+//    아이폰은 단축어(설정 「방해금지 단축어」)로, 갤럭시는 처음 한 번 켜는 법을 알려 드림
+// ③ 끝나면 그날 플래너에 🍅(plan.pomo = {n, min}, 고른 할 일에는 p = 횟수)
+setTimeout(()=>{ if(P.on&&P.phase==="focus"&&pomoSet().quiet){ POMO_QUIET=true; document.documentElement.classList.add("pomo-quiet"); try{ BGM_HOLD.add("pomo"); }catch(_){} pomoWake(); } },0);   // 집중 중에 다시 열어도 조용히
+function piCtxList(){ const P2=S.diary?.[today()]?.plan||{}, L=[]; if((P2.one||"").trim()) L.push([-1,P2.one.trim()]);
+  (P2.todo||[]).forEach((t,i)=>{ if((t.t||"").trim()&&!t.d&&!t.m) L.push([i,t.t.trim()]); }); return L.slice(0,5); }
+function piCtxHtml(){ const L=piCtxList();
+  return `<div class="pi-ctx"><span class="pi-ctxl">무엇에 집중할까요?</span>${L.length?L.map(([i,t])=>`<button type="button" class="pill ${P.ctx===t?"on":""}" onclick="event.stopPropagation();piCtx(${i})" title="${esc(t)}">${esc(t.length>14?t.slice(0,13)+"…":t)}</button>`).join(""):`<button type="button" class="pill ghost" onclick="event.stopPropagation();PI_OPEN=false;pomoMini();DIARY_SIDE='l';go('diary')">플래너에 할 일 적기 ›</button>`}</div>`; }
+function piCtx(i){ const L=piCtxList(), x=L.find(a=>a[0]===i); if(!x) return; const same=P.ctx===x[1]; P.ctx=same?"":x[1]; P.ctxI=same?null:i; pomoSave(); if(PI) PI.dataset.k=""; pomoMini(); }
+function pomoQuietSet(on){ const o=pomoSet(); o.quiet=!!on; try{ localStorage.setItem("seojae-gen.pomoSet",JSON.stringify(o)); }catch(_){} if(on) dndGuide(false); }
+let POMO_WL=null, POMO_QUIET=false;
+async function pomoWake(){ try{ if(POMO_QUIET&&navigator.wakeLock&&!POMO_WL&&document.visibilityState==="visible"){ POMO_WL=await navigator.wakeLock.request("screen"); POMO_WL.addEventListener("release",()=>{ POMO_WL=null; }); } }catch(_){ POMO_WL=null; } }
+document.addEventListener("visibilitychange",()=>{ if(POMO_QUIET&&document.visibilityState==="visible") pomoWake(); });
+function pomoQuiet(on){ const c=pomoSet(); if(on&&!c.quiet) return; POMO_QUIET=!!on; document.documentElement.classList.toggle("pomo-quiet",POMO_QUIET);
+  try{ if(POMO_QUIET&&!BGM_PLAY) BGM_HOLD.add("pomo"); else bgmHold("pomo",POMO_QUIET); }catch(_){}
+  if(POMO_QUIET){ pomoWake(); dndGuide(true); } else { try{ POMO_WL?.release(); }catch(_){} POMO_WL=null; } }
+const isIOSdev=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isAndroid=()=>/Android/i.test(navigator.userAgent);
+// 휴대폰 방해 금지: 처음 한 번은 켜는 법을 보여 드리고, 그다음부터 갤럭시는 짧은 알림만(아이폰은 단축어를 만들어 두면 저절로)
+function dndGuide(starting){ const c=pomoSet(), seen=(()=>{ try{ return localStorage.getItem("seojae-gen.dndGuide"); }catch(_){ return "1"; } })();
+  if(!isIOSdev()&&!isAndroid()) return;
+  if(!seen){ try{ localStorage.setItem("seojae-gen.dndGuide","1"); }catch(_){} return setTimeout(dndGuideOpen,starting?500:0); }
+  if(starting&&isAndroid()) toast("🔕 휴대폰 빠른 설정에서 「방해 금지」도 켜 두세요");
+  else if(starting&&isIOSdev()&&!c.dnd) toast("🔕 제어 센터 → 「집중 모드」 → 방해 금지도 켜 두세요"); }
+function dndGuideOpen(){ const ios=isIOSdev(), c=pomoSet();
+  const ov=dSlipOpen(`<p class="dslipk">집중 시간 · 방해금지</p><h3>집중하는 동안 휴대폰도 조용히</h3><div class="dslipbody dndg">
+    <p>집중을 시작하면 수신록은 배경 음악과 알림창을 멈추고 화면이 꺼지지 않게 해요. 휴대폰 자체의 방해 금지는 웹앱이 대신 켤 수 없어서, 한 번만 이렇게 해 두세요.</p>
+    ${ios?`<ol><li><b>단축어</b> 앱 → 오른쪽 위 <b>＋</b> → 「동작 추가」에서 <b>집중 모드 설정</b>을 고르고 「방해 금지」 <b>켜기</b>로 둬요.</li><li>단축어 이름을 <b>${esc(c.sOn)}</b>로 저장해요.</li><li>같은 방법으로 「끄기」 단축어를 만들어 이름을 <b>${esc(c.sOff)}</b>로 저장해요.</li><li>아래 「단축어를 만들었어요」를 누르면, 집중을 시작하고 끝낼 때 방해 금지가 저절로 켜지고 꺼져요.</li></ol>`
+    :`<ol><li>화면 맨 위에서 아래로 쓸어 <b>빠른 설정</b>을 열어요.</li><li><b>방해 금지</b>를 눌러 켜요(끝나면 다시 눌러 꺼요).</li><li>갤럭시는 「설정 → 알림 → 방해 금지 → 예외」에서 가족 전화만 받게 해 둘 수 있어요.</li></ol>`}</div>`);
+  if(ios) ov.querySelector(".dslipacts").insertAdjacentHTML("afterbegin",`<button class="btn small ink" onclick="pomoSetSave('dnd',${!c.dnd});document.getElementById('dslipview').remove();toast(${c.dnd?"'단축어로 켜기를 껐어요'":"'이제 집중할 때 방해 금지가 저절로 켜져요'"})">${c.dnd?"단축어로 켜지 않기":"단축어를 만들었어요"}</button>`); }
+// 끝난 집중을 그날 플래너에 🍅로
+function pomoLog(min){ try{ const d=today(), e=dEntry(d,true), Q=e.plan||(e.plan={}); Q.pomo={n:(Q.pomo?.n||0)+1,min:(Q.pomo?.min||0)+min};
+  let lab=""; if(P.ctx&&P.ctxI!=null&&P.ctxI>=0&&Q.todo?.[P.ctxI]&&(Q.todo[P.ctxI].t||"").trim()===P.ctx){ Q.todo[P.ctxI].p=(Q.todo[P.ctxI].p||0)+1; lab=P.ctx; } else if(P.ctx&&P.ctxI===-1) lab=P.ctx;
+  dTouch(d); if(lab) setTimeout(()=>toast(`🍅 「${lab.length>16?lab.slice(0,15)+"…":lab}」에 집중 한 번이 쌓였어요`),2600); if(tab==="diary"&&!document.activeElement?.closest?.(".dplan,.ddy")) render(); }catch(_){} }
 function pomoStart(){
   const c=pomoSet(); if(P.waiting){ P.waiting=false; }
   const left=P.left!=null&&P.left>0?P.left:pomoLen(P.phase)*60000;
   P.on=true; P.endsAt=Date.now()+left; P.left=null; pomoSave();
-  if(P.phase==="focus") pomoDnd(true,Math.ceil(left/60000));
+  if(P.phase==="focus"){ pomoDnd(true,Math.ceil(left/60000)); pomoQuiet(true); }
   if(TG_POMO) tgPomo(false); if(PI_OPEN&&PI_AT==="tg"){ PI_OPEN=false; if(PI) PI.dataset.k=""; }   // 시계는 하나만(2026-12-08 팀장님 「세 개의 시계가 맞을까?」) — 시작하면 판을 닫고 맨 위 시계로
   pomoAudio(); pomoTick(); pomoPaint(true); }   // 알림 허락은 여기서 묻지 않음(2026-12-08 팀장님 — 누르자마자 허락 창이 떠 헷갈림) → 설정 「끝나면 화면 알림」을 켤 때만
 function pomoPause(){ if(!P.on) return; P.left=pomoLeft(); P.on=false; pomoSave(); pomoPaint(true); }
-function pomoStop(){ const wasFocus=P.phase==="focus"&&(P.on||P.left!=null); P.on=false; P.left=null; P.phase="focus"; P.round=1; P.waiting=false; P.ctx=""; pomoSave(); if(wasFocus) pomoDnd(false); pomoPaint(true); toast("집중 시간을 마쳤습니다"); }
+function pomoStop(){ const wasFocus=P.phase==="focus"&&(P.on||P.left!=null); P.on=false; P.left=null; P.phase="focus"; P.round=1; P.waiting=false; P.ctx=""; pomoSave(); if(wasFocus) pomoQuiet(false);pomoDnd(false); pomoPaint(true); toast("집중 시간을 마쳤습니다"); }
 function pomoSkip(){ pomoEnd(true); }
 function pomoNext(){ const c=pomoSet();
   if(P.phase==="focus"){ P.phase=P.round>=c.rounds?"long":"short"; }
   else { P.round=P.phase==="long"?1:P.round+1; P.phase="focus"; } }
 function pomoEnd(skipped){
   const c=pomoSet(), was=P.phase;
-  if(was==="focus"&&!skipped) pomoDayAdd(c.focus);
-  if(was==="focus") pomoDnd(false);
+  if(was==="focus"&&!skipped){ pomoDayAdd(c.focus); pomoLog(c.focus); }
+  if(was==="focus"){ pomoDnd(false); pomoQuiet(false); }
   pomoNext(); P.on=false; P.left=null;
   if(was==="focus"){ // 쉼은 저절로 시작 (설정), 집중은 내가 눌러야 시작
     if(c.autoBreak){ P.on=true; P.endsAt=Date.now()+pomoLen(P.phase)*60000; } else P.waiting=true; }
@@ -9912,7 +9951,8 @@ function pomoCardHtml(sz=188){
 // ───────── 집중 섬: 읽기·쓰기 중에는 화면 위 가운데의 작은 유리 알약 하나 (누르면 펼쳐 조작, 글을 쓰는 동안은 더 작고 옅게) ─────────
 let PI=null, PI_OPEN=false, PI_AT="hdr";   // PI_AT: 조작 창을 어디 아래에 여나 — "hdr" 머리 줄 시계 · "tg" 오늘 인사 띠의 「집중」 시계(멈춰 있을 때, 2026-12-08 팀장님 「집중을 누르면 처음부터 팝업 시계」)
 function piToggle(e){ e?.stopPropagation(); PI_OPEN=!(PI_OPEN&&PI_AT==="hdr"); PI_AT="hdr"; if(PI) PI.dataset.k=""; pomoMini(); }
-document.addEventListener("click",e=>{ if(PI_OPEN&&PI&&!PI.contains(e.target)&&!e.target.closest?.("#tgclock,.hpomo")){ PI_OPEN=false; PI.dataset.k=""; pomoMini(); } });
+// 바깥을 누르면 닫음 — 누른 시계는 그리는 사이 안쪽이 새로 바뀌어 e.target 이 떨어져 나가므로, 눌렀던 순간의 경로(composedPath)로 봄(2026-12-08 「누르면 바로 꺼져」 고침)
+document.addEventListener("click",e=>{ if(!PI_OPEN||!PI) return; const path=e.composedPath?e.composedPath():[e.target]; if(path.some(n=>n===PI||n.id==="tgclock"||n.classList?.contains("hpomo"))) return; PI_OPEN=false; PI.dataset.k=""; pomoMini(); });
 function pomoCardInView(){ const c=$("#tgclock"); if(!c||tab!=="today") return false; const r=c.getBoundingClientRect(); return r.bottom>60&&r.top<innerHeight-60; }
 // 머리 줄 입체 시계(2026-12-08 팀장님 「뽀모도로 시계는 상단에 예쁘게 입체적으로」): 집중·쉼 동안 이어진 날 알약 자리에 도톰한 시계 단추(#pomomini .hpomo) — 누르면 그 아래로 조작 창(PI .hdrpop)
 //   머리 줄이 화면 밖(컴퓨터에서 내려 읽음·휴대폰에서 쓰는 중 숨음)일 때만 예전 유리 알약(#pisle)이 위 가운데에 뜸
@@ -9938,7 +9978,7 @@ function pomoMini(){ const act=pomoActive();
   PI.innerHTML=`<button class="pi-main" onclick="piToggle(event)" title="${PH_LBL()} ${tm} — 눌러서 조작" aria-expanded="${PI_OPEN}"><span class="pi-dial">${pomoClock(24)}</span><span class="pi-ph">${PH_LBL()}</span><b class="pi-tm">${tm}</b></button>
     ${PI_OPEN?`<div class="pi-pop"><div class="pi-pdial">${pomoClock(PI&&PI.classList.contains("hdrpop")?76:132)}</div><div class="pi-pinfo"><span class="pph ${P.phase}">${PH_LBL()}</span><b class="pi-ptm">${tm}</b><span class="prounds">${pomoRounds()}</span></div>
       <div class="pctl">${pomoPlayBtn("sm")}${act?pomoIcoBtn("pomoSkip()","건너뛰기",PI_SKIP)+pomoIcoBtn("pomoStop()","그만",PI_STOP):""}${pomoIcoBtn("PI_OPEN=false;pomoStageOpen()","집중 화면",PI_FULL)}</div>
-      ${act?"":`<div class="pills plen pi-len">${[15,25,45,50].map(n=>`<button class="pill ${pc===n?"on":""}" onclick="event.stopPropagation();pomoSetSave('focus',${n})">${n}분</button>`).join("")}</div>`}</div>`:""}`;
+      ${act?"":`<div class="pills plen pi-len">${[15,25,45,50].map(n=>`<button class="pill ${pc===n?"on":""}" onclick="event.stopPropagation();pomoSetSave('focus',${n})">${n}분</button>`).join("")}</div>${piCtxHtml()}<label class="pi-dnd" onclick="event.stopPropagation()"><input type="checkbox" ${pomoSet().quiet?"checked":""} onchange="pomoQuietSet(this.checked)"><span>🔕 방해금지</span><small>음악·알림창 멈춤 · 화면 켜 둠</small></label>`}</div>`:""}`;
   if(hb&&PI_OPEN&&!wasPop) piMorph(true,tgB||$("#pomomini .hpomo")); }
 // 다이내믹 아일랜드처럼(2026-12-08 팀장님 「팝업 시계가 상단으로 들어가고 나오는 애니메이션, 아이폰 아일랜드 참조」):
 //   열 때 = 누른 시계 크기·자리에서 둥글게 부풀어 나옴(튕김) · 닫을 때 = 맨 위 시계(없으면 「집중」 시계) 속으로 오므라들어 들어감, 들어간 시계는 한 번 톡

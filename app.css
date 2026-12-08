@@ -4237,3 +4237,15 @@ html.bside .pisle.hdrpop{left:auto}
 }
 @media (max-width:700px){ .dnav{flex-wrap:nowrap} .dnav>.btn,.dnav .pills .pill,.dnav .dcalwrap>.btn{font-size:12.5px;padding:6px 9px;min-height:32px} .dnav .pills{margin-left:2px!important} .dnav .dcalwrap{margin-left:auto} }
 @media (max-width:700px){ .ddy .dhead{padding-right:118px} .ddy .dhead .ddeco{right:26px} }
+/* 집중 창: 무엇에 집중할지 · 방해금지(2026-12-08) */
+.pi-ctx{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px}
+.pi-ctxl{width:100%;font:600 11.5px var(--ui-font);color:var(--ink-soft)}
+.pi-ctx .pill{font-size:12px;padding:4px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi-dnd{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin-top:8px;padding:6px 10px;border-radius:12px;background:var(--fill,rgba(0,0,0,.04));font:600 12.5px var(--ui-font);color:var(--ink);cursor:pointer}
+.pi-dnd input{width:16px;height:16px;margin:0;accent-color:var(--sepia)}
+.pi-dnd small{margin-left:auto;font-weight:400;font-size:10.5px;color:var(--faint)}
+.dndg ol{padding-left:20px;line-height:1.7} .dndg li{margin:4px 0}
+.dppomo{margin-left:auto;font:600 12px var(--ui-font);color:#c0612f;background:color-mix(in srgb,#e8774a 10%,transparent);padding:3px 9px;border-radius:999px}
+.dptag.tom{color:#c0612f}
+html.pomo-quiet .qkfab{opacity:0;pointer-events:none}
+.pisle.hdrpop.open{max-width:calc(100vw - 16px);box-sizing:border-box}
