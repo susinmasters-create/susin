@@ -48,7 +48,7 @@ export default {
     try {
       const tk = tok ? (await sha(tok)).slice(0, 16) : "anon:" + (req.headers.get("CF-Connecting-IP") || "");
       if (!rate("rt:" + tk, tok ? 90 : 30) || !rate("rtall", 3000)) return out1({ ok: false, error: "잠시 뒤 다시 해 주세요(요청이 너무 많아요)" });
-      if (fn === "gTok") return out1({ ok: false, error: "구글 자동 잇기는 다른 창구에서 해요" });
+      if (fn === "gTok") return out1({ ok: true, result: await gTok(env, a) });   // 구글 자동 잇기(2026-12-08 앱스 스크립트에서 옮김) — 회원 열쇠 없이, 앱 주소에서 온 것만
       const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg };
       if (!F[fn]) return out1({ ok: false, error: "모르는 요청: " + fn });
       const me = await who(env, tok, ctx);   // 열쇠 없이 볼 수 있는 것은 없음
@@ -58,6 +58,23 @@ export default {
     } catch (err) { return out1({ ok: false, error: String(err && err.message || err), ...(err && err.lec === false ? { lec: false } : {}) }); }
   }
 };
+
+// ── 구글 자동 잇기(2026-12-08 팀장님 「Cloudflare로 합쳐 줘」 — 예전 앱스 스크립트 gTok_과 같은 일): 로그인 코드·다시 받기 열쇠 → 이용 열쇠
+//    앱의 OAuth 비밀번호는 일꾼 비밀 칸 G_CLIENT_SECRET에만(cf_deploy.py secret — 팀장님이 넣음). 열쇠는 저장하지 않고 바로 돌려줌
+const G_CID = "60266983515-oulnc9kb8lf5ce8l14ogngb2l9b5palm.apps.googleusercontent.com";   // 공개 값(앱 파일에도 있음)
+async function gTok(env, o) {
+  o = o || {}; const sec = String(env.G_CLIENT_SECRET || "");
+  if (o.op === "ready") return { ready: !!sec };
+  if (!sec) throw new Error("구글 자동 잇기가 아직 준비되지 않았어요");
+  let p;
+  if (o.op === "code") { const code = String(o.code || ""); if (!/^[\w\/.\-]{10,400}$/.test(code)) throw new Error("구글 로그인 코드 모양이 아닙니다"); p = { code, client_id: G_CID, client_secret: sec, redirect_uri: "postmessage", grant_type: "authorization_code" }; }
+  else if (o.op === "refresh") { const rt = String(o.rt || ""); if (!/^[\w\/.\-]{10,600}$/.test(rt)) throw new Error("다시 받기 열쇠 모양이 아닙니다"); p = { refresh_token: rt, client_id: G_CID, client_secret: sec, grant_type: "refresh_token" }; }
+  else throw new Error("없는 요청입니다");
+  const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(p) });
+  let j = {}; try { j = await r.json(); } catch (_) {}
+  if (r.status !== 200 || !j.access_token) throw new Error(j.error === "invalid_grant" ? "구글 잇기가 끝났어요 (invalid_grant) — 「구글 드라이브에 잇기」를 한 번 눌러 주세요" : "구글 열쇠를 받지 못했어요 (" + (j.error || r.status) + ")");
+  return { access_token: j.access_token, expires_in: j.expires_in || 3600, refresh_token: j.refresh_token || "", scope: j.scope || "" };
+}
 
 // ── 누구인가(구글 이용 열쇠 → 메일). 확인한 열쇠는 10분 기억(Cloudflare 캐시)
 const TOKC = new Map();

@@ -70,7 +70,7 @@ const GEN_NEWS=[
   ["🎻","피아노·첼로 골라 듣기","맨 위 ▶ 단추 왼쪽의 작은 악기 그림을 누르면 피아노 모음과 첼로 모음이 서로 바뀌어요. 곡마다 듣던 자리를 기억해서, 바꾸면 그 자리부터 서서히 커지며 이어져요.",""],
   ["🗃","맨 위가 가벼워졌어요","글씨 크기(「가가」)는 설정 → 화면 꾸미기 「보기 크기」에서, 서랍은 「글방」 홈의 「내 원고」 줄 오른쪽 「서랍」 단추에서 열어요.",""],
   ["‹","「함께」 위 단추는 한 층 위로","「함께」 맨 위 왼쪽 단추는 이제 「‹ 목록」·「‹ 오늘」처럼 갈 곳을 보여 줘요 — 펼친 글·책에서는 목록으로, 목록에서는 오늘 화면으로 가요. 휴대폰 뒤로가기·쓸어 넘기기는 지금처럼 지나온 길을 한 걸음씩 되돌아가요.",""],
-  ["🔑","구글 잇기가 멈추지 않게","휴대폰에서 구글 로그인 창을 다녀와도 「구글에 잇는 중…」에 멈춰 있지 않고, 잠시 뒤 다시 누를 수 있게 돼요.",""],
+  ["🔑","구글은 한 번만 이으면 돼요","「구글 드라이브에 잇기」를 한 번만 더 누르고 「허용」하면, 그다음부터는 앱을 다시 열어도 저절로 이어져요. 휴대폰에서 로그인 창을 다녀와도 「구글에 잇는 중…」에 멈추지 않아요.",""],
   ["🔄","새 판은 저절로","수신록이 새로 올라가면 쓰던 글을 먼저 간직하고 저절로 새 판으로 다시 열려요.",""],
   ["📜","강의록에 5차 모임 수신록 ⑧","소유정 원우의 수신록 「기도를 문에 붙이고, 그릇을 키우는 길」이 강의록에 더해졌어요.",""]]},
  {id:"2026-12-07f",date:"2026년 12월 7일",title:"게시판이 더 단단하고 간편해졌어요",items:[
@@ -265,8 +265,8 @@ function gisLoad(){ return GIS_P||(GIS_P=new Promise((ok,no)=>{ if(window.google
 // 창구에 앱 비밀이 아직 없으면(gTok ready=false) 예전처럼 한 시간짜리 열쇠만(다시 열면 「구글 드라이브에 잇기」 한 번).
 const RT_KEY="seojae-gen.drive.rt", rtGet=()=>{ try{ return localStorage.getItem(RT_KEY)||""; }catch(_){ return ""; } };
 let GTOK_OK=(()=>{ try{ return localStorage.getItem("seojae-gen.gtokOk")==="1"; }catch(_){ return false; } })(), DTOK_P=null;
-// 자동 잇기 창구: 수신록은 게시판 서버(server/Code.js gTok — 스크립트 속성 gClientId·gClientSecret)가 맡음
-async function gtCall(args){ if(!GEN) return gwCall("gTok",args); const url=BOARD_GAS; if(!url||IS_LOCAL) throw new Error("자동 잇기 창구가 아직 없어요");
+// 자동 잇기 창구: 수신록은 게시판 Cloudflare 일꾼(worker.src.js gTok — 비밀 칸 G_CLIENT_SECRET, 2026-12-08 앱스 스크립트에서 옮김)이 맡음
+async function gtCall(args){ if(!GEN) return gwCall("gTok",args); const url=BOARD_CF?BOARD_GW():BOARD_GAS; if(!url||!/^https:/.test(url)) throw new Error("자동 잇기 창구가 아직 없어요");   // 2026-12-08부터 Cloudflare 일꾼(비밀 칸 G_CLIENT_SECRET)
   const r=await fetch(url,{method:"POST",body:JSON.stringify({fn:"gTok",args}),signal:AbortSignal.timeout?AbortSignal.timeout(30000):undefined}); const j=await r.json(); if(!j.ok) throw new Error(j.error||"자동 잇기 창구가 답하지 않아요"); return j.result; }
 function gtokCheck(){ gtCall([{op:"ready"}]).then(r=>{ GTOK_OK=!!r?.ready; try{ localStorage.setItem("seojae-gen.gtokOk",GTOK_OK?"1":"0"); }catch(_){} }).catch(()=>{}); }
 async function drvRefresh(){ const rt=rtGet(); if(!rt) return null;

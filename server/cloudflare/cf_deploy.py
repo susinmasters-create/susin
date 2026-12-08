@@ -6,6 +6,7 @@
 #   python3 cf_deploy.py deploy prod            진짜 일꾼(susin-board) + 진짜 D1
 #   python3 cf_deploy.py import prod rows.json  migrate.py 결과를 D1에 넣기
 #   python3 cf_deploy.py sql prod "SELECT …"    D1에 물어보기
+#   python3 cf_deploy.py secret prod           구글 OAuth 비밀번호(GOCSPX-…)를 클립보드에서 읽어 일꾼 비밀 칸 G_CLIENT_SECRET에 넣음 — 팀장님이 직접 돌림, 값은 화면에 찍지 않음
 import json, os, re, sys, urllib.request, urllib.error, uuid
 H = os.path.dirname(os.path.abspath(__file__))
 API = "https://api.cloudflare.com/client/v4"
@@ -50,7 +51,7 @@ def deploy(which):
     src = open(os.path.join(H, "worker.js"), "rb").read()
     binds = [{"type": "d1", "name": "DB", "id": db}, {"type": "plain_text", "name": "ADMINS", "text": admins()}]
     if which == "test": binds.append({"type": "plain_text", "name": "TEST_TOKENS", "text": "1"})
-    meta = {"main_module": "worker.js", "compatibility_date": "2026-11-01", "bindings": binds}
+    meta = {"main_module": "worker.js", "compatibility_date": "2026-11-01", "bindings": binds, "keep_bindings": ["secret_text"]}   # 비밀 칸(G_CLIENT_SECRET)은 올릴 때 지우지 않고 남김
     bd = "----susin" + uuid.uuid4().hex
     body = (f"--{bd}\r\nContent-Disposition: form-data; name=\"metadata\"\r\nContent-Type: application/json\r\n\r\n{json.dumps(meta)}\r\n"
             f"--{bd}\r\nContent-Disposition: form-data; name=\"worker.js\"; filename=\"worker.js\"\r\nContent-Type: application/javascript+module\r\n\r\n").encode() + src + f"\r\n--{bd}--\r\n".encode()
@@ -65,6 +66,14 @@ def deploy(which):
     print("올림:", url, "· D1", dbname)
     return url
 
+def secret(which):
+    import subprocess
+    v = subprocess.run(["pbpaste"], capture_output=True, text=True).stdout.strip()
+    if not re.fullmatch(r"GOCSPX-[\w\-]{20,60}", v): raise SystemExit("클립보드에 구글 비밀번호(GOCSPX-…)가 없어요 — 구글 클라우드에서 복사 그림(⧉)을 누른 뒤 다시 돌려 주세요")
+    acc = account(); script = NAMES[which][0]
+    call("PUT", f"/accounts/{acc}/workers/scripts/{script}/secrets", {"name": "G_CLIENT_SECRET", "text": v, "type": "secret_text"})
+    print(f"넣음: {script} · G_CLIENT_SECRET (끝 {v[-4:]})")
+
 def do_import(which, path):
     acc = account(); db = d1(acc, NAMES[which][1], create=False); L = json.load(open(path, encoding="utf-8")); n = 0
     for s in L: q(acc, db, s["sql"], s["params"]); n += 1
@@ -75,5 +84,6 @@ if __name__ == "__main__":
     if not a or a[0] == "check": print("계정 확인됨" if account() else "")
     elif a[0] == "deploy": deploy(a[1])
     elif a[0] == "import": do_import(a[1], a[2])
+    elif a[0] == "secret": secret(a[1])
     elif a[0] == "sql":
         acc = account(); r = q(acc, d1(acc, NAMES[a[1]][1], create=False), a[2]); print(json.dumps(r[0]["results"] if isinstance(r, list) else r, ensure_ascii=False)[:3000])
