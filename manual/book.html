@@ -1,5 +1,5 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>몸을 가르치는 사람의 아침 — 수신록 상세 매뉴얼</title><meta name="robots" content="noindex"><link rel="icon" href="../favicon-32.png">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>몸을 가르치는 사람의 아침 — 수신록 상세 매뉴얼</title><meta name="robots" content="noindex"><link rel="icon" href="../favicon-32.png"><meta name="theme-color" content="#fbf7ef">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>/* 수신록 상세 매뉴얼(책) — 종이·먹 빛깔, 본문 명조, 안내 고딕 (웹·인쇄·이북 함께) */
 :root{--paper:#fbf7ef;--ink:#2a2622;--soft:#5b5249;--faint:#857a6e;--line:#e3dccf;--zhu:#b8432f;--zhu-soft:#f6e6df;--bamboo:#4f6b4a;--note:#f3efe4;--data:#eef2ec;--use:#f6ede4;--ai:#ecedf5}
@@ -62,10 +62,119 @@ sup{font-size:.7em;line-height:0}
 body.epub{background:none;font-size:1em;line-height:1.8}
 .epub .cover .cv{box-shadow:none;max-width:100%}
 .epub figure.fig{max-width:70%} .epub figure.fig.wide{max-width:100%}
+/* 이북처럼 읽기 — 웹판(book.html)에만. build.py가 <style>에 붙여 넣음 */
+body.web{font-size:var(--rfs,17px)}
+body.web.night{--paper:#1d1b18;--ink:#e9e3d8;--soft:#bdb3a5;--faint:#958a7c;--line:#3a352f;--zhu:#e07a62;--zhu-soft:#3a2823;--bamboo:#9cbf93;--note:#26231f;--data:#212720;--use:#2a241e;--ai:#22232c}
+body.web.night th{background:#2a2621} body.web.night .side{background:#22201c} body.web.night .dl a,body.web.night .sidebtn{background:#2a2621;color:var(--ink)}
+body.web.night figure.fig img{background:#fff;opacity:.92} body.web.night .cover img{opacity:.9}
+.rtop{position:fixed;left:0;right:0;top:0;z-index:30;height:48px;display:flex;align-items:center;gap:6px;padding:0 10px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:"Noto Sans KR",sans-serif;box-sizing:border-box}
+.rtop .rb{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 13px/1 "Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap}
+.rtop .rb:hover{border-color:var(--zhu)} .rtop .rb:focus-visible{outline:2px solid var(--zhu);outline-offset:2px}
+.rtop .rb[aria-pressed="true"]{background:var(--zhu);border-color:var(--zhu);color:#fff}
+.rtop .rnow{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:0 4px}
+.rtop .rnow b{font:700 13.5px/1.25 "Nanum Myeongjo",serif;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtop .rnow small{font-size:11.5px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rprog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--zhu);transition:width .15s linear}
+.rtop .rsz{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.rtop .rsz button{border:0;background:var(--paper);color:var(--ink);height:32px;padding:0 9px;font:700 13px "Noto Sans KR",sans-serif;cursor:pointer}
+.rtop .rsz button+button{border-left:1px solid var(--line)}
+.rtop .rsz button:hover{background:var(--zhu-soft)}
+@media (min-width:1000px){ body.web.navoff .side{display:none} body.web.navoff .book{margin-left:auto} }
+body.web{padding-top:48px} body.web .side{top:48px}
+body.web .sidebtn{display:none!important}
+body.web h1[id],body.web h2[id],body.web h3[id]{scroll-margin-top:64px}
+.side a[data-c].read::after{content:"✓";margin-left:.4em;color:var(--bamboo);font-weight:700}
+.side a[data-c].bk::before{content:"";display:inline-block;width:8px;height:12px;margin-right:5px;background:var(--zhu);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);vertical-align:-1px}
+.side .rmyb{display:block;width:100%;margin:4px 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:600 12.5px/1.4 "Noto Sans KR",sans-serif;text-align:left;cursor:pointer}
+.side .rmyb:hover{border-color:var(--zhu)}
+.side .rstat{margin:0 0 6px;font-size:12px;color:var(--faint)}
+.side .rstat i{display:block;height:4px;border-radius:9px;background:var(--line);margin-top:5px;overflow:hidden;font-style:normal}
+.side .rstat i span{display:block;height:100%;background:var(--bamboo)}
+main h1.bk-on,main h2.bk-on,main h3.bk-on{position:relative}
+main h1.bk-on::after,main h2.bk-on::after,main h3.bk-on::after{content:"";position:absolute;right:0;top:-.4em;width:14px;height:26px;background:var(--zhu);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+mark.rhl{color:inherit;border-radius:2px;padding:0 .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer}
+mark.rhl.y{background:rgba(255,214,77,.45)}mark.rhl.g{background:rgba(140,210,120,.42)}mark.rhl.b{background:rgba(120,180,240,.40)}mark.rhl.p{background:rgba(245,150,180,.42)}
+body.night mark.rhl.y{background:rgba(255,214,77,.28)}body.night mark.rhl.g{background:rgba(140,210,120,.26)}body.night mark.rhl.b{background:rgba(120,180,240,.28)}body.night mark.rhl.p{background:rgba(245,150,180,.28)}
+mark.rhl.note-end::after{content:"✎";font-size:.72em;margin-left:.15em;color:var(--zhu);vertical-align:.35em}
+mark.rhl.flash,.rfound{outline:2px solid var(--zhu);outline-offset:2px}
+#selbar{position:fixed;z-index:80;display:none;align-items:center;gap:4px;padding:5px 6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);font:13px "Noto Sans KR",sans-serif}
+#selbar.show{display:flex}
+#selbar .sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+#selbar .sw.on{box-shadow:0 0 0 2px var(--ink)}
+#selbar .sw.y{background:#ffd64d}#selbar .sw.g{background:#8cd278}#selbar .sw.b{background:#78b4f0}#selbar .sw.p{background:#f596b4}
+#selbar .sb{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;padding:6px 8px;border-radius:8px;cursor:pointer}
+#selbar .sb:hover{background:var(--zhu-soft)}
+#selbar .sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+#memo{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(20,16,12,.42);padding:16px}
+#memo.show{display:flex}
+#memo .mc{width:min(440px,100%);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--zhu);border-radius:12px;padding:16px;font-family:"Noto Sans KR",sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.25);box-sizing:border-box}
+#memo .mq{font-size:13.5px;color:var(--soft);margin:0 0 8px;max-height:5.2em;overflow:hidden;border-left:3px solid var(--zhu);padding-left:8px;line-height:1.6}
+#memo textarea{width:100%;box-sizing:border-box;min-height:110px;font:16px/1.6 "Noto Sans KR",sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--note);color:var(--ink);resize:vertical}
+#memo .ma{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.rbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13.5px "Noto Sans KR",sans-serif;cursor:pointer}
+.rbtn.ok{background:var(--zhu);border-color:var(--zhu);color:#fff}
+#my{position:fixed;top:0;bottom:0;right:0;width:min(390px,92vw);z-index:85;background:var(--paper);border-left:1px solid var(--line);box-shadow:0 0 24px rgba(0,0,0,.18);transform:translateX(102%);visibility:hidden;transition:transform .22s ease,visibility .22s;display:flex;flex-direction:column;font:14px "Noto Sans KR",sans-serif;color:var(--ink)}
+#my.open{transform:none;visibility:visible}
+#myScrim{position:fixed;inset:0;z-index:84;background:rgba(20,16,12,.32);display:none}
+#myScrim.show{display:block}
+#my .my-h{display:flex;align-items:center;gap:8px;padding:14px 14px 8px}
+#my .my-h b{flex:1;font:800 17px "Nanum Myeongjo",serif}
+#my .my-tabs{display:flex;gap:6px;padding:0 14px 8px}
+#my .my-tabs button{flex:1;padding:7px 6px}
+#my .my-tabs button[aria-selected="true"]{background:var(--zhu);color:#fff;border-color:var(--zhu)}
+#my .my-q{display:none;padding:0 14px 8px}
+#my.find .my-q{display:block}
+#my .my-q input{width:100%;box-sizing:border-box;font:16px "Noto Sans KR",sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--note);color:var(--ink)}
+#my .my-list{flex:1;overflow-y:auto;padding:4px 14px 12px}
+#my .my-empty{color:var(--soft);font-size:13.5px;line-height:1.7;margin:12px 2px}
+#my .my-ch{font-size:12px;font-weight:700;color:var(--soft);margin:14px 2px 4px}
+#my .it{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 8px 8px 0;margin:0 0 6px;cursor:pointer;line-height:1.6}
+#my .it:hover{border-color:var(--zhu)}
+#my .it .bar{width:4px;align-self:stretch;border-radius:0 3px 3px 0;flex:none;background:var(--zhu)}
+#my .it .bar.y{background:#ffd64d}#my .it .bar.g{background:#8cd278}#my .it .bar.b{background:#78b4f0}#my .it .bar.p{background:#f596b4}
+#my .it .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+#my .it .q{display:block} #my .it em{font-style:normal;background:rgba(255,214,77,.45);border-radius:2px}
+#my .it .nt{display:block;font-size:13px;color:var(--zhu);margin-top:3px}
+#my .it .dt{display:block;font-size:11.5px;color:var(--faint);margin-top:2px}
+#my .it .x{border:0;background:transparent;color:var(--faint);font-size:16px;cursor:pointer;padding:0 4px;line-height:1}
+#my .it.lost{opacity:.6;cursor:default}
+#my .my-f{border-top:1px solid var(--line);padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px}
+#my .my-f small{color:var(--faint);font-size:12px;line-height:1.5}
+#resume{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:75;display:none;align-items:center;gap:8px;max-width:calc(100% - 24px);box-sizing:border-box;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--zhu);border-radius:12px;padding:8px 8px 8px 12px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:14px "Noto Sans KR",sans-serif}
+#resume.show{display:flex}
+#resume span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rnext{display:flex;justify-content:space-between;gap:10px;margin:2.6em 0 0;padding-top:1em;border-top:1px dashed var(--line);font-family:"Noto Sans KR",sans-serif;font-size:14px}
+.rnext a{color:var(--soft);text-decoration:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rnext a:hover{color:var(--zhu)} .rnext a.nx{margin-left:auto;text-align:right;color:var(--ink);font-weight:600}
+#rdToast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:95;background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 15px;font:13.5px "Noto Sans KR",sans-serif;display:none;max-width:calc(100% - 32px);text-align:center}
+#rdToast.show{display:block}
+@media (max-width:640px){ .rtop{gap:4px;padding:0 6px} .rtop .rb{padding:0 9px} .rtop .rb .lb{display:none} .rtop .rsz button{padding:0 7px} }
+@media (max-width:380px){ .rtop .rnow small{display:none} .rtop .rsz{display:none} }
+@media print{ .rtop,#selbar,#memo,#my,#myScrim,#resume,#rdToast,.rnext{display:none!important} body.web{padding-top:0} }
 </style></head><body class="web">
-<nav class="side" id="side"><p class="sidet">몸을 가르치는 사람의 아침</p><p class="dl"><a href="book.pdf" download>PDF 받기</a><a href="book.epub" download>이북(EPUB) 받기</a></p><a class="t2" href="#머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭">머리말 — 몸을 가르치는 사람에게 아침 15분이 필요한 까닭</a><a class="t1" href="#1부-왜-사범에게-수신인가">1부 · 왜 사범에게 수신인가</a><a class="t2" href="#1장-몸을-가르치는-사람-마음을-비추는-사람">1장 · 몸을 가르치는 사람, 마음을 비추는 사람</a><a class="t2" href="#2장-돌아보는-사범이-자란다">2장 · 돌아보는 사범이 자란다</a><a class="t2" href="#3장-책-읽는-사범">3장 · 책 읽는 사범</a><a class="t2" href="#4장-AI-시대-사람에게-남는-일">4장 · AI 시대, 사람에게 남는 일</a><a class="t2" href="#5장-수신제도의-길-후학회가-붙드는-여섯-낱말">5장 · 수신제도의 길 — 후학회가 붙드는 여섯 낱말</a><a class="t1" href="#2부-수신록으로-사는-하루">2부 · 수신록으로 사는 하루</a><a class="t2" href="#처음-두-걸음-구글에-잇고-별명을-정해요">처음 두 걸음 — 구글에 잇고, 별명을 정해요</a><a class="t2" href="#아침-오늘-화면에서-하루를-열어요">아침 — 오늘 화면에서 하루를 열어요</a><a class="t2" href="#묵상-하루-한-사람-한-문장">묵상 — 하루 한 사람, 한 문장</a><a class="t2" href="#낮-플래너와-집중-시간">낮 — 플래너와 집중 시간</a><a class="t2" href="#저녁-감사-세-가지와-일기-한-줄">저녁 — 감사 세 가지와 일기 한 줄</a><a class="t2" href="#책-읽는-사범의-서가">책 — 읽는 사범의 서가</a><a class="t2" href="#함께-도반과-나누는-아침">함께 — 도반과 나누는 아침</a><a class="t2" href="#AI는-거들-뿐-함께-쓰는-AI">AI는 거들 뿐 — 함께 쓰는 AI</a><a class="t1" href="#3부-자라는-길">3부 · 자라는 길</a><a class="t2" href="#30일-습관의-뼈대를-세워요">30일 — 습관의 뼈대를 세워요</a><a class="t2" href="#100일-기록이-나를-비춰요">100일 — 기록이 나를 비춰요</a><a class="t2" href="#먼저-걸은-원우들-도장에서-일어난-여덟-장면">먼저 걸은 원우들 — 도장에서 일어난 여덟 장면</a><a class="t2" href="#도장으로-넓히기-사범의-아침이-아이들의-저녁이-되도록">도장으로 넓히기 — 사범의 아침이 아이들의 저녁이 되도록</a><a class="t2" href="#한-도장의-이야기-나라차태권도">한 도장의 이야기 — 나라차태권도</a><a class="t1" href="#부록">부록</a><a class="t2" href="#막힐-때">막힐 때</a><a class="t2" href="#낱말-풀이">낱말 풀이</a><a class="t2" href="#참고한-자료">참고한 자료</a></nav>
-<button class="sidebtn" onclick="document.body.classList.toggle('navon')" aria-label="차례">☰ 차례</button>
-<main class="book"><section class="cover"><img class="cv" src="img/cover.jpg" alt="몸을 가르치는 사람의 아침 — 수신록 상세 매뉴얼 — 태권도 지도자의 성찰·독서·인문학, 그리고 AI 시대"/></section><p class="dl"><a href="book.pdf" download>PDF 받기</a><a href="book.epub" download>이북(EPUB) 받기</a></p><section class="chap" data-src="00_머리말.md"><h2 id="머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭">머리말 — 몸을 가르치는 사람에게 아침 15분이 필요한 까닭</h2>
+<header class="rtop"><button class="rb" type="button" id="rToc" aria-label="차례">☰<span class="lb"> 차례</span></button>
+<div class="rnow"><b id="rNowT"></b><small id="rNowS"></small></div>
+<span class="rsz" role="group" aria-label="글자 크기"><button type="button" data-fs="-1" aria-label="글자 작게">가−</button><button type="button" data-fs="1" aria-label="글자 크게">가＋</button></span>
+<button class="rb" type="button" id="rNight" aria-pressed="false" aria-label="밤 화면">☾</button>
+<button class="rb" type="button" id="rFind" aria-label="책 안에서 찾기">⌕<span class="lb"> 찾기</span></button>
+<button class="rb" type="button" id="bmBtn" aria-pressed="false" aria-label="책갈피">🔖<span class="lb"> 책갈피</span></button>
+<button class="rb" type="button" id="myBtn" aria-label="내 표시">✎<span class="lb"> 내 표시</span></button><i class="rprog" id="rProg"></i></header>
+<div id="selbar" role="toolbar" aria-label="밑줄 긋기"><button class="sw y" type="button" data-col="y" aria-label="노랑 밑줄"></button><button class="sw g" type="button" data-col="g" aria-label="초록 밑줄"></button><button class="sw b" type="button" data-col="b" aria-label="하늘 밑줄"></button><button class="sw p" type="button" data-col="p" aria-label="분홍 밑줄"></button>
+<span class="sep"></span><button class="sb" type="button" data-act="memo">메모</button><button class="sb" type="button" data-act="copy">복사</button><button class="sb" type="button" data-act="del" hidden>지우기</button></div>
+<div id="memo" role="dialog" aria-modal="true" aria-labelledby="memoT"><div class="mc"><p class="mq" id="memoQ"></p>
+<textarea id="memoT" aria-label="메모" placeholder="이 밑줄에 남길 생각을 적어 보세요"></textarea>
+<div class="ma"><button class="rbtn" type="button" data-m="cancel">취소</button><button class="rbtn ok" type="button" data-m="save">남기기</button></div></div></div>
+<div id="myScrim"></div>
+<aside id="my" aria-label="내 표시"><div class="my-h"><b>내 표시</b><button class="rbtn" type="button" data-close aria-label="닫기">✕</button></div>
+<div class="my-tabs" role="tablist"><button class="rbtn" type="button" role="tab" data-tab="bm">책갈피</button><button class="rbtn" type="button" role="tab" data-tab="hl">밑줄·메모</button><button class="rbtn" type="button" role="tab" data-tab="find">찾기</button></div>
+<div class="my-q"><input id="myQ" type="search" placeholder="책 안에서 찾을 말" aria-label="책 안에서 찾을 말" enterkeyhint="search"></div>
+<div class="my-list" id="myList"></div>
+<div class="my-f"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="rbtn" type="button" id="myCopy">밑줄 모두 복사</button><span class="rsz2" style="display:inline-flex;gap:4px"><button class="rbtn" type="button" data-fs="-1" aria-label="글자 작게">가−</button><button class="rbtn" type="button" data-fs="1" aria-label="글자 크게">가＋</button></span></div>
+<small>책갈피·밑줄·메모·읽던 곳은 이 기기의 브라우저에만 간직돼요. 다른 기기에서는 따로 보여요.</small></div></aside>
+<div id="resume" role="status"><span id="resumeT"></span><button class="rbtn ok" type="button" id="resumeGo">이어 읽기</button><button class="rbtn" type="button" id="resumeX" aria-label="닫기">✕</button></div>
+<div id="rdToast" role="status" aria-live="polite"></div>
+<nav class="side" id="side"><p class="sidet">몸을 가르치는 사람의 아침</p><p class="rstat" id="rStat"></p><button class="rmyb" type="button" id="rMySide">✎ 내 표시 · <span id="rMyN"></span></button><p class="dl"><a href="book.pdf" download>PDF 받기</a><a href="book.epub" download>이북(EPUB) 받기</a></p><a class="t2" href="#머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭">머리말 — 몸을 가르치는 사람에게 아침 15분이 필요한 까닭</a><a class="t1" href="#1부-왜-사범에게-수신인가">1부 · 왜 사범에게 수신인가</a><a class="t2" href="#1장-몸을-가르치는-사람-마음을-비추는-사람">1장 · 몸을 가르치는 사람, 마음을 비추는 사람</a><a class="t2" href="#2장-돌아보는-사범이-자란다">2장 · 돌아보는 사범이 자란다</a><a class="t2" href="#3장-책-읽는-사범">3장 · 책 읽는 사범</a><a class="t2" href="#4장-AI-시대-사람에게-남는-일">4장 · AI 시대, 사람에게 남는 일</a><a class="t2" href="#5장-수신제도의-길-후학회가-붙드는-여섯-낱말">5장 · 수신제도의 길 — 후학회가 붙드는 여섯 낱말</a><a class="t1" href="#2부-수신록으로-사는-하루">2부 · 수신록으로 사는 하루</a><a class="t2" href="#처음-두-걸음-구글에-잇고-별명을-정해요">처음 두 걸음 — 구글에 잇고, 별명을 정해요</a><a class="t2" href="#아침-오늘-화면에서-하루를-열어요">아침 — 오늘 화면에서 하루를 열어요</a><a class="t2" href="#묵상-하루-한-사람-한-문장">묵상 — 하루 한 사람, 한 문장</a><a class="t2" href="#낮-플래너와-집중-시간">낮 — 플래너와 집중 시간</a><a class="t2" href="#저녁-감사-세-가지와-일기-한-줄">저녁 — 감사 세 가지와 일기 한 줄</a><a class="t2" href="#책-읽는-사범의-서가">책 — 읽는 사범의 서가</a><a class="t2" href="#함께-도반과-나누는-아침">함께 — 도반과 나누는 아침</a><a class="t2" href="#AI는-거들-뿐-함께-쓰는-AI">AI는 거들 뿐 — 함께 쓰는 AI</a><a class="t1" href="#3부-자라는-길">3부 · 자라는 길</a><a class="t2" href="#30일-습관의-뼈대를-세워요">30일 — 습관의 뼈대를 세워요</a><a class="t2" href="#100일-기록이-나를-비춰요">100일 — 기록이 나를 비춰요</a><a class="t2" href="#먼저-걸은-원우들-도장에서-일어난-여덟-장면">먼저 걸은 원우들 — 도장에서 일어난 여덟 장면</a><a class="t2" href="#도장으로-넓히기-사범의-아침이-아이들의-저녁이-되도록">도장으로 넓히기 — 사범의 아침이 아이들의 저녁이 되도록</a><a class="t2" href="#한-도장의-이야기-나라차태권도">한 도장의 이야기 — 나라차태권도</a><a class="t1" href="#부록">부록</a><a class="t2" href="#막힐-때">막힐 때</a><a class="t2" href="#낱말-풀이">낱말 풀이</a><a class="t2" href="#참고한-자료">참고한 자료</a></nav>
+<main class="book"><section class="cover"><img class="cv" src="img/cover.jpg" alt="몸을 가르치는 사람의 아침 — 수신록 상세 매뉴얼 — 태권도 지도자의 성찰·독서·인문학, 그리고 AI 시대"/></section><p class="dl"><a href="book.pdf" download>PDF 받기</a><a href="book.epub" download>이북(EPUB) 받기</a></p><section class="chap" data-c="머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭"><h2 id="머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭">머리말 — 몸을 가르치는 사람에게 아침 15분이 필요한 까닭</h2>
 <p>태권도 지도자는 하루 종일 몸을 가르쳐요. 발차기의 각도, 품새의 호흡, 겨루기의 거리. 그런데 학부모가 도장에 아이를 보내며 바라는 것은 발차기만이 아니에요. 인사하는 법, 참는 법, 넘어진 친구에게 손을 내미는 법이에요. 몸을 가르치는 사람이 사실은 마음도 가르치고 있는 셈이에요.</p>
 <p>마음을 가르치려면 먼저 내 마음을 들여다봐야 해요. 『대학』은 「천자로부터 보통 사람에 이르기까지 모두 몸을 닦는 것을 근본으로 삼는다」고 했어요. 노순명 대사범과 태권도 지도자들이 함께 공부하는 모임이 수신제도후학회(修身齊道後學會)예요. 「수신제도」는 몸을 닦아 길을 가지런히 한다는 뜻이고, 이 앱의 이름 「수신록(修身錄)」은 그 닦음을 날마다 적어 두는 기록이라는 뜻이에요.</p>
 <p>이 책은 두 가지를 하려고 해요.</p>
@@ -80,9 +189,9 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 </ul></div>
 
 <p>수련은 날마다 하는 것이에요. 이 책도 날마다 조금씩 펼쳐 주세요.</p>
-<p><strong>몸을 닦는 사람이 마음도 가르쳐요.</strong></p></section><section class="chap" data-src="10_1부_1장_몸과마음.md"><h1 id="1부-왜-사범에게-수신인가" class="part">1부 · 왜 사범에게 수신인가</h1>
+<p><strong>몸을 닦는 사람이 마음도 가르쳐요.</strong></p></section><section class="chap" data-c="1부-왜-사범에게-수신인가"><h1 id="1부-왜-사범에게-수신인가" class="part">1부 · 왜 사범에게 수신인가</h1>
 <p>1부는 「왜」를 묻는 자리예요. 기술을 잘 가르치는 사범에게 왜 묵상과 독서, 인문학이 필요한지 — 코칭 연구, 태권도 연구, 읽기와 쓰기의 자료, AI 시대의 연구를 차례로 살피고, 끝으로 수신제도후학회가 붙드는 여섯 낱말로 그 길을 정리해요. 숫자는 원문이나 공식 발표로 확인한 것만 옮겼고(언론 보도로만 확인한 것은 그렇게 밝혔고), 효과가 작은 것은 작다고 적었어요.</p>
-<h2 id="1장-몸을-가르치는-사람-마음을-비추는-사람">1장 · 몸을 가르치는 사람, 마음을 비추는 사람</h2>
+</section><section class="chap" data-c="1장-몸을-가르치는-사람-마음을-비추는-사람"><h2 id="1장-몸을-가르치는-사람-마음을-비추는-사람">1장 · 몸을 가르치는 사람, 마음을 비추는 사람</h2>
 <p>머리말에서 말했듯, 부모님이 도장에 바라는 인사와 참을성은 교본만으로 가르쳐지지 않아요. 아이는 사범의 말보다 사범의 모습을 먼저 배워요. 그래서 사범의 수련은 도복을 벗은 뒤에도 이어져야 해요.</p>
 <h3 id="좋은-지도자는-세-가지를-안다">좋은 지도자는 세 가지를 안다</h3>
 <p>코칭 연구에서 가장 널리 인용되는 정의 가운데 하나는 캐나다의 코테와 미국의 길버트가 2009년에 내놓은 것이에요. 두 사람은 좋은 코치를 「전문 지식, 사람을 대하는 지식, 그리고 자기 자신을 아는 지식을 알맞게 섞어 쓰는 사람」이라고 정의했어요. 그리고 코칭의 결과로 선수의 능력·자신감·관계와 함께 <strong>인격</strong>을 꼽았어요.</p>
@@ -106,7 +215,7 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 <p>도장을 둘러싼 형편은 녹록지 않아요. 학령인구가 줄고, 2023년 한 해에만 태권도장 244곳이 문을 닫았다는 행정안전부 자료가 보도되었어요. 연구자들은 도장이 아이들만의 학원에서 <strong>평생 수련과 지역 공동체의 자리</strong>로 바뀌어야 한다고 권해요. 성인 수련생과 부모님을 오래 머물게 하는 힘은 결국 지도자의 깊이에서 나와요. 한 원로 사범은 이렇게 짚었어요 — 태권도에서 「도」가 빠지고 「태권」만 남으면 오래가지 못한다고요.</p>
 <div class="box use"><p class="boxlab">수신록에서는</p><p>날마다의 인성 묵상은 그날의 덕목 하나를 사범 자신에게 먼저 비춰요. 묵상 카드의 「오늘 도장에서」에 적힌 한 가지가 그날 수업의 한마디가 되면, 의미가 아이에게 건너가요.</p></div>
 
-<p><strong>기술은 몸이 가르치고, 의미는 삶이 가르쳐요.</strong></p></section><section class="chap" data-src="11_1부_2장_성찰.md"><h2 id="2장-돌아보는-사범이-자란다">2장 · 돌아보는 사범이 자란다</h2>
+<p><strong>기술은 몸이 가르치고, 의미는 삶이 가르쳐요.</strong></p></section><section class="chap" data-c="2장-돌아보는-사범이-자란다"><h2 id="2장-돌아보는-사범이-자란다">2장 · 돌아보는 사범이 자란다</h2>
 <p>경력이 쌓이면 실력도 저절로 쌓일까요? 연구자들은 「돌아볼 때 쌓인다」고 답해요. 같은 10년이라도 하루하루를 돌아본 10년과 그냥 지나간 10년은 다르게 남아요.</p>
 <h3 id="경험에-돌아봄을-더하면">경험에 돌아봄을 더하면</h3>
 <p>미국의 철학자 쇤은 1983년 『성찰하는 실천가』에서, 전문가는 교과서를 그대로 적용하는 사람이 아니라 <strong>일하는 도중에, 그리고 일한 뒤에 스스로 돌아보며</strong> 실력을 쌓는 사람이라고 했어요. 코치 연구는 이 생각을 이어받았어요. 길버트와 트루델은 한 시즌 동안 모범 유소년 코치 여섯 명을 지켜보았는데, 모두 돌아보며 지도 방법을 만들고 다듬고 있었어요.</p>
@@ -130,7 +239,7 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 <li>태권도장 지도자의 감정노동과 직무소진을 다룬 연구(류동수·김수정, 2016)와, 회복탄력성이 높은 사범일수록 직무 스트레스가 낮았다는 국내 조사 연구들이 있어요.</li>
 </ul></div>
 
-<p><strong>하루를 돌아보는 한 줄이, 십 년을 가르치는 힘이 돼요.</strong></p></section><section class="chap" data-src="12_1부_3장_독서.md"><h2 id="3장-책-읽는-사범">3장 · 책 읽는 사범</h2>
+<p><strong>하루를 돌아보는 한 줄이, 십 년을 가르치는 힘이 돼요.</strong></p></section><section class="chap" data-c="3장-책-읽는-사범"><h2 id="3장-책-읽는-사범">3장 · 책 읽는 사범</h2>
 <p>「요즘 누가 책을 읽나요」라는 말은 절반쯤 맞아요. 그래서 책 읽는 사범은 더 귀해요.</p>
 <h3 id="이미-드문-사람">이미 드문 사람</h3>
 <p>문화체육관광부의 「국민 독서실태 조사」에 따르면 2023년 한 해 책을 한 권이라도 읽거나 들은 성인은 43.0%였어요. 1994년 조사를 시작한 이래 가장 낮았어요. 2025년 조사에서는 38.5%로 더 내려갔어요. 읽기 어려운 이유 1·2위는 「일 때문에 시간이 없어서」와 「스마트폰 같은 다른 매체 때문에」였어요. 사범의 하루가 꼭 그래요. 저녁 수업이 끝나면 지치고, 손에는 휴대폰이 있어요.</p>
@@ -155,7 +264,7 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 <div class="box use"><p class="boxlab">수신록에서는</p><p>「도서」의 「새 책 꽂기」로 지금 읽는 책을 꽂고 쪽수를 적으면 진도가 쌓여요. 밑줄을 그은 문장에 한 줄 생각을 달아 두면, 다음 날 묵상과 수업의 재료가 돼요. 다 읽은 책은 서가에 꽂혀 한 해의 공부가 눈에 보여요.</p></div>
 
 <figure class="fig"><img src="img/books.jpg" alt="읽는 사범의 서가 — 읽는 중인 책과 다 읽은 책" loading="lazy"/><figcaption>읽는 사범의 서가 — 읽는 중인 책과 다 읽은 책</figcaption></figure>
-<p><strong>하루 한 쪽이 사범을 남다르게 만들어요.</strong></p></section><section class="chap" data-src="13_1부_4장_AI시대.md"><h2 id="4장-AI-시대-사람에게-남는-일">4장 · AI 시대, 사람에게 남는 일</h2>
+<p><strong>하루 한 쪽이 사범을 남다르게 만들어요.</strong></p></section><section class="chap" data-c="4장-AI-시대-사람에게-남는-일"><h2 id="4장-AI-시대-사람에게-남는-일">4장 · AI 시대, 사람에게 남는 일</h2>
 <p>이제 휴대폰에 물으면 품새 순서도, 수업 계획도, 학부모께 보낼 안내문도 몇 초 만에 나와요. 그렇다면 사범이 굳이 읽고, 쓰고, 돌아볼 까닭이 있을까요? 연구들을 이어 보면 오히려 <strong>지금이 그 까닭이 가장 큰 때</strong>예요. 이 장은 그 이야기를 네 걸음으로 정리해요.</p>
 <h3 id="첫째-걸음-남이-대신-차-준-발차기는-내-것이-되지-않는다">첫째 걸음 — 남이 대신 차 준 발차기는 내 것이 되지 않는다</h3>
 <p>2025년 미국 학술지 『PNAS』에 실린 실험이 있어요. 고등학생 약 1,000명이 수학을 연습할 때, 한 무리에게는 일반 AI(GPT-4)를 마음껏 쓰게 했어요. 연습 때 점수는 AI 없이 연습한 학생들보다 48%나 높았어요. 그런데 AI 없이 본 시험에서는 AI를 아예 안 쓴 학생들보다 <strong>17% 더 못했어요.</strong> 답을 그냥 묻는 「목발」로 썼기 때문이에요. 스스로 생각하도록 힌트만 주게 만든 AI를 쓴 무리는 이런 손해가 거의 없었어요.</p>
@@ -194,7 +303,7 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 
 <div class="box try"><p class="boxlab">오늘 해 볼 것</p><p>오늘 AI에게 묻고 싶은 것이 생기면, 묻기 전에 내 생각을 한 줄 먼저 적어 보세요. 그다음 AI의 답과 견주어 보면, 생각을 떠넘기는 대신 생각을 키우게 돼요.</p></div>
 
-<p><strong>AI가 답을 주는 시대일수록, 물음을 가진 사람이 가르쳐요.</strong></p></section><section class="chap" data-src="15_1부_5장_후학회의길.md"><h2 id="5장-수신제도의-길-후학회가-붙드는-여섯-낱말">5장 · 수신제도의 길 — 후학회가 붙드는 여섯 낱말</h2>
+<p><strong>AI가 답을 주는 시대일수록, 물음을 가진 사람이 가르쳐요.</strong></p></section><section class="chap" data-c="5장-수신제도의-길-후학회가-붙드는-여섯-낱말"><h2 id="5장-수신제도의-길-후학회가-붙드는-여섯-낱말">5장 · 수신제도의 길 — 후학회가 붙드는 여섯 낱말</h2>
 <p>수신록은 수신제도후학회(修身齊道後學會)의 공부에서 태어났어요. 후학회는 노순명 대사범(태권도 9단, 호 해봉)이 태권도 지도자들과 함께 2026년 4월에 연 공부 모임이에요. 첫 모임에서 대사범은 이 모임을 지식을 쌓는 곳이 아니라, 배운 것을 지혜로 다듬어 저마다의 길을 내는 곳이라고 소개했어요. 한 해 다섯 번 모여 강의를 듣고, 원우(모임의 회원끼리 부르는 말)들이 자기 도장에 옮겨 본 것을 발표하고, 한 해의 끝에는 저마다의 「수신록」을 내놓아요.</p>
 <p>이 장은 후학회 모임에서 되풀이해 다루는 생각을 여섯 낱말로 정리하고, 그것이 수신록 앱의 어느 자리와 이어지는지 보여 드려요. 강의 자료는 회원 전용이라 길게 옮겨 적지 않고, 뜻을 풀어 쓰고 짧은 말 몇 마디만 그대로 옮겼어요.</p>
 <h3 id="수신-修身-닦음은-곧-다스림">수신(修身) — 닦음은 곧 다스림</h3>
@@ -286,23 +395,23 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 </tr>
 </tbody>
 </table>
-<p><strong>여섯 낱말은 결국 한마디예요 — 나부터, 날마다, 적으며.</strong></p></section><section class="chap" data-src="20_2부_수신록의하루.md"><h1 id="2부-수신록으로-사는-하루" class="part">2부 · 수신록으로 사는 하루</h1>
+<p><strong>여섯 낱말은 결국 한마디예요 — 나부터, 날마다, 적으며.</strong></p></section><section class="chap" data-c="2부-수신록으로-사는-하루"><h1 id="2부-수신록으로-사는-하루" class="part">2부 · 수신록으로 사는 하루</h1>
 <p>1부에서 「왜」를 이야기했다면, 2부는 「어떻게」예요. 한 사범의 하루를 따라가며 수신록의 각 자리가 무엇을 기르는지 보여 드릴게요. 2부의 「김 사범」은 여러 원우의 쓰임을 모아 만든 <strong>예시 인물</strong>이에요.</p>
 <figure class="fig wide"><img src="img/daycycle-wide.svg" alt="수신록의 하루 — 아침 묵상에서 저녁 감사까지, 그리고 책과 함께" loading="lazy"/><figcaption>수신록의 하루 — 아침 묵상에서 저녁 감사까지, 그리고 책과 함께</figcaption></figure>
-<h2 id="처음-두-걸음-구글에-잇고-별명을-정해요">처음 두 걸음 — 구글에 잇고, 별명을 정해요</h2>
+</section><section class="chap" data-c="처음-두-걸음-구글에-잇고-별명을-정해요"><h2 id="처음-두-걸음-구글에-잇고-별명을-정해요">처음 두 걸음 — 구글에 잇고, 별명을 정해요</h2>
 <p>수신록을 처음 열면 두 걸음을 먼저 안내해요. 하나는 <strong>구글에 잇기</strong>, 또 하나는 <strong>「함께」 별명 만들기</strong>예요.</p>
 <figure class="fig"><img src="img/welcome.jpg" alt="처음 여는 분께 보이는 「처음 두 걸음」 창" loading="lazy"/><figcaption>처음 여는 분께 보이는 「처음 두 걸음」 창</figcaption></figure>
 <p><strong>구글에 잇기</strong>를 하면 쓴 글이 내 구글 드라이브의 「수신록」 폴더에 간직돼요. 수신록은 이 앱이 만든 파일만 보고 고칠 수 있어서, 드라이브의 다른 파일은 볼 수 없어요. 휴대폰을 바꾸거나 도장 컴퓨터에서 열어도 같은 기록이 이어지는 까닭이 여기에 있어요.</p>
 <p><strong>별명</strong>은 「함께」 게시판에서 원우들에게 보일 이름이에요. 메일 주소는 보이지 않아요. 「분당 김사범」, 「새벽발차기」처럼 편하게 지어 주세요.</p>
 <div class="box use"><p class="boxlab">수신록에서는 — 나중에 해도 괜찮아요</p><p>「나중에 할게요」를 눌러도 바로 쓸 수 있어요. 별명은 설정 맨 위 「게시판 별명」에서, 구글 잇기는 설정 아래쪽 「기록 지키기」 묶음에서 언제든 할 수 있어요.</p></div>
 
-<h2 id="아침-오늘-화면에서-하루를-열어요">아침 — 오늘 화면에서 하루를 열어요</h2>
+</section><section class="chap" data-c="아침-오늘-화면에서-하루를-열어요"><h2 id="아침-오늘-화면에서-하루를-열어요">아침 — 오늘 화면에서 하루를 열어요</h2>
 <p>김 사범은 새벽 수련을 마치고 커피를 내리며 수신록을 열어요. <strong>오늘 화면</strong>은 하루의 지도예요.</p>
 <figure class="fig"><img src="img/today.jpg" alt="오늘 화면 — 인사, 집중 시계, 오늘의 체크, 이달의 인성, 오늘의 플래너" loading="lazy"/><figcaption>오늘 화면 — 인사, 집중 시계, 오늘의 체크, 이달의 인성, 오늘의 플래너</figcaption></figure>
 <p>맨 위 인사는 시간대(새벽·아침·한낮·저녁·밤)와 절기에 따라 바뀌어요. 그 아래 세 칸 — <strong>감사·일기, 묵상, 책 읽기</strong> — 은 오늘 한 일이 체크되는 자리예요(설정에서 「기독교 메뉴」를 켜면 큐티 칸이 더해져요). 다 채우지 못해도 괜찮아요. 수신록은 「몇 개를 했나」보다 「이어지고 있나」를 봐요. 맨 위 「○일째 이어지는 아침」은 빠지지 않고 이어 온 날의 수예요.</p>
 <div class="box note"><p class="boxlab">곁들여 읽기 — 왜 할 일이 넷뿐일까요</p><p>해야 할 일이 많으면 아무것도 하지 않게 돼요. 수신록은 하루의 일을 넷으로 줄였어요. 아침에 묵상 한 편과 책 몇 쪽, 저녁에 감사 세 가지와 일기 한 줄. 모두 합쳐 15분이면 충분해요.</p></div>
 
-<h2 id="묵상-하루-한-사람-한-문장">묵상 — 하루 한 사람, 한 문장</h2>
+</section><section class="chap" data-c="묵상-하루-한-사람-한-문장"><h2 id="묵상-하루-한-사람-한-문장">묵상 — 하루 한 사람, 한 문장</h2>
 <p><strong>묵상</strong>을 누르면 그날의 인성 묵상이 펼쳐져요. 달마다 하나의 인성 덕목(예: 12월은 「협동」)을 정하고, 날마다 그 덕목을 비추는 명언 하나와 그 말을 남긴 사람의 이야기를 실었어요.</p>
 <figure class="fig"><img src="img/medcard.jpg" alt="묵상 화면 — 이달의 덕목, 사자성어, 그날의 말과 그림" loading="lazy"/><figcaption>묵상 화면 — 이달의 덕목, 사자성어, 그날의 말과 그림</figcaption></figure>
 <p>묵상 카드는 네 칸으로 되어 있어요.</p>
@@ -326,14 +435,14 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 <h3 id="넓은-화면에서는-오늘의-낙관">넓은 화면에서는 「오늘의 낙관」</h3>
 <p>도장 컴퓨터처럼 넓은 화면에서는 노트 오른쪽에 주홍 도장 <strong>「오늘의 낙관」</strong>이 보여요. 옛 선비들이 글씨를 다 쓰고 도장을 찍었듯, 묵상을 마치고 도장 자리를 누르면 저장되고 「함께」에도 올라가요. 「비밀글」에 체크하면 나만 보게 저장돼요.</p>
 <figure class="fig wide"><img src="img/medpc.jpg" alt="PC 묵상 화면 — 오른쪽의 「오늘의 낙관」 카드" loading="lazy"/><figcaption>PC 묵상 화면 — 오른쪽의 「오늘의 낙관」 카드</figcaption></figure>
-<h2 id="낮-플래너와-집중-시간">낮 — 플래너와 집중 시간</h2>
+</section><section class="chap" data-c="낮-플래너와-집중-시간"><h2 id="낮-플래너와-집중-시간">낮 — 플래너와 집중 시간</h2>
 <p><strong>다이어리</strong>의 왼쪽 면은 오늘의 플래너예요. 맨 위 「오늘의 한 가지」는 오늘 이것만은 꼭 해낼 일이에요. 아래에 할 일을 적고, 끝내면 체크해요. 끝낸 일은 끝낸 순서대로 아래로 내려가요.</p>
 <figure class="fig"><img src="img/plan.jpg" alt="다이어리 왼쪽 — 오늘의 플래너" loading="lazy"/><figcaption>다이어리 왼쪽 — 오늘의 플래너</figcaption></figure>
 <p>상담 준비처럼 마음을 모아야 할 일에는 <strong>집중 시간</strong>을 켜요. 오늘 화면의 시계를 누르면 25분(15·45·50분도) 집중 창이 열리고, 플래너의 할 일 가운데 무엇에 집중할지 고를 수 있어요. 「🔕 방해금지」를 켜면 그동안 음악이 멈추고 알림 창도 뜨지 않아요. 창은 오른쪽 위 ✕로 닫아요.</p>
 <figure class="fig"><img src="img/pomo.jpg" alt="집중 시간 — 할 일 고르기와 방해금지" loading="lazy"/><figcaption>집중 시간 — 할 일 고르기와 방해금지</figcaption></figure>
 <div class="box note"><p class="boxlab">곁들여 읽기 — 사범의 시간은 왜 늘 모자랄까요</p><p>도장의 하루는 수업, 차량, 상담, 행정이 쉴 새 없이 이어져요. 집중 25분은 그 사이에 「나를 위해 따로 떼어 둔 시간」이에요. 끝난 집중은 그날 플래너에 🍅로 남아, 내가 시간을 어디에 썼는지 돌아보게 해 줘요.</p></div>
 
-<h2 id="저녁-감사-세-가지와-일기-한-줄">저녁 — 감사 세 가지와 일기 한 줄</h2>
+</section><section class="chap" data-c="저녁-감사-세-가지와-일기-한-줄"><h2 id="저녁-감사-세-가지와-일기-한-줄">저녁 — 감사 세 가지와 일기 한 줄</h2>
 <p>수업을 마친 저녁, 다이어리의 오른쪽 면을 열어요. <strong>오늘의 감사</strong> 세 칸과 <strong>오늘 일기</strong>가 있어요.</p>
 <figure class="fig"><img src="img/thx.jpg" alt="다이어리 오른쪽 — 오늘의 감사와 일기" loading="lazy"/><figcaption>다이어리 오른쪽 — 오늘의 감사와 일기</figcaption></figure>
 <p>감사는 크지 않아도 돼요. 김 사범은 「차량 운행을 대신 맡아 준 부사범님」, 「오늘 화내지 않고 끝까지 기다려 준 나 자신」을 적었어요. 감사를 나 자신에게도 돌리는 연습은 지친 지도자에게 특히 중요해요.</p>
@@ -341,14 +450,14 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 <figure class="fig wide"><img src="img/diarypc.jpg" alt="PC에서는 두 쪽이 나란히 펼쳐져요" loading="lazy"/><figcaption>PC에서는 두 쪽이 나란히 펼쳐져요</figcaption></figure>
 <div class="box use"><p class="boxlab">수신록에서는 — 하루 세 번 알림</p><p>설정 맨 위 「하루 세 번 알림」에서 「알림 켜기」를 누르면 아침 8시에 오늘의 문장, 낮 12시에 도장에서 건넬 한마디, 밤 10시에 하루 돌아보기가 와요(시각은 「시각 바꾸기」로 바꿀 수 있어요). 알림을 누르면 쓰는 곳이 바로 열려요. 아이폰은 홈 화면에 추가한 수신록에서 켜 주세요.</p></div>
 
-<h2 id="책-읽는-사범의-서가">책 — 읽는 사범의 서가</h2>
+</section><section class="chap" data-c="책-읽는-사범의-서가"><h2 id="책-읽는-사범의-서가">책 — 읽는 사범의 서가</h2>
 <p><strong>도서</strong>에서 지금 읽는 책을 꽂아 두고, 읽은 쪽수를 적고, 밑줄을 남겨요. 「새 책 꽂기」에 책 이름이나 지은이를 넣으면 표지와 책 정보를 찾아 줘요. 맨 위 「이달의 추천 책」은 사범님들께 권하는 책이에요.</p>
 <figure class="fig"><img src="img/books.jpg" alt="도서 — 새 책 꽂기와 이달의 추천 책" loading="lazy"/><figcaption>도서 — 새 책 꽂기와 이달의 추천 책</figcaption></figure>
 <figure class="fig"><img src="img/shelf.jpg" alt="읽는 중인 책 — 가운데 꽂힌 책이 「지금 읽는 중」" loading="lazy"/><figcaption>읽는 중인 책 — 가운데 꽂힌 책이 「지금 읽는 중」</figcaption></figure>
 <p>밑줄은 문장과 쪽수, 그리고 <strong>한 줄 생각</strong>을 함께 적어요. 김 사범은 『논어』의 「배우고 때때로 익히면」에 「익힘(習)은 날갯짓을 거듭하는 새의 모습 — 품새 반복과 같다」고 적었어요. 이 한 줄이 인문학이 도장으로 들어오는 문이에요.</p>
 <figure class="fig"><img src="img/notes.jpg" alt="오늘 화면에 다시 떠오르는 「오늘 남긴 밑줄」과 「이번 주의 아침」" loading="lazy"/><figcaption>오늘 화면에 다시 떠오르는 「오늘 남긴 밑줄」과 「이번 주의 아침」</figcaption></figure>
 <p>다 읽은 책에는 독후감을 남겨요. 「책을 읽고 도장에서 무엇을 바꿀까」를 한 문단으로 적는 것만으로도 책은 지식이 아니라 실천이 돼요.</p>
-<h2 id="함께-도반과-나누는-아침">함께 — 도반과 나누는 아침</h2>
+</section><section class="chap" data-c="함께-도반과-나누는-아침"><h2 id="함께-도반과-나누는-아침">함께 — 도반과 나누는 아침</h2>
 <p>「함께」는 원우들이 묵상, 감사, 책 읽기를 나누는 게시판이에요. 구글로 이어 별명을 정한 원우만 읽을 수 있어요.</p>
 <figure class="fig"><img src="img/board.jpg" alt="「함께」 게시판 — 묵상·감사일기·책읽기" loading="lazy"/><figcaption>「함께」 게시판 — 묵상·감사일기·책읽기</figcaption></figure>
 <ul>
@@ -358,7 +467,7 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 </ul>
 <div class="box note"><p class="boxlab">곁들여 읽기 — 왜 혼자가 아니라 함께일까요</p><p>수련은 혼자 하는 것이지만, 꾸준함은 함께할 때 나와요. 같은 덕목, 같은 문장을 읽은 원우가 다른 도장에서 어떻게 살아 냈는지 읽는 일은 그 자체로 배움이에요. 『예기』가 말한 교학상장(敎學相長), 가르치고 배우며 함께 자라는 일이에요.</p></div>
 
-<h2 id="AI는-거들-뿐-함께-쓰는-AI">AI는 거들 뿐 — 함께 쓰는 AI</h2>
+</section><section class="chap" data-c="AI는-거들-뿐-함께-쓰는-AI"><h2 id="AI는-거들-뿐-함께-쓰는-AI">AI는 거들 뿐 — 함께 쓰는 AI</h2>
 <p>수신록에는 글쓰기를 돕는 AI가 있어요. 열쇠(AI 회사에서 받는 개인 사용 번호) 없이 함께 쓰는 무료 AI가 기본이고, 내 제미나이·클로드 열쇠가 있으면 설정 → 쓰기 → 「AI 열쇠」에 넣어 더 좋은 답을 받을 수 있어요.</p>
 <figure class="fig"><img src="img/aikey.jpg" alt="설정 → 쓰기 → AI 열쇠" loading="lazy"/><figcaption>설정 → 쓰기 → AI 열쇠</figcaption></figure>
 <p>수신록의 AI는 원칙이 분명해요.</p>
@@ -369,9 +478,9 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 </ul>
 <div class="box ai"><p class="boxlab">AI와 함께 — 왜 이렇게 만들었을까요</p><p>1부 4장에서 보았듯, AI에 생각을 통째로 맡기면 스스로 생각하는 힘이 약해질 수 있다는 연구들이 나오고 있어요. 수신록은 AI를 「대신 써 주는 기계」가 아니라 「곁에서 묻는 조교」로 두었어요.</p></div>
 
-<p><strong>하루의 네 자리가 쌓이면, 그것이 사범의 수련 일지가 돼요.</strong></p></section><section class="chap" data-src="30_3부_자라는길.md"><h1 id="3부-자라는-길" class="part">3부 · 자라는 길</h1>
+<p><strong>하루의 네 자리가 쌓이면, 그것이 사범의 수련 일지가 돼요.</strong></p></section><section class="chap" data-c="3부-자라는-길"><h1 id="3부-자라는-길" class="part">3부 · 자라는 길</h1>
 <p>한 번 읽는 것으로는 아무것도 바뀌지 않아요. 품새가 그렇듯, 수신도 되풀이에서 자라요. 3부는 수신록을 30일, 100일 이어 가는 길, 먼저 걸어간 후학회 원우들의 장면, 그 열매를 도장으로 넓히는 길, 그리고 수신록과 가장 가까이 있는 한 도장의 이야기를 담았어요.</p>
-<h2 id="30일-습관의-뼈대를-세워요">30일 — 습관의 뼈대를 세워요</h2>
+</section><section class="chap" data-c="30일-습관의-뼈대를-세워요"><h2 id="30일-습관의-뼈대를-세워요">30일 — 습관의 뼈대를 세워요</h2>
 <p>처음 30일은 「잘 쓰기」가 아니라 「빠지지 않기」가 목표예요.</p>
 <table>
 <thead>
@@ -407,7 +516,7 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 <div class="box try"><p class="boxlab">오늘 해 볼 것 — 첫 주의 약속</p><p>알람 대신 「하루 세 번 알림」의 아침 8시 알림을 켜 두세요. 알림을 누르면 묵상이 바로 열려요.</p></div>
 
 <p>이어진 날이 끊겨도 괜찮아요. 수신록은 끊긴 날을 탓하지 않고, 다시 시작한 날을 반겨요. 일요일처럼 쉬는 날은 앞뒤 날이 이어지면 끊긴 것으로 치지 않아요.</p>
-<h2 id="100일-기록이-나를-비춰요">100일 — 기록이 나를 비춰요</h2>
+</section><section class="chap" data-c="100일-기록이-나를-비춰요"><h2 id="100일-기록이-나를-비춰요">100일 — 기록이 나를 비춰요</h2>
 <p>100일쯤 지나면 기록이 쌓여 거울이 돼요.</p>
 <ul>
 <li><strong>묵상을 다시 읽기</strong> — 석 달 전 「다짐」을 다시 읽어 보세요. 지킨 다짐과 잊은 다짐이 보여요.</li>
@@ -415,7 +524,7 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 <li><strong>밑줄 모아 보기</strong> — 한 권을 다 읽으면 밑줄과 한 줄 생각을 이어 붙여 독후감 한 편을 써 보세요.</li>
 <li><strong>글방에서 원고로</strong> — 쌓인 묵상과 독후감은 메뉴의 「글방」에서 원고로 엮을 수 있어요. 도장 소식지, 학부모 편지, 언젠가 쓸 책의 씨앗이 돼요.</li>
 </ul>
-<h2 id="먼저-걸은-원우들-도장에서-일어난-여덟-장면">먼저 걸은 원우들 — 도장에서 일어난 여덟 장면</h2>
+</section><section class="chap" data-c="먼저-걸은-원우들-도장에서-일어난-여덟-장면"><h2 id="먼저-걸은-원우들-도장에서-일어난-여덟-장면">먼저 걸은 원우들 — 도장에서 일어난 여덟 장면</h2>
 <p>후학회 원우들은 강의에서 받은 꼭지 하나를 저마다의 도장으로 가져갔어요. 아래는 모임에서 발표된 실제 장면이에요. 도장과 아이들의 이름은 빼고 적었어요.</p>
 <h3 id="불합격-뒤의-모소대나무">불합격 뒤의 모소대나무</h3>
 <p>한 원우의 도장에서 심사 날 여러 아이가 떨어졌어요. 그는 아이들을 다그치는 대신, 모임에서 배운 모소대나무 이야기를 아이와 부모에게 들려주었어요. 그리고 「나도 한 가지를 오래 걸려 배우는 선수였다」고 털어놓으며 다음 심사까지 곁에 있겠다고 약속했어요. 다음 심사에서 그 아이들은 모두 합격했어요. 그는 그해의 흔들림을 남 탓으로 돌리지 않고 「나는 얼마나 깊이 뿌리내렸나」를 묻는 거울로 삼았다고 해요.</p>
@@ -437,7 +546,7 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 <p>한 원우는 지행합일을 심사 절차로 옮겼어요. 심사를 합격과 불합격을 가르는 날이 아니라, 아이가 얼마나 자랐는지 함께 짚는 날로 바꾸었어요. 그리고 그 발표의 결론은 아이가 아니라 지도자를 향했어요. 아이를 다스리기 전에 지도자가 먼저 자기를 다스려야 한다는 것이에요.</p>
 <div class="box note"><p class="boxlab">곁들여 읽기 — 여덟 장면에 함께 있는 것</p><p>일곱 원우의 여덟 장면 모두 거창한 것이 아니었어요. 이야기 하나, 메모 다시 읽기, 칠판의 질문, 문에 붙인 종이 한 장, 한 번만 해 보기, 같이 쉬는 숨, 말 한 번 거르기, 심사를 다시 짜기. <strong>작게, 날마다, 적으며 돌아보기</strong> — 수신록이 돕고 싶은 것이 바로 이것이에요.</p></div>
 
-<h2 id="도장으로-넓히기-사범의-아침이-아이들의-저녁이-되도록">도장으로 넓히기 — 사범의 아침이 아이들의 저녁이 되도록</h2>
+</section><section class="chap" data-c="도장으로-넓히기-사범의-아침이-아이들의-저녁이-되도록"><h2 id="도장으로-넓히기-사범의-아침이-아이들의-저녁이-되도록">도장으로 넓히기 — 사범의 아침이 아이들의 저녁이 되도록</h2>
 <p>사범의 묵상은 결국 수업으로 흘러가야 해요.</p>
 <ol>
 <li><strong>「오늘 도장에서」를 수업에</strong> — 묵상 카드 맨 아래 「오늘 도장에서」는 도장에서 바로 쓰도록 만들었어요. 수업 첫 5분, 인사 뒤 한마디로 써 보세요.</li>
@@ -447,7 +556,7 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 </ol>
 <div class="box note"><p class="boxlab">곁들여 읽기 — 가르치는 것은 두 번 배우는 것</p><p>수련생에게 덕목을 가르치려고 준비하는 동안 사범이 가장 많이 배워요. 수신록의 마지막 목표는 사범 한 사람의 성장이 도장 전체의 문화가 되는 것이에요.</p></div>
 
-<h2 id="한-도장의-이야기-나라차태권도">한 도장의 이야기 — 나라차태권도</h2>
+</section><section class="chap" data-c="한-도장의-이야기-나라차태권도"><h2 id="한-도장의-이야기-나라차태권도">한 도장의 이야기 — 나라차태권도</h2>
 <p>나라차태권도는 수신록과 가장 가까이 있는 도장이에요. 수신록 안의 여러 장치는 이 도장이 실제로 해 온 일에서 왔어요. 몇 가지를 그대로 보여 드려요.</p>
 <h3 id="두-해에-스물네-덕목">두 해에 스물네 덕목</h3>
 <p>나라차태권도는 한 달에 덕목 하나를 가르쳐요. 홀수 해는 「극기」, 짝수 해는 「홍익」을 큰 줄기로 삼아, 두 해 동안 스물네 덕목이 돌아요. 극기의 해 1월은 「자기존중」으로 시작해요. 사자성어는 애기애타(愛己愛他), 나를 아끼는 사람이 남도 사랑할 수 있다는 뜻이에요.</p>
@@ -469,8 +578,8 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 <p>도장의 체력 측정에는 상이 두 가지 있어요. 가장 좋은 기록을 낸 아이에게 주는 <strong>기록왕</strong>, 그리고 지난번 자기 기록보다 가장 많이 자란 아이에게 주는 <strong>향상왕</strong>이에요. 향상왕은 남과 견주지 않고 어제의 나와 견줘요. 모소대나무처럼 오래 뿌리만 내리던 아이가 어느 날 쑥 자라는 순간을 놓치지 않으려는 상이에요.</p>
 <div class="box note"><p class="boxlab">곁들여 읽기 — 사범의 수신이 도장의 시스템이 될 때</p><p>덕목 달력, 태도 점수, 아이마다 한 줄, 향상왕은 모두 처음에는 한 사람의 다짐이었어요. 다짐을 날마다 지키려다 보니 프로그램이 되었고, 프로그램이 되니 사범과 부모가 함께 지키게 되었어요. 수신록도 같은 길을 걸으면 좋겠어요. 내 아침의 15분이 쌓여, 언젠가 우리 도장의 문화가 되기를 바라요.</p></div>
 
-<p><strong>내 아침의 15분이 쌓여, 우리 도장의 문화가 돼요.</strong></p></section><section class="chap" data-src="90_부록.md"><h1 id="부록" class="part">부록</h1>
-<h2 id="막힐-때">막힐 때</h2>
+<p><strong>내 아침의 15분이 쌓여, 우리 도장의 문화가 돼요.</strong></p></section><section class="chap" data-c="부록"><h1 id="부록" class="part">부록</h1>
+</section><section class="chap" data-c="막힐-때"><h2 id="막힐-때">막힐 때</h2>
 <table>
 <thead>
 <tr>
@@ -501,7 +610,7 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 </tr>
 </tbody>
 </table>
-<h2 id="낱말-풀이">낱말 풀이</h2>
+</section><section class="chap" data-c="낱말-풀이"><h2 id="낱말-풀이">낱말 풀이</h2>
 <table>
 <thead>
 <tr>
@@ -576,7 +685,7 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 </tr>
 </tbody>
 </table>
-<h2 id="참고한-자료">참고한 자료</h2>
+</section><section class="chap" data-c="참고한-자료"><h2 id="참고한-자료">참고한 자료</h2>
 <p><strong>코칭과 지도자</strong>
 - Schön, D. A. (1983). <em>The Reflective Practitioner</em>. Basic Books.
 - Gilbert, W. D., &amp; Trudel, P. (2001). Learning to coach through experience: Reflection in model youth sport coaches. <em>Journal of Teaching in Physical Education</em>, 21(1), 16–34.
@@ -619,6 +728,197 @@ body.epub{background:none;font-size:1em;line-height:1.8}
 - McKinsey Global Institute (2018). <em>Skill Shift</em>.
 - 오삼일 외 (2023.11). 「AI와 노동시장 변화」. 한국은행 BOK 이슈노트.</p>
 <p><strong>고전</strong>
-- 『대학(大學)』 경 1장.</p></section><footer class="colophon"><p>몸을 가르치는 사람의 아침 · 수신록 0.70판 · 2026년 12월 8일 만듦</p><p>© 2026 임요한 · 수신록</p></footer></main>
-<script>document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('navon')));</script>
+- 『대학(大學)』 경 1장.</p></section><footer class="colophon"><p>몸을 가르치는 사람의 아침 · 수신록 0.71판 · 2026년 12월 9일 만듦</p><p>© 2026 임요한 · 수신록</p></footer></main>
+<script>/* 이북처럼 읽기 — 책갈피·밑줄 4색·메모·찾기·이어 읽기·다 읽은 장·글자 크기·밤 화면 (웹판 book.html에만)
+   모두 이 기기 브라우저에만 간직(localStorage, 앞머리 NS) — 수신록 앱과 같은 주소라 앱 설정의 책 띠가 「읽은 장」·「이어 읽기」를 읽어 감
+   밑줄은 「장 id + 고른 글 + 앞뒤 24자」로 기억 → 책을 다시 만들어 글이 조금 바뀌어도 대부분 제자리를 찾고, 못 찾으면 「내 표시」에 따로 보임 */
+(function(){
+var d=document,NS='seojae-gen.manual.',BOOK='몸을 가르치는 사람의 아침';
+function get(k,def){try{var v=localStorage.getItem(NS+k);return v?JSON.parse(v):def}catch(e){return def}}
+function put(k,v){try{localStorage.setItem(NS+k,JSON.stringify(v))}catch(e){}}
+var main=d.querySelector('main.book'),side=d.getElementById('side');
+var chaps=[].slice.call(main.querySelectorAll('section.chap[data-c]'));
+var chIndex={};chaps.forEach(function(s,i){chIndex[s.getAttribute('data-c')]=i});
+function chId(sec){return sec.getAttribute('data-c')}
+function chName(id){var s=chaps[chIndex[id]];if(!s)return '';var h=s.querySelector('h1,h2');return h?h.textContent.replace(/\s+/g,' ').trim():''}
+function secOf(n){var e=n&&(n.nodeType===1?n:n.parentNode);return e&&e.closest?e.closest('section.chap[data-c]'):null}
+var tt=null;function toast(t){var x=d.getElementById('rdToast');x.textContent=t;x.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){x.classList.remove('show')},2200)}
+function fmt(ts){var t=new Date(ts);return (t.getMonth()+1)+'월 '+t.getDate()+'일'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var chapsR=chaps.filter(function(s){var f=s.firstElementChild;return !(f&&f.matches('h1.part'))});   // 다 읽은 장은 부 표지를 빼고 셈
+put('total',chapsR.length);
+
+/* ── 글자 크기·밤 화면 ── */
+var FS=[15,16,17,18.5,20,22],FS0=innerWidth<=480?1:2,fs=get('fs',FS0);if(!(fs>=0&&fs<FS.length))fs=FS0;
+function applyFs(){d.body.style.setProperty('--rfs',FS[fs]+'px')}
+function sizeBy(n){var keep=here(),off=keep?keep.getBoundingClientRect().top:0;fs=Math.max(0,Math.min(FS.length-1,fs+n));put('fs',fs);applyFs();
+ if(keep)scrollTo(0,keep.getBoundingClientRect().top+scrollY-off);toast('글자 크기 '+(fs+1)+' / '+FS.length)}
+var night=get('night',null);if(night===null)night=matchMedia('(prefers-color-scheme:dark)').matches;
+function applyNight(){d.body.classList.toggle('night',!!night);var b=d.getElementById('rNight');if(b){b.setAttribute('aria-pressed',night?'true':'false');b.title=night?'밝은 화면으로':'밤 화면으로'}}
+[].forEach.call(d.querySelectorAll('[data-fs]'),function(b){b.addEventListener('click',function(){sizeBy(+b.getAttribute('data-fs'))})});
+d.getElementById('rNight').addEventListener('click',function(){night=!night;put('night',night);applyNight()});
+applyFs();applyNight();
+
+/* ── 차례에 장 표시 ── */
+var tocA=[].slice.call(side.querySelectorAll('a[href^="#"]'));
+tocA.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1)),s=t&&secOf(t);if(s&&s.querySelector('h1,h2')===t)a.setAttribute('data-c',chId(s))});
+side.addEventListener('click',function(e){if(e.target.closest('a'))d.body.classList.remove('navon')});
+if(get('navoff',false))d.body.classList.add('navoff');
+d.getElementById('rToc').addEventListener('click',function(){if(innerWidth>=1000){var o=!d.body.classList.contains('navoff');d.body.classList.toggle('navoff',o);put('navoff',o)}else d.body.classList.toggle('navon')});
+
+/* ── 밑줄 ── */
+var HL=get('marks',[]);
+function texts(root){var w=d.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),a=[],n;while((n=w.nextNode()))a.push(n);return a}
+function offIn(root,node,off){var r=d.createRange();r.setStart(root,0);try{r.setEnd(node,off)}catch(e){return -1}return r.toString().length}
+function unwrapAll(){[].slice.call(main.querySelectorAll('mark.rhl')).forEach(function(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()})}
+function wrap(sec,s,e,h){var pos=0,first=null,last=null;texts(sec).forEach(function(n){var L=n.data.length,a=pos,b=pos+L;pos=b;if(b<=s||a>=e)return;
+  if(!n.data.trim())return;var x=Math.max(s,a)-a,y=Math.min(e,b)-a;var t=n;if(x>0)t=t.splitText(x);if(y-x<t.data.length)t.splitText(y-x);
+  var m=d.createElement('mark');m.className='rhl '+h.col;m.setAttribute('data-h',h.id);if(h.note)m.title=h.note;t.parentNode.insertBefore(m,t);m.appendChild(t);if(!first)first=m;last=m});
+ if(last&&h.note)last.classList.add('note-end');return !!first}
+function locate(sec,h){var full=sec.textContent,t=h.t,best=-1,bs=-1e9,i=full.indexOf(t);
+ while(i>=0){var sc=0,pre=full.slice(Math.max(0,i-h.pre.length),i),suf=full.slice(i+t.length,i+t.length+h.suf.length);
+  for(var k=1;k<=pre.length&&pre.slice(-k)===h.pre.slice(-k);k++)sc++;for(var j=1;j<=suf.length&&suf.slice(0,j)===h.suf.slice(0,j);j++)sc++;
+  sc-=Math.min(20,Math.abs(i-(h.s||0))/500);if(sc>bs){bs=sc;best=i}i=full.indexOf(t,i+1)}
+ return best}
+function paint(){unwrapAll();
+ HL.slice().sort(function(a,b){return ((chIndex[a.c]||0)-(chIndex[b.c]||0))||(a.s-b.s)}).forEach(function(h){var sec=chaps[chIndex[h.c]];h.lost=true;if(!sec)return;
+  var s=locate(sec,h);if(s<0)return;h.lost=!wrap(sec,s,s+h.t.length,h)})}
+function saveHL(){put('marks',HL.map(function(h){return{id:h.id,c:h.c,t:h.t,pre:h.pre,suf:h.suf,s:h.s,col:h.col,note:h.note||'',at:h.at}}))}
+
+var bar=d.getElementById('selbar'),cur=null;   // cur = {range,sec} 새로 고른 글 | {h} 이미 그은 밑줄
+function hideBar(){bar.classList.remove('show');cur=null}
+function placeBar(rect){bar.classList.add('show');var bw=bar.offsetWidth,bh=bar.offsetHeight,vw=innerWidth,vh=innerHeight;
+ var coarse=matchMedia('(pointer:coarse)').matches,top=coarse?rect.bottom+14:rect.top-bh-10;if(top<56)top=rect.bottom+14;if(top+bh>vh-8)top=Math.max(56,rect.top-bh-10);
+ var left=Math.min(vw-bw-8,Math.max(8,rect.left+rect.width/2-bw/2));bar.style.top=top+'px';bar.style.left=left+'px'}
+function setBarMode(h){[].forEach.call(bar.querySelectorAll('.sw'),function(b){b.classList.toggle('on',!!h&&b.getAttribute('data-col')===h.col)});bar.querySelector('[data-act="del"]').hidden=!h}
+function checkSel(){if(d.getElementById('memo').classList.contains('show'))return;var sel=getSelection();
+ if(!sel||sel.isCollapsed||!sel.rangeCount){if(cur&&cur.range)hideBar();return}
+ var r=sel.getRangeAt(0),a=secOf(r.startContainer),b=secOf(r.endContainer);if(!a||!main.contains(a))return hideBar();
+ if(a!==b){hideBar();return toast('밑줄은 한 장 안에서만 그을 수 있어요')}
+ if(!r.toString().trim())return hideBar();cur={range:r.cloneRange(),sec:a};setBarMode(null);placeBar(r.getBoundingClientRect())}
+var st=null;function later(){clearTimeout(st);st=setTimeout(checkSel,220)}
+d.addEventListener('mouseup',function(e){if(!bar.contains(e.target))later()});
+d.addEventListener('touchend',function(e){if(!bar.contains(e.target))later()});
+d.addEventListener('keyup',function(e){if(e.shiftKey||e.key==='Shift')later()});
+d.addEventListener('selectionchange',function(){if(!cur||cur.range)later()});
+main.addEventListener('click',function(e){var m=e.target.closest('mark.rhl');if(!m)return;var sel=getSelection();if(sel&&!sel.isCollapsed)return;
+ var h=HL.filter(function(x){return x.id===m.getAttribute('data-h')})[0];if(!h)return;cur={h:h};setBarMode(h);placeBar(m.getBoundingClientRect())});
+d.addEventListener('mousedown',function(e){if(bar.classList.contains('show')&&!bar.contains(e.target)&&!e.target.closest('mark.rhl'))setTimeout(function(){var s=getSelection();if(!s||s.isCollapsed)hideBar()},10)});
+addEventListener('scroll',function(){if(cur&&cur.h)hideBar()},{passive:true});
+bar.addEventListener('mousedown',function(e){e.preventDefault()});
+function fromRange(c){var sec=c.sec,r=c.range,full=sec.textContent,s=offIn(sec,r.startContainer,r.startOffset),e=offIn(sec,r.endContainer,r.endOffset);
+ if(s<0||e<=s)return null;var t=full.slice(s,e);s+=t.length-t.replace(/^\s+/,'').length;e-=t.length-t.replace(/\s+$/,'').length;if(e<=s)return null;t=full.slice(s,e);
+ return{id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),c:chId(sec),t:t,pre:full.slice(Math.max(0,s-24),s),suf:full.slice(e,e+24),s:s,col:'y',note:'',at:Date.now()}}
+function addFromCur(col){if(!cur||!cur.range)return null;var h=fromRange(cur);if(!h)return null;
+ var ov=HL.filter(function(x){return x.c===h.c&&!x.lost&&x.s<h.s+h.t.length&&h.s<x.s+x.t.length});   // 겹치면 예전 것을 새 것으로(메모는 이어 받음)
+ HL=HL.filter(function(x){return ov.indexOf(x)<0});h.col=col||'y';if(ov.length)h.note=ov.map(function(x){return x.note}).filter(Boolean).join('\n');
+ HL.push(h);saveHL();getSelection().removeAllRanges();paint();refresh();return h}
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var col=b.getAttribute('data-col'),act=b.getAttribute('data-act');
+ if(col){if(cur&&cur.h){cur.h.col=col;saveHL();paint();refresh();hideBar()}else{addFromCur(col);hideBar();toast('밑줄을 그었어요')}return}
+ if(act==='copy'){var t=cur&&cur.h?cur.h.t:(cur&&cur.range?cur.range.toString():''),c=cur&&(cur.h?cur.h.c:chId(cur.sec));
+  copy(t.trim()+' — 『'+BOOK+'』「'+chName(c)+'」','복사했어요');hideBar();return}
+ if(act==='del'&&cur&&cur.h){var id=cur.h.id;HL=HL.filter(function(x){return x.id!==id});saveHL();paint();refresh();hideBar();toast('밑줄을 지웠어요');return}
+ if(act==='memo'){var h=cur&&cur.h?cur.h:addFromCur('y');hideBar();if(h)openMemo(h)}});
+function copy(t,ok){try{navigator.clipboard.writeText(t).then(function(){toast(ok)},function(){toast('복사하지 못했어요')})}catch(_){toast('복사하지 못했어요')}}
+
+/* ── 메모 ── */
+var memo=d.getElementById('memo'),mT=d.getElementById('memoT'),mH=null,mBack=null;
+function openMemo(h){mH=h;mBack=d.activeElement;d.getElementById('memoQ').textContent=h.t.length>140?h.t.slice(0,140)+'…':h.t;mT.value=h.note||'';memo.classList.add('show');setTimeout(function(){mT.focus()},30)}
+function closeMemo(save){if(save&&mH){mH.note=mT.value.trim();saveHL();paint();refresh();toast(mH.note?'메모를 남겼어요':'메모를 비웠어요')}memo.classList.remove('show');mH=null;if(mBack&&mBack.focus)mBack.focus()}
+memo.addEventListener('click',function(e){if(e.target===memo)return closeMemo(true);var b=e.target.closest('[data-m]');if(b)closeMemo(b.getAttribute('data-m')==='save')});
+mT.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();closeMemo(true)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeMemo(true)}});
+
+/* ── 지금 자리(머리글) ── */
+var heads=[].slice.call(main.querySelectorAll('h1[id],h2[id],h3[id]')).filter(function(h){return secOf(h)});
+function here(){var line=innerHeight*.25,best=null;for(var i=0;i<heads.length;i++){var t=heads[i].getBoundingClientRect().top;if(t<=line)best=heads[i];else break}return best}
+function headInfo(h){var sec=secOf(h);return{id:h.id,c:chId(sec),t:h.textContent.replace(/\s+/g,' ').trim()}}
+
+/* ── 책갈피 ── */
+var BM=get('bookmarks',[]),bmBtn=d.getElementById('bmBtn');
+function syncBm(){var h=here(),on=!!h&&BM.some(function(b){return b.id===h.id});bmBtn.setAttribute('aria-pressed',on?'true':'false');bmBtn.title=on?'이 자리의 책갈피 빼기':'이 자리에 책갈피 꽂기'}
+bmBtn.addEventListener('click',function(){var h=here();if(!h)return toast('본문으로 들어가면 책갈피를 꽂을 수 있어요');var i=-1;BM.forEach(function(b,k){if(b.id===h.id)i=k});
+ if(i>=0){BM.splice(i,1);toast('책갈피를 뺐어요')}else{var x=headInfo(h);x.at=Date.now();BM.push(x);toast('책갈피를 꽂았어요 — 「내 표시」에서 찾아요')}
+ put('bookmarks',BM);refresh()});
+
+/* ── 다 읽은 장·읽던 곳·진행 ── */
+var READ=get('read',{}),LAST=get('last',null),sv=null,DW={},tLast=Date.now();   // 다 읽은 장 = 그 장에 20초 넘게 머물고 장 끝이 화면에 들어올 때
+var nowB=d.getElementById('rNowT'),nowS=d.getElementById('rNowS'),prog=d.getElementById('rProg');
+function track(){var vh=innerHeight,now=Date.now(),dt=Math.min(5000,now-tLast),h=here();tLast=now;
+ var sec=h&&secOf(h),hc=sec&&chId(sec);if(hc&&!d.hidden)DW[hc]=(DW[hc]||0)+dt;
+ chapsR.forEach(function(s){var r=s.getBoundingClientRect(),id=chId(s);if(!READ[id]&&(DW[id]||0)>20000&&r.bottom<vh*.98&&r.bottom>0){READ[id]=1;put('read',READ);markToc()}});
+ var H=d.documentElement.scrollHeight-vh,p=H>0?Math.min(100,Math.max(0,Math.round(scrollY/H*100))):0;prog.style.width=p+'%';
+ nowB.textContent=hc?chName(hc):BOOK;nowS.textContent=(h&&h.tagName==='H3'?h.textContent.replace(/\s+/g,' ').trim()+' · ':'')+p+'% 읽음';
+ if(h){var x=headInfo(h);x.off=Math.round(-h.getBoundingClientRect().top);x.cn=chName(x.c);x.p=p;x.at=Date.now();clearTimeout(sv);sv=setTimeout(function(){put('last',x)},600)}syncBm()}
+var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;track()})}},{passive:true});
+function markToc(){tocA.forEach(function(a){var c=a.getAttribute('data-c');if(!c)return;a.classList.toggle('read',!!READ[c]);a.classList.toggle('bk',BM.some(function(b){return b.c===c}))});
+ var n=chapsR.filter(function(s){return READ[chId(s)]}).length,st=d.getElementById('rStat');if(st)st.innerHTML='다 읽은 장 '+n+' / '+chapsR.length+'<i><span style="width:'+Math.round(n/chapsR.length*100)+'%"></span></i>'}
+function goHead(id,off){var h=d.getElementById(id);if(!h)return false;var y=h.getBoundingClientRect().top+scrollY+(off||0)-64;scrollTo({top:Math.max(0,y),behavior:'smooth'});return true}
+
+/* ── 장 끝: 앞 장·다음 장 ── */
+chaps.forEach(function(s,i){var nav=d.createElement('nav');nav.className='rnext';nav.setAttribute('aria-label','장 넘기기');
+ var pv=chaps[i-1],nx=chaps[i+1],ph=pv&&pv.querySelector('h1,h2'),nh=nx&&nx.querySelector('h1,h2');
+ nav.innerHTML=(ph?'<a href="#'+ph.id+'">‹ '+esc(chName(chId(pv)))+'</a>':'')+(nh?'<a class="nx" href="#'+nh.id+'">'+esc(chName(chId(nx)))+' ›</a>':'');
+ if(ph||nh)s.appendChild(nav)});
+
+/* ── 내 표시 창(책갈피 · 밑줄·메모 · 찾기) ── */
+var my=d.getElementById('my'),myScrim=d.getElementById('myScrim'),myList=d.getElementById('myList'),qIn=d.getElementById('myQ'),tab=get('tab','bm');
+function openMy(o,t){if(t){tab=t;put('tab',tab)}my.classList.toggle('open',o);myScrim.classList.toggle('show',o);if(o){drawMy();setTimeout(function(){if(tab==='find')qIn.focus();else{var b=my.querySelector('[data-tab="'+tab+'"]');if(b)b.focus()}},60)}}
+function drawMy(){[].forEach.call(my.querySelectorAll('[data-tab]'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===tab?'true':'false')});my.classList.toggle('find',tab==='find');
+ var out='';
+ if(tab==='bm'){var bs=BM.slice().sort(function(a,b){return heads.indexOf(d.getElementById(a.id))-heads.indexOf(d.getElementById(b.id))});
+  if(!bs.length)out='<p class="my-empty">아직 책갈피가 없어요. 읽다가 위 띠의 「책갈피」를 누르면 지금 읽는 자리에 꽂혀요.</p>';
+  bs.forEach(function(b){var ok=!!d.getElementById(b.id);out+='<div class="it'+(ok?'':' lost')+'" data-go="'+esc(b.id)+'"><span class="bar"></span><span class="tx"><b class="q">'+esc(b.t)+'</b><span class="dt">'+esc(b.id===b.c?'':(chName(b.c)+' · '))+fmt(b.at)+(ok?'':' · 이 자리를 찾지 못했어요')+'</span></span><button class="x" type="button" data-delbm="'+esc(b.id)+'" aria-label="책갈피 빼기">✕</button></div>'})}
+ else if(tab==='hl'){var hs=HL.slice().sort(function(a,b){return ((chIndex[a.c]||0)-(chIndex[b.c]||0))||(a.s-b.s)}),lastC=null;
+  if(!hs.length)out='<p class="my-empty">아직 밑줄이 없어요. 본문 글을 손가락이나 마우스로 고르면 색 단추가 떠요 — 색을 누르면 밑줄, 「메모」를 누르면 생각을 남겨요.</p>';
+  hs.forEach(function(h){if(h.c!==lastC){lastC=h.c;out+='<p class="my-ch">'+esc(chName(h.c)||'찾지 못한 장')+'</p>'}
+   out+='<div class="it'+(h.lost?' lost':'')+'" data-goh="'+h.id+'"><span class="bar '+h.col+'"></span><span class="tx"><span class="q">'+esc(h.t.length>160?h.t.slice(0,160)+'…':h.t)+'</span>'+(h.note?'<span class="nt">✎ '+esc(h.note)+'</span>':'')+'<span class="dt">'+fmt(h.at)+(h.lost?' · 책 글이 바뀌어 제자리를 찾지 못했어요':'')+'</span></span><button class="x" type="button" data-delh="'+h.id+'" aria-label="밑줄 지우기">✕</button></div>'})}
+ else out=findHtml(qIn.value);
+ myList.innerHTML=out}
+var FOUND=[];
+function findHtml(q){q=(q||'').trim();FOUND=[];if(q.length<2)return '<p class="my-empty">두 글자 넘게 적으면 책 안에서 찾아 드려요.</p>';
+ var out='',n=0,lq=q.toLowerCase();chaps.forEach(function(s){var full=s.textContent,low=full.toLowerCase(),i=low.indexOf(lq),first=true;
+  while(i>=0&&n<80){if(first){out+='<p class="my-ch">'+esc(chName(chId(s)))+'</p>';first=false}
+   var a=Math.max(0,i-30),b=Math.min(full.length,i+q.length+40);FOUND.push({c:chId(s),s:i,t:full.substr(i,q.length)});
+   out+='<div class="it" data-gof="'+(FOUND.length-1)+'"><span class="bar"></span><span class="tx"><span class="q">'+(a>0?'…':'')+esc(full.slice(a,i).replace(/\s+/g,' '))+'<em>'+esc(full.substr(i,q.length))+'</em>'+esc(full.slice(i+q.length,b).replace(/\s+/g,' '))+(b<full.length?'…':'')+'</span></span></div>';
+   n++;i=low.indexOf(lq,i+q.length)}});
+ return n?'<p class="my-empty" style="margin-top:2px">'+(n>=80?'80곳 넘게':n+'곳')+'에서 찾았어요.</p>'+out:'<p class="my-empty">「'+esc(q)+'」을(를) 찾지 못했어요.</p>'}
+var qt=null;qIn.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(drawMy,200)});
+function flashRange(sec,s,len){var pos=0,node=null,off=0;texts(sec).some(function(n){if(pos+n.data.length>s){node=n;off=s-pos;return true}pos+=n.data.length});if(!node)return;
+ var r=d.createRange();r.setStart(node,off);try{r.setEnd(node,Math.min(node.data.length,off+len))}catch(e){}var rc=r.getBoundingClientRect();
+ scrollTo({top:Math.max(0,rc.top+scrollY-innerHeight*.3),behavior:'smooth'});var sel=getSelection();sel.removeAllRanges();sel.addRange(r);setTimeout(function(){var s2=getSelection();if(s2&&s2.rangeCount&&s2.getRangeAt(0)===r)s2.removeAllRanges()},2500)}
+my.addEventListener('click',function(e){var t=e.target;if(t.closest('[data-close]'))return openMy(false);
+ var tb=t.closest('[data-tab]');if(tb){tab=tb.getAttribute('data-tab');put('tab',tab);drawMy();if(tab==='find')qIn.focus();return}
+ var x=t.closest('[data-delbm]');if(x){var id=x.getAttribute('data-delbm');BM=BM.filter(function(b){return b.id!==id});put('bookmarks',BM);refresh();return}
+ x=t.closest('[data-delh]');if(x){var hid=x.getAttribute('data-delh');if(!confirm('이 밑줄(과 메모)을 지울까요?'))return;HL=HL.filter(function(h){return h.id!==hid});saveHL();paint();refresh();return}
+ var g=t.closest('[data-go]');if(g&&!g.classList.contains('lost')){openMy(false);goHead(g.getAttribute('data-go'));return}
+ g=t.closest('[data-gof]');if(g){var f=FOUND[+g.getAttribute('data-gof')];if(f){openMy(false);setTimeout(function(){flashRange(chaps[chIndex[f.c]],f.s,f.t.length)},240)}return}
+ g=t.closest('[data-goh]');if(g&&!g.classList.contains('lost')){var m=main.querySelector('mark[data-h="'+g.getAttribute('data-goh')+'"]');if(m){openMy(false);
+  scrollTo({top:Math.max(0,m.getBoundingClientRect().top+scrollY-innerHeight*.3),behavior:'smooth'});var all=main.querySelectorAll('mark[data-h="'+g.getAttribute('data-goh')+'"]');
+  [].forEach.call(all,function(k){k.classList.add('flash')});setTimeout(function(){[].forEach.call(all,function(k){k.classList.remove('flash')})},1800)}}});
+myScrim.addEventListener('click',function(){openMy(false)});
+d.getElementById('myBtn').addEventListener('click',function(){openMy(!my.classList.contains('open'))});
+d.getElementById('rFind').addEventListener('click',function(){openMy(true,'find')});
+d.getElementById('rMySide').addEventListener('click',function(){d.body.classList.remove('navon');openMy(true)});
+d.getElementById('myCopy').addEventListener('click',function(){var hs=HL.filter(function(h){return !h.lost}).sort(function(a,b){return (chIndex[a.c]-chIndex[b.c])||(a.s-b.s)}),lastC=null,o=['『'+BOOK+'』 — 내 밑줄',''];
+ if(!hs.length)return toast('복사할 밑줄이 없어요');hs.forEach(function(h){if(h.c!==lastC){lastC=h.c;o.push('「'+chName(h.c)+'」')}o.push('· '+h.t.replace(/\s+/g,' ').trim());if(h.note)o.push('  ✎ '+h.note)});
+ copy(o.join('\n'),'밑줄 '+hs.length+'개를 복사했어요 — 수신록 독서 노트에 붙여 넣어 보세요')});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'){if(memo.classList.contains('show'))return;if(my.classList.contains('open'))openMy(false);else if(bar.classList.contains('show'))hideBar();else d.body.classList.remove('navon')}});
+
+function refresh(){var n=d.getElementById('rMyN');if(n)n.textContent='책갈피 '+BM.length+' · 밑줄 '+HL.length;
+ [].forEach.call(main.querySelectorAll('.bk-on'),function(h){h.classList.remove('bk-on')});BM.forEach(function(b){var h=d.getElementById(b.id);if(h)h.classList.add('bk-on')});
+ markToc();syncBm();if(my.classList.contains('open')&&tab!=='find')drawMy()}
+
+/* ── 이어 읽기 ── */
+var rs=d.getElementById('resume');function hideResume(){rs.classList.remove('show')}
+var hashGo=/^#?resume$/.test(location.hash);
+if(LAST&&d.getElementById(LAST.id)){
+ if(hashGo){history.replaceState(null,'',location.pathname+location.search);setTimeout(function(){goHead(LAST.id,LAST.off)},350)}
+ else if(!location.hash&&((chIndex[LAST.c]||0)>0||LAST.off>600)){d.getElementById('resumeT').textContent='지난번 읽던 곳 · '+(chName(LAST.c)||LAST.t);setTimeout(function(){rs.classList.add('show')},900);setTimeout(hideResume,15000)}}
+d.getElementById('resumeGo').addEventListener('click',function(){hideResume();goHead(LAST.id,LAST.off)});
+d.getElementById('resumeX').addEventListener('click',hideResume);
+
+paint();refresh();track();setInterval(track,4000);
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){paint();refresh()});
+})();
+</script>
 </body></html>
