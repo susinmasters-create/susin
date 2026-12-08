@@ -8,7 +8,7 @@
  * 만들기: python3 build.py → worker.js (가상 원우 본보기를 Code.js에서 옮겨 넣음)
  */
 const REACTS = ["cheer", "thanks", "with"];
-const KINDS = ["thanks", "med", "review", "reading"];
+const KINDS = ["thanks", "med", "review", "reading", "diary"];   // diary = 다이어리 일기(2026-12-08, 고른 날만 — 감사일기 칸에 함께 보임)
 const MAX_BODY = 6000, MAX_TITLE = 120, MAX_COMMENT = 500, MAX_NICK = 16;
 const DEF_CID = "60266983515-oulnc9kb8lf5ce8l14ogngb2l9b5palm.apps.googleusercontent.com";
 const DEMO = /*DEMO*/null;
@@ -243,7 +243,7 @@ async function join(env, a, me) {
 // ── 글
 async function list(env, a, me) {
   await demoSeed(env);
-  const KS = a.kind === "book" ? ["review", "reading"] : null, kind = KINDS.includes(a.kind) ? a.kind : "", before = String(a.before || ""), lim = Math.max(1, Math.min(+a.limit || 20, 120)),
+  const KS = a.kind === "book" ? ["review", "reading"] : a.kind === "thanks" ? ["thanks", "diary"] : null, kind = KINDS.includes(a.kind) ? a.kind : "", before = String(a.before || ""), lim = Math.max(1, Math.min(+a.limit || 20, 120)),
     mine = !!a.mine, by = a.sort === "updated" ? "updated" : "created", hid = !!(a.hidden && me && me.admin);
   const W = [hid ? "hidden<>''" : "hidden=''"], B = [];
   const ks = KS || (kind ? [kind] : KINDS); W.push("kind IN (" + ks.map(() => "?").join(",") + ")"); B.push(...ks);

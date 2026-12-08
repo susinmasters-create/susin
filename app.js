@@ -65,7 +65,8 @@ const GQ_QUESTIONS=["오늘 아침 내 마음의 날씨는 어떤가요?","요�
 const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 자기를 아끼고 사랑할 줄 아는 사람만이 남도 사랑하고 이롭게 할 수 있다.","나를 믿고 소중히 아끼는 마음이에요."],["주도성","솔선수범","率先垂範","남보다 앞장서서 행동하여 모범을 보임.","시키기 전에 스스로 먼저 하는 힘이에요."],["용기","외유내강","外柔內剛","겉은 부드러우나 속마음은 단단한 심성.","두려워도 한 번 더 해 보는 마음이에요."],["열정","칠전팔기","七顚八起","실패를 거듭하여도 굴하지 않고 다시 일어섬.","넘어져도 다시 일어나 온 힘을 다하는 마음이에요."],["예의","선례후학","先禮後學","먼저 예의를 배우고 나중에 학문을 배운다.","바른 말과 행동으로 상대를 존중하는 거예요."],["감사","음수사원","飮水思源","물을 마실 때 그 근원을 생각한다 — 받은 은혜를 잊지 않음.","고마움을 알고 말과 행동으로 전하는 거예요."],["인내","고진감래","苦盡甘來","고생 끝에 낙이 온다.","힘들어도 참고 끝까지 해내는 힘이에요."],["극기","자승자강","自勝者强","남을 이기는 자는 힘이 있고, 자신을 이기는 자가 진정 강하다.(노자 도덕경)","어제의 나를 이기는 진짜 강한 힘이에요."],["정의","행즉사의","行則思義","행동할 때는 그것이 옳은지를 먼저 생각한다.","옳은 것을 먼저 생각하고 행동하는 거예요."],["정직","정정당당","正正堂堂","숨기거나 속이지 않아 바르고 떳떳함.","보는 사람이 없어도 바르게 행동하는 거예요."],["봉사","상애상조","相愛相助","서로 사랑하고 서로 도움. 봉사는 여기서 시작된다.","바라는 것 없이 먼저 돕는 마음이에요."],["사랑","애인여기","愛人如己","남을 내 몸처럼 사랑한다.","마음을 표현해 서로를 아끼는 거예요."]],"홍익":[["긍지·자부심","우공이산","愚公移山","굳센 의지로 밀고 나가면 산도 옮길 수 있다.","노력한 나를 자랑스럽게 여기는 마음이에요."],["도덕성","대의명분","大義名分","사람으로서 마땅히 지켜야 할 바른 도리.","모두를 위해 지켜야 할 바른 도리예요."],["배려","역지사지","易地思之","다른 사람의 입장에서 생각한다.","다른 사람의 입장에서 생각하는 마음이에요."],["책임감","언행일치","言行一致","말과 행동이 하나가 된다.","말한 것을 끝까지 지키고 해내는 거예요."],["존경","존사애제","尊師愛弟","스승을 공경하고 제자를 사랑한다.","스승과 친구의 좋은 점을 높이는 마음이에요."],["겸손·겸양","겸양지덕","謙讓之德","자신을 낮추고 남을 존중하는 미덕.","나를 낮추고 남을 높이는 마음이에요."],["용서","서이해지","恕而解之","상대를 이해하고 미움을 품지 않으며, 용서로 마음의 매듭을 푼다.","실수를 이해하고 마음의 매듭을 푸는 거예요."],["우정","붕우유신","朋友有信","친구 사이에는 믿음이 있어야 한다.","친구와 서로 아끼며 함께 크는 마음이에요."],["정의","사불범정","邪不犯正","그릇된 것은 바름을 이기지 못한다.","모두에게 옳은 쪽을 함께 고르는 거예요."],["정직","무신불립","無信不立","믿음이 없으면 설 수 없다 — 참말이 믿음을 만든다.","서로 믿을 수 있게 참말을 하는 거예요."],["공평","아심여칭","我心如秤","내 마음은 저울과 같아 어느 쪽으로도 치우치지 않는다.","어느 쪽으로도 치우치지 않는 마음이에요."],["협동","십시일반","十匙一飯","열 사람이 한 숟가락씩 보태면 한 사람의 밥이 된다 — 작은 힘도 모으면 큰 도움이 됨.","여럿이 힘을 모아 함께 해내는 거예요."]]};
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
- {id:"2026-12-08c",date:"2026년 12월 8일",title:"상세 매뉴얼이 책으로 나왔어요",items:[
+ {id:"2026-12-08d",date:"2026년 12월 8일",title:"일기도 「함께」에 · 상세 매뉴얼 책",items:[
+  ["🌐","일기도 「함께」에 올릴 수 있어요","다이어리 「오늘 일기」 옆 「나만 봐요」를 누르면 「함께에 올려요」로 바뀌고, 그날 일기가 「함께」 게시판의 감사일기 칸에 올라가요. 날마다 따로 고르고, 처음은 늘 나만 봐요. 다시 누르면 바로 내려요.",""],
   ["📖","『몸을 가르치는 사람의 아침』","사범에게 왜 묵상·독서·인문학이 필요한지(AI 시대에 더 그런 까닭까지) 연구와 자료로 살피고, 수신록으로 사는 하루를 실제 화면과 함께 담았어요. 설정 → 도움 → 「사용 설명서」에서 웹으로 읽거나 PDF·이북(EPUB)으로 받을 수 있어요.",""]]},
  {id:"2026-12-08b",date:"2026년 12월 8일",title:"AI를 열쇠 없이, 처음은 두 걸음으로",items:[
   ["✦","열쇠 없이 AI를 써요","맞춤법 살피기·다듬기 같은 AI 도움을 이제 열쇠 없이 함께 쓰는 무료 AI로 쓸 수 있어요(처음 한 번 동의를 여쭤요). 내 제미나이·클로드 열쇠가 있으면 설정 → 쓰기 → 「AI 열쇠」에 넣어 더 좋은 답을 받을 수 있고, 끌 수도 있어요. 감사·일기는 AI로 보내지 않아요.",""],
@@ -3444,7 +3445,15 @@ const DICO=Object.fromEntries([...WEATHER,...MOODS].map((k,i)=>[k,DSHAPES[i]]));
 const dIco=k=>{ const d=DICO[k]; return d?`<svg class="dico" viewBox="0 0 24 24" aria-hidden="true" style="--c:${d[1]}">${d[2]}</svg>`:esc(k||""); };
 const dIcoBtn=(kind,k,on)=>{ const d=DICO[k]||[k,"var(--sepia)"]; return `<button class="${on?"on":""}" style="--c:${d[1]}" onclick="dSet('${kind}','${k}')" title="${d[0]}" aria-label="${d[0]}" aria-pressed="${on}">${dIco(k)}</button>`; };
 function dEntry(d,make){ if(!S.diary) S.diary={}; if(make&&!S.diary[d]) S.diary[d]={}; return S.diary[d]||{}; }
-function dTouch(d){ dEntry(d,true).t=new Date().toISOString(); save(); }
+function dTouch(d){ const e=dEntry(d,true); e.t=new Date().toISOString(); save(); if(GEN&&e.share==="1") try{ brdKick(); }catch(_){} }
+// 일기 「함께」 올리기(2026-12-08): 날마다 따로 고름 — 처음은 늘 「나만 봐요」. 칸 S.diary[날짜].share = "1"(올림) | ""(나만)
+const dShareText=e=>!e||e.share!=="1"?"":dParse(e.line||"").map(x=>x.ch).join("").replace(/\n{3,}/g,"\n\n").trim().slice(0,6000);
+const dShareBtn=(d,e)=>{ const on=e.share==="1"; return `<button type="button" class="dlock dshare ${on?"on":""}" aria-pressed="${on}" onclick="dShareToggle()" title="${on?"이날 일기는 「함께」 게시판(감사일기 칸)에 올라가요 — 누르면 다시 나만 봐요":"이날 일기는 나만 봐요 — 누르면 「함께」 게시판(감사일기 칸)에 올라가요"}">${on?SI("globe")+"함께에 올려요":SI("lock")+"나만 봐요"}</button>`; };
+async function dShareToggle(){ const d=diaryDate, e=dEntry(d,true), cur=dCur(); if(cur!=null){ clearTimeout(dLineT); e.line=cur; }
+  const on=e.share!=="1"; e.share=on?"1":""; e.t=new Date().toISOString(); save(); render();
+  if(!on){ toast("이날 일기는 다시 나만 봐요 — 게시판에서 내려요"); try{ brdTakeDown(); }catch(_){} return; }
+  if(!dShareText(e)) return toast("일기를 쓰면 「함께」 게시판(감사일기 칸)에 올라가요");
+  try{ await brdPublishNow("dy-"+d); }catch(_){} }
 // 날씨·기분은 갈래마다 두 개까지(팀장님 2026-10-31). 저장은 예전처럼 글자 하나에 고른 차례대로 이어 붙임(예: "⛅🌧️") — 하나만 고른 옛 기록도 그대로 읽힘
 const dPick=(k,v)=>{ v=String(v||""); return (k==="weather"?WEATHER:MOODS).map(x=>[x,v.indexOf(x)]).filter(a=>a[1]>=0).sort((a,b)=>a[1]-b[1]).map(a=>a[0]); };
 function dSet(k,v){ const d=diaryDate, e=dEntry(d,true); const cur=dCur(); if(cur!=null){ clearTimeout(dLineT); e.line=cur; }
@@ -3607,7 +3616,7 @@ function diaryPage(){
     <div class="pg r ddy">
       <div class="dhead"><span class="dd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")}</span><span class="dwrow"><span class="dw">${x.getFullYear()} · ${WEEK[x.getDay()]}요일</span><span class="dpks">${dPickBtn("weather",e)}${dPickBtn("mood",e)}</span></span>${dDecoBar()}</div>
       ${GEN?`<div class="dsec dthx"><p class="dl">${DW}의 감사</p>${thxDiaryHtml(d)}</div>`:`<div class="dsec"><p class="dl">${DW} 읽은 말씀</p>${bible}</div>`}
-      <div class="dsec ddiary"><p class="dl cr">${DW} 일기 <span class="dlock" title="일기는 늘 나만 봐요 — 게시판에 올라가지 않아요">${SI("lock")}나만 봐요</span></p>
+      <div class="dsec ddiary"><p class="dl cr">${DW} 일기 ${GEN?dShareBtn(d,e):`<span class="dlock" title="일기는 늘 나만 봐요 — 게시판에 올라가지 않아요">${SI("lock")}나만 봐요</span>`}</p>
         <div class="crayon"><div class="dline dedit" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="${DW} 일기" data-ph="${dPrompt(d)}" oninput="dInput(this)" onkeydown="dKey(event)" onpaste="dPaste(event)">${dHtmlChars(dParse(e.line||""))}</div></div></div>
       <div class="dfolio">${pn*2}</div>
     </div>
@@ -10187,9 +10196,9 @@ function genWelcome(){ $("#wlview")?.remove(); const ov=document.createElement("
     <p class="wlsub">이달의 인성 묵상, 감사 세 가지, 다이어리와 책읽기 — 사범님의 아침 수신(修身)을 돕는 기록장이에요. 시작하기 전에 두 가지만 함께 해요.</p>
     <div class="obsteps">
       ${step(1,g?"done":"now","구글에 잇기",g?"글이 내 구글 드라이브 「수신록」 폴더에 간직돼요":"휴대폰을 바꾸거나 잃어도 글이 남고, 「함께」 게시판에 들어가는 열쇠가 돼요. 수신록은 이 앱이 만든 파일만 봐요.",g?"":`<button type="button" class="btn ink obbtn" data-g>구글로 잇기</button>`)}
-      ${step(2,j?"done":g?"now":"wait","「함께」 별명 만들기",j?`「${esc(S.settings.brd)}」${jp(S.settings.brd,"으로","로")} 원우들과 함께해요`:"원우들 게시판에 보일 이름이에요. 메일 주소는 보이지 않아요.",!j&&g?`<div class="obnick"><input id="obnick" maxlength="16" value="${esc(sug)}" placeholder="예: 분당 김사범 · 새벽발차기" aria-label="게시판 별명"><button type="button" class="btn ink obbtn" data-n>만들기</button></div><p class="hint obmsg" id="obmsg"></p><p class="hint">묵상·감사·책은 「저장하고 ‘함께’ 올리기」를 누른 것만 올라가고, 「비밀글」로 뺄 수 있어요. 일기는 늘 나만 봐요.</p>`:!j?`<p class="hint">구글에 이은 뒤 만들 수 있어요.</p>`:"")}
+      ${step(2,j?"done":g?"now":"wait","「함께」 별명 만들기",j?`「${esc(S.settings.brd)}」${jp(S.settings.brd,"으로","로")} 원우들과 함께해요`:"원우들 게시판에 보일 이름이에요. 메일 주소는 보이지 않아요.",!j&&g?`<div class="obnick"><input id="obnick" maxlength="16" value="${esc(sug)}" placeholder="예: 분당 김사범 · 새벽발차기" aria-label="게시판 별명"><button type="button" class="btn ink obbtn" data-n>만들기</button></div><p class="hint obmsg" id="obmsg"></p><p class="hint">묵상·감사·책은 「저장하고 ‘함께’ 올리기」를 누른 것만 올라가고, 「비밀글」로 뺄 수 있어요. 일기는 처음엔 나만 보고, 나누고 싶은 날만 골라 올려요.</p>`:!j?`<p class="hint">구글에 이은 뒤 만들 수 있어요.</p>`:"")}
     </div>
-    <div class="newsacts"><button type="button" class="btn ghost" data-q>간단 안내 읽기</button><button type="button" class="btn ${g&&j?"ink":"ghost"} newsok" data-x>${g&&j?"시작하기":"나중에 할게요"}</button></div><p class="newsfoot">${g&&j?"안내는 설정 맨 앞 「도움 → 사용 설명서」에서 언제든 다시 볼 수 있어요.":"나중에는 설정 맨 위 「게시판 별명」과 「기록 지키기 → 구글 드라이브」에서 할 수 있어요."}</p></article>`;
+    <div class="newsacts"><button type="button" class="btn ghost" data-q>간단 안내 읽기</button><button type="button" class="btn ${g&&j?"ink":"ghost"} newsok" data-x>${g&&j?"시작하기":"나중에 할게요"}</button></div><p class="newsfoot">${g&&j?"안내는 설정 맨 앞 「도움 → 사용 설명서」에서 언제든 다시 볼 수 있어요.":"나중에는 설정 맨 위 「게시판 별명」과 설정 아래쪽 「기록 지키기 → 구글 드라이브」에서 할 수 있어요."}</p></article>`;
     setTimeout(()=>{ (ov.querySelector("#obnick")||ov.querySelector("[data-g]")||ov.querySelector(".newsok"))?.focus({preventScroll:true}); },50); };
   paint(); document.body.appendChild(ov);
   const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } else if(e.key==="Enter"&&e.target?.id==="obnick"&&!e.isComposing){ e.preventDefault(); ov.querySelector("[data-n]")?.click(); } };
@@ -10292,7 +10301,7 @@ const SI=(n,c="")=>`<svg class="si ${c}" viewBox="0 0 24 24" aria-hidden="true">
 // ───────── 「함께」 게시판(2026-12-07 팀장님 「비밀글로 하지 않은 글은 함께 볼 수 있는 게시판 — 커뮤니티, 서로 격려」) ─────────
 // 서버: server/Code.js(앱스 스크립트 + 구글 시트, susin.masters 계정) — 배포하면 BOARD_URL 에 /exec 주소. 이 맥 시험은 시험/mock_server.py 의 /board
 // 함께 보는 것 = 묵상·감사일기(비밀 체크 뺀 것) + 책읽기(지금 읽는 책·진도·독후감, 책마다 비밀). 글방·큐티는 안 감(2026-12-07 팀장님). 일기장 손글씨·끄적이기·AI 대화·설정은 보내지 않음.
-// 처음 「함께하기」(별명·안내 동의) 전에는 아무것도 올리지 않음 — 별명은 기록 파일 설정 S.settings.brd. 오늘 일기는 늘 비밀, 감사·묵상·글방 글은 비밀 체크한 것만 빼고 함께 보기, 지도 일지(원고 성격 coach)는 기본 비밀(아이 이야기라서, 전문가 검토 2026-12-07)
+// 처음 「함께하기」(별명·안내 동의) 전에는 아무것도 올리지 않음 — 별명은 기록 파일 설정 S.settings.brd. 일기는 「함께에 올려요」로 바꾼 날만(처음은 늘 나만), 감사·묵상·글방 글은 비밀 체크한 것만 빼고 함께 보기, 지도 일지(원고 성격 coach)는 기본 비밀(아이 이야기라서, 전문가 검토 2026-12-07)
 // 2026-12-07 게시판 서버를 Cloudflare(Workers + D1, server/cloudflare/)로 옮김 — 앱스 스크립트는 부를 때마다 1.6초 바닥. 구글 자동 잇기(gTok)는 비밀번호가 있는 앱스 스크립트에 그대로
 const BOARD_GAS="https://script.google.com/macros/s/AKfycbyvsAD-PdQO02tjTGAk3C-EoTvAbTmmAsoCbRWP6VEOvl1mhh6XGB8Hmo9gzKJKb97vhA/exec";
 const BOARD_CF="https://susin-board.susindee503.workers.dev";   // Cloudflare 일꾼 주소(비면 앱스 스크립트) — 0.32부터 여기(게시판 4배 빠름)
@@ -10309,7 +10318,7 @@ function nickBand(){ if(!BOARD_GW()) return ""; const j=brdJoined();
   return `<div class="nickband"><span class="nbic" aria-hidden="true">◎</span><div class="nbtx"><small>게시판 별명</small><b>${j?esc(S.settings.brd):"아직 정하지 않았어요"}</b></div><button type="button" class="btn small ${j?"ghost":"ink"}" onclick="brdJoinOpen()">${j?"별명 바꾸기":"별명 정하기"}</button></div>`; }
 const brdOn=()=>brdJoined()&&!!BOARD_GW();
 const wSecret=w=>{ const v=w?.meta?.sec; if(v==="1") return true; if(v==="0") return false; try{ return wMs(w)?.genre==="coach"; }catch(_){ return false; } };   /* 오늘 일기(S.diary)는 늘 비밀(게시판에 안 감) · 감사·묵상·글방 글은 비밀로 체크한 것만 빼고 함께 보기(팀장님 2026-12-07) */
-const BRD_KIND={med:["묵상","spark"],thanks:["감사일기","heart"],review:["독후감","book"],reading:["읽는 중","book"]};
+const BRD_KIND={med:["묵상","spark"],thanks:["감사일기","heart"],diary:["일기","pen"],review:["독후감","book"],reading:["읽는 중","book"]};
 const BRD_BOARDS=[["med","묵상","spark"],["thanks","감사일기","heart"],["book","책읽기","book"]];
 // 강의록(수신제도후학회 노트, 팀장님 2026-12-07): 대사범·원우 등급과 관리자에게만 넷째 칸으로 보임 — 내용은 서버가 등급을 확인한 뒤에만 줌(앱 파일엔 없음)
 const BRD_LEC=["lec","강의록","bamboo"], LEC_K="seojae-gen.lec";
@@ -10392,6 +10401,8 @@ function bkRevPayload(b){ const one=String(b.oneLine||"").trim(), rv=String(b.re
 // 올릴 것 목록: {게시판 칸 번호: {sig, payload}}
 function brdWant(){ const m=new Map();
   for(const w of S.writings) if(brdEligible(w)) m.set(w.id,{sig:w.updated||"1",p:()=>brdPayload(w)});
+  // 일기(2026-12-08 팀장님 「다이어리의 일기도 함께에 올릴 수 있도록」): 그날 일기 머리의 「나만 봐요 ↔ 함께에 올려요」를 켠 날만 — 켠 동안은 고치면 저절로 맞춤(읽는 책 진도처럼), 끄면 바로 내림
+  for(const [d,e] of Object.entries(S.diary||{})){ const t=dShareText(e); if(t) m.set("dy-"+d,{sig:"y"+brdSig(t),p:()=>({wid:"dy-"+d,kind:"diary",title:"",body:t,date:d,tag:""})}); }
   for(const b of S.books||[]){ if(b.trashed) continue;
     if(bkReadingOk(b)) m.set("rd-"+b.id,{sig:"r"+brdSig(bkProgText(b)+"|"+b.title+"|"+bkCover(b)+"|"+bkAuthor(b)),p:()=>bkReadPayload(b)});
     if(bkReviewOk(b)) m.set("bk-"+b.id,{sig:"v"+brdSig(b.title+"|"+b.oneLine+"|"+b.review+"|"+bkCover(b)),p:()=>bkRevPayload(b)}); }
@@ -10409,7 +10420,7 @@ function brdSrvMove(){ let was=""; try{ was=localStorage.getItem("seojae-gen.brd
   try{ localStorage.removeItem("seojae-gen.brdRecon"); localStorage.setItem("seojae-gen.brdSrv",BOARD_SRV); }catch(_){} }
 async function brdSync(){ if(!brdOn()||BRD_BUSY||!READY) return; try{ brdSrvMove(); }catch(_){} BRD_BUSY=true; const pub=brdPub(), want=brdWant(); let n=0; BRD_ERR="";
   const q=brdQ(), q0={...q}; for(const k of Object.keys(q)) if(!want.has(k)) delete q[k];   // 비밀·휴지통이 된 것은 올릴 줄에서도 뺌
-  try{ for(const [k,x] of want){ if(n>=20) break; if(!(q[k]||k.startsWith("rd-"))) continue; if(pub[k]!==x.sig){ const pl=x.p(), res=await brdCall("upsert",pl); pub[k]=x.sig; n++; try{ brdLocalPut(pl,res&&res.pid); }catch(_){} } delete q[k]; }
+  try{ for(const [k,x] of want){ if(n>=20) break; if(!(q[k]||k.startsWith("rd-")||k.startsWith("dy-"))) continue; if(pub[k]!==x.sig){ const pl=x.p(), res=await brdCall("upsert",pl); pub[k]=x.sig; n++; try{ brdLocalPut(pl,res&&res.pid); }catch(_){} } delete q[k]; }
     for(const k of Object.keys(pub)){ if(n>=20) break; if(!want.has(k)){ await brdCall("remove",{wid:k}); delete pub[k]; n++; } }
     // 하루 한 번: 서버에 있는 내 글과 맞춤 — 다른 기기에서 비밀로 바꾸거나 지운 글, 이 기기 기억이 지워진 뒤의 글도 내림
     const dk="seojae-gen.brdRecon"; let last=""; try{ last=localStorage.getItem(dk)||""; }catch(_){}
@@ -10666,7 +10677,7 @@ async function brdPrefetch(){ if(!GEN||!BOARD_GW()||!READY||document.hidden||Dat
       const o=bk?brdSplitBook(L):{posts:L.slice(0,60),reading:[]}; o.me=r.me||c0?.me||null; o.at=Date.now(); localStorage.setItem(BRD_CACHE(k),JSON.stringify(o)); }catch(_){} })); }
 setTimeout(function pf(){ if(READY) brdPrefetch(); else setTimeout(pf,1500); },3000);
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") setTimeout(brdPrefetch,1200); });
-function brdLocalPut(pl,pid){ if(!pid||!pl) return; const bd=pl.kind==="review"||pl.kind==="reading"?"book":pl.kind, ls=pl.kind==="reading"?"reading":"posts", now=new Date().toISOString();
+function brdLocalPut(pl,pid){ if(!pid||!pl) return; const bd=pl.kind==="review"||pl.kind==="reading"?"book":pl.kind==="diary"?"thanks":pl.kind, ls=pl.kind==="reading"?"reading":"posts", now=new Date().toISOString();
   const mk=old=>({re:{},my:[],nc:0,cm:[],created:now,role:"",demo:false,...(old||{}),pid,nick:S.settings.brd||old?.nick||"",kind:pl.kind,title:pl.title,body:pl.body,date:pl.date,tag:pl.tag,img:pl.img||"",updated:now,mine:true});
   const fix=o=>{ const L=o[ls]||(o[ls]=[]), i=L.findIndex(p=>p.pid===pid); if(i>=0) L[i]=mk(L[i]); else L.unshift(mk()); };
   if(BRD.board===bd&&(BRD.posts.length||BRD.reading.length)){ fix(BRD); brdCachePut(); }
@@ -10718,7 +10729,7 @@ function brdSection(){ const j=brdJoined(); return `<section class="sheet tape c
   <p class="sub">${!BOARD_GW()?"게시판 서버를 준비하고 있어요.":j?`「<b>${esc(S.settings.brd)}</b>」${jp(S.settings.brd,"으로","로")} 함께하고 있어요.`:"아직 함께하지 않았어요 — 함께하기 전에는 아무 글도 올라가지 않아요."}</p>
   ${BOARD_GW()?`<div class="row" style="gap:6px"><button type="button" class="btn small ${j?"":"ink"}" onclick="brdJoinOpen()">${j?"별명 바꾸기·그만두기":"함께하기"}</button><button type="button" class="btn small ghost" onclick="go('board')">게시판 보기</button></div>`:""}
   
-  <p class="hint">게시판은 묵상·감사일기·책읽기 세 곳이에요. 묵상은 글마다 「🔒 비밀글」, 감사는 그날 「🔒 오늘 감사는 비밀」, 책은 책마다 「🔒 비밀」로 뺄 수 있어요. 오늘 일기·글방 원고·큐티·끄적이기·AI 대화는 가지 않아요.</p></section>`; }
+  <p class="hint">게시판은 묵상·감사일기·책읽기 세 곳이에요. 묵상은 글마다 「🔒 비밀글」, 감사는 그날 「🔒 오늘 감사는 비밀」, 책은 책마다 「🔒 비밀」로 뺄 수 있어요. 일기는 「함께에 올려요」로 바꾼 날만 감사일기 칸에 올라가요. 글방 원고·큐티·끄적이기·AI 대화는 가지 않아요.</p></section>`; }
 // 설정의 「관리자」 갈래 — 이 기기에서 관리자로 확인된 계정에만(게시판 목록이 알려 줌, seojae-gen.isAdmin). 설정을 열 때 조용히 다시 확인
 const brdAdminKnown=()=>{ if(!brdJoined()) return false; try{ return localStorage.getItem("seojae-gen.isAdmin")==="1"; }catch(_){ return false; } };
 let BRD_PROBED=false;
