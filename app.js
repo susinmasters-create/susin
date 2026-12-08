@@ -9864,8 +9864,8 @@ function hdrInView(){ const h=document.querySelector("body>header"); if(!h) retu
 function pomoHdr(act,tm){ const box=$("#pomomini"), col=box?.parentElement; if(!box) return false;
   const on=act&&!STAGE; col?.classList.toggle("pm-on",on); box.hidden=!on; if(!on){ box.innerHTML=""; box.dataset.k=""; return false; }
   const k=P.phase+(P.on?"":" paused")+(P.waiting?" waiting":""), ttl=`${PH_LBL()} ${tm} — 눌러서 멈춤·그만`;
-  if(box.dataset.k===k&&box.firstElementChild){ box.querySelector(".hp-dial").innerHTML=pomoClock(26); box.querySelector(".hp-tm").textContent=tm; box.firstElementChild.title=ttl; return true; }
-  box.dataset.k=k; box.innerHTML=`<button type="button" class="hpomo ${k}" onclick="piToggle(event)" title="${ttl}" aria-label="${ttl}"><span class="hp-puck"><span class="hp-dial">${pomoClock(26)}</span></span><span class="hp-ph">${esc(PH_LBL())}</span><b class="hp-tm">${tm}</b></button>`; return true; }
+  if(box.dataset.k===k&&box.firstElementChild){ box.querySelector(".hp-dial").innerHTML=pomoClock(22); box.querySelector(".hp-tm").textContent=tm; box.firstElementChild.title=ttl; return true; }
+  box.dataset.k=k; box.innerHTML=`<button type="button" class="hpomo ${k}" onclick="piToggle(event)" title="${ttl}" aria-label="${ttl}"><span class="hp-puck"><span class="hp-dial">${pomoClock(22)}</span></span><span class="hp-ph">${esc(PH_LBL())}</span><b class="hp-tm">${tm}</b></button>`; return true; }
 function pomoMini(){ const act=pomoActive();
   if(!PI){ PI=document.createElement("div"); PI.id="pisle"; PI.className="pisle"; document.body.appendChild(PI); }
   const tm0=P.waiting?"준비":mmss(pomoLeft()), inHdr=pomoHdr(act,tm0)&&hdrInView();
@@ -9873,10 +9873,10 @@ function pomoMini(){ const act=pomoActive();
   const hb=inHdr?$("#pomomini .hpomo")?.getBoundingClientRect():null;   // 조작 창은 시계 단추 바로 아래, 오른쪽 끝을 맞춤
   PI.style.top=hb?Math.round(hb.bottom+8)+"px":""; PI.style.right=hb?Math.max(8,Math.round(innerWidth-hb.right-8))+"px":"";
   const cls=P.phase+(P.on?"":" paused")+(P.waiting?" waiting":"")+(PI_OPEN?" open":"")+(inHdr?" hdrpop":""), tm=tm0;
-  if(PI.dataset.k===cls){ PI.querySelector(".pi-dial").innerHTML=pomoClock(24); PI.querySelector(".pi-tm").textContent=tm; const pd=PI.querySelector(".pi-pdial"); if(pd) pd.innerHTML=pomoClock(132); const pt=PI.querySelector(".pi-ptm"); if(pt) pt.textContent=tm; return; }
+  if(PI.dataset.k===cls){ PI.querySelector(".pi-dial").innerHTML=pomoClock(24); PI.querySelector(".pi-tm").textContent=tm; const pd=PI.querySelector(".pi-pdial"); if(pd) pd.innerHTML=pomoClock(PI&&PI.classList.contains("hdrpop")?76:132); const pt=PI.querySelector(".pi-ptm"); if(pt) pt.textContent=tm; return; }
   PI.dataset.k=cls; PI.className="pisle glass "+cls;
   PI.innerHTML=`<button class="pi-main" onclick="piToggle(event)" title="${PH_LBL()} ${tm} — 눌러서 조작" aria-expanded="${PI_OPEN}"><span class="pi-dial">${pomoClock(24)}</span><span class="pi-ph">${PH_LBL()}</span><b class="pi-tm">${tm}</b></button>
-    ${PI_OPEN?`<div class="pi-pop"><div class="pi-pdial">${pomoClock(132)}</div><div class="pi-pinfo"><span class="pph ${P.phase}">${PH_LBL()}</span><b class="pi-ptm">${tm}</b><span class="prounds">${pomoRounds()}</span></div>
+    ${PI_OPEN?`<div class="pi-pop"><div class="pi-pdial">${pomoClock(PI&&PI.classList.contains("hdrpop")?76:132)}</div><div class="pi-pinfo"><span class="pph ${P.phase}">${PH_LBL()}</span><b class="pi-ptm">${tm}</b><span class="prounds">${pomoRounds()}</span></div>
       <div class="pctl">${pomoPlayBtn("sm")}${pomoIcoBtn("pomoSkip()","건너뛰기",PI_SKIP)}${pomoIcoBtn("pomoStop()","그만",PI_STOP)}${pomoIcoBtn("PI_OPEN=false;pomoStageOpen()","집중 화면",PI_FULL)}</div></div>`:""}`; }
 addEventListener("scroll",()=>{ if(pomoActive()) pomoMini(); },{passive:true});
 // ───────── 집중 화면 (화면보호기처럼): 큰 아날로그 시계 하나만 — 책·성경을 읽을 때, 또는 가만히 두면(설정) ─────────

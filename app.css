@@ -4075,3 +4075,20 @@ html[data-theme="dark"] .hp-tm,:root.dark .hp-tm{text-shadow:none}
 html.bside .pisle.hdrpop{left:auto}
 /* 시계는 하나만(2026-12-08): 집중·쉼 동안엔 맨 위 시계(#pomomini)만 — 인사 띠의 작은 시계는 멈춰 있을 때 여는 단추로만 */
 .tgreet .tg-clock.on,.tg-clock.on{display:none}
+/* 머리 줄 시계 조작 창 — 작고 단정하게(2026-12-08 팀장님 「조금 더 작고 예쁘게」): 왼쪽 작은 볼록 시계 · 오른쪽 시간 · 아래 작은 단추 한 줄 */
+.pisle.hdrpop .pi-pop{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:10px 14px;min-width:0;padding:14px 16px 14px}
+.pisle.hdrpop .pi-pdial{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff 0,#f2f4fa 55%,#dde2ef 100%);box-shadow:0 6px 12px -4px rgba(30,45,110,.28),0 1px 2px rgba(30,45,110,.14),inset 0 -2px 4px rgba(30,45,110,.12),inset 0 1px 1px #fff}
+.pisle.hdrpop .pi-pdial svg{display:block;width:76px;height:76px}
+.pisle.hdrpop .pi-pinfo{display:grid;gap:3px;justify-items:start;text-align:left}
+.pisle.hdrpop .pi-ptm{font:300 28px/1.05 var(--ui-font,-apple-system,sans-serif);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.pisle.hdrpop .pi-pinfo .pph{font:600 11.5px/1 var(--ui-font,sans-serif)}
+.pisle.hdrpop .prounds i{width:7px;height:7px}
+.pisle.hdrpop .pctl{grid-column:1/-1;justify-content:center;gap:8px;margin-top:2px}
+.pisle.hdrpop .pplay.sm{width:38px;height:38px} .pisle.hdrpop .pplay.sm svg{width:15px;height:15px}
+.pisle.hdrpop .pico{width:34px;height:34px} .pisle.hdrpop .pico svg{width:15px;height:15px}
+:root[data-theme="dark"] .pisle.hdrpop .pi-pdial{background:radial-gradient(circle at 34% 28%,#4a5068 0,#353a4d 55%,#23263a 100%);box-shadow:0 6px 12px -4px rgba(0,0,0,.6),inset 0 -2px 4px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.15)}
+/* 머리 줄 시계 알약도 한 치 작게 */
+.hpomo{height:32px;gap:6px;padding:0 11px 0 3px}
+.hp-puck{width:26px;height:26px} .hp-dial svg{width:22px;height:22px}
+#pomomini .hp-tm{font-size:14.5px}
