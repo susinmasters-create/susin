@@ -4532,3 +4532,21 @@ nav.bottom,header{--glass:var(--glass)}
 .nowtag::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#3e7465;margin-right:4px;vertical-align:1px;opacity:.8}
 :root[data-theme="dark"] .nowtag{background:rgba(30,32,30,.9)!important;color:#9cc7b8!important;border-color:rgba(156,199,184,.35)!important}
 :root[data-theme="dark"] .nowtag::before{background:#9cc7b8}
+
+/* 수신록 낙관 — 밀랍 봉인 대신 주홍 네모 도장, 비밀글·저장은 그 옆(2026-12-08 팀장님) */
+.sjseal{align-items:flex-start;gap:14px}
+.sjseal .seal{width:86px;height:86px;margin-top:2px}
+.sjseal .seal:hover{transform:rotate(-3deg) translateY(-2px)}
+.sjseal .seal:focus-visible{border-radius:10px}
+.sjseal .seal svg{filter:drop-shadow(0 1px 1.5px rgba(80,30,20,.18))}
+.sjseal .sealtext{min-width:0;flex:1}
+.sjseal .sealtext .ttl{font-family:var(--serif-ui,var(--ui-font));font-size:18px;letter-spacing:-.01em}
+.sideSave .brdsave.at-side{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:8px 0 0;padding:0;background:none;box-shadow:none;border:0;position:static}
+.sideSave .brdsave.at-side .brdseck{font-size:13.5px;min-height:0;white-space:normal}
+.sideSave .brdsave.at-side .brdseck small{display:none}
+.sideSave .brdsave.at-side .brdsavebtn{width:auto!important;margin:0!important;min-height:38px;padding:0 14px;font-size:13.5px;border-radius:999px;gap:5px;white-space:nowrap}
+.sideSave .brdsave.at-side .brdsavehint{display:none}
+.sjkey{margin:10px 0 0;font-size:12.5px;color:var(--faint,#9a9186)}
+.sjmob{display:none;font-size:13px;color:var(--ink-soft)}
+@media (min-width:881px){ body:not(.sidefold):not(.readmode):not(.focus) .brdsave.at-main{display:none} }
+@media (max-width:880px){ .sideSave .brdsave.at-side{display:none} .sjmob{display:block;margin-top:4px} }

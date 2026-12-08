@@ -71,6 +71,7 @@ const GEN_NEWS=[
   ["🎋","새 얼굴 「대나무와 책」","앱 아이콘과 링크 미리보기 그림이 펼친 책 위에 곧게 선 대나무 한 줄기로 바뀌었어요. 홈 화면 아이콘은 앱을 한 번 지웠다가 다시 「홈 화면에 추가」하면 새 모습으로 바뀌어요.",""],
   ["🧹","단추와 칸을 정돈했어요","맨 위 음악 단추는 흐르는 동안 「❚❚ 멈춤」으로 보여요. 오늘 화면 「읽고 있는 책」·「오늘의 기록」 단추를 가지런히 줄였고, 휴대폰 다이어리는 플래너·감사일기 두 쪽 높이가 같아졌어요. 일기가 길어지면 글씨를 줄이지 않고 줄 공책째 칸 안에서 스크롤돼요.",""],
   ["✍️","일기 글씨를 바꿨어요","오늘 일기는 이제 단정한 펜 글씨 「윤 러브레터」로 써져요. 글씨 크기도 조금 줄여 한 줄에 더 많이 들어가요. 공책 줄은 더 옅어졌고, 감사 「저장하고 ‘함께’ 올리기」 단추는 비밀 체크 바로 옆에 순한 색으로 놓였어요.",""],
+  ["🟥","수신록의 낙관","묵상을 저장하는 자리에 아침 서재의 밀랍 봉인 대신 대나무와 책을 새긴 주홍 도장이 생겼어요. PC에서는 「비밀글」 체크와 「저장하고 ‘함께’ 올리기」가 그 도장 바로 옆에 있어요. 도장을 눌러도 저장돼요.",""],
   ["📖","긴 밑줄은 「더 보기」로","오늘 남긴 밑줄이 길면 「더 보기」를 눌러 끝까지 읽고, 쪽수와 한 줄 생각도 함께 볼 수 있어요. 묵상에서 다른 날로 옮겨 가면 돌아오는 단추가 「오늘로」예요. PC 오늘 화면은 「이번 주의 아침」과 「오늘의 기록」이 한 줄에 나란히 놓여요.",""],
   ["◎","별명은 설정 맨 위에서","게시판 별명은 설정 맨 위에서 바로 바꿀 수 있어요(알림은 그 바로 아래). 묵상에서 날짜 ‹ ›·「오늘」을 눌러도 화면이 쓰는 칸으로 내려가지 않고 그 자리에 머물러요.",""],
   ["✅","끝낸 할 일은 아래로","할 일을 체크하면 목록 맨 아래로, 끝낸 순서대로 내려가요. 할 일이 많아지면 목록 안에서 스크롤돼요.",""],
@@ -3997,7 +3998,7 @@ write0(){
         ${w&&isNovelW(w)?sceneBarHtml(w):""}${cardHtml(w)}
         <w-ed class="page ${paper}" id="wbody" contenteditable="true" spellcheck="false" oninput="grow();countW();tplPaint();draftInput();refHint();spellAutoKick();autoKeepKick()" onkeyup="refHint()" onclick="refHint();spellPopClose()" style="--penink:${penInk()}" data-ph="${esc(wGuide(w)||"여기에 천천히 써 내려가세요…  (글자를 고르면 꾸밈 막대가 떠요)")}" ${GEN?"":`title="한 줄에 「창 1:1-3」만 적고 ⇧엔터를 누르면 그 구절(개역한글)이 들어와요"`}>${esc(w?.body??seed)}</w-ed>
       </div>
-      ${GEN&&track==="bible"&&["묵상",THX_T].includes(dtype||"묵상")?brdSaveBar(w):""}
+      ${GEN&&track==="bible"&&["묵상",THX_T].includes(dtype||"묵상")?brdSaveBar(w,"main"):""}
       <div class="wstats"><span id="wcount"></span><button type="button" id="aiucnt" class="aiucnt" hidden onclick="aiuToggle()"></button></div>   <!-- 원고지 분량·AI 도움은 노트 바깥 아래(2026-11-30 팀장님 「상단에 있으니 방해가 돼 — 노트 하단, 바깥으로」) -->
     </div>
     <aside>
@@ -4025,10 +4026,11 @@ write0(){
         ${w?preachHtml(w):""}
         <hr class="dash">
         <p class="step"><span class="num">2</span>간직하기</p>
-        <div class="sealrow">
-          <button class="seal" id="sealbtn" onclick="pressSeal()" aria-label="간직">${waxSeal()}</button>
-          <div class="sealtext"><b class="ttl">${dtype==="설교초안"?"설교초안 봉인":"봉인을 누르면"}</b><span>${PLACE()}에 저장${track==="bible"&&(dtype||"묵상")==="묵상"&&canSync()?"되고, 노션에도 실려요.":canNotion()?"돼요. 노션은 「노션에 보내기」로.":"돼요."}</span><span class="sealkey">✓ 쓰는 동안 저절로 간직돼요(자동 저장)${matchMedia("(pointer:coarse)").matches?"":` · ${/Mac|iPhone|iPad/.test(navigator.platform||"")?"⌘S":"Ctrl+S"}로 바로 간직`}</span></div>
+        <div class="sealrow${GEN?" sjseal":""}">
+          <button class="seal" id="sealbtn" onclick="pressSeal()" aria-label="${GEN?"도장 찍어 저장":"간직"}" title="${GEN?"도장을 찍으면 저장돼요":"봉인을 누르면 간직돼요"}">${waxSeal()}</button>
+          ${GEN&&track==="bible"&&["묵상",THX_T].includes(dtype||"묵상")?`<div class="sealtext sideSave"><b class="ttl">오늘의 낙관</b><span class="sjmob">도장을 찍으면 저장돼요</span>${brdSaveBar(w,"side")}</div>`:`<div class="sealtext"><b class="ttl">${GEN?"도장을 찍으면":dtype==="설교초안"?"설교초안 봉인":"봉인을 누르면"}</b><span>${PLACE()}에 저장${track==="bible"&&(dtype||"묵상")==="묵상"&&canSync()?"되고, 노션에도 실려요.":canNotion()?"돼요. 노션은 「노션에 보내기」로.":"돼요."}</span><span class="sealkey">✓ 쓰는 동안 저절로 간직돼요(자동 저장)${matchMedia("(pointer:coarse)").matches?"":` · ${/Mac|iPhone|iPad/.test(navigator.platform||"")?"⌘S":"Ctrl+S"}로 바로 간직`}</span></div>`}
         </div>
+        ${GEN&&track==="bible"&&["묵상",THX_T].includes(dtype||"묵상")?`<p class="sealkey sjkey">✓ 쓰는 동안 ${PLACE()}에 저절로 간직돼요${matchMedia("(pointer:coarse)").matches?"":` · ${/Mac|iPhone|iPad/.test(navigator.platform||"")?"⌘S":"Ctrl+S"}로 바로 저장`}</p>`:""}
         <div id="syncstamp">${syncStamp(w)}${w?.syncError?`<div class="muted" style="margin-top:8px">${esc(w.syncError)}</div>`:""}</div>
         <div class="row sideacts"><button class="btn small" onclick="copyW()" title="제목과 본문을 복사해 카톡·블로그 등에 붙여 넣을 수 있어요">글 복사</button>
         ${w?.type==="묵상을설교로"&&!PUB?`<button class="btn small" onclick="pullNotion('${w.id}')" title="설교작성 프로젝트가 노션 이 페이지에 쓴 글을 앱으로 가져와요">${ICO.down}노션에서 가져오기</button>`:""}${w&&CONF.notion?`<button class="btn small" onclick="syncWriting(S.writings.find(x=>x.id==='${w.id}'),false,true)">${w.notion?.page?"노션에 다시 보내기":"노션에 보내기"}</button>`:""}${w?`<button class="btn small danger" onclick="delWriting('${w.id}')">휴지통에 넣기</button>`:""}</div>
@@ -5149,7 +5151,15 @@ function waxBlob(cx,cy,r){
     d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; }
   return d+"Z";
 }
-function waxSeal(){
+// 수신록 낙관(2026-12-08 팀장님 — 아침 서재의 밀랍 봉인 대신): 주홍 네모 도장에 음각으로 대나무와 펼친 책(앱 얼굴과 같은 그림)
+function sjSeal(){ return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="sjrough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><filter id="sjgrain"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.15"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
+<g class="sjstamp" transform="rotate(-4 50 50)"><g filter="url(#sjrough)"><rect x="13" y="13" width="74" height="74" rx="8" fill="#b5523b"/>
+<rect x="19.5" y="19.5" width="61" height="61" rx="4.5" fill="none" stroke="#fbf6ee" stroke-width="2"/>
+<rect x="47.4" y="25" width="5.2" height="14" rx="2.2" fill="#fbf6ee"/><rect x="47.4" y="40.6" width="5.2" height="14" rx="1.6" fill="#fbf6ee"/><rect x="47.4" y="56.2" width="5.2" height="12.6" rx="1.6" fill="#fbf6ee"/><path d="M45.8 40.1h8.4M45.8 55.7h8.4" stroke="#fbf6ee" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M53 40c6-4.6 13-6.6 21-6.2-6.4 4.2-13.4 6.2-21 6.2z" fill="#fbf6ee"/><path d="M53 41.4c6.4.4 12.6 2.6 18.4 6.6-6.8-.4-12.8-2.6-18.4-6.6z" fill="#fbf6ee"/><path d="M47 55.6c-5.4-3.6-11.2-5-17.4-4.2 5 3.6 10.8 5 17.4 4.2z" fill="#fbf6ee"/>
+<path d="M25.5 73.5c8.2-4.6 16.4-4.6 24.5.4 8.1-5 16.3-5 24.5-.4" fill="none" stroke="#fbf6ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.5 77.6c7.2-3.4 14.4-3.2 21.5.8 7.1-4 14.3-4.2 21.5-.8" fill="none" stroke="#fbf6ee" stroke-width="1.3" stroke-linecap="round" opacity=".85"/></g>
+<rect x="13" y="13" width="74" height="74" rx="8" fill="#fff" filter="url(#sjgrain)" opacity=".22" style="mix-blend-mode:soft-light"/></g></svg>`; }
+function waxSeal(){ if(GEN) return sjSeal();
   const motif=`<path d="M60 73c-7-5-16-5.5-24-2.5V52c8-3 17-2.5 24 2.5 7-5 16-5.5 24-2.5v18.5c-8-3-17-2.5-24 2.5z M60 54.5V73 M60 31v15 M54.5 36.5h11"`;
   return `<svg viewBox="0 0 120 120">
     <defs>
@@ -5174,7 +5184,7 @@ function waxSeal(){
   </svg>`;
 }
 function pressSeal(){
-  const b=$("#sealbtn"); b.classList.remove("press"); void b.offsetWidth; b.classList.add("press");
+  const b=$("#sealbtn"); if(b){ b.classList.remove("press"); void b.offsetWidth; b.classList.add("press"); }
   setTimeout(saveWriting,300);
 }
 // ───────── 휴지통: 지운 글은 30일 동안 휴지통에 두었다가(되살리기 가능) 그 뒤에 완전히 지웁니다 ─────────
@@ -10398,16 +10408,17 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
 // 비밀로 바꾸면 어느 기기에서든 바로 내림 — 이 기기가 올린 적 없는 글도(서버의 내 글과 맞춤을 바로 다시 함)
 function brdTakeDown(){ try{ localStorage.removeItem("seojae-gen.brdRecon"); }catch(_){} brdKick(true); }
 // 쓰기 화면 아래 저장 줄(2026-12-07 팀장님 「글 쓸 때마다 잘 보이는 곳에 저장 단추 — 누르면 게시판에」·「그날 묵상을 비밀로 남길 체크 칸」)
-function brdSaveBar(w){ const sec=w?wSecret(w):!!PEND_SEC, j=brdJoined();
-  return `<div class="brdsave" id="brdsave"><label class="brdseck ${sec?"on":""}"><input type="checkbox" ${sec?"checked":""} onchange="brdSecCheck(this.checked)">${SI("lock")}<span>비밀글 <small>— 나만 보고 게시판에 올리지 않아요</small></span></label>
-    <button type="button" class="btn ink brdsavebtn" onclick="saveWriting()">${SI(sec||!j?"check":"globe")}${sec||!j?"저장":"저장하고 ‘함께’ 올리기"}</button>
+function brdSaveBar(w,at="main"){ const sec=w?wSecret(w):!!PEND_SEC, j=brdJoined();
+  return `<div class="brdsave at-${at}" data-at="${at}"${at==="main"?' id="brdsave"':""}><label class="brdseck ${sec?"on":""}"><input type="checkbox" ${sec?"checked":""} onchange="brdSecCheck(this.checked)">${SI("lock")}<span>비밀글 <small>— 나만 보고 게시판에 올리지 않아요</small></span></label>
+    <button type="button" class="btn ink brdsavebtn" onclick="${at==="side"?"pressSeal()":"saveWriting()"}">${SI(sec||!j?"check":"globe")}${sec||!j?"저장":"저장하고 ‘함께’ 올리기"}</button>
     <p class="hint brdsavehint">${sec?"🔒 비밀글 — 저장해도 내 기록에만 남아요.":j?"쓰는 동안은 내 기록에 저절로 간직되고, 「저장」을 누르면 「함께」 게시판에 바로 올라가요.":"쓰는 동안 저절로 간직돼요 · 「함께」 탭에서 함께하기를 하면 저장할 때 게시판에도 올라가요."}</p></div>`; }
 function brdSecCheck(on){ const w=editId&&S.writings.find(x=>x.id===editId); if(w){ if(wSecret(w)!==on) brdSecToggle(w.id); } else { PEND_SEC=on; toast(on?"🔒 비밀글 — 저장해도 게시판에 올리지 않아요":"🌐 저장하면 「함께」 게시판에 보여요"); }
-  const bar=$("#brdsave"); if(bar) bar.outerHTML=brdSaveBar(editId&&S.writings.find(x=>x.id===editId)); }
+  brdSaveRepaint(editId&&S.writings.find(x=>x.id===editId)); }
+function brdSaveRepaint(w){ document.querySelectorAll(".brdsave[data-at]").forEach(b=>b.outerHTML=brdSaveBar(w,b.dataset.at)); }
 // 글마다 「🔒 비밀글 / 🌐 함께 보기」 — 묵상·감사만(글방·큐티는 게시판에 가지 않으니 단추도 없음)
 function brdSecBtn(w){ if(!GEN||!brdShareable(w)) return ""; const sec=wSecret(w); return `<button type="button" class="btn small ghost brdsec ${sec?"on":""}" onclick="brdSecToggle(${jsArg(w.id)})" title="${sec?"나만 보는 글이에요 — 누르면 「함께」 게시판에 보여요":"「함께」 게시판에 보이는 글이에요 — 누르면 나만 보는 비밀글"}">${sec?SI("lock")+"비밀글":SI("globe")+"함께 보기"}</button>`; }
 function brdSecToggle(wid){ const w=S.writings.find(x=>x.id===wid); if(!w) return; const sec=!wSecret(w); metaSet(wid,"sec",sec?"1":"0"); save();
-  document.querySelectorAll(".brdsec").forEach(b=>{ if((b.getAttribute("onclick")||"").includes(wid)) b.outerHTML=brdSecBtn(w); }); { const bar=$("#brdsave"); if(bar&&editId===wid) bar.outerHTML=brdSaveBar(w); }
+  document.querySelectorAll(".brdsec").forEach(b=>{ if((b.getAttribute("onclick")||"").includes(wid)) b.outerHTML=brdSecBtn(w); }); { if(editId===wid) brdSaveRepaint(w); }
   toast(sec?"🔒 비밀글 — 나만 보고 게시판에서 내려요":brdJoined()?"🌐 함께 보기로 바꿨어요 — 「저장」을 누르면 게시판에 올라가요":"🌐 함께 보기로 바꿨어요 — 「함께」 탭에서 함께하기를 하면 보여요"); if(sec) brdTakeDown(); else brdKick(true); }
 function bkSecBtn(b){ if(!GEN||!b) return ""; const s=bkSecret(b); return `<button type="button" class="btn small ghost brdsec ${s?"on":""}" onclick="bkSecToggle(${jsArg(b.id)})" title="${s?"이 책의 진도·독후감은 나만 봐요 — 누르면 「함께」 책읽기에 보여요":"이 책의 진도·독후감이 「함께」 책읽기에 보여요 — 누르면 비밀"}">${s?SI("lock")+"비밀":SI("globe")+"함께 보기"}</button>`; }
 function bkSecToggle(id){ const b=S.books.find(x=>x.id===id); if(!b) return; if(bkSecret(b)) delete b.sec; else b.sec="1"; save();
