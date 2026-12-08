@@ -71,7 +71,7 @@ const GEN_NEWS=[
   ["🎋","새 얼굴 「대나무와 책」","앱 아이콘과 링크 미리보기 그림이 펼친 책 위에 곧게 선 대나무 한 줄기로 바뀌었어요. 홈 화면 아이콘은 앱을 한 번 지웠다가 다시 「홈 화면에 추가」하면 새 모습으로 바뀌어요.",""],
   ["🧹","단추와 칸을 정돈했어요","맨 위 음악 단추는 흐르는 동안 「❚❚ 멈춤」으로 보여요. 오늘 화면 「읽고 있는 책」·「오늘의 기록」 단추를 가지런히 줄였고, 휴대폰 다이어리는 플래너·감사일기 두 쪽 높이가 같아졌어요. 일기가 길어지면 글씨를 줄이지 않고 줄 공책째 칸 안에서 스크롤돼요.",""],
   ["✍️","일기 글씨를 바꿨어요","오늘 일기는 이제 단정한 펜 글씨 「윤 러브레터」로 써져요. 글씨 크기도 조금 줄여 한 줄에 더 많이 들어가요. 공책 줄은 더 옅어졌고, 감사 「저장하고 ‘함께’ 올리기」 단추는 비밀 체크 바로 옆에 순한 색으로 놓였어요.",""],
-  ["🟥","수신록의 낙관","묵상을 저장하는 자리에 아침 서재의 밀랍 봉인 대신 대나무와 책을 새긴 주홍 도장이 생겼어요. PC는 오른쪽 칸의 도장 옆에, 휴대폰은 글 아래 저장 줄 맨 앞에 작은 도장과 「비밀글」·「저장하고 ‘함께’ 올리기」가 있어요. 도장을 눌러도 저장돼요.",""],
+  ["🟥","수신록의 낙관","묵상·감사를 저장하는 자리가 대나무와 책을 새긴 주홍 도장, 「오늘의 낙관」으로 바뀌었어요. PC는 오른쪽 칸의 도장 자리를 누르면 저장되고, 그 안에 「‘함께’에도 함께 올라가요」·「나만 보게 저장돼요」처럼 어디로 가는지 보여요. 휴대폰은 글 아래 저장 줄에 작은 도장과 「비밀글」·「저장하고 ‘함께’ 올리기」가 있어요. 단축키 안내도 맥과 윈도 PC에 맞게 따로 보여요.",""],
   ["📖","긴 밑줄은 「더 보기」로","오늘 남긴 밑줄이 길면 「더 보기」를 눌러 끝까지 읽고, 쪽수와 한 줄 생각도 함께 볼 수 있어요. 묵상에서 다른 날로 옮겨 가면 돌아오는 단추가 「오늘로」예요. PC 오늘 화면은 「이번 주의 아침」과 「오늘의 기록」이 한 줄에 나란히 놓여요.",""],
   ["◎","별명은 설정 맨 위에서","게시판 별명은 설정 맨 위에서 바로 바꿀 수 있어요(알림은 그 바로 아래). 묵상에서 날짜 ‹ ›·「오늘」을 눌러도 화면이 쓰는 칸으로 내려가지 않고 그 자리에 머물러요.",""],
   ["✅","끝낸 할 일은 아래로","할 일을 체크하면 목록 맨 아래로, 끝낸 순서대로 내려가요. 할 일이 많아지면 목록 안에서 스크롤돼요.",""],
@@ -1181,7 +1181,7 @@ async function pipBible(){
   draw(); try{ PIP.focus(); }catch(_){} if(pinned) PIP.addEventListener("pagehide",()=>{ PIP=null; });
 }
 // 성서공회 창을 앱 위에 고정할 수 없는 까닭과 나란히 보는 법 (처음 한 번, 설정에서 다시)
-function sideTip(){ if(document.querySelector(".sidetip")) return; const mac=/Mac/.test(navigator.platform), touch=isTouch();
+function sideTip(){ if(document.querySelector(".sidetip")) return; const mac=IS_MAC, touch=isTouch();
   const ov=document.createElement("div"); ov.className="bookview sendview sidetip";
   ov.innerHTML=`<section class="sheet" style="max-width:560px;margin:50px auto;display:grid;gap:10px"><p class="label" style="margin:0">성경 창을 띄워 둔 채 쓰려면</p>
     <p class="sub" style="margin:0">새한글·새번역·개역개정·NIV는 저작권 때문에 대한성서공회·성경 사이트에서만 볼 수 있고, 그 사이트가 다른 프로그램 안에 넣는 것을 막아 두어 앱 위에 고정할 수 없어요. 대신 <b>화면을 반씩 나눠</b> 두면 앱을 눌러도 성경 창이 사라지지 않아요.</p>
@@ -1839,8 +1839,19 @@ function tipOk(i){ const t=TIPS[i], x=t[2]+" "+t[3]+" "+t[4], phone=matchMedia("
   let u=null; try{ u=useGet(); }catch(_){} if(Array.isArray(u)&&u.length&&!u.includes("writer")&&!u.includes("pastor")&&TIP_WR.test(x)) return false; return true; }
 function tipNext(){ let i=0; try{ i=(+localStorage.getItem(TIP_KEY)||0)%TIPS.length; for(let n=0;n<TIPS.length&&!tipOk(i);n++) i=(i+1)%TIPS.length; localStorage.setItem(TIP_KEY,String((i+1)%TIPS.length)); }catch(_){ i=Math.floor(Math.random()*TIPS.length); } return i; }
 // 팁의 단축키는 기기에 맞게(2026-11-30 팀장님 「PC 단축키를 쓰는 사람들이 더 많아」): 윈도·그 밖은 Ctrl·Shift·Alt, 맥은 ⌘·⇧·⌥ — 팁 글은 맥 기호로 쓰고 「(윈도는 …)」 덧말은 여기서 정리
-const kbTxt=t=>{ t=String(t||""); if(/Mac|iPhone|iPad/.test(navigator.platform||"")) return t.replace(/\s*\(윈도는[^)]*\)/g,"");
-  return t.replace(/⌘\(윈도는 Ctrl\)\+/g,"Ctrl+").replace(/\s*\(윈도는[^)]*\)/g,"").replace(/⌘⇧/g,"Ctrl+Shift+").replace(/⌘/g,"Ctrl+").replace(/⌥/g,"Alt+").replace(/⇧/g,"Shift+"); };
+// 맥·아이폰·아이패드인지(2026-12-08 팀장님 「단축키 맥에서는 이렇게, 윈도 PC에선 다르게」) — 단축키 글자는 맥 기호(⌘⇧⌥)로 쓰고, 맥이 아니면 kbTxt·kbFix가 Ctrl·Shift·Alt로 바꿔 보여 줌
+const IS_MAC=(()=>{ try{ return /mac|iphone|ipad|ipod/i.test(navigator.userAgentData?.platform||navigator.platform||navigator.userAgent||""); }catch(_){ return false; } })();
+const kbTxt=t=>{ t=String(t||""); if(IS_MAC) return t.replace(/\s*\(윈도는[^)]*\)/g,"").replace(/⌘\s*\/\s*Ctrl/g,"⌘");
+  return t.replace(/⌘\s*\/\s*Ctrl/g,"Ctrl").replace(/Ctrl\(맥은 ⌘도\)/g,"Ctrl").replace(/\s*\(맥은[^)]*\)/g,"").replace(/⇧⌘/g,"⌘⇧").replace(/⌘\(윈도는 Ctrl\)\+/g,"Ctrl+").replace(/\s*\(윈도는[^)]*\)/g,"").replace(/⌘⇧/g,"Ctrl+Shift+").replace(/⌘/g,"Ctrl+").replace(/⌥/g,"Alt+").replace(/⇧/g,"Shift+"); };
+const KBF_SKIP="textarea,input,w-ed,[contenteditable],.dedit,script,style";
+function kbFix(root){ if(IS_MAC||!root) return; const at=["title","placeholder","aria-label","data-tip"];
+  const fixEl=el=>{ for(const a of at){ const v=el.getAttribute&&el.getAttribute(a); if(v&&/[⌘⌥]/.test(v)) el.setAttribute(a,kbTxt(v)); } };
+  if(root.nodeType===3){ if(/[⌘⌥]/.test(root.nodeValue)&&!root.parentElement?.closest(KBF_SKIP)) root.nodeValue=kbTxt(root.nodeValue); return; }
+  if(root.nodeType!==1||root.closest?.(KBF_SKIP)&&!root.matches?.("textarea,input")) return; fixEl(root);
+  root.querySelectorAll?.("[title],[placeholder],[aria-label],[data-tip]").forEach(fixEl);
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n; while((n=tw.nextNode())) if(/[⌘⌥]/.test(n.nodeValue)&&!n.parentElement?.closest(KBF_SKIP)) n.nodeValue=kbTxt(n.nodeValue); }
+if(!IS_MAC){ const kbQ=new Set(); let kbR=0; new MutationObserver(L=>{ for(const m of L){ if(m.type==="attributes") kbQ.add(m.target); else m.addedNodes.forEach(x=>kbQ.add(x)); } if(!kbR) kbR=requestAnimationFrame(()=>{ kbR=0; const a=[...kbQ]; kbQ.clear(); a.forEach(kbFix); }); })
+  .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["title","placeholder","data-tip"]}); addEventListener("DOMContentLoaded",()=>kbFix(document.body)); }
 function tipCardHtml(i){ const [k,ic,t0,b0,h0,m]=TIPS[i], t=kbTxt(t0), b=kbTxt(b0), h=kbTxt(h0); return `<div class="tipbox"><p class="newsk">오늘의 팁 · ${esc(k)}</p><div class="tiprow"><span class="tipic" aria-hidden="true">${ic}</span><div><h3 class="newst">${esc(t)}</h3><p class="tipb">${esc(b)}</p>${h?`<p class="newshint">${esc(h)}</p>`:""}</div></div>
     <div class="tipacts">${m?`<a class="btn small" href="manual/book.html#${m}" target="_blank" rel="noopener" data-tipman>📖 매뉴얼에서 자세히</a>`:""}<button type="button" class="btn small ghost" data-tipnext>다른 팁 ›</button></div></div>`; }
 function tipOpen(list){ list=list||[]; $("#newsview")?.remove(); let i=tipNext(); const ov=document.createElement("div"); ov.id="newsview"; ov.className="newsview tipview";
@@ -4025,12 +4036,12 @@ write0(){
         </details>
         ${w?preachHtml(w):""}
         <hr class="dash">
+        ${GEN?(track==="bible"&&["묵상",THX_T].includes(dtype||"묵상")?brdSaveBar(w,"side"):sjCard(w,false)):""}
         ${GEN?"":`<p class="step"><span class="num">2</span>간직하기</p>`}
-        <div class="sealrow${GEN?" sjseal":""}">
+        ${GEN?"":`<div class="sealrow">
           <button class="seal" id="sealbtn" onclick="pressSeal()" aria-label="${GEN?"도장 찍어 저장":"간직"}" title="${GEN?"도장을 찍으면 저장돼요":"봉인을 누르면 간직돼요"}">${waxSeal()}</button>
           ${GEN&&track==="bible"&&["묵상",THX_T].includes(dtype||"묵상")?`<div class="sealtext sideSave"><b class="ttl">오늘의 낙관</b><span class="sjmob">도장을 찍으면 저장돼요</span>${brdSaveBar(w,"side")}</div>`:`<div class="sealtext"><b class="ttl">${GEN?"도장을 찍으면":dtype==="설교초안"?"설교초안 봉인":"봉인을 누르면"}</b><span>${PLACE()}에 저장${track==="bible"&&(dtype||"묵상")==="묵상"&&canSync()?"되고, 노션에도 실려요.":canNotion()?"돼요. 노션은 「노션에 보내기」로.":"돼요."}</span><span class="sealkey">✓ 쓰는 동안 저절로 간직돼요(자동 저장)${matchMedia("(pointer:coarse)").matches?"":` · ${/Mac|iPhone|iPad/.test(navigator.platform||"")?"⌘S":"Ctrl+S"}로 바로 간직`}</span></div>`}
-        </div>
-        ${GEN&&track==="bible"&&["묵상",THX_T].includes(dtype||"묵상")?`<p class="sealkey sjkey">✓ 쓰는 동안 ${PLACE()}에 저절로 간직돼요${matchMedia("(pointer:coarse)").matches?"":` · ${/Mac|iPhone|iPad/.test(navigator.platform||"")?"⌘S":"Ctrl+S"}로 바로 저장`}</p>`:""}
+        </div>`}
         <div id="syncstamp">${syncStamp(w)}${w?.syncError?`<div class="muted" style="margin-top:8px">${esc(w.syncError)}</div>`:""}</div>
         <div class="row sideacts"><button class="btn small" onclick="copyW()" title="제목과 본문을 복사해 카톡·블로그 등에 붙여 넣을 수 있어요">글 복사</button>
         ${w?.type==="묵상을설교로"&&!PUB?`<button class="btn small" onclick="pullNotion('${w.id}')" title="설교작성 프로젝트가 노션 이 페이지에 쓴 글을 앱으로 가져와요">${ICO.down}노션에서 가져오기</button>`:""}${w&&CONF.notion?`<button class="btn small" onclick="syncWriting(S.writings.find(x=>x.id==='${w.id}'),false,true)">${w.notion?.page?"노션에 다시 보내기":"노션에 보내기"}</button>`:""}${w?`<button class="btn small danger" onclick="delWriting('${w.id}')">휴지통에 넣기</button>`:""}</div>
@@ -4800,7 +4811,7 @@ function histShowCaret(b){ if(!b.isConnected) return; const vh=window.visualView
 function histPeek(a,b){ let i=0; while(i<a.length&&i<b.length&&a[i]===b[i]) i++; let j=0; while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j]) j++;
   const del=a.slice(i,a.length-j), ins=b.slice(i,b.length-j), cut=t=>{ t=t.replace(/\s+/g," ").trim(); return t.length>18?t.slice(0,18)+"…":t; };
   return ins&&del?`「${cut(del)}」→「${cut(ins)}」`:ins?`「${cut(ins)}」`:del?`「${cut(del)}」`:""; }
-function histPaint(){ const b=$("#wbody"), H=b&&HIST.get(histKey(b)), u=!!H?.past.length, r=!!H?.future.length, top=H?.past.at(-1), fu=H?.future.at(-1), mac=/Mac|iPhone|iPad/.test(navigator.platform), M=mac?"⌘":"Ctrl+";
+function histPaint(){ const b=$("#wbody"), H=b&&HIST.get(histKey(b)), u=!!H?.past.length, r=!!H?.future.length, top=H?.past.at(-1), fu=H?.future.at(-1), mac=IS_MAC, M=mac?"⌘":"Ctrl+";
   document.querySelectorAll("[data-hist=u]").forEach(x=>{ x.disabled=!u; x.title=u?`되돌리기: ${top.label} ${histPeek(top.v,H.last.v)} (${M}Z)`:`되돌리기 (${M}Z)`; });
   document.querySelectorAll("[data-hist=r]").forEach(x=>{ x.disabled=!r; x.title=r?`다시 실행: ${fu.label} (${mac?"⇧⌘Z":"Ctrl+Y"})`:`다시 실행 (${mac?"⇧⌘Z":"Ctrl+Y"})`; });
   document.querySelectorAll("[data-hist=l]").forEach(x=>x.disabled=!u); }
@@ -9197,7 +9208,7 @@ function ctxSlide(n){ n=+n; const b=$("#wbody"), placed=b&&slideNums(b.value).in
 function ctxEditor(){ const b=$("#wbody"); const s=b.selectionStart, e=b.selectionEnd, has=e>s, w=editId&&S.writings.find(x=>x.id===editId);
   const li=b.value.slice(0,s).split("\n").length-1, col=s-(b.value.lastIndexOf("\n",s-1)+1), sp=(spellLine(b.value.split("\n")[li]||"")||[]).find(x=>x.s<=col&&col<=x.e);
   const lineStart=b.value.lastIndexOf("\n",s-1)+1, putLine=t=>{ const pre=b.value.slice(0,lineStart); tInsert(b,(b.value.slice(lineStart,s).trim()?"\n":"")+t,s,s); };
-  const H=histOf(b), mac=/Mac|iPhone|iPad/.test(navigator.platform); histSync(b,H);
+  const H=histOf(b), mac=IS_MAC; histSync(b,H);
   return [has?`「${b.value.slice(s,e).replace(/\s+/g," ").slice(0,24)}${e-s>24?"…":""}」`:"",[
     H.past.length?{t:`되돌리기 (${mac?"⌘Z":"Ctrl+Z"})`,ic:"↶",fn:()=>histUndo()}:null, H.future.length?{t:`다시 실행 (${mac?"⇧⌘Z":"Ctrl+Y"})`,ic:"↷",fn:()=>histRedo()}:null, H.past.length||H.future.length?"-":null,
     sp?{t:`「${sp.from}」 → 「${sp.to}」`,ic:"✓",fn:()=>spellFix(li,sp.s,sp.e)}:null,sp?"-":null,
@@ -9270,7 +9281,7 @@ document.addEventListener("keydown",e=>{ const typing=e.target.matches?.("input,
   if(typing||e.metaKey||e.ctrlKey||e.altKey) return;
   if(e.key==="?"){ e.preventDefault(); kbHelp(); return; }
   if(tab==="diary"&&diaryDate&&(e.key==="ArrowLeft"||e.key==="ArrowRight")&&!document.querySelector(".bookview,.sendview,#dcalpop:not([hidden])")){ const d=new Date(diaryDate+"T12:00:00"); d.setDate(d.getDate()+(e.key==="ArrowLeft"?-1:1)); const k=dkey(d); if(k<=today()){ e.preventDefault(); dOpen(k,e.key==="ArrowLeft"?"prev":"next"); } } });
-function kbHelp(){ if(document.querySelector(".kbhelp")) return; const mac=/Mac|iPhone|iPad/.test(navigator.platform), M=mac?"⌘":"Ctrl";
+function kbHelp(){ if(document.querySelector(".kbhelp")) return; const mac=IS_MAC, M=mac?"⌘":"Ctrl";
   const rows=[["엔터","한 줄 칸에서 그 칸의 확인 단추 (원고 만들기·저장·찾기·읽어 오기 …)"],["제목에서 엔터","본문으로 내려가기"],[M+" + 엔터","메모·각주·노트·자료 칸에서 저장"],["Esc","맨 위 창·상자 닫기 (집중 모드 나가기)"],[M+" + S","간직 (모든 글 칸)"],[M+" + E","읽기 모드 ↔ 다시 쓰기"],["⇧ + 엔터","본문에서 성경 구절 줄 → 본문 넣기"],[M+" + Z","되돌리기 (본문 — 도구 막대 ↶ · ▾ 목록으로 여러 걸음)"],[mac?"⇧⌘Z · ⌘Y":"Ctrl + Y · Ctrl + Shift + Z","다시 실행 (↷)"],["← →","일기장 앞날 · 다음 날, 슬라이드 크게 보기에서 앞뒤"],["오른쪽 클릭","글·원고·책·슬라이드·글 칸·성경 절 메뉴 (⇧ 누르면 브라우저 메뉴)"],["?","이 안내"]];
   const ov=document.createElement("div"); ov.className="bookview sendview kbhelp";
   ov.innerHTML=`<section class="sheet" style="max-width:560px;margin:50px auto;display:grid;gap:8px"><div class="row"><p class="label" style="margin:0">키보드로 쓰기</p><span class="spacer"></span><button class="btn small ghost" data-x>닫기</button></div>
@@ -10408,7 +10419,18 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
 // 비밀로 바꾸면 어느 기기에서든 바로 내림 — 이 기기가 올린 적 없는 글도(서버의 내 글과 맞춤을 바로 다시 함)
 function brdTakeDown(){ try{ localStorage.removeItem("seojae-gen.brdRecon"); }catch(_){} brdKick(true); }
 // 쓰기 화면 아래 저장 줄(2026-12-07 팀장님 「글 쓸 때마다 잘 보이는 곳에 저장 단추 — 누르면 게시판에」·「그날 묵상을 비밀로 남길 체크 칸」)
-function brdSaveBar(w,at="main"){ const sec=w?wSecret(w):!!PEND_SEC, j=brdJoined();
+// 오늘의 낙관 카드(2026-12-08 팀장님 「예전 프로그램 생각 말고 지금 프로그램에 맞는 배지로」): 도장 찍는 자리 하나가 저장 단추 — 찍으면 어디로 가는지 그 안에 한 줄로,
+//   머리 줄 오른쪽 작은 표시(🌐 함께 · 🔒 나만 · 내 기록)가 지금 상태, 아래 「비밀글」로 바꿈. share=false(글방 등)는 비밀글·함께 없이 저장만
+function sjCard(w,share){ const sec=share&&(w?wSecret(w):!!PEND_SEC), j=share&&brdJoined(), to=!share||!j&&!sec?"mine":sec?"me":"all";
+  const line={all:"‘함께’에도 함께 올라가요",me:"나만 보게 저장돼요",mine:"저장돼요"}[to], chip={all:SI("globe")+"함께",me:SI("lock")+"나만",mine:"내 기록"}[to];
+  const kb=matchMedia("(pointer:coarse)").matches?"":` · ${IS_MAC?"⌘S":"Ctrl+S"}로 바로 저장`;
+  return `<div class="sjcard${share?" brdsave at-side":""}"${share?' data-at="side"':""} data-to="${to}">
+    <div class="sjhd"><b>오늘의 낙관</b><span class="sjchip">${chip}</span></div>
+    <button type="button" class="sjpad" onclick="pressSeal()" title="도장을 찍으면 ${line}${kb?` (${IS_MAC?"⌘S":"Ctrl+S"})`:""}"><span class="seal">${sjSeal()}</span><span class="sjtx"><small>도장을 찍으면</small><b>${line}</b></span></button>
+    ${share?`<label class="sjsec ${sec?"on":""}"><input type="checkbox" ${sec?"checked":""} onchange="brdSecCheck(this.checked)">${SI("lock")}<span>비밀글<small> — 나만 보고 ‘함께’에 올리지 않아요</small></span></label>`:""}
+    ${share&&!j&&!sec?`<p class="sjnote">「함께」 탭에서 함께하기를 하면 ‘함께’에도 올라가요</p>`:""}
+    <p class="sjkey">✓ 쓰는 동안 ${PLACE()}에 저절로 간직돼요${kb}</p></div>`; }
+function brdSaveBar(w,at="main"){ if(at==="side") return sjCard(w,true); const sec=w?wSecret(w):!!PEND_SEC, j=brdJoined();
   return `<div class="brdsave at-${at}" data-at="${at}"${at==="main"?' id="brdsave"':""}>${at==="main"?`<button type="button" class="seal sjmini" onclick="pressSeal()" aria-label="도장 찍어 저장" title="도장을 찍으면 저장돼요">${sjSeal()}</button>`:""}<label class="brdseck ${sec?"on":""}"><input type="checkbox" ${sec?"checked":""} onchange="brdSecCheck(this.checked)">${SI("lock")}<span>비밀글 <small>— 나만 보고 게시판에 올리지 않아요</small></span></label>
     <button type="button" class="btn ink brdsavebtn" onclick="${at==="side"?"pressSeal()":"saveWriting()"}">${SI(sec||!j?"check":"globe")}${sec||!j?"저장":"저장하고 ‘함께’ 올리기"}</button>
     <p class="hint brdsavehint">${sec?"🔒 비밀글 — 저장해도 내 기록에만 남아요.":j?"쓰는 동안은 내 기록에 저절로 간직되고, 「저장」을 누르면 「함께」 게시판에 바로 올라가요.":"쓰는 동안 저절로 간직돼요 · 「함께」 탭에서 함께하기를 하면 저장할 때 게시판에도 올라가요."}</p></div>`; }
