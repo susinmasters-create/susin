@@ -65,7 +65,7 @@ const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
  {id:"2026-12-08",date:"2026년 12월 8일",title:"다이어리가 생겼고, 잔잔한 음악이 흘러요",items:[
-  ["📔","「감사일기」가 「다이어리」로","왼쪽 쪽은 오늘의 플래너(오늘의 한 가지·할 일·도장 일·메모), 오른쪽 쪽은 감사와 일기예요. 플래너 아래에는 그날 읽은 책(작은 표지)과 내가 쓴 글 앞부분이 보이고, 누르면 그 글로 가요. 어제 못 끝낸 일은 「가져오기」로 오늘로 옮겨요.",""],
+  ["📔","「감사일기」가 「다이어리」로","왼쪽 쪽은 오늘의 플래너(오늘의 한 가지·할 일·도장 일·메모), 오른쪽 쪽은 감사와 일기예요. 플래너 아래에는 그날 읽은 책(작은 표지)과 내가 쓴 글 앞부분이 보이고, 누르면 그 글로 가요. 어제 못 끝낸 일은 「가져오기」로 오늘로 옮겨요. 휴대폰에서는 위쪽 「플래너 | 감사·일기」로 한 쪽씩 봐요 — 낮에는 플래너, 저녁에는 감사·일기가 먼저 열려요.",""],
   ["☀","날씨·기분은 요일 옆에서","날짜 옆 동그라미를 누르면 날씨·기분 그림이 아래로 펼쳐져요. 하나만 고르고, 다시 누르면 지워져요. 감사의 「비밀」·「저장」은 작게 한 줄로 모았고, 일기 칸은 남는 자리를 모두 써요.",""],
   ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 음악이 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
   ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰도 다음에 열면 다시 흘러요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
@@ -3536,6 +3536,11 @@ function dPlPull(d,yes){ const P=dPl(d,true); P.pull=1;
   if(yes){ const y=dPrevKey(d), Y=dPl(y,true), left=dLeft(y); P.todo=(P.todo||[]).filter(t=>(t.t||"").trim()||t.m);
     left.forEach(t=>{ t.m=1; P.todo.push({t:t.t,c:(t.c||0)+1}); }); dTouch(y); toast(`어제 일 ${left.length}개를 오늘로 가져왔어요`); }
   dTouch(d); render(); }
+// 바형 휴대폰(700px 아래)은 한 번에 한 쪽만 — 「플래너 | 감사·일기」 탭(2026-12-08 팀장님). 처음은 시간 따라: 새벽 4시~오후 6시 플래너, 저녁·밤 감사·일기(플래너 전문가 의견)
+let DIARY_SIDE=null;
+const dSideNow=()=>DIARY_SIDE||((h=>h>=4&&h<18)(new Date().getHours())?"l":"r");
+function dSide(k){ DIARY_SIDE=k; const D=document.querySelector(".dbook>.diary"); if(D){ D.classList.remove("side-l","side-r"); D.classList.add("side-"+k); }
+  document.querySelectorAll(".dswitch [data-s]").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===k)); const t=document.querySelector(".dswitch"); if(t&&t.getBoundingClientRect().top<0) t.scrollIntoView({block:"start"}); dFitSoon(); }
 function dJump(side){ const p=document.querySelector(".dbook .pg."+side); if(!p) return; const top=p.getBoundingClientRect().top+scrollY-70; scrollTo({top,behavior:"smooth"}); }
 function diaryPage(){
   setTimeout(()=>{ const t=$(".dline"); if(t){ dGrow(t); dBoxFit(t); } dFit(); },0); setTimeout(()=>{ dBoxFit(); dFit(); },350);
@@ -3553,9 +3558,9 @@ function diaryPage(){
     <span class="spacer"></span>${DIARY_VIEW==="page"?`<button class="btn small ghost" onclick="dFull(true)" title="일기책만 화면 가득 (Esc로 돌아가기)">⛶ 책만 보기</button><button class="btn small ink" onclick="toggleStk()">${ICO.flower}스티커 붙이기</button>`:""}</div>`;
   if(DIARY_VIEW==="list") return nav+`<section class="sheet"><p class="label">일기 목록</p>${dListHtml()}</section>`;
   const pn=Math.max(1,Math.round((new Date(d+"T12:00")-new Date(dMin()+"T12:00"))/864e5)+1), canP=d>dMin(), canN=d<today();
-  return nav+`<div class="dswitch" role="tablist" aria-label="쪽 바로 가기"><button type="button" onclick="dJump('l')">플래너</button><button type="button" onclick="dJump('r')">감사·일기</button></div><div class="dbook"><span class="dribbon" aria-hidden="true"></span>
+  return nav+`<div class="dswitch" role="tablist" aria-label="보는 쪽">${[["l","플래너"],["r","감사·일기"]].map(([k,n])=>`<button type="button" role="tab" data-s="${k}" aria-selected="${dSideNow()===k}" onclick="dSide('${k}')">${n}</button>`).join("")}</div><div class="dbook"><span class="dribbon" aria-hidden="true"></span>
     <button class="dturn prev" ${canP?"":"disabled"} onclick="dGo(-1)" title="${canP?"전날로 넘기기":"일기장 첫날입니다"}" aria-label="전날"><i>‹</i></button><button class="dturn next" ${canN?"":"disabled"} onclick="dGo(1)" title="${canN?"다음 날로 넘기기":"오늘이 마지막 장입니다"}" aria-label="다음 날"><i>›</i></button>
-    <div class="diary">
+    <div class="diary side-${dSideNow()}">
     ${stkLayer("diary:"+d)}
     <div class="pg l dplan"><div class="dfolio">${pn*2-1}</div>
       ${dPlanHtml(d,e,x)}
