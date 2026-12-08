@@ -4526,3 +4526,9 @@ nav.bottom,header{--glass:var(--glass)}
 .thxsave.btn.ink .si,.brdsavebtn.btn.ink .si{color:inherit;stroke:currentColor}
 .thxsec .thxsp{font-style:normal}
 @media (max-width:480px){ .thxfoot{flex-wrap:nowrap} .thxfoot .thxsec .thxsp{display:none} .thxfoot .thxsave{padding:0 11px} }
+
+/* 「지금 읽는 중」 — 주황 알약 대신 표지 위 작은 종이 꼬리표(2026-12-08 팀장님 「이질감」) */
+.nowtag{background:rgba(255,253,248,.94)!important;color:#3e7465!important;border:1px solid rgba(62,116,101,.32)!important;box-shadow:0 1px 3px rgba(43,38,34,.16)!important;font-size:10.5px!important;font-weight:600!important;padding:2px 8px!important;letter-spacing:0!important;text-shadow:none!important}
+.nowtag::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#3e7465;margin-right:4px;vertical-align:1px;opacity:.8}
+:root[data-theme="dark"] .nowtag{background:rgba(30,32,30,.9)!important;color:#9cc7b8!important;border-color:rgba(156,199,184,.35)!important}
+:root[data-theme="dark"] .nowtag::before{background:#9cc7b8}
