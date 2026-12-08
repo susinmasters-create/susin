@@ -71,7 +71,7 @@ const GEN_NEWS=[
   ["🎋","새 얼굴 「대나무와 책」","앱 아이콘과 링크 미리보기 그림이 펼친 책 위에 곧게 선 대나무 한 줄기로 바뀌었어요. 홈 화면 아이콘은 앱을 한 번 지웠다가 다시 「홈 화면에 추가」하면 새 모습으로 바뀌어요.",""],
   ["🧹","단추와 칸을 정돈했어요","맨 위 음악 단추는 흐르는 동안 「❚❚ 멈춤」으로 보여요. 오늘 화면 「읽고 있는 책」·「오늘의 기록」 단추를 가지런히 줄였고, 휴대폰 다이어리는 플래너·감사일기 두 쪽 높이가 같아졌어요. 일기가 길어지면 글씨를 줄이지 않고 줄 공책째 칸 안에서 스크롤돼요.",""],
   ["✍️","일기 글씨를 바꿨어요","오늘 일기는 이제 단정한 펜 글씨 「윤 러브레터」로 써져요. 글씨 크기도 조금 줄여 한 줄에 더 많이 들어가요. 공책 줄은 더 옅어졌고, 감사 「저장하고 ‘함께’ 올리기」 단추는 비밀 체크 바로 옆에 순한 색으로 놓였어요.",""],
-  ["🟥","수신록의 낙관","묵상을 저장하는 자리에 아침 서재의 밀랍 봉인 대신 대나무와 책을 새긴 주홍 도장이 생겼어요. 「비밀글」 체크와 「저장하고 ‘함께’ 올리기」도 그 도장 바로 옆으로 옮겼어요(PC·휴대폰 모두). 도장을 눌러도 저장돼요.",""],
+  ["🟥","수신록의 낙관","묵상을 저장하는 자리에 아침 서재의 밀랍 봉인 대신 대나무와 책을 새긴 주홍 도장이 생겼어요. PC는 오른쪽 칸의 도장 옆에, 휴대폰은 글 아래 저장 줄 맨 앞에 작은 도장과 「비밀글」·「저장하고 ‘함께’ 올리기」가 있어요. 도장을 눌러도 저장돼요.",""],
   ["📖","긴 밑줄은 「더 보기」로","오늘 남긴 밑줄이 길면 「더 보기」를 눌러 끝까지 읽고, 쪽수와 한 줄 생각도 함께 볼 수 있어요. 묵상에서 다른 날로 옮겨 가면 돌아오는 단추가 「오늘로」예요. PC 오늘 화면은 「이번 주의 아침」과 「오늘의 기록」이 한 줄에 나란히 놓여요.",""],
   ["◎","별명은 설정 맨 위에서","게시판 별명은 설정 맨 위에서 바로 바꿀 수 있어요(알림은 그 바로 아래). 묵상에서 날짜 ‹ ›·「오늘」을 눌러도 화면이 쓰는 칸으로 내려가지 않고 그 자리에 머물러요.",""],
   ["✅","끝낸 할 일은 아래로","할 일을 체크하면 목록 맨 아래로, 끝낸 순서대로 내려가요. 할 일이 많아지면 목록 안에서 스크롤돼요.",""],
@@ -4025,7 +4025,7 @@ write0(){
         </details>
         ${w?preachHtml(w):""}
         <hr class="dash">
-        <p class="step"><span class="num">2</span>간직하기</p>
+        ${GEN?"":`<p class="step"><span class="num">2</span>간직하기</p>`}
         <div class="sealrow${GEN?" sjseal":""}">
           <button class="seal" id="sealbtn" onclick="pressSeal()" aria-label="${GEN?"도장 찍어 저장":"간직"}" title="${GEN?"도장을 찍으면 저장돼요":"봉인을 누르면 간직돼요"}">${waxSeal()}</button>
           ${GEN&&track==="bible"&&["묵상",THX_T].includes(dtype||"묵상")?`<div class="sealtext sideSave"><b class="ttl">오늘의 낙관</b><span class="sjmob">도장을 찍으면 저장돼요</span>${brdSaveBar(w,"side")}</div>`:`<div class="sealtext"><b class="ttl">${GEN?"도장을 찍으면":dtype==="설교초안"?"설교초안 봉인":"봉인을 누르면"}</b><span>${PLACE()}에 저장${track==="bible"&&(dtype||"묵상")==="묵상"&&canSync()?"되고, 노션에도 실려요.":canNotion()?"돼요. 노션은 「노션에 보내기」로.":"돼요."}</span><span class="sealkey">✓ 쓰는 동안 저절로 간직돼요(자동 저장)${matchMedia("(pointer:coarse)").matches?"":` · ${/Mac|iPhone|iPad/.test(navigator.platform||"")?"⌘S":"Ctrl+S"}로 바로 간직`}</span></div>`}
@@ -5184,7 +5184,7 @@ function waxSeal(){ if(GEN) return sjSeal();
   </svg>`;
 }
 function pressSeal(){
-  const b=$("#sealbtn"); if(b){ b.classList.remove("press"); void b.offsetWidth; b.classList.add("press"); }
+  document.querySelectorAll(".seal").forEach(b=>{ b.classList.remove("press"); void b.offsetWidth; b.classList.add("press"); });
   setTimeout(saveWriting,300);
 }
 // ───────── 휴지통: 지운 글은 30일 동안 휴지통에 두었다가(되살리기 가능) 그 뒤에 완전히 지웁니다 ─────────
@@ -10409,7 +10409,7 @@ document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==
 function brdTakeDown(){ try{ localStorage.removeItem("seojae-gen.brdRecon"); }catch(_){} brdKick(true); }
 // 쓰기 화면 아래 저장 줄(2026-12-07 팀장님 「글 쓸 때마다 잘 보이는 곳에 저장 단추 — 누르면 게시판에」·「그날 묵상을 비밀로 남길 체크 칸」)
 function brdSaveBar(w,at="main"){ const sec=w?wSecret(w):!!PEND_SEC, j=brdJoined();
-  return `<div class="brdsave at-${at}" data-at="${at}"${at==="main"?' id="brdsave"':""}><label class="brdseck ${sec?"on":""}"><input type="checkbox" ${sec?"checked":""} onchange="brdSecCheck(this.checked)">${SI("lock")}<span>비밀글 <small>— 나만 보고 게시판에 올리지 않아요</small></span></label>
+  return `<div class="brdsave at-${at}" data-at="${at}"${at==="main"?' id="brdsave"':""}>${at==="main"?`<button type="button" class="seal sjmini" onclick="pressSeal()" aria-label="도장 찍어 저장" title="도장을 찍으면 저장돼요">${sjSeal()}</button>`:""}<label class="brdseck ${sec?"on":""}"><input type="checkbox" ${sec?"checked":""} onchange="brdSecCheck(this.checked)">${SI("lock")}<span>비밀글 <small>— 나만 보고 게시판에 올리지 않아요</small></span></label>
     <button type="button" class="btn ink brdsavebtn" onclick="${at==="side"?"pressSeal()":"saveWriting()"}">${SI(sec||!j?"check":"globe")}${sec||!j?"저장":"저장하고 ‘함께’ 올리기"}</button>
     <p class="hint brdsavehint">${sec?"🔒 비밀글 — 저장해도 내 기록에만 남아요.":j?"쓰는 동안은 내 기록에 저절로 간직되고, 「저장」을 누르면 「함께」 게시판에 바로 올라가요.":"쓰는 동안 저절로 간직돼요 · 「함께」 탭에서 함께하기를 하면 저장할 때 게시판에도 올라가요."}</p></div>`; }
 function brdSecCheck(on){ const w=editId&&S.writings.find(x=>x.id===editId); if(w){ if(wSecret(w)!==on) brdSecToggle(w.id); } else { PEND_SEC=on; toast(on?"🔒 비밀글 — 저장해도 게시판에 올리지 않아요":"🌐 저장하면 「함께」 게시판에 보여요"); }

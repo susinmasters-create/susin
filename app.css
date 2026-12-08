@@ -4550,11 +4550,18 @@ nav.bottom,header{--glass:var(--glass)}
 .sjmob{display:none;font-size:13px;color:var(--ink-soft)}
 @media (min-width:881px){ body:not(.sidefold):not(.readmode):not(.focus) .brdsave.at-main{display:none} }
 @media (max-width:880px){ .sideSave .brdsave.at-side{display:none} .sjmob{display:block;margin-top:4px} }
-/* 휴대폰도 PC처럼 — 비밀글·저장은 간직하기 칸의 낙관 옆, 아래 저장 줄은 숨김(2026-12-08 팀장님 「휴대폰도」) */
+/* 휴대폰: 화면 아래 저장 줄(맨 앞에 작은 낙관) · 옆 칸의 낙관·간직하기는 숨기고 끄적이기는 그 아래로(2026-12-08 팀장님) */
+.brdsave .sjmini{display:none}
 @media (max-width:880px){
-  body:not(.readmode):not(.focus) .brdsave.at-main{display:none}
-  .sideSave .brdsave.at-side{display:flex}
-  .sjseal .seal{width:80px;height:80px}
-  .sideSave .brdsave.at-side .brdseck{min-height:36px}
-  .sideSave .brdsave.at-side .brdsavebtn{min-height:42px}
+  .brdsave.at-main .sjmini{display:block;flex:none;width:40px;height:40px;margin:-2px 0 -2px -2px}
+  .brdsave.at-main .sjmini:hover{transform:none}
+  .sideSave .brdsave.at-side,.sjseal,.sjstep,.sjkey{display:none!important}
+  .card-index .sjstep+.sjseal+ #syncstamp{margin-top:0}
+  .writegrid aside .card-index{order:-1}
+}
+@media (max-width:880px){
+  .brdsave.at-main{gap:8px;padding:8px 10px}
+  .brdsave.at-main .brdseck{gap:5px;font-size:13.5px}
+  .brdsave.at-main .brdseck .si{display:none}
+  .brdsave.at-main .brdsavebtn{white-space:nowrap;font-size:13.5px;padding:0 12px;min-height:42px}
 }
