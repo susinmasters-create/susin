@@ -70,7 +70,7 @@ const GEN_NEWS=[
   ["☕","화면이 한결 따뜻해졌어요","종이·먹 빛깔과 명조 제목으로 다듬고, 안내 말투도 「~해요」로 부드럽게 바꿨어요. 오늘 화면에 「오늘의 플래너」가 생겨 다이어리를 열지 않아도 할 일을 체크할 수 있어요. 도서 분류에 「태권도·무도·체육」·「지도·코칭」을 더했어요.",""],
   ["🎋","새 얼굴 「대나무와 책」","앱 아이콘과 링크 미리보기 그림이 펼친 책 위에 곧게 선 대나무 한 줄기로 바뀌었어요. 홈 화면 아이콘은 앱을 한 번 지웠다가 다시 「홈 화면에 추가」하면 새 모습으로 바뀌어요.",""],
   ["🧹","단추와 칸을 정돈했어요","맨 위 음악 단추는 흐르는 동안 「❚❚ 멈춤」으로 보여요. 오늘 화면 「읽고 있는 책」·「오늘의 기록」 단추를 가지런히 줄였고, 휴대폰 다이어리는 플래너·감사일기 두 쪽 높이가 같아졌어요. 일기가 길어지면 글씨를 줄이지 않고 줄 공책째 칸 안에서 스크롤돼요.",""],
-  ["✍️","일기 글씨를 바꿨어요","오늘 일기는 이제 단정한 펜 글씨 「윤 러브레터」로 써져요. 글씨 크기도 조금 줄여 한 줄에 더 많이 들어가요.",""],
+  ["✍️","일기 글씨를 바꿨어요","오늘 일기는 이제 단정한 펜 글씨 「윤 러브레터」로 써져요. 글씨 크기도 조금 줄여 한 줄에 더 많이 들어가요. 공책 줄은 더 옅어졌고, 감사 「저장하고 ‘함께’ 올리기」 단추는 비밀 체크 바로 옆에 순한 색으로 놓였어요.",""],
   ["📖","긴 밑줄은 「더 보기」로","오늘 남긴 밑줄이 길면 「더 보기」를 눌러 끝까지 읽고, 쪽수와 한 줄 생각도 함께 볼 수 있어요. 묵상에서 다른 날로 옮겨 가면 돌아오는 단추가 「오늘로」예요. PC 오늘 화면은 「이번 주의 아침」과 「오늘의 기록」이 한 줄에 나란히 놓여요.",""],
   ["◎","별명은 설정 맨 위에서","게시판 별명은 설정 맨 위에서 바로 바꿀 수 있어요(알림은 그 바로 아래). 묵상에서 날짜 ‹ ›·「오늘」을 눌러도 화면이 쓰는 칸으로 내려가지 않고 그 자리에 머물러요.",""],
   ["✅","끝낸 할 일은 아래로","할 일을 체크하면 목록 맨 아래로, 끝낸 순서대로 내려가요. 할 일이 많아지면 목록 안에서 스크롤돼요.",""],
@@ -5485,11 +5485,11 @@ function reviewBox(b){
   return `${bookNotesHtml(b.id,true)}<div class="reviewbox" style="margin-top:12px"><p class="label book" style="font-size:19px">독후감 ${b.reviewNotion?.page?`<a class="nstate ok" href="${esc(safeUrl(b.reviewNotion.url)||"#")}" target="_blank" style="text-decoration:none;margin-left:8px"><i></i>노션 독서 노트에 보관됨</a>`:""}</p>
     <input id="rv-one" style="font-family:var(--memo-font);font-weight:500" placeholder="이 책을 한 줄로" value="${esc(b.oneLine||"")}" oninput="reviewKick('${b.id}')">
     <textarea id="rv-text" oninput="reviewKick('${b.id}')" placeholder="읽고 난 뒤 남는 것 — 기억하고 싶은 문장, 내 삶에 가져올 것, 아쉬운 점…" style="margin-top:8px">${esc(b.review||"")}</textarea>
-    <div class="row" style="margin-top:8px"><button class="btn small ink" onclick="saveReview('${b.id}')" title="${GEN?"독후감은 쓰는 대로 저절로 저장돼요 — 이 단추를 누르면 「함께」 책읽기 게시판에 올라가요":"독후감은 치는 대로 저절로 간직돼요 — 이 단추는 노션 독서 노트로 보내요"}">${GEN?(brdJoined()&&!bkSecret(b)?"저장하고 함께 올리기":"저장"):"노션 독서 노트로 보내기"}</button><button class="btn small ghost" onclick="reviewKick('${b.id}',true);REVIEW_OPEN=null;openBook('${b.id}')">접기</button>${bkSecBtn(b)}<small class="muted" id="rvstate"></small></div></div>`;
+    <div class="row" style="margin-top:8px"><button class="btn small ink" onclick="saveReview('${b.id}')" title="${GEN?"독후감은 쓰는 대로 저절로 저장돼요 — 이 단추를 누르면 「함께」 책읽기 게시판에 올라가요":"독후감은 치는 대로 저절로 간직돼요 — 이 단추는 노션 독서 노트로 보내요"}">${GEN?(brdJoined()&&!bkSecret(b)?"저장하고 ‘함께’ 올리기":"저장"):"노션 독서 노트로 보내기"}</button><button class="btn small ghost" onclick="reviewKick('${b.id}',true);REVIEW_OPEN=null;openBook('${b.id}')">접기</button>${bkSecBtn(b)}<small class="muted" id="rvstate"></small></div></div>`;
 }
 // 독후감은 치는 대로 이 기기·구글에 저절로 간직 (노션 독서 노트에는 단추를 눌렀을 때만)
 let RV_T=0; function reviewKick(id,now){ clearTimeout(RV_T); const run=()=>{ const b=S.books.find(x=>x.id===id), o=$("#rv-one"), t=$("#rv-text"); if(!b||!o||!t) return; const one=o.value.trim(), rv=t.value.trim(); if(one===(b.oneLine||"")&&rv===(b.review||"")) return; b.oneLine=one; b.review=rv; b.reviewAt=new Date().toISOString(); save(); const st=$("#rvstate"); if(st) st.textContent="✓ 간직됨 "+new Date().toTimeString().slice(0,5); }; if(now) run(); else RV_T=setTimeout(run,1200); }
-function bkRevBtnPaint(b){ const x=document.querySelector(`button[onclick="saveReview('${b.id}')"]`); if(x&&GEN) x.textContent=brdJoined()&&!bkSecret(b)?"저장하고 함께 올리기":"저장"; }
+function bkRevBtnPaint(b){ const x=document.querySelector(`button[onclick="saveReview('${b.id}')"]`); if(x&&GEN) x.textContent=brdJoined()&&!bkSecret(b)?"저장하고 ‘함께’ 올리기":"저장"; }
 function saveReview(id){ try{ actHit("review"); }catch(_){} const b=S.books.find(x=>x.id===id); if(!b) return; b.oneLine=($("#rv-one")?.value||"").trim(); b.review=($("#rv-text")?.value||"").trim(); b.reviewAt=new Date().toISOString(); save(); if(GEN){ if(bkReviewOk(b)||bkSecret(b)) brdPublishNow("bk-"+b.id,bkSecret(b)); else toast("독후감을 간직했어요"); return; } toast("독후감을 간직했어요"); syncReview(b).then(()=>openBook(id)); }
 async function syncReview(b){
   if(!canSync()||!b.review) return;
@@ -10117,7 +10117,7 @@ function thxCard(){ const t=today(), w=thxOf(t), L=thxItems(w), n=thxStreak(), b
     ${GEN?thxFootHtml(t):""}
     <div class="row thxacts"><button type="button" class="btn small" onclick="thxAllOpen()">감사 모아 보기</button>${w?`<button type="button" class="btn small ghost" onclick="go('write',{edit:'${w.id}'})" title="세 칸보다 길게 쓰고 싶을 때">길게 쓰기</button>`:""}</div>${GEN?"":thxSecHtml(t)}</section>`; }
 // 감사 저장 단추(오늘 카드·감사일기 탭 공통) — 비밀이면 「저장」, 아니면 「저장하고 함께 올리기」(점검 2026-12-07: 감사일기 탭에는 단추가 없어 영영 안 올라갔음)
-function thxSaveBtn(d){ const w=thxOf(d), up=brdJoined()&&!(w&&wSecret(w)); return `<button type="button" class="btn ink thxsave" id="thxsavebtn" onclick="thxSaveNow()" title="${up?"저장하면 「함께」 감사일기 게시판에 바로 올라가요":"감사를 저장해요(내 기록에만)"}">${SI(up?"globe":"check")}${up?"저장하고 함께 올리기":"저장"}</button>`; }
+function thxSaveBtn(d){ const w=thxOf(d), up=brdJoined()&&!(w&&wSecret(w)); return `<button type="button" class="btn ink thxsave" id="thxsavebtn" onclick="thxSaveNow()" title="${up?"저장하면 「함께」 감사일기 게시판에 바로 올라가요":"감사를 저장해요(내 기록에만)"}">${SI(up?"globe":"check")}${up?"저장하고 ‘함께’ 올리기":"저장"}</button>`; }
 function thxBtnPaint(d){ const b=$("#thxsavebtn"); if(b) b.outerHTML=thxSaveBtn(d); }
 let THX_TM=null;
 addEventListener("pagehide",()=>{ if(THX_TM){ clearTimeout(THX_TM); THX_TM=null; try{ thxSave(); }catch(_){} } });
@@ -10131,7 +10131,7 @@ function thxSave(){ clearTimeout(THX_TM); const ins=[1,2,3].map(i=>$("#thx"+i));
   save(); statHit("save"); const st=$("#thxst"); if(st) st.textContent=thxDone(d)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요";
   const c=$("#thxchip"), n=thxStreak(); if(c){ c.hidden=!n; c.innerHTML=`${SI("flame","fill")}${n}일째`; } }
 // 감사 비밀: 그날 감사만 게시판에서 뺌(체크) — 아직 감사 글이 없으면 빈 감사 글을 만들어 표시를 붙여 둠(빈 글은 어디에도 세지 않음)
-function thxSecHtml(d){ const w=thxOf(d), on=!!w&&wSecret(w); return `<label class="thxsec ${on?"on":""}" title="체크하면 ${d===today()?"오늘":"이날"} 감사는 게시판에 올리지 않아요"><input type="checkbox" ${on?"checked":""} onchange="thxSecSet(this.checked,'${d}')">${SI("lock")}<span>${d===today()?"오늘":"이날"} 감사는 비밀 <small>— 게시판에 올리지 않아요</small></span></label>`; }
+function thxSecHtml(d){ const w=thxOf(d), on=!!w&&wSecret(w); return `<label class="thxsec ${on?"on":""}" title="체크하면 ${d===today()?"오늘":"이날"} 감사는 게시판에 올리지 않아요"><input type="checkbox" ${on?"checked":""} onchange="thxSecSet(this.checked,'${d}')">${SI("lock")}<span><i class="thxsp">${d===today()?"오늘":"이날"} 감사는 </i>비밀 <small>— 게시판에 올리지 않아요</small></span></label>`; }
 // 비밀 체크와 저장 단추는 한 줄(2026-12-08 팀장님 — 오늘 카드·감사일기 모두)
 function thxFootHtml(d){ return `<div class="thxfoot">${thxSecHtml(d)}${thxSaveBtn(d)}</div>`; }
 function thxSecSet(on,d){ let w=thxOf(d); if(!w){ w={id:uid(),date:d,track:"bible",type:THX_T,title:d===today()?"오늘의 감사":"감사일기",body:thxBody(["","",""]),updated:new Date().toISOString()}; S.writings.push(w); }
@@ -10400,7 +10400,7 @@ function brdTakeDown(){ try{ localStorage.removeItem("seojae-gen.brdRecon"); }ca
 // 쓰기 화면 아래 저장 줄(2026-12-07 팀장님 「글 쓸 때마다 잘 보이는 곳에 저장 단추 — 누르면 게시판에」·「그날 묵상을 비밀로 남길 체크 칸」)
 function brdSaveBar(w){ const sec=w?wSecret(w):!!PEND_SEC, j=brdJoined();
   return `<div class="brdsave" id="brdsave"><label class="brdseck ${sec?"on":""}"><input type="checkbox" ${sec?"checked":""} onchange="brdSecCheck(this.checked)">${SI("lock")}<span>비밀글 <small>— 나만 보고 게시판에 올리지 않아요</small></span></label>
-    <button type="button" class="btn ink brdsavebtn" onclick="saveWriting()">${SI(sec||!j?"check":"globe")}${sec||!j?"저장":"저장하고 함께 올리기"}</button>
+    <button type="button" class="btn ink brdsavebtn" onclick="saveWriting()">${SI(sec||!j?"check":"globe")}${sec||!j?"저장":"저장하고 ‘함께’ 올리기"}</button>
     <p class="hint brdsavehint">${sec?"🔒 비밀글 — 저장해도 내 기록에만 남아요.":j?"쓰는 동안은 내 기록에 저절로 간직되고, 「저장」을 누르면 「함께」 게시판에 바로 올라가요.":"쓰는 동안 저절로 간직돼요 · 「함께」 탭에서 함께하기를 하면 저장할 때 게시판에도 올라가요."}</p></div>`; }
 function brdSecCheck(on){ const w=editId&&S.writings.find(x=>x.id===editId); if(w){ if(wSecret(w)!==on) brdSecToggle(w.id); } else { PEND_SEC=on; toast(on?"🔒 비밀글 — 저장해도 게시판에 올리지 않아요":"🌐 저장하면 「함께」 게시판에 보여요"); }
   const bar=$("#brdsave"); if(bar) bar.outerHTML=brdSaveBar(editId&&S.writings.find(x=>x.id===editId)); }

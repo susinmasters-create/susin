@@ -4516,3 +4516,13 @@ nav.bottom,header{--glass:var(--glass)}
 /* 일기 글꼴 = 윤 러브레터(팀장님 2026-12-08 고름, 자주 쓰는 한글 2,350자 + 영문·기호만 남겨 230KB) — 없는 글자는 감자꽃으로 */
 @font-face{font-family:"수신 러브레터";src:url(fonts/diary-loveletter.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{--dfont:"수신 러브레터","Gamja Flower",cursive}
+
+/* 다이어리 줄은 옅게 · 감사 「저장하고 ‘함께’ 올리기」는 비밀 체크 바로 옆에, 순한 색으로(2026-12-08 팀장님) */
+.diary .pg.r{background-image:repeating-linear-gradient(transparent 0 33px,color-mix(in srgb,var(--edge) 45%,transparent) 33px 34px)}
+.crayon .dline,.dview{--crayon-line:color-mix(in srgb,var(--crayon,#e4714a) 15%,transparent);background:repeating-linear-gradient(transparent 0 calc(var(--dlh,30px) - 2px),var(--crayon-line) calc(var(--dlh,30px) - 2px) calc(var(--dlh,30px) - 1px),transparent calc(var(--dlh,30px) - 1px) var(--dlh,30px));background-attachment:local}
+.thxfoot{justify-content:flex-start;flex-wrap:wrap}
+.thxsave.btn.ink,.brdsavebtn.btn.ink{background:color-mix(in srgb,var(--bible,#3f5a8a) 10%,var(--paper,#fffdf8))!important;color:var(--bible,#3f5a8a)!important;border:1px solid color-mix(in srgb,var(--bible,#3f5a8a) 28%,transparent)!important;box-shadow:none}
+.thxsave.btn.ink:hover,.brdsavebtn.btn.ink:hover{background:color-mix(in srgb,var(--bible,#3f5a8a) 16%,var(--paper,#fffdf8))!important;opacity:1}
+.thxsave.btn.ink .si,.brdsavebtn.btn.ink .si{color:inherit;stroke:currentColor}
+.thxsec .thxsp{font-style:normal}
+@media (max-width:480px){ .thxfoot{flex-wrap:nowrap} .thxfoot .thxsec .thxsp{display:none} .thxfoot .thxsave{padding:0 11px} }
