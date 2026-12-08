@@ -64,7 +64,9 @@ const GQ_QUESTIONS=["오늘 아침 내 마음의 날씨는 어떤가요?","요�
 const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 자기를 아끼고 사랑할 줄 아는 사람만이 남도 사랑하고 이롭게 할 수 있다.","나를 믿고 소중히 아끼는 마음이에요."],["주도성","솔선수범","率先垂範","남보다 앞장서서 행동하여 모범을 보임.","시키기 전에 스스로 먼저 하는 힘이에요."],["용기","외유내강","外柔內剛","겉은 부드러우나 속마음은 단단한 심성.","두려워도 한 번 더 해 보는 마음이에요."],["열정","칠전팔기","七顚八起","실패를 거듭하여도 굴하지 않고 다시 일어섬.","넘어져도 다시 일어나 온 힘을 다하는 마음이에요."],["예의","선례후학","先禮後學","먼저 예의를 배우고 나중에 학문을 배운다.","바른 말과 행동으로 상대를 존중하는 것이에요."],["감사","음수사원","飮水思源","물을 마실 때 그 근원을 생각한다 — 받은 은혜를 잊지 않음.","고마움을 알고 말과 행동으로 전하는 것이에요."],["인내","고진감래","苦盡甘來","고생 끝에 낙이 온다.","힘들어도 참고 끝까지 해내는 힘이에요."],["극기","자승자강","自勝者强","남을 이기는 자는 힘이 있고, 자신을 이기는 자가 진정 강하다.(노자 도덕경)","어제의 나를 이기는 진짜 강한 힘이에요."],["정의","행즉사의","行則思義","행동할 때는 그것이 옳은지를 먼저 생각한다.","옳은 것을 먼저 생각하고 행동하는 것이에요."],["정직","정정당당","正正堂堂","숨기거나 속이지 않아 바르고 떳떳함.","보는 사람이 없어도 바르게 행동하는 것이에요."],["봉사","상애상조","相愛相助","서로 사랑하고 서로 도움. 봉사는 여기서 시작된다.","바라는 것 없이 먼저 돕는 마음이에요."],["사랑","애인여기","愛人如己","남을 내 몸처럼 사랑한다.","마음을 표현해 서로를 아끼는 것이에요."]],"홍익":[["긍지·자부심","우공이산","愚公移山","굳센 의지로 밀고 나가면 산도 옮길 수 있다.","노력한 나를 자랑스럽게 여기는 마음이에요."],["도덕성","대의명분","大義名分","사람으로서 마땅히 지켜야 할 바른 도리.","모두를 위해 지켜야 할 바른 도리예요."],["배려","역지사지","易地思之","다른 사람의 입장에서 생각한다.","다른 사람의 입장에서 생각하는 마음이에요."],["책임감","언행일치","言行一致","말과 행동이 하나가 된다.","말한 것을 끝까지 지키고 해내는 것이에요."],["존경","존사애제","尊師愛弟","스승을 공경하고 제자를 사랑한다.","스승과 친구의 좋은 점을 높이는 마음이에요."],["겸손·겸양","겸양지덕","謙讓之德","자신을 낮추고 남을 존중하는 미덕.","나를 낮추고 남을 높이는 마음이에요."],["용서","서이해지","恕而解之","상대를 이해하고 미움을 품지 않으며, 용서로 마음의 매듭을 푼다.","실수를 이해하고 마음의 매듭을 푸는 것이에요."],["우정","붕우유신","朋友有信","친구 사이에는 믿음이 있어야 한다.","친구와 서로 아끼며 함께 크는 마음이에요."],["정의","사불범정","邪不犯正","그릇된 것은 바름을 이기지 못한다.","모두에게 옳은 쪽을 함께 고르는 것이에요."],["정직","무신불립","無信不立","믿음이 없으면 설 수 없다 — 참말이 믿음을 만든다.","서로 믿을 수 있게 참말을 하는 것이에요."],["공평","아심여칭","我心如秤","내 마음은 저울과 같아 어느 쪽으로도 치우치지 않는다.","어느 쪽으로도 치우치지 않는 마음이에요."],["협동","십시일반","十匙一飯","열 사람이 한 숟가락씩 보태면 한 사람의 밥이 된다 — 작은 힘도 모으면 큰 도움이 됨.","여럿이 힘을 모아 함께 해내는 것이에요."]]};
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
- {id:"2026-12-08",date:"2026년 12월 8일",title:"수신록에 잔잔한 음악이 흘러요",items:[
+ {id:"2026-12-08",date:"2026년 12월 8일",title:"다이어리가 생겼고, 잔잔한 음악이 흘러요",items:[
+  ["📔","「감사일기」가 「다이어리」로","왼쪽 쪽은 오늘의 플래너(오늘의 한 가지·할 일·도장 일·메모), 오른쪽 쪽은 감사와 일기예요. 플래너 아래에는 그날 읽은 책(작은 표지)과 내가 쓴 글 앞부분이 보이고, 누르면 그 글로 가요. 어제 못 끝낸 일은 「가져오기」로 오늘로 옮겨요.",""],
+  ["☀","날씨·기분은 요일 옆에서","날짜 옆 동그라미를 누르면 날씨·기분 그림이 아래로 펼쳐져요. 하나만 고르고, 다시 누르면 지워져요. 감사의 「비밀」·「저장」은 작게 한 줄로 모았고, 일기 칸은 남는 자리를 모두 써요.",""],
   ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 음악이 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
   ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰도 다음에 열면 다시 흘러요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
   ["🎻","피아노·첼로 골라 듣기","맨 위 ▶ 단추 왼쪽의 작은 악기 그림을 누르면 피아노 모음과 첼로 모음이 서로 바뀌어요. 곡마다 듣던 자리를 기억해서, 바꾸면 그 자리부터 서서히 커지며 이어져요.",""],
@@ -102,12 +104,12 @@ const GEN_NEWS=[
   ["♡","감사일기","오늘 화면과 「감사일기」 탭에서 고마운 일 세 가지를 적어요. 쓰는 대로 저절로 간직돼요.",""],
   ["▤","도서·글방","이달의 추천 책, 읽는 책과 밑줄, 수신록·지도 일지 원고까지 한곳에서 써요.",""]]}];
 const GEN_TIPS=[
- ["감사","♡","하루 세 가지 감사","오늘 화면이나 「감사일기」 탭의 「감사 세 가지」에 고마웠던 일을 적어 보세요. 아주 작아도 괜찮아요. 쓰는 대로 저절로 간직돼요.","오늘 화면 맨 위 첫 칸을 눌러 보세요.",""],
+ ["감사","♡","하루 세 가지 감사","오늘 화면이나 「다이어리」의 「오늘의 감사」에 고마웠던 일을 적어 보세요. 아주 작아도 괜찮아요. 쓰는 대로 저절로 간직돼요.","오늘 화면 맨 위 첫 칸을 눌러 보세요.",""],
  ["묵상","✦","이달의 인성으로 하루를 열어요","「묵상」 맨 위에 이달의 인성 덕목과 오늘의 말이 있어요. 「↘ 오늘의 말을 노트에」로 옮기고, 비추어 보고, 오늘의 다짐을 적어 보세요.","아래 메뉴 「묵상」을 눌러 보세요.",""],
  ["글쓰기","＋","어디서든 「＋」로 한 줄 메모","떠오른 생각을 어느 화면에서든 「＋」로 바로 적어 두세요. 메모는 「끄적이기 판」에 포스트잇으로 모이고, 「→ 쓰기」로 바로 새 글이 돼요.","휴대폰은 화면 아래쪽 「＋」, PC는 ⌘⇧J(윈도는 Ctrl+Shift+J)를 눌러 보세요.",""],
  ["감사","↺","지난 감사 다시 보기","한 주 전·한 달 전에 적은 감사가 오늘 카드 아래에 다시 떠올라요. 「감사 모아 보기」로 그동안의 감사를 한꺼번에 볼 수 있어요.","감사 카드의 「감사 모아 보기」를 눌러 보세요.",""],
  ["묵상","↘","묵상 질문을 노트로","「오늘의 묵상」 질문 옆 ↘를 누르면 그 질문이 노트에 한 줄로 들어가요. 질문 하나에 한 줄씩만 답해도 충분해요.","",""],
- ["감사","▢","감사일기는 책처럼","「감사일기」 탭은 실제 공책처럼 한 장씩 넘겨요. 그날의 감사 세 가지와 날씨·기분, 짧은 일기를 함께 남겨 보세요.","아래 메뉴 「감사일기」를 눌러 보세요.",""],
+ ["감사","▢","다이어리는 책처럼","「다이어리」는 실제 공책처럼 한 장씩 넘겨요. 왼쪽은 오늘 할 일 플래너, 오른쪽은 감사 세 가지와 날씨·기분, 짧은 일기예요.","아래 메뉴 「다이어리」를 눌러 보세요.",""],
  ["묵상","▾","틀은 짧게·천천히·틀 없이","바쁜 날은 세 칸, 여유 있는 날은 여섯 칸으로 써 보세요. 틀 없이 빈 종이로 시작해도 돼요.","묵상 화면의 「틀: 짧게 ▾」를 눌러 보세요.",""],
  ["집중","◷","25분 집중 시간","오늘 화면 오른쪽 위 작은 시계를 누르면 집중 시간이 시작돼요. 시계만 크게 띄워 놓고 읽거나 쓰기 좋아요.","",""],
  ["글쓰기","✎","수신록 원고는 글방에서","흔들림·배움·바름을 담은 수신록, 지도 일지, 에세이·자기계발서 원고를 부·장·꼭지로 나눠 쓸 수 있어요. 날마다 쓴 양도 쌓여요.","아래 메뉴 「글방」 → 「새로 쓰기」를 눌러 보세요.",""],
@@ -2755,7 +2757,7 @@ setInterval(()=>{ const d=today(), p=tgPart(); if(d===SHOWN_DAY&&p===SHOWN_PART)
 let AUTOKEEP_ON=false, SCRIV_EDIT=null, SCRIV_T=0, SCRIV_PREV=false, SCRIV_BASE=null;   // 이어 읽기 「고치기」 (아래 scrivHtml)
 let AI_MODE="write";   // 오른쪽 AI 창: write 글쓰기 도우미 · research 조사 도우미 (아래 「AI 조사 도우미」)
 const NAV_ICO={today:'<path d="M3.5 17.5h17M7 17.5a5 5 0 0 1 10 0M12 5.5v2.2M5.7 9.2l1.5 1.5M18.3 9.2l-1.5 1.5M3.5 13.8h2.2M18.3 13.8h2.2"/>',qt:'<path d="M12 6.8C10 5.3 7 5 4 5.8v12.4c3-.8 6-.5 8 1 2-1.5 5-1.8 8-1V5.8c-3-.8-6-.5-8 1zM12 6.8v12.4"/>',diary:'<path d="M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5h-11zM9.5 3.5v17M12.5 8h3.5M12.5 11.5h2.5"/>',drawer:'<path d="M4.5 4.5h15v15h-15zM4.5 12h15M10 8.2h4M10 15.8h4"/>',shelf:'<path d="M5 4.5h3.2v15H5zM9.6 6.5h3.2v13H9.6zM14.4 5.6l3-.8 3.2 13.9-3 .8zM3.5 19.5h17"/>',board:'<path d="M8.5 10.5a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM15.8 10.5a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8zM3.8 18.5c.4-3.2 2.3-5 4.7-5s4.3 1.8 4.7 5M13.6 13.8c.7-.3 1.4-.5 2.2-.5 2.1 0 3.8 1.6 4.2 4.6"/>'};
-const TABS=[["today","오늘"],["qt","묵상"],["shelf",GEN?"도서":"책장"],["diary",GEN?"감사일기":"일기"],...(GEN?[["board","함께"]]:[]),["drawer","서랍"],["write","글방"]];   // 순서(팀장님 2026-10-31): 오늘(집) · 묵상 · 책장 · 일기 · 서랍(보관함, 서랍 모양)   // 글쓰기(글방)는 따로 떨어진 특별한 방 — 맨 오른쪽, 다른 모양   // 묵상 = 말씀 글(묵상·설교), 글쓰기 = 책 글·자유 글. 둘 다 같은 쓰기 화면(track 만 다름). 설정은 오른쪽 위 톱니
+const TABS=[["today","오늘"],["qt","묵상"],["shelf",GEN?"도서":"책장"],["diary",GEN?"다이어리":"일기"],...(GEN?[["board","함께"]]:[]),["drawer","서랍"],["write","글방"]];   // 순서(팀장님 2026-10-31): 오늘(집) · 묵상 · 책장 · 일기 · 서랍(보관함, 서랍 모양)   // 글쓰기(글방)는 따로 떨어진 특별한 방 — 맨 오른쪽, 다른 모양   // 묵상 = 말씀 글(묵상·설교), 글쓰기 = 책 글·자유 글. 둘 다 같은 쓰기 화면(track 만 다름). 설정은 오른쪽 위 톱니
 // 손으로 그린 듯 조금씩 다른 톱니 — 놋쇠 열쇠 같은 아날로그 느낌
 function gearSvg(){
   const n=9, cx=24, cy=24, pts=[];
@@ -3424,8 +3426,20 @@ function dTouch(d){ dEntry(d,true).t=new Date().toISOString(); save(); }
 // 날씨·기분은 갈래마다 두 개까지(팀장님 2026-10-31). 저장은 예전처럼 글자 하나에 고른 차례대로 이어 붙임(예: "⛅🌧️") — 하나만 고른 옛 기록도 그대로 읽힘
 const dPick=(k,v)=>{ v=String(v||""); return (k==="weather"?WEATHER:MOODS).map(x=>[x,v.indexOf(x)]).filter(a=>a[1]>=0).sort((a,b)=>a[1]-b[1]).map(a=>a[0]); };
 function dSet(k,v){ const d=diaryDate, e=dEntry(d,true); const cur=dCur(); if(cur!=null){ clearTimeout(dLineT); e.line=cur; }
-  let L=dPick(k,e[k]); if(L.includes(v)) L=L.filter(x=>x!==v); else { L.push(v); if(L.length>2) L.shift(); }   // 세 번째를 고르면 먼저 고른 것이 빠짐
+  // 수신록(2026-12-08 팀장님 「하나씩만」): 갈래마다 하나 — 고른 것을 다시 누르면 비움. 저장 모양(이모지 글자)은 그대로, 예전 두 개 기록은 첫 것만 보임
+  let L=dPick(k,e[k]); L=(L.length===1&&L[0]===v)?[]:[v];
   e[k]=L.length?L.join(""):null; dTouch(d); render(); }
+// 날씨·기분 고르기 = 요일 옆 동그라미 하나씩 → 누르면 아래로 여섯 그림(2026-12-08 팀장님)
+function dPickBtn(k,e){ const L=k==="weather"?WEATHER:MOODS, n=k==="weather"?"날씨":"기분", cur=dPick(k,e[k])[0], dd=cur&&DICO[cur];
+  return `<span class="dpk" data-k="${k}"><button type="button" class="dpkbtn ${cur?"on":""}" style="--c:${dd?dd[1]:"var(--faint)"}" onclick="dPkToggle(this,event)" aria-haspopup="menu" aria-expanded="false" title="${n} ${dd?"— "+dd[0]+" (눌러서 바꾸기)":"고르기"}" aria-label="${n} ${dd?dd[0]:"고르기"}">${dIco(cur||L[0])}<i class="dpkcar" aria-hidden="true"></i></button><span class="dpkpop" role="menu" aria-label="${n} 고르기"><b>${n}</b>${L.map(x=>dIcoBtn(k,x,x===cur)).join("")}</span></span>`; }
+function dPkClose(except){ document.querySelectorAll(".dpk.open").forEach(x=>{ if(x===except) return; x.classList.remove("open"); x.querySelector(".dpkbtn")?.setAttribute("aria-expanded","false"); }); }
+function dPkToggle(b,ev){ ev&&ev.stopPropagation(); const w=b.closest(".dpk"), pop=w.querySelector(".dpkpop"), on=!w.classList.contains("open"); dPkClose(w);
+  w.classList.toggle("open",on); b.setAttribute("aria-expanded",on?"true":"false"); if(!on) return;
+  // 쪽(또는 화면) 밖으로 나가지 않게 옆으로 밀기
+  pop.style.left="0px"; const r=pop.getBoundingClientRect(), box=(w.closest(".pg")||document.body).getBoundingClientRect(), lo=Math.max(box.left,0)+6, hi=Math.min(box.right,innerWidth)-6;
+  let dx=0; if(r.right>hi) dx=hi-r.right; if(r.left+dx<lo) dx=lo-r.left; pop.style.left=dx+"px"; }
+document.addEventListener("click",ev=>{ if(!ev.target.closest?.(".dpk")) dPkClose(); },true);
+document.addEventListener("keydown",ev=>{ if(ev.key==="Escape"&&document.querySelector(".dpk.open")){ dPkClose(); ev.stopPropagation(); } },true);
 let dLineT; function dLine(v){ const d=diaryDate; clearTimeout(dLineT); dLineT=setTimeout(()=>{ dEntry(d,true).line=v; dTouch(d); },600); }
 function dGo(n){ const x=new Date((diaryDate||today())+"T00:00"); x.setDate(x.getDate()+n); dOpen(dkey(x),n>0?"next":"prev"); }
 // 그날 일기로: 책장을 넘기듯 지금 장이 접히고 새 장이 펼쳐집니다
@@ -3456,7 +3470,7 @@ function dFlipOne(oc,dir){ const nd=$(".diary"); if(!nd) return; const h=nd.offs
   setTimeout(()=>wrap.remove(),720); }
 let DIARY_VIEW="page", dcalY=null, dcalM=null;
 // 일기 달력: 한 줄 일기·날씨·기분·스티커가 있는 날은 잉크 점(진함), 읽기·글 기록만 있는 날은 옅은 점
-const dHas=k=>{ const e=S.diary?.[k]; return !!(e&&((e.line||"").trim()||e.mood||e.weather||(e.stickers||[]).length)); };
+const dHas=k=>{ const e=S.diary?.[k], P=e?.plan; return !!(e&&((e.line||"").trim()||e.mood||e.weather||(e.stickers||[]).length||(P&&((P.one||"").trim()||(P.memo||"").trim()||(P.todo||[]).some(t=>(t.t||"").trim()&&!t.m)||(P.dojo||[]).some(j=>(j.t||"").trim()))))); };
 const dSome=k=>{ const L=S.log?.[k]; return !!((L&&(L.read||L.book||L.note||L.write||(L.bible||[]).length||Object.keys(L.books||{}).length))||live().some(w=>w.date===k)); };
 // 일기장이 열리는 첫날: 「이어지는 아침」을 다시 센 날(1일째), 없으면 기록이 처음 생긴 날. 그 앞 날짜는 닫음(기록은 그대로)
 function dMin(){ const f=S.settings.streakFrom; if(f) return f; let m=today(); for(const k of Object.keys(S.diary||{})) if(dHas(k)&&k<m) m=k; for(const k of Object.keys(S.log||{})) if(k<m) m=k; live().forEach(w=>{ if(w.date&&w.date<m) m=w.date; }); return m; }
@@ -3482,6 +3496,47 @@ function dListHtml(){
       <span class="dt">${(e.line||"").trim()?`<span class="pen" style="font-size:19px">${esc(biStrip(stripMk(e.line)).trim().slice(0,60))}</span>`:`<span class="muted">${ws.length?ws.map(w=>"["+esc(wTag(w))+"] "+esc(w.title||w.passage||"")).join(" · "):L.read||(L.bible||[]).length?"말씀을 읽은 날":Object.keys(L.books||{}).length?"책을 읽은 날":""}</span>`}</span>
       <span class="dn muted">${[ws.length?"글 "+ws.length:"",(e.stickers||[]).length?"스티커 "+(e.stickers||[]).length:""].filter(Boolean).join(" · ")}</span></a>`; }).join("")}</div>`;
 }
+// ───── 감사일기 = 왼쪽 플래너 · 오른쪽 감사와 일기(2026-12-08 팀장님 + 다이어리·플래너 전문가 의견) ─────
+// 플래너는 그날 일기 칸(S.diary[날짜].plan)에 — 합치기는 일기 칸과 같이 나중에 고친 쪽. 게시판에는 올리지 않음(나만 봄)
+// plan = {one:"오늘의 한 가지", todo:[{t,d(끝냄),m(내일로 넘김),c(넘어온 횟수)}], dojo:[{h:"16:00",t}], memo, pull(어제 일 물어봄)}
+const DP_TODO=5, DP_TODO_MAX=8, DP_DOJO=3;
+function dPl(d,make){ const e=dEntry(d,make); if(make&&!e.plan) e.plan={}; return e.plan||{}; }
+const dPrevKey=d=>{ const x=new Date(d+"T00:00"); x.setDate(x.getDate()-1); return dkey(x); };
+const dLeft=d=>(S.diary?.[d]?.plan?.todo||[]).filter(t=>(t.t||"").trim()&&!t.d&&!t.m);
+const dPrompt=d=>{ if(d!==today()) return "그날의 마음을 떠올리며 한 줄 적어 보세요."; const Q=["오늘 하루는 어땠나요? 마음에 남은 장면 하나, 편하게 적어 보세요.","오늘 수련생에게 해 주고 싶었던 말이 있나요?","오늘 나를 웃게 한 순간은?","오늘 힘들었던 일, 여기에만 털어놓아도 괜찮아요.","오늘 도장에서 본 작은 성장 하나.","내일의 나에게 한마디 남긴다면?","오늘 몸과 마음은 어땠나요?"], n=Math.floor(new Date(d+"T12:00")/864e5); return Q[n%Q.length]+" 한 줄이어도 충분해요."; };
+function dPlanHtml(d,e,x){ const P=e.plan||{}, T=(P.todo||[]).slice(), J=(P.dojo||[]).slice(), rows=Math.min(DP_TODO_MAX,Math.max(DP_TODO,T.filter(t=>(t.t||"").trim()).length+1,T.length));
+  while(T.length<rows) T.push({}); while(J.length<DP_DOJO) J.push({});
+  const left=d===today()&&!P.pull?dLeft(dPrevKey(d)):[];
+  return `<div class="dphead"><span class="dpt">플래너</span><span class="dpd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")} ${WEEK[x.getDay()]}</span></div>
+    ${left.length?`<div class="dpcarry"><span>어제 못 끝낸 일 <b>${left.length}</b>개 — 오늘로 가져올까요?</span><button type="button" class="btn small ink" onclick="dPlPull('${d}',1)">가져오기</button><button type="button" class="btn small ghost" onclick="dPlPull('${d}',0)">괜찮아요</button></div>`:""}
+    <div class="dsec dpone"><p class="dl">오늘의 한 가지</p><input class="dpin" data-f="one" value="${esc(P.one||"")}" placeholder="오늘 이것만은 꼭" maxlength="120" enterkeyhint="next" oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="오늘의 한 가지"></div>
+    <div class="dsec dptodo"><p class="dl">할 일</p><ul class="dplist">${T.map((t,i)=>`<li class="${t.d?"done":""} ${t.m?"moved":""}"><input type="checkbox" ${t.d?"checked":""} ${t.m?"disabled":""} onchange="dPlChk(${i},this.checked)" aria-label="할 일 ${i+1} 끝냄"><input class="dpin" data-f="todo" data-i="${i}" value="${esc(t.t||"")}" placeholder="${i===0?"할 일 하나":""}" maxlength="120" enterkeyhint="next" ${t.m?"readonly":""} oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="할 일 ${i+1}">${t.m?`<em class="dptag" title="다음 날로 넘겼어요">→ 넘김</em>`:(t.c>=3?`<em class="dptag warn" title="${t.c}번 넘어온 일 — 쪼개거나 정리해 보세요">계속 미뤄짐</em>`:t.c?`<em class="dptag">어제에서</em>`:"")}</li>`).join("")}</ul>${rows<DP_TODO_MAX?`<button type="button" class="dpadd" onclick="dPlAdd()">＋ 한 줄 더</button>`:""}</div>
+    <div class="dsec dpdojo"><p class="dl">도장 일 <small>수업·상담·차량</small></p>${J.map((j,i)=>`<div class="dpj"><input type="time" class="dptime" data-f="dojoh" data-i="${i}" value="${esc(j.h||"")}" step="600" oninput="dPlIn(this)" aria-label="도장 일 ${i+1} 시각"><input class="dpin" data-f="dojot" data-i="${i}" value="${esc(j.t||"")}" placeholder="${["예: 유단자반 품새","예: 신입 학부모 상담",""][i]}" maxlength="100" enterkeyhint="next" oninput="dPlIn(this)" onkeydown="dPlKey(event,this)" aria-label="도장 일 ${i+1}"></div>`).join("")}</div>
+    <div class="dsec dpmemo"><p class="dl">메모</p><textarea class="dpin" data-f="memo" rows="2" placeholder="떠오르는 것 아무거나" maxlength="1000" oninput="dPlIn(this)">${esc(P.memo||"")}</textarea></div>`; }
+// 아래 두 칸: 왼쪽 읽은 책(작은 표지) · 오른쪽 쓴 글(앞부분) — 보기만(팀장님 2026-12-08)
+// 「쓴 글」은 내가 쓴 글 앞부분만(제목·틀·오늘의 문장 없이) 짧게 — 누르면 그 글로(팀장님 2026-12-08)
+function dRecHtml(d,L,books,notes,ws,DW){ const W=ws.filter(w=>w.type!==THX_T&&!wEmpty(w));
+  return `<div class="dprec"><div class="dprc"><p class="dl">${DW} 읽은 책</p>${books||`<p class="muted">아직 없어요${tipHtml("「도서」에서 「여기까지 읽음」을 남기면 여기에 쌓여요.")}</p>`}${notes.length?`<button type="button" class="dpnote" onclick="dSlipNotes('${d}')">밑줄 ${notes.length}개 보기</button>`:""}</div>
+    <div class="dprc"><p class="dl">${DW} 쓴 글</p>${W.length?`<div class="dwlist">${W.map(w=>{ const t=pv({...w,body:String(w.body||"").split("\n").filter(x=>!/^\s*■/.test(x)).join("\n")},120); return `<button type="button" class="dw-slip dpw ${w.track}" onclick="go('write',{edit:'${w.id}'})" title="눌러서 이 글로 갑니다 — ${esc(wTag(w))}"><span class="dpex">${esc(t)}${t.length>=120?"…":""}</span></button>`; }).join("")}<button type="button" class="dw-more" hidden onclick="dSlipList('${d}')"></button></div>`:`<p class="muted">아직 없어요${tipHtml("「묵상」이나 「글방」에서 글을 쓰면 여기에 쪽지처럼 끼워져요.")}</p>`}</div></div>`; }
+let DPL_T=null;
+function dPlIn(el){ const d=diaryDate, P=dPl(d,true), f=el.dataset.f, i=+el.dataset.i, v=el.value;
+  if(f==="one"||f==="memo") P[f]=v;
+  else if(f==="todo"){ P.todo=P.todo||[]; while(P.todo.length<=i) P.todo.push({t:""}); P.todo[i].t=v; }
+  else { P.dojo=P.dojo||[]; while(P.dojo.length<=i) P.dojo.push({}); P.dojo[i][f==="dojoh"?"h":"t"]=v; }
+  clearTimeout(DPL_T); DPL_T=setTimeout(()=>{ DPL_T=null; dPlTidy(P); dTouch(d); },600); }
+function dPlTidy(P){ if(P.todo){ while(P.todo.length&&!(P.todo[P.todo.length-1].t||"").trim()&&!P.todo[P.todo.length-1].m) P.todo.pop(); }
+  if(P.dojo){ while(P.dojo.length&&!(P.dojo[P.dojo.length-1].t||"").trim()&&!P.dojo[P.dojo.length-1].h) P.dojo.pop(); } }
+addEventListener("pagehide",()=>{ if(DPL_T){ clearTimeout(DPL_T); DPL_T=null; try{ dTouch(diaryDate); }catch(_){} } });
+function dPlKey(ev,el){ if(ev.key!=="Enter"||ev.isComposing) return; ev.preventDefault(); const all=[...document.querySelectorAll(".dplan .dpin:not([readonly])")], k=all.indexOf(el); const nx=all[k+1]; if(nx&&nx.tagName!=="TEXTAREA") nx.focus(); else el.blur(); }
+function dPlChk(i,on){ const d=diaryDate, P=dPl(d,true); P.todo=P.todo||[]; while(P.todo.length<=i) P.todo.push({t:""}); P.todo[i].d=on?1:0; dTouch(d);
+  document.querySelectorAll(".dplist>li")[i]?.classList.toggle("done",on); }
+function dPlAdd(){ const d=diaryDate, P=dPl(d,true), T=P.todo=P.todo||[]; const n=Math.max(DP_TODO,T.filter(t=>(t.t||"").trim()).length+1,T.length); while(T.length<n) T.push({t:""}); T.push({t:""}); dTouch(d); render(); setTimeout(()=>{ const L=[...document.querySelectorAll('.dplist .dpin')]; L[L.length-1]?.focus(); },60); }
+// 어제 못 끝낸 일: 묻고 가져오기 — 어제 쪽에는 「→ 넘김」으로 남김, 세 번 넘어오면 「계속 미뤄짐」
+function dPlPull(d,yes){ const P=dPl(d,true); P.pull=1;
+  if(yes){ const y=dPrevKey(d), Y=dPl(y,true), left=dLeft(y); P.todo=(P.todo||[]).filter(t=>(t.t||"").trim()||t.m);
+    left.forEach(t=>{ t.m=1; P.todo.push({t:t.t,c:(t.c||0)+1}); }); dTouch(y); toast(`어제 일 ${left.length}개를 오늘로 가져왔어요`); }
+  dTouch(d); render(); }
+function dJump(side){ const p=document.querySelector(".dbook .pg."+side); if(!p) return; const top=p.getBoundingClientRect().top+scrollY-70; scrollTo({top,behavior:"smooth"}); }
 function diaryPage(){
   setTimeout(()=>{ const t=$(".dline"); if(t){ dGrow(t); dBoxFit(t); } dFit(); },0); setTimeout(()=>{ dBoxFit(); dFit(); },350);
   if(diaryDate&&diaryDate<dMin()) diaryDate=dMin();
@@ -3498,24 +3553,19 @@ function diaryPage(){
     <span class="spacer"></span>${DIARY_VIEW==="page"?`<button class="btn small ghost" onclick="dFull(true)" title="일기책만 화면 가득 (Esc로 돌아가기)">⛶ 책만 보기</button><button class="btn small ink" onclick="toggleStk()">${ICO.flower}스티커 붙이기</button>`:""}</div>`;
   if(DIARY_VIEW==="list") return nav+`<section class="sheet"><p class="label">일기 목록</p>${dListHtml()}</section>`;
   const pn=Math.max(1,Math.round((new Date(d+"T12:00")-new Date(dMin()+"T12:00"))/864e5)+1), canP=d>dMin(), canN=d<today();
-  return nav+`<div class="dbook"><span class="dribbon" aria-hidden="true"></span>
+  return nav+`<div class="dswitch" role="tablist" aria-label="쪽 바로 가기"><button type="button" onclick="dJump('l')">플래너</button><button type="button" onclick="dJump('r')">감사·일기</button></div><div class="dbook"><span class="dribbon" aria-hidden="true"></span>
     <button class="dturn prev" ${canP?"":"disabled"} onclick="dGo(-1)" title="${canP?"전날로 넘기기":"일기장 첫날입니다"}" aria-label="전날"><i>‹</i></button><button class="dturn next" ${canN?"":"disabled"} onclick="dGo(1)" title="${canN?"다음 날로 넘기기":"오늘이 마지막 장입니다"}" aria-label="다음 날"><i>›</i></button>
     <div class="diary">
     ${stkLayer("diary:"+d)}
-    <div class="pg l"><div class="dfolio">${pn*2-1}</div>
-      <div class="dhead"><span class="dd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")}</span><span class="dwrow"><span class="dw">${x.getFullYear()} · ${WEEK[x.getDay()]}요일</span>${(()=>{ const ic=[...dPick("weather",e.weather),...dPick("mood",e.mood)]; return ic.length?`<span class="dhico">${ic.map(k=>`<span title="${esc(DICO[k]?.[0]||"")}">${dIco(k)}</span>`).join("")}</span>`:""; })()}</span></div>
-      <div class="dmood">${[["weather",WEATHER,"날씨"],["mood",MOODS,"기분"]].map(([k,L,n])=>{ const P=dPick(k,e[k]); return `<div class="dmrow">${L.map(x=>dIcoBtn(k,x,P.includes(x))).join("")}<span class="dslots" title="${n} 두 개까지 — 한 번 더 누르면 빠집니다" aria-label="${n} ${P.length}/2">${[0,1].map(i=>P[i]?`<i class="on" style="--c:${DICO[P[i]]?.[1]||"var(--sepia)"}">${dIco(P[i])}</i>`:`<i></i>`).join("")}</span></div>`; }).join("")}</div>
-      ${GEN?`<div class="dsec dthx"><p class="dl">${DW}의 감사</p>${thxDiaryHtml(d)}</div>`:`<div class="dsec"><p class="dl">${DW} 읽은 말씀</p>${bible}</div>`}
-      <div class="dsec ddiary"><p class="dl cr">${DW} 일기</p>
-        <div class="crayon"><div class="dline dedit" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="${DW} 일기" data-ph="${d===today()?"오늘 하루는 어땠나요? 마음에 남은 장면 하나, 편하게 적어 보세요. 한 줄이어도 충분해요.":"그날의 마음을 떠올리며 한 줄 적어 보세요."}" oninput="dInput(this)" onkeydown="dKey(event)" onpaste="dPaste(event)">${dHtmlChars(dParse(e.line||""))}</div></div></div>
+    <div class="pg l dplan"><div class="dfolio">${pn*2-1}</div>
+      ${dPlanHtml(d,e,x)}
+      ${dRecHtml(d,L,books,notes,ws,DW)}
     </div>
-    <div class="pg r">
-      <div class="dsec ddeco" style="margin-top:0">${dDecoBar()}</div>
-      <div class="dsec"><p class="dl">${DW} 읽은 책</p>${books||`<p class="muted">${L.read&&!L.bible?"":"아직 없어요"+tipHtml("「책장」에서 「여기까지 읽음」을 남기면 여기에 차곡차곡 쌓여요.")}</p>`}</div>
-      ${notes.length?`<div class="dsec dqs"><p class="dl">밑줄</p>${notes.map(n=>`<div class="dquote" onclick="dSlipNotes('${d}')" title="눌러서 이날 밑줄을 모두 펼쳐 봅니다">${esc(n.text)}<div class="muted">${esc(noteSrc(n))}</div></div>`).join("")}<button type="button" class="dw-more" hidden onclick="dSlipNotes('${d}')"></button></div>`:""}
-      <div class="dsec"><p class="dl">${DW} 쓴 글</p>
-        ${ws.length?`<div class="dwlist">${ws.map((w,i)=>`<button type="button" class="dw-slip ${w.track}" style="--rot:${[-.6,.5,-.3,.7][i%4]}deg" onclick="dSlip('${w.id}')" title="눌러서 이 글을 펼쳐 봅니다"><span class="k">[${esc(wTag(w))}]${w.passage?" "+esc(w.passage):""}</span><b>${esc(wTitleOr(w))}</b>${dHlHtml(w)}</button>`).join("")}<button type="button" class="dw-more" hidden onclick="dSlipList('${d}')"></button></div>`
-          :`<p class="muted">아직 없어요${tipHtml("「묵상」이나 「글방」에서 글을 쓰면 여기에 쪽지처럼 끼워져요.")}</p>`}</div>
+    <div class="pg r ddy">
+      <div class="dhead"><span class="dd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")}</span><span class="dwrow"><span class="dw">${x.getFullYear()} · ${WEEK[x.getDay()]}요일</span><span class="dpks">${dPickBtn("weather",e)}${dPickBtn("mood",e)}</span></span>${dDecoBar()}</div>
+      ${GEN?`<div class="dsec dthx"><p class="dl">${DW}의 감사</p>${thxDiaryHtml(d)}</div>`:`<div class="dsec"><p class="dl">${DW} 읽은 말씀</p>${bible}</div>`}
+      <div class="dsec ddiary"><p class="dl cr">${DW} 일기 <span class="dlock" title="일기는 늘 나만 봐요 — 게시판에 올라가지 않아요">${SI("lock")}나만 봐요</span></p>
+        <div class="crayon"><div class="dline dedit" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="${DW} 일기" data-ph="${dPrompt(d)}" oninput="dInput(this)" onkeydown="dKey(event)" onpaste="dPaste(event)">${dHtmlChars(dParse(e.line||""))}</div></div></div>
       <div class="dfolio">${pn*2}</div>
     </div>
   </div></div>`;
@@ -9991,7 +10041,7 @@ function thxCard(){ const t=today(), w=thxOf(t), L=thxItems(w), n=thxStreak(), b
     <ol class="thxlist">${[0,1,2].map(i=>`<li><input id="thx${i+1}" value="${esc(String(L[i]||"").replace(/\s*\n\s*/g," "))}" placeholder="${THX_PH[i]}" maxlength="300" enterkeyhint="${i<2?"next":"done"}" aria-label="감사 ${["하나","둘","셋"][i]}" oninput="thxInput()" onblur="thxSave()" onkeydown="thxKey(event,${i+1})"></li>`).join("")}</ol>
     <p class="hint thxst" id="thxst">${w&&thxDone(t)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요"}</p>
     ${back?`<div class="thxback"><span class="thxbk">${esc(back.lab)}의 감사</span><p>${esc(back.txt)}</p></div>`:""}
-    ${GEN?thxSecHtml(t)+`<div class="row thxsaverow">${thxSaveBtn(t)}</div>`:""}
+    ${GEN?thxFootHtml(t):""}
     <div class="row thxacts"><button type="button" class="btn small" onclick="thxAllOpen()">감사 모아 보기</button>${w?`<button type="button" class="btn small ghost" onclick="go('write',{edit:'${w.id}'})" title="세 칸보다 길게 쓰고 싶을 때">길게 쓰기</button>`:""}</div>${GEN?"":thxSecHtml(t)}</section>`; }
 // 감사 저장 단추(오늘 카드·감사일기 탭 공통) — 비밀이면 「저장」, 아니면 「저장하고 함께 올리기」(점검 2026-12-07: 감사일기 탭에는 단추가 없어 영영 안 올라갔음)
 function thxSaveBtn(d){ const w=thxOf(d), up=brdJoined()&&!(w&&wSecret(w)); return `<button type="button" class="btn ink thxsave" id="thxsavebtn" onclick="thxSaveNow()" title="${up?"저장하면 「함께」 감사일기 게시판에 바로 올라가요":"감사를 저장해요(내 기록에만)"}">${SI(up?"globe":"check")}${up?"저장하고 함께 올리기":"저장"}</button>`; }
@@ -10008,7 +10058,9 @@ function thxSave(){ clearTimeout(THX_TM); const ins=[1,2,3].map(i=>$("#thx"+i));
   save(); statHit("save"); const st=$("#thxst"); if(st) st.textContent=thxDone(d)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요";
   const c=$("#thxchip"), n=thxStreak(); if(c){ c.hidden=!n; c.innerHTML=`${SI("flame","fill")}${n}일째`; } }
 // 감사 비밀: 그날 감사만 게시판에서 뺌(체크) — 아직 감사 글이 없으면 빈 감사 글을 만들어 표시를 붙여 둠(빈 글은 어디에도 세지 않음)
-function thxSecHtml(d){ const w=thxOf(d), on=!!w&&wSecret(w); return `<label class="thxsec ${on?"on":""}"><input type="checkbox" ${on?"checked":""} onchange="thxSecSet(this.checked,'${d}')">${SI("lock")}<span>${d===today()?"오늘":"이날"} 감사는 비밀 <small>— 게시판에 올리지 않아요</small></span></label>`; }
+function thxSecHtml(d){ const w=thxOf(d), on=!!w&&wSecret(w); return `<label class="thxsec ${on?"on":""}" title="체크하면 ${d===today()?"오늘":"이날"} 감사는 게시판에 올리지 않아요"><input type="checkbox" ${on?"checked":""} onchange="thxSecSet(this.checked,'${d}')">${SI("lock")}<span>${d===today()?"오늘":"이날"} 감사는 비밀 <small>— 게시판에 올리지 않아요</small></span></label>`; }
+// 비밀 체크와 저장 단추는 한 줄(2026-12-08 팀장님 — 오늘 카드·감사일기 모두)
+function thxFootHtml(d){ return `<div class="thxfoot">${thxSecHtml(d)}${thxSaveBtn(d)}</div>`; }
 function thxSecSet(on,d){ let w=thxOf(d); if(!w){ w={id:uid(),date:d,track:"bible",type:THX_T,title:d===today()?"오늘의 감사":"감사일기",body:thxBody(["","",""]),updated:new Date().toISOString()}; S.writings.push(w); }
   metaSet(w.id,"sec",on?"1":"0"); save(); document.querySelectorAll(".thxsec").forEach(l=>{ l.classList.toggle("on",on); const c=l.querySelector("input"); if(c) c.checked=on; }); toast(on?"🔒 이날 감사는 나만 보고 게시판에서 내려요":"함께 보기로 바꿨어요 — 「저장」을 누르면 게시판에 올라가요"); thxBtnPaint(d); if(on) brdTakeDown(); else brdKick(true); }
 function thxSaveNow(){ thxSave(); const d=$("#thxcard")?.dataset.d||today(), w=thxOf(d); if(!w||!thxDone(d)) return toast("감사를 한 가지라도 적어 주세요"); brdPublishNow(w.id,wSecret(w)); }
@@ -10043,7 +10095,7 @@ function genWelcome(){ $("#wlview")?.remove(); const ov=document.createElement("
   document.body.appendChild(ov); const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } };
   ov.onclick=e=>{ if(e.target.closest("[data-q]")){ close(); return genGuideOpen(true); } if(e.target===ov||e.target.closest("[data-x]")) close(); }; addEventListener("keydown",k,true);
   setTimeout(()=>{ ov.querySelector(".newsok")?.focus({preventScroll:true}); const c=ov.querySelector(".newscard"); if(c) c.scrollTop=0; },50); }
-const GEN_GUIDE=`<h4>하루 한 바퀴</h4><ol class="steps"><li><b>묵상</b> — 「묵상」에서 이달의 인성 덕목과 오늘의 말(명언·원문·이야기·묵상 질문)을 읽고, 틀(짧게·천천히·틀 없이)을 따라 적어요.</li><li><b>감사일기</b> — 오늘 화면 맨 위나 「감사일기」 탭에 고마운 일 세 가지. 쓰는 대로 저절로 간직돼요.</li><li><b>도서</b> — 이달의 추천 책을 보고, 읽는 책을 꽂아 쪽수와 밑줄을 남겨요.</li><li><b>글방</b> — 수신록·지도 일지·에세이 원고를 꼭지마다 써요.</li></ol>
+const GEN_GUIDE=`<h4>하루 한 바퀴</h4><ol class="steps"><li><b>묵상</b> — 「묵상」에서 이달의 인성 덕목과 오늘의 말(명언·원문·이야기·묵상 질문)을 읽고, 틀(짧게·천천히·틀 없이)을 따라 적어요.</li><li><b>감사일기</b> — 오늘 화면 맨 위나 「다이어리」에 고마운 일 세 가지. 쓰는 대로 저절로 간직돼요.</li><li><b>도서</b> — 이달의 추천 책을 보고, 읽는 책을 꽂아 쪽수와 밑줄을 남겨요.</li><li><b>글방</b> — 수신록·지도 일지·에세이 원고를 꼭지마다 써요.</li></ol>
   <h4>메뉴 한눈에</h4><ul class="steps"><li><b>오늘</b> — 이달의 인성·감사·할 일 줄·읽는 책·집중 시간</li><li><b>묵상</b> — 이달의 인성과 오늘의 말, 묵상 노트</li><li><b>도서</b> — 이달의 추천 책·읽는 책·밑줄·독후감</li><li><b>감사일기</b> — 하루 한 쪽, 감사 세 가지와 일기</li><li><b>서랍</b> — 쓴 글을 모두 모아 보는 곳(달력·찾기·휴지통)</li><li><b>글방</b> — 원고(수신록·지도 일지·에세이·자기계발서·소설·시·논문)를 부·장·꼭지로</li><li><b>＋</b> — 어디서든 한 줄 메모(끄적이기)</li><li><b>✝ 성경읽기·큐티</b> — 설정 → 아침 → 「기독교 메뉴」를 켠 분만</li></ul>
   <h4>기록 지키기</h4><ul class="steps"><li><b>구글로 시작</b>했다면 글은 내 구글 드라이브 「수신록」 폴더에 간직돼요(이 앱이 만든 파일만 볼 수 있는 권한).</li><li><b>이 기기에서만</b> 쓴다면 글은 이 브라우저에만 있어요. 설정 → 기록 지키기에서 가끔 「백업 파일 받기」를 눌러 두세요.</li><li>일기는 AI로 보내지 않아요.</li></ul>`;
 function genGuideOpen(first){ $("#manview")?.remove(); const ov=document.createElement("div"); ov.id="manview"; ov.className="newsview manview";
@@ -10124,7 +10176,7 @@ async function brecPaint(){ const R=await brecLoad(), box=$("#brecbody"); if(!bo
       <button type="button" class="brcov ${cv?"hasimg":""} ${st}" data-k="${esc(k)}" onclick="recPick(${i})" title="${st==="reading"?"읽는 중인 책 — 눌러서 열기":st==="done"?"다 읽은 책":"누르면 「읽는 중」으로 꽂아요"}"><span class="brcimg"><img src="${esc(cv)}" alt="" loading="lazy"><span class="brct">${esc(b.title)}</span></span><span class="brcl">${st==="reading"?"✓ 읽는 중":st==="done"?"✓ 다 읽음":"＋ 읽는 중으로"}</span></button></article>`; }).join("")}</div>`; setTimeout(recCovFill,50); }
 // 감사일기 탭(일기장) 안의 그날 감사 세 가지 — 오늘 화면 카드와 같은 칸(그날의 「감사일기」 글)
 function thxDiaryHtml(d){ const w=thxOf(d), L=thxItems(w);
-  return `<div id="thxcard" class="thxdiary" data-d="${d}"><ol class="thxlist">${[0,1,2].map(i=>`<li><input id="thx${i+1}" value="${esc(String(L[i]||"").replace(/\s*\n\s*/g," "))}" placeholder="${THX_PH[i]}" maxlength="300" enterkeyhint="${i<2?"next":"done"}" aria-label="감사 ${["하나","둘","셋"][i]}" oninput="thxInput()" onblur="thxSave()" onkeydown="thxKey(event,${i+1})"></li>`).join("")}</ol><p class="hint thxst" id="thxst">${thxDone(d)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요"}</p>${thxSecHtml(d)}${GEN?`<div class="row thxsaverow">${thxSaveBtn(d)}</div>`:""}</div>`; }
+  return `<div id="thxcard" class="thxdiary" data-d="${d}"><ol class="thxlist">${[0,1,2].map(i=>`<li><input id="thx${i+1}" value="${esc(String(L[i]||"").replace(/\s*\n\s*/g," "))}" placeholder="${THX_PH[i]}" maxlength="300" enterkeyhint="${i<2?"next":"done"}" aria-label="감사 ${["하나","둘","셋"][i]}" oninput="thxInput()" onblur="thxSave()" onkeydown="thxKey(event,${i+1})"></li>`).join("")}</ol><p class="hint thxst" id="thxst">${thxDone(d)?"✓ 간직됨":"쓰는 대로 저절로 간직돼요"}</p>${GEN?thxFootHtml(d):thxSecHtml(d)}</div>`; }
 // 선 그림(SF 심볼 결, 2026-12-07 「아이폰처럼 세련되게」) — 이모지 대신
 const SI_P={check:"M5 12.6l4.3 4.3L19 7.2",flame:"M12 3.2c.6 3 4.6 4.9 4.6 9.3a4.6 4.6 0 0 1-9.2 0c0-2 1-3.5 2.3-4.5.1 1.5.8 2.5 1.8 3 .2-2.7-.2-5.2.5-7.8z",heart:"M12 19.6s-7-4.4-7-9.5a3.9 3.9 0 0 1 7-2.4 3.9 3.9 0 0 1 7 2.4c0 5.1-7 9.5-7 9.5z",bolt:"M13.2 3 5.8 13.2h5.6l-.9 7.8 7.7-10.4h-5.8z",with:"M8.5 10.5a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM15.8 10.5a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8zM3.8 18.5c.4-3.2 2.3-5 4.7-5s4.3 1.8 4.7 5M13.6 13.8c.7-.3 1.4-.5 2.2-.5 2.1 0 3.8 1.6 4.2 4.6",spark:"M12 3.5l1.7 5.3 5.3 1.7-5.3 1.7L12 17.5l-1.7-5.3L5 10.5l5.3-1.7z",pen:"M4.2 19.8l1.1-4.1L16.4 4.6a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L8.3 18.7l-4.1 1.1zM14.4 6.6l3 3",book:"M12 6.2c-2.2-1.6-5.2-1.9-8.3-1.1v13.4c3.1-.8 6.1-.5 8.3 1.1 2.2-1.6 5.2-1.9 8.3-1.1V5.1c-3.1-.8-6.1-.5-8.3 1.1zM12 6.2v13.4",chat:"M5 5.5h14a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1H10l-4.5 3.5V16H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z",lock:"M7.5 11V8.2a4.5 4.5 0 0 1 9 0V11M6.5 11h11v9h-11z",globe:"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c2.3 2.5 3.5 5.3 3.5 8.5s-1.2 6-3.5 8.5M12 3.5C9.7 6 8.5 8.8 8.5 12s1.2 6 3.5 8.5",cross:"M12 4v16M7.5 8.8h9",person:"M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c.6-4 3.3-6 7-6s6.4 2 7 6",bamboo:"M10 21V3M7.8 7.6h4.4M7.8 13.6h4.4M10 9.5c2.2-2.4 5.3-3.3 8.5-2.6-1.6 2.7-4.5 3.8-8.5 2.6zM10 15c-1.9-1.8-4.4-2.4-7-1.8 1.4 2.2 3.8 3 7 1.8z"};
 const SI=(n,c="")=>`<svg class="si ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${SI_P[n]||""}"/></svg>`;
