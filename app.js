@@ -69,7 +69,7 @@ const GEN_NEWS=[
   ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰도 다음에 열면 다시 흘러요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
   ["🎻","피아노·첼로 골라 듣기","맨 위 ▶ 단추 왼쪽의 작은 악기 그림을 누르면 피아노 모음과 첼로 모음이 서로 바뀌어요. 곡마다 듣던 자리를 기억해서, 바꾸면 그 자리부터 서서히 커지며 이어져요.",""],
   ["🗃","맨 위가 가벼워졌어요","글씨 크기(「가가」)는 설정 → 화면 꾸미기 「보기 크기」에서, 서랍은 「글방」 홈의 「내 원고」 줄 오른쪽 「서랍」 단추에서 열어요.",""],
-  ["⏱","집중 시간은 맨 위에","오늘 화면의 작은 시계로 시간을 골라 시작하면, 시계는 맨 위 「이어진 날」 자리의 도톰한 시계 하나로 모여요. 누르면 그 아래에서 멈춤·건너뛰기·그만을 할 수 있어요. 시작할 때 뜨던 알림 허락 창은 없앴어요 — 화면 알림은 설정 → 집중 시간에서 켤 때만 물어봐요.",""],
+  ["⏱","집중 시간은 맨 위에","오늘 화면의 「집중」 시계를 누르면 작은 창이 톡 부풀어 나와요. 시간을 골라 ▶를 누르면 창이 맨 위 「이어진 날」 자리의 도톰한 시계 속으로 쏙 들어가고, 그 시계를 누르면 다시 나와 멈춤·건너뛰기·그만을 할 수 있어요. 시작할 때 뜨던 알림 허락 창은 없앴어요 — 화면 알림은 설정 → 집중 시간에서 켤 때만 물어봐요.",""],
   ["‹","「함께」 위 단추는 한 층 위로","「함께」 맨 위 왼쪽 단추는 이제 「‹ 목록」·「‹ 오늘」처럼 갈 곳을 보여 줘요 — 펼친 글·책에서는 목록으로, 목록에서는 오늘 화면으로 가요. 휴대폰 뒤로가기·쓸어 넘기기는 지금처럼 지나온 길을 한 걸음씩 되돌아가요.",""],
   ["🔑","구글은 한 번만 이으면 돼요","「구글 드라이브에 잇기」를 한 번만 더 누르고 「허용」하면, 그다음부터는 앱을 다시 열어도 저절로 이어져요. 휴대폰에서 로그인 창을 다녀와도 「구글에 잇는 중…」에 멈추지 않아요.",""],
   ["🔄","새 판은 저절로","수신록이 새로 올라가면 쓰던 글을 먼저 간직하고 저절로 새 판으로 다시 열려요.",""],
@@ -4351,8 +4351,9 @@ let TG_POMO=false;
 const tgClockSz=()=>innerWidth<=360?46:innerWidth<=700?50:72;
 function tgClockHtml(){ const act=pomoActive(); return `<button type="button" class="tg-clock ${act?"on "+P.phase:""}" id="tgclock" onclick="tgPomo()" aria-expanded="${TG_POMO}" aria-controls="tgpomo" title="집중 시간 — 눌러서 시간 고르기·시작"><span class="tgc-dial">${pomoClock(tgClockSz())}</span><span class="tgc-t">${act?(P.waiting?"준비":mmss(pomoLeft())):"집중"}</span></button>`; }
 function tgClockPaint(){ const b=$("#tgclock"); if(!b) return; const act=pomoActive(); if(act&&TG_POMO) return tgPomo(false); /* 집중·쉼 동안엔 판도 닫음(맨 위 시계 하나만) */ b.className="tg-clock"+(act?" on "+P.phase:""); b.querySelector(".tgc-dial").innerHTML=pomoClock(tgClockSz()); b.querySelector(".tgc-t").textContent=act?(P.waiting?"준비":mmss(pomoLeft())):"집중"; b.setAttribute("aria-expanded",TG_POMO); }
-function tgPomo(force){ TG_POMO=force===undefined?!TG_POMO:!!force; const box=$("#tgpomo"); if(box){ box.hidden=!TG_POMO; if(TG_POMO){ const c=$("#pomocard"), z=innerWidth<=700?92:128; if(c){ c.dataset.sz=z; c.innerHTML=pomoCardHtml(z); } } } tgClockPaint(); pomoMini(); }
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&TG_POMO&&tab==="today"&&!STAGE){ tgPomo(false); } });
+function tgPomo(force){ TG_POMO=false; const box=$("#tgpomo"); if(box) box.hidden=true;   /* 2026-12-08: 아래로 펼치는 판 대신 시계 아래 작은 창(PI, PI_AT "tg") */
+  PI_OPEN=force===undefined?!(PI_OPEN&&PI_AT==="tg"):!!force; PI_AT="tg"; if(PI) PI.dataset.k=""; tgClockPaint(); pomoMini(); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&PI_OPEN&&!STAGE){ PI_OPEN=false; if(PI) PI.dataset.k=""; pomoMini(); } });
 const DAY_LINES=["천천히, 그러나 날마다","오늘의 한 줄이 내일의 한 장","좋은 문장 한 줄, 커피 한 잔","쓰는 사람은 앉는 사람","작은 아침이 쌓여 한 권이 됩니다","읽은 만큼 깊어지고, 쓴 만큼 자랍니다","오늘도 이 자리에서","서두르지 않아도 괜찮아요","한 문장이면 충분한 아침"];
 function weekCard(){ const t=today(), d0=new Date(t+"T00:00"), back=(d0.getDay()+6)%7; d0.setDate(d0.getDate()-back);   // 월요일부터
   const act=k=>{ const l=S.log[k]; return !!(l&&(l.read||l.book||l.note||l.write)); };
@@ -9797,7 +9798,7 @@ function pomoStart(){
   const left=P.left!=null&&P.left>0?P.left:pomoLen(P.phase)*60000;
   P.on=true; P.endsAt=Date.now()+left; P.left=null; pomoSave();
   if(P.phase==="focus") pomoDnd(true,Math.ceil(left/60000));
-  if(TG_POMO) tgPomo(false);   // 시계는 하나만(2026-12-08 팀장님 「세 개의 시계가 맞을까?」) — 시작하면 판을 닫고 맨 위 시계로
+  if(TG_POMO) tgPomo(false); if(PI_OPEN&&PI_AT==="tg"){ PI_OPEN=false; if(PI) PI.dataset.k=""; }   // 시계는 하나만(2026-12-08 팀장님 「세 개의 시계가 맞을까?」) — 시작하면 판을 닫고 맨 위 시계로
   pomoAudio(); pomoTick(); pomoPaint(true); }   // 알림 허락은 여기서 묻지 않음(2026-12-08 팀장님 — 누르자마자 허락 창이 떠 헷갈림) → 설정 「끝나면 화면 알림」을 켤 때만
 function pomoPause(){ if(!P.on) return; P.left=pomoLeft(); P.on=false; pomoSave(); pomoPaint(true); }
 function pomoStop(){ const wasFocus=P.phase==="focus"&&(P.on||P.left!=null); P.on=false; P.left=null; P.phase="focus"; P.round=1; P.waiting=false; P.ctx=""; pomoSave(); if(wasFocus) pomoDnd(false); pomoPaint(true); toast("집중 시간을 마쳤습니다"); }
@@ -9854,9 +9855,9 @@ function pomoCardHtml(sz=188){
     <p class="hint pomotip" style="margin:10px 0 0">${tipHtml((P.phase==="focus"?`${c.focus}분 집중하고 ${c.short}분 쉽니다. ${c.rounds}번째 뒤에는 ${c.long}분.`:"쉬는 동안은 눈을 감거나 창밖을 보세요.")+" 시계를 누르면 화면 가득 집중 화면이 열립니다."+(c.dnd?" 집중하는 동안 방해금지가 켜집니다.":""),"도움말")}${c.dnd?"":` <a href="#" onclick="go('settings');setTimeout(()=>{ const d=document.querySelector('.setitem[data-k=quiet]'); if(d){ d.open=true; $('#pomoset')?.scrollIntoView({block:'center'}); } },200);return false">맥 방해금지 함께 켜기</a>`}</p>`;
 }
 // ───────── 집중 섬: 읽기·쓰기 중에는 화면 위 가운데의 작은 유리 알약 하나 (누르면 펼쳐 조작, 글을 쓰는 동안은 더 작고 옅게) ─────────
-let PI=null, PI_OPEN=false;
-function piToggle(e){ e?.stopPropagation(); PI_OPEN=!PI_OPEN; if(PI) PI.dataset.k=""; pomoMini(); }
-document.addEventListener("click",e=>{ if(PI_OPEN&&PI&&!PI.contains(e.target)){ PI_OPEN=false; PI.dataset.k=""; pomoMini(); } });
+let PI=null, PI_OPEN=false, PI_AT="hdr";   // PI_AT: 조작 창을 어디 아래에 여나 — "hdr" 머리 줄 시계 · "tg" 오늘 인사 띠의 「집중」 시계(멈춰 있을 때, 2026-12-08 팀장님 「집중을 누르면 처음부터 팝업 시계」)
+function piToggle(e){ e?.stopPropagation(); PI_OPEN=!(PI_OPEN&&PI_AT==="hdr"); PI_AT="hdr"; if(PI) PI.dataset.k=""; pomoMini(); }
+document.addEventListener("click",e=>{ if(PI_OPEN&&PI&&!PI.contains(e.target)&&!e.target.closest?.("#tgclock,.hpomo")){ PI_OPEN=false; PI.dataset.k=""; pomoMini(); } });
 function pomoCardInView(){ const c=$("#tgclock"); if(!c||tab!=="today") return false; const r=c.getBoundingClientRect(); return r.bottom>60&&r.top<innerHeight-60; }
 // 머리 줄 입체 시계(2026-12-08 팀장님 「뽀모도로 시계는 상단에 예쁘게 입체적으로」): 집중·쉼 동안 이어진 날 알약 자리에 도톰한 시계 단추(#pomomini .hpomo) — 누르면 그 아래로 조작 창(PI .hdrpop)
 //   머리 줄이 화면 밖(컴퓨터에서 내려 읽음·휴대폰에서 쓰는 중 숨음)일 때만 예전 유리 알약(#pisle)이 위 가운데에 뜸
@@ -9869,16 +9870,34 @@ function pomoHdr(act,tm){ const box=$("#pomomini"), col=box?.parentElement; if(!
 function pomoMini(){ const act=pomoActive();
   if(!PI){ PI=document.createElement("div"); PI.id="pisle"; PI.className="pisle"; document.body.appendChild(PI); }
   const tm0=P.waiting?"준비":mmss(pomoLeft()), inHdr=pomoHdr(act,tm0)&&hdrInView();
-  const show=act&&!STAGE&&(inHdr?PI_OPEN:true); PI.hidden=!show; if(!show){ PI.dataset.k=""; return; }
-  const hb=inHdr?$("#pomomini .hpomo")?.getBoundingClientRect():null;   // 조작 창은 시계 단추 바로 아래, 오른쪽 끝을 맞춤
+  if(PI._closing) return;   // 들어가는 움직임 중엔 그대로
+  const tgB=PI_OPEN&&PI_AT==="tg"&&!act&&!STAGE&&tab==="today"?$("#tgclock"):null;   // 멈춰 있을 때 「집중」 시계 바로 아래 작은 창(시간 고르기·시작)
+  const show=!STAGE&&(tgB?true:act&&(inHdr?PI_OPEN&&PI_AT==="hdr":true)), wasPop=!PI.hidden&&PI.classList.contains("hdrpop")&&PI.classList.contains("open");
+  if(!show){ if(wasPop&&!STAGE) return piShut(act&&inHdr); PI.hidden=true; PI.dataset.k=""; return; }
+  PI.hidden=false;
+  const hb=(tgB||(inHdr?$("#pomomini .hpomo"):null))?.getBoundingClientRect();   // 조작 창은 누른 시계 바로 아래, 오른쪽 끝을 맞춤
   PI.style.top=hb?Math.round(hb.bottom+8)+"px":""; PI.style.right=hb?Math.max(8,Math.round(innerWidth-hb.right-8))+"px":"";
-  const cls=P.phase+(P.on?"":" paused")+(P.waiting?" waiting":"")+(PI_OPEN?" open":"")+(inHdr?" hdrpop":""), tm=tm0;
-  if(PI.dataset.k===cls){ PI.querySelector(".pi-dial").innerHTML=pomoClock(24); PI.querySelector(".pi-tm").textContent=tm; const pd=PI.querySelector(".pi-pdial"); if(pd) pd.innerHTML=pomoClock(PI&&PI.classList.contains("hdrpop")?76:132); const pt=PI.querySelector(".pi-ptm"); if(pt) pt.textContent=tm; return; }
-  PI.dataset.k=cls; PI.className="pisle glass "+cls;
+  const cls=P.phase+(P.on?"":" paused")+(P.waiting?" waiting":"")+(PI_OPEN?" open":"")+(hb?" hdrpop":"")+(act?"":" idle"), tm=tm0, pc=pomoSet().focus;
+  if(PI.dataset.k===cls+pc){ PI.querySelector(".pi-dial").innerHTML=pomoClock(24); PI.querySelector(".pi-tm").textContent=tm; const pd=PI.querySelector(".pi-pdial"); if(pd) pd.innerHTML=pomoClock(PI&&PI.classList.contains("hdrpop")?76:132); const pt=PI.querySelector(".pi-ptm"); if(pt) pt.textContent=tm; return; }
+  PI.dataset.k=cls+pc; PI.className="pisle glass "+cls;
   PI.innerHTML=`<button class="pi-main" onclick="piToggle(event)" title="${PH_LBL()} ${tm} — 눌러서 조작" aria-expanded="${PI_OPEN}"><span class="pi-dial">${pomoClock(24)}</span><span class="pi-ph">${PH_LBL()}</span><b class="pi-tm">${tm}</b></button>
     ${PI_OPEN?`<div class="pi-pop"><div class="pi-pdial">${pomoClock(PI&&PI.classList.contains("hdrpop")?76:132)}</div><div class="pi-pinfo"><span class="pph ${P.phase}">${PH_LBL()}</span><b class="pi-ptm">${tm}</b><span class="prounds">${pomoRounds()}</span></div>
-      <div class="pctl">${pomoPlayBtn("sm")}${pomoIcoBtn("pomoSkip()","건너뛰기",PI_SKIP)}${pomoIcoBtn("pomoStop()","그만",PI_STOP)}${pomoIcoBtn("PI_OPEN=false;pomoStageOpen()","집중 화면",PI_FULL)}</div></div>`:""}`; }
-addEventListener("scroll",()=>{ if(pomoActive()) pomoMini(); },{passive:true});
+      <div class="pctl">${pomoPlayBtn("sm")}${act?pomoIcoBtn("pomoSkip()","건너뛰기",PI_SKIP)+pomoIcoBtn("pomoStop()","그만",PI_STOP):""}${pomoIcoBtn("PI_OPEN=false;pomoStageOpen()","집중 화면",PI_FULL)}</div>
+      ${act?"":`<div class="pills plen pi-len">${[15,25,45,50].map(n=>`<button class="pill ${pc===n?"on":""}" onclick="event.stopPropagation();pomoSetSave('focus',${n})">${n}분</button>`).join("")}</div>`}</div>`:""}`;
+  if(hb&&PI_OPEN&&!wasPop) piMorph(true,tgB||$("#pomomini .hpomo")); }
+// 다이내믹 아일랜드처럼(2026-12-08 팀장님 「팝업 시계가 상단으로 들어가고 나오는 애니메이션, 아이폰 아일랜드 참조」):
+//   열 때 = 누른 시계 크기·자리에서 둥글게 부풀어 나옴(튕김) · 닫을 때 = 맨 위 시계(없으면 「집중」 시계) 속으로 오므라들어 들어감, 들어간 시계는 한 번 톡
+const PI_CALM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function piMorph(open,el){ const pop=PI; if(!pop||!el||PI_CALM()||!pop.animate) return Promise.resolve();
+  const a=el.getBoundingClientRect(), b=pop.getBoundingClientRect(); if(!a.width||!b.width) return Promise.resolve();
+  const dx=(a.left+a.width/2)-(b.left+b.width/2), dy=(a.top+a.height/2)-(b.top+b.height/2), sx=a.width/b.width, sy=a.height/b.height;
+  const small={transform:`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`,borderRadius:"999px",opacity:.85}, big={transform:"none",borderRadius:"22px",opacity:1};
+  const inner=pop.querySelector(".pi-pop"); if(inner) inner.animate(open?[{opacity:0},{opacity:0,offset:.3},{opacity:1}]:[{opacity:1},{opacity:0,offset:.45},{opacity:0}],{duration:open?440:320,easing:"ease-out"});
+  return pop.animate(open?[small,big]:[big,small],{duration:open?440:320,easing:open?"cubic-bezier(.22,1.28,.36,1)":"cubic-bezier(.5,0,.75,.25)"}).finished.catch(()=>{}); }
+function piShut(toHdr){ const to=(toHdr?$("#pomomini .hpomo"):null)||(tab==="today"?$("#tgclock"):null), vis=to&&to.getClientRects().length;
+  const done=()=>{ PI._closing=false; PI.hidden=true; PI.dataset.k=""; if(vis&&!PI_CALM()&&to.animate) to.animate([{transform:"scale(1)"},{transform:"scale(1.09)"},{transform:"scale(1)"}],{duration:320,easing:"cubic-bezier(.3,1.5,.5,1)"}); pomoMini(); };
+  if(!vis||PI_CALM()) return done(); PI._closing=true; piMorph(false,to).then(done); }
+addEventListener("scroll",()=>{ if(pomoActive()||PI_OPEN) pomoMini(); },{passive:true});
 // ───────── 집중 화면 (화면보호기처럼): 큰 아날로그 시계 하나만 — 책·성경을 읽을 때, 또는 가만히 두면(설정) ─────────
 // 조작 막대는 3초 동안 움직임이 없으면 숨고, 움직이면 나타남. 쉼에는 숨 고르기 원. 집중이 끝나면 한 줄을 끄적이기에 담을 수 있음. 가만히 두어 열린 화면은 손을 대면 닫힘
 let STAGE=null, STAGE_T=null, STAGE_CALM=null, STAGE_WAKE=null, LAST_IN=Date.now();

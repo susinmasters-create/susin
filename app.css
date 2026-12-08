@@ -4092,3 +4092,6 @@ html.bside .pisle.hdrpop{left:auto}
 .hpomo{height:32px;gap:6px;padding:0 11px 0 3px}
 .hp-puck{width:26px;height:26px} .hp-dial svg{width:22px;height:22px}
 #pomomini .hp-tm{font-size:14.5px}
+/* 「집중」을 누르면 뜨는 작은 창(멈춰 있을 때) — 시간 고르기 알약 한 줄 */
+.pisle.hdrpop .pi-len{grid-column:1/-1;justify-content:center;gap:6px;margin:2px 0 0;flex-wrap:nowrap}
+.pisle.hdrpop .pi-len .pill{padding:5px 10px;font-size:12.5px;min-height:0}
