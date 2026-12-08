@@ -4269,3 +4269,8 @@ html.dark .dplist.scroll{max-height:calc(var(--dprow,31px)*8);overflow-y:auto;ov
 .pushrow select{grid-area:s;font-size:14px;padding:4px 6px;border-radius:8px}
 .pushrow .btn{grid-area:t;justify-self:end}
 @media (max-width:420px){ .pushrow{grid-template-columns:auto 1fr;grid-template-areas:"n s" "d d" "t t"} .pushrow select{justify-self:end} }
+.nickband+.pushband{margin-top:-6px}
+.pushband.open{border-bottom-left-radius:6px;border-bottom-right-radius:6px;margin-bottom:0}
+.pushpanel{margin:0 0 14px;border:1px solid var(--line,#e4ddd2);border-top:0;border-radius:0 0 var(--r-lg,16px) var(--r-lg,16px);background:var(--card,#fff);padding:4px 14px 12px}
+.pushpanel .pushset{margin:0;border:0;box-shadow:none;background:none;padding:0}
+.pushpanel .pushset>.label{display:none}

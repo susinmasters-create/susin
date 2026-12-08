@@ -66,8 +66,8 @@ const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵�
 const GEN_NEWS=[
  {id:"2026-12-08",date:"2026년 12월 8일",title:"다이어리가 생겼고, 잔잔한 음악이 흘러요",items:[
   ["📔","「감사일기」가 「다이어리」로","왼쪽 쪽은 오늘의 플래너(오늘의 한 가지·할 일·메모), 오른쪽 쪽은 감사와 일기예요. 플래너 아래에는 그날 읽은 책(작은 표지)과 내가 쓴 글 앞부분이 보이고, 누르면 그 글로 가요. 어제 못 끝낸 일은 「가져오기」로 오늘로 옮겨요. 휴대폰에서는 공책 위 색 인덱스 탭 「플래너」·「감사·일기」로 한 쪽씩 봐요 — 낮에는 플래너, 저녁에는 감사·일기가 먼저 열려요.",""],
-  ["🔔","하루 세 번 알림","설정 → 아침 → 「하루 세 번 알림」을 켜면 아침 8시 「살아있음에 감사합니다 🙏 나를 살리는 오늘의 문장」, 낮 12시 도장에서 건넬 한마디, 밤 10시 「오늘을 돌아봐요」(감정·감사·강점·기여·도반에게)가 와요. 시각은 바꿀 수 있고, 알림을 누르면 그 글을 쓰는 곳이 바로 열려요. 아이폰은 홈 화면에 추가한 수신록에서 켜 주세요.",""],
-  ["◎","별명은 설정 맨 위에서","게시판 별명은 설정 맨 위에서 바로 바꿀 수 있어요. 묵상에서 날짜 ‹ ›·「오늘」을 눌러도 화면이 쓰는 칸으로 내려가지 않고 그 자리에 머물러요.",""],
+  ["🔔","하루 세 번 알림","설정 맨 위 「하루 세 번 알림」에서 켜면 아침 8시 「살아있음에 감사합니다 🙏 나를 살리는 오늘의 문장」, 낮 12시 도장에서 건넬 한마디, 밤 10시 「오늘을 돌아봐요」(감정·감사·강점·기여·도반에게)가 와요. 시각은 바꿀 수 있고, 알림을 누르면 그 글을 쓰는 곳이 바로 열려요. 아이폰은 홈 화면에 추가한 수신록에서 켜 주세요.",""],
+  ["◎","별명은 설정 맨 위에서","게시판 별명은 설정 맨 위에서 바로 바꿀 수 있어요(알림은 그 바로 아래). 묵상에서 날짜 ‹ ›·「오늘」을 눌러도 화면이 쓰는 칸으로 내려가지 않고 그 자리에 머물러요.",""],
   ["✅","끝낸 할 일은 아래로","할 일을 체크하면 목록 맨 아래로, 끝낸 순서대로 내려가요. 할 일이 많아지면 목록 안에서 스크롤돼요.",""],
   ["☀","날씨·기분은 요일 옆에서","날짜 옆 동그라미를 누르면 날씨·기분 그림이 아래로 펼쳐져요. 하나만 고르고, 다시 누르면 지워져요. 감사의 「비밀」·「저장」은 작게 한 줄로 모았고, 일기 칸은 남는 자리를 모두 써요.",""],
   ["🎹","열면 배경 음악이 서서히","수신록을 열면 잔잔한 클래식 음악이 작은 소리에서 서서히 커지며 흘러요. 지난번 듣던 곳에서 이어지고, 끝나면 처음부터 다시 돌아요. 휴대폰은 화면을 한 번 누르면 시작돼요.",""],
@@ -1484,7 +1484,7 @@ function setGroups(){ const R=S.reminder||{}, rOn=!!(R.on&&R.clock!==false), p=S
      {k:"manual",ic:"❧",t:"사용 설명서",st:"",sum:GEN?"간단 안내 · 상세 매뉴얼은 정식판(1.0)과 함께 나와요":"간단 매뉴얼 · 상세 매뉴얼 — 웹으로 보기 · PDF 받기",body:manualSection()},
      ...(isAdmin()&&!GEN?[{k:"studio",ic:"▤",t:"관리 스튜디오",st:"",sum:"관리자만 — 방문 기기·기능 사용·판 번호를 한눈에",body:`<section class="sheet tape c compact"><p class="label">관리 스튜디오</p><p class="sub">공개판을 쓰는 기기들이 보낸 익명 합계를 유튜브 스튜디오처럼 한눈에 봅니다. 관리자(${ST_ADMIN})로 이은 때만 보입니다.</p><div class="row" style="margin-top:8px"><button class="btn ink" onclick="studioOpen()">관리 스튜디오 열기</button></div></section>`}]:[])]},
    {id:"morning",t:"아침",ic:"☀︎",acc:"var(--bible)",rows:[
-     ...(GEN?[{k:"qttpl",ic:"❧",t:"묵상 틀",st:"",sum:({short:"짧게 — 오늘의 말·비추어 보기·다짐",slow:"천천히 — 여섯 칸",none:"틀 없이 — 빈 종이로"})[qtMode()],body:genTplSection()},{k:"brd",ic:"◎",t:"함께(게시판)",st:brdJoined()?"ok":"off",pill:brdJoined()?"함께하는 중":"아직",sum:brdJoined()?`「${esc(S.settings.brd)}」${jp(S.settings.brd,"으로","로")} 함께하는 중`:"함께하기 전에는 아무 글도 올라가지 않아요",body:brdSection()},{k:"xn",ic:"✝",t:"기독교 메뉴",st:XN()?"ok":"off",pill:XN()?"켜짐":"꺼짐",sum:XN()?"위 메뉴에 성경읽기·큐티":"꺼짐 — 켜면 성경읽기·큐티가 위 메뉴에",body:xnSection()},{k:"push",ic:"🔔",t:"하루 세 번 알림",st:pushGet().on?"ok":"",sum:pushSum(),body:pushSection()},{k:"thx",ic:"♡",t:"감사일기",st:"",sum:`${thxStreak()?`${thxStreak()}일째 이어 쓰는 중`:"오늘 화면 맨 위에서 세 가지"} · 지금까지 ${thxAll().length}일`,body:thxSection()}]:[
+     ...(GEN?[{k:"qttpl",ic:"❧",t:"묵상 틀",st:"",sum:({short:"짧게 — 오늘의 말·비추어 보기·다짐",slow:"천천히 — 여섯 칸",none:"틀 없이 — 빈 종이로"})[qtMode()],body:genTplSection()},{k:"brd",ic:"◎",t:"함께(게시판)",st:brdJoined()?"ok":"off",pill:brdJoined()?"함께하는 중":"아직",sum:brdJoined()?`「${esc(S.settings.brd)}」${jp(S.settings.brd,"으로","로")} 함께하는 중`:"함께하기 전에는 아무 글도 올라가지 않아요",body:brdSection()},{k:"xn",ic:"✝",t:"기독교 메뉴",st:XN()?"ok":"off",pill:XN()?"켜짐":"꺼짐",sum:XN()?"위 메뉴에 성경읽기·큐티":"꺼짐 — 켜면 성경읽기·큐티가 위 메뉴에",body:xnSection()},{k:"thx",ic:"♡",t:"감사일기",st:"",sum:`${thxStreak()?`${thxStreak()}일째 이어 쓰는 중`:"오늘 화면 맨 위에서 세 가지"} · 지금까지 ${thxAll().length}일`,body:thxSection()}]:[
      {k:"qtbook",ic:"❧",t:"묵상지",st:"ok",pill:qbN(),sum:`${esc(qbN())} · ${esc(QB[qbK()].org)} — 묵상 화면이 늘 이 묵상지로 열립니다`,body:qtBookSection()},
      {k:"plan",ic:"✚",t:"성경 통독",st:"",sum:`${esc(cur.name)}${plansAlso().length?` + ${plansAlso().map(x=>esc(planName(x.id))).join(" + ")}`:""} · ${p.mode==="date"?"달력대로":"이어 읽기"} · ${(p.day||0)+1}일째`,body:planSettings()},
      {k:"devo",ic:"❦",t:"오늘의 묵상 자료",st:"",sum:`${esc(QB[qbK()].n)} 따라 · 해설은 수신록 길잡이`,body:devoSection()},
@@ -4088,7 +4088,7 @@ drawer(){
 },
 settings(){ if(GEN) setTimeout(brdAdminProbe,300); const g=setGroups(), need=g.flatMap(x=>x.rows).filter(r=>r.st==="need"&&r.body);
   return `<div class="setpage"><div class="sethead"><h2>설정</h2><span class="spacer"></span>${need.length?`<a href="#" class="setneed" onclick="setJump('${need[0].k}');return false">설정 필요 ${need.length}곳 →</a>`:""}<button class="setall" onclick="setAll()">${g.flatMap(x=>x.rows).filter(r=>r.body).some(r=>!(r.k in SET_OPEN?SET_OPEN[r.k]:r.st==="need"))?"모두 펼치기":"모두 접기"}</button></div>
-  ${GEN?nickBand():donateBand()}
+  ${GEN?nickBand()+pushBand():donateBand()}
   ${GEN?"":bookBand()}
   <div class="setlay"><nav class="setnav" aria-label="설정 갈래">${g.map(x=>`<a href="#setg-${x.id}" data-g="${x.id}" style="--acc:${x.acc}" onclick="setGo('${x.id}');return false"><span>${x.ic}</span>${x.t}</a>`).join("")}</nav>
   <div class="setlist">${g.map(x=>{ const rows=x.rows.map(r=>setItem(r)).join(""); return rows?`<section class="setgrp" id="setg-${x.id}" style="--acc:${x.acc}"><h3>${x.t}</h3><div class="setpanel">${rows}</div></section>`:""; }).join("")}</div></div></div>`;
@@ -10250,6 +10250,10 @@ const BOARD_GW=()=>{ if(IS_LOCAL&&location.protocol!=="file:"){ try{ const t=loc
 const BRD_PUB="seojae-gen.brdPub";   // 이 기기에서 올린 글: {글 번호: 그때 updated}
 const brdJoined=()=>!!(GEN&&S?.settings?.brd);
 // 설정 맨 위 — 게시판 별명 보기·바꾸기(2026-12-08 팀장님 「별명 바꾸기는 설정에 들어가면 상단에」)
+// 그 바로 아래 — 하루 세 번 알림(2026-12-08 팀장님 「알림도 설정에서 별명 바꾸기 바로 아래에」). 누르면 시각 칸이 띠 아래로 펼쳐짐
+let PUSH_OPEN=false;
+function pushBand(){ const on=!!pushGet().on;
+  return `<div class="nickband pushband${PUSH_OPEN?" open":""}"><span class="nbic" aria-hidden="true">🔔</span><div class="nbtx"><small>하루 세 번 알림</small><b>${esc(pushSum())}</b></div><button type="button" class="btn small ${on||PUSH_OPEN?"ghost":"ink"}" aria-expanded="${PUSH_OPEN}" onclick="PUSH_OPEN=!PUSH_OPEN;renderSettingsKeep()">${PUSH_OPEN?"접기":on?"시각 바꾸기":"알림 켜기"}</button></div>${PUSH_OPEN?`<div class="pushpanel">${pushSection()}</div>`:""}`; }
 function nickBand(){ if(!BOARD_GW()) return ""; const j=brdJoined();
   return `<div class="nickband"><span class="nbic" aria-hidden="true">◎</span><div class="nbtx"><small>게시판 별명</small><b>${j?esc(S.settings.brd):"아직 정하지 않았어요"}</b></div><button type="button" class="btn small ${j?"ghost":"ink"}" onclick="brdJoinOpen()">${j?"별명 바꾸기":"별명 정하기"}</button></div>`; }
 const brdOn=()=>brdJoined()&&!!BOARD_GW();
