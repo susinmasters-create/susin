@@ -4073,3 +4073,5 @@ html[data-theme="dark"] .hp-tm,:root.dark .hp-tm{text-shadow:none}
 .pisle.hdrpop{left:auto;transform:none;border-radius:22px}
 .pisle.hdrpop .pi-main{display:none} .pisle.hdrpop .pi-pop{padding-top:16px}
 html.bside .pisle.hdrpop{left:auto}
+/* 시계는 하나만(2026-12-08): 집중·쉼 동안엔 맨 위 시계(#pomomini)만 — 인사 띠의 작은 시계는 멈춰 있을 때 여는 단추로만 */
+.tgreet .tg-clock.on,.tg-clock.on{display:none}

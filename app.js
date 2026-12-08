@@ -69,7 +69,7 @@ const GEN_NEWS=[
   ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰도 다음에 열면 다시 흘러요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
   ["🎻","피아노·첼로 골라 듣기","맨 위 ▶ 단추 왼쪽의 작은 악기 그림을 누르면 피아노 모음과 첼로 모음이 서로 바뀌어요. 곡마다 듣던 자리를 기억해서, 바꾸면 그 자리부터 서서히 커지며 이어져요.",""],
   ["🗃","맨 위가 가벼워졌어요","글씨 크기(「가가」)는 설정 → 화면 꾸미기 「보기 크기」에서, 서랍은 「글방」 홈의 「내 원고」 줄 오른쪽 「서랍」 단추에서 열어요.",""],
-  ["⏱","집중 시간은 맨 위에","집중을 시작하면 맨 위 「이어진 날」 자리에 도톰한 시계가 떠서 남은 시간이 늘 보여요. 누르면 그 아래에서 멈춤·건너뛰기·그만을 할 수 있어요. 시작할 때 뜨던 알림 허락 창은 없앴어요 — 화면 알림은 설정 → 집중 시간에서 켤 때만 물어봐요.",""],
+  ["⏱","집중 시간은 맨 위에","오늘 화면의 작은 시계로 시간을 골라 시작하면, 시계는 맨 위 「이어진 날」 자리의 도톰한 시계 하나로 모여요. 누르면 그 아래에서 멈춤·건너뛰기·그만을 할 수 있어요. 시작할 때 뜨던 알림 허락 창은 없앴어요 — 화면 알림은 설정 → 집중 시간에서 켤 때만 물어봐요.",""],
   ["‹","「함께」 위 단추는 한 층 위로","「함께」 맨 위 왼쪽 단추는 이제 「‹ 목록」·「‹ 오늘」처럼 갈 곳을 보여 줘요 — 펼친 글·책에서는 목록으로, 목록에서는 오늘 화면으로 가요. 휴대폰 뒤로가기·쓸어 넘기기는 지금처럼 지나온 길을 한 걸음씩 되돌아가요.",""],
   ["🔑","구글은 한 번만 이으면 돼요","「구글 드라이브에 잇기」를 한 번만 더 누르고 「허용」하면, 그다음부터는 앱을 다시 열어도 저절로 이어져요. 휴대폰에서 로그인 창을 다녀와도 「구글에 잇는 중…」에 멈추지 않아요.",""],
   ["🔄","새 판은 저절로","수신록이 새로 올라가면 쓰던 글을 먼저 간직하고 저절로 새 판으로 다시 열려요.",""],
@@ -4350,7 +4350,7 @@ const TG_EMPTY={shelf:'<svg class="te-pic" viewBox="0 0 120 72" aria-hidden="tru
 let TG_POMO=false;
 const tgClockSz=()=>innerWidth<=360?46:innerWidth<=700?50:72;
 function tgClockHtml(){ const act=pomoActive(); return `<button type="button" class="tg-clock ${act?"on "+P.phase:""}" id="tgclock" onclick="tgPomo()" aria-expanded="${TG_POMO}" aria-controls="tgpomo" title="집중 시간 — 눌러서 시간 고르기·시작"><span class="tgc-dial">${pomoClock(tgClockSz())}</span><span class="tgc-t">${act?(P.waiting?"준비":mmss(pomoLeft())):"집중"}</span></button>`; }
-function tgClockPaint(){ const b=$("#tgclock"); if(!b) return; const act=pomoActive(); b.className="tg-clock"+(act?" on "+P.phase:""); b.querySelector(".tgc-dial").innerHTML=pomoClock(tgClockSz()); b.querySelector(".tgc-t").textContent=act?(P.waiting?"준비":mmss(pomoLeft())):"집중"; b.setAttribute("aria-expanded",TG_POMO); }
+function tgClockPaint(){ const b=$("#tgclock"); if(!b) return; const act=pomoActive(); if(act&&TG_POMO) return tgPomo(false); /* 집중·쉼 동안엔 판도 닫음(맨 위 시계 하나만) */ b.className="tg-clock"+(act?" on "+P.phase:""); b.querySelector(".tgc-dial").innerHTML=pomoClock(tgClockSz()); b.querySelector(".tgc-t").textContent=act?(P.waiting?"준비":mmss(pomoLeft())):"집중"; b.setAttribute("aria-expanded",TG_POMO); }
 function tgPomo(force){ TG_POMO=force===undefined?!TG_POMO:!!force; const box=$("#tgpomo"); if(box){ box.hidden=!TG_POMO; if(TG_POMO){ const c=$("#pomocard"), z=innerWidth<=700?92:128; if(c){ c.dataset.sz=z; c.innerHTML=pomoCardHtml(z); } } } tgClockPaint(); pomoMini(); }
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&TG_POMO&&tab==="today"&&!STAGE){ tgPomo(false); } });
 const DAY_LINES=["천천히, 그러나 날마다","오늘의 한 줄이 내일의 한 장","좋은 문장 한 줄, 커피 한 잔","쓰는 사람은 앉는 사람","작은 아침이 쌓여 한 권이 됩니다","읽은 만큼 깊어지고, 쓴 만큼 자랍니다","오늘도 이 자리에서","서두르지 않아도 괜찮아요","한 문장이면 충분한 아침"];
@@ -9797,6 +9797,7 @@ function pomoStart(){
   const left=P.left!=null&&P.left>0?P.left:pomoLen(P.phase)*60000;
   P.on=true; P.endsAt=Date.now()+left; P.left=null; pomoSave();
   if(P.phase==="focus") pomoDnd(true,Math.ceil(left/60000));
+  if(TG_POMO) tgPomo(false);   // 시계는 하나만(2026-12-08 팀장님 「세 개의 시계가 맞을까?」) — 시작하면 판을 닫고 맨 위 시계로
   pomoAudio(); pomoTick(); pomoPaint(true); }   // 알림 허락은 여기서 묻지 않음(2026-12-08 팀장님 — 누르자마자 허락 창이 떠 헷갈림) → 설정 「끝나면 화면 알림」을 켤 때만
 function pomoPause(){ if(!P.on) return; P.left=pomoLeft(); P.on=false; pomoSave(); pomoPaint(true); }
 function pomoStop(){ const wasFocus=P.phase==="focus"&&(P.on||P.left!=null); P.on=false; P.left=null; P.phase="focus"; P.round=1; P.waiting=false; P.ctx=""; pomoSave(); if(wasFocus) pomoDnd(false); pomoPaint(true); toast("집중 시간을 마쳤습니다"); }
