@@ -70,6 +70,7 @@ const GEN_NEWS=[
   ["☕","화면이 한결 따뜻해졌어요","종이·먹 빛깔과 명조 제목으로 다듬고, 안내 말투도 「~해요」로 부드럽게 바꿨어요. 오늘 화면에 「오늘의 플래너」가 생겨 다이어리를 열지 않아도 할 일을 체크할 수 있어요. 도서 분류에 「태권도·무도·체육」·「지도·코칭」을 더했어요.",""],
   ["🎋","새 얼굴 「대나무와 책」","앱 아이콘과 링크 미리보기 그림이 펼친 책 위에 곧게 선 대나무 한 줄기로 바뀌었어요. 홈 화면 아이콘은 앱을 한 번 지웠다가 다시 「홈 화면에 추가」하면 새 모습으로 바뀌어요.",""],
   ["🧹","단추와 칸을 정돈했어요","맨 위 음악 단추는 흐르는 동안 「❚❚ 멈춤」으로 보여요. 오늘 화면 「읽고 있는 책」·「오늘의 기록」 단추를 가지런히 줄였고, 휴대폰 다이어리는 플래너·감사일기 두 쪽 높이가 같아졌어요. 일기가 길어지면 글씨를 줄이지 않고 줄 공책째 칸 안에서 스크롤돼요.",""],
+  ["📖","긴 밑줄은 「더 보기」로","오늘 남긴 밑줄이 길면 「더 보기」를 눌러 끝까지 읽고, 쪽수와 한 줄 생각도 함께 볼 수 있어요. 묵상에서 다른 날로 옮겨 가면 돌아오는 단추가 「오늘로」예요. PC 오늘 화면은 「이번 주의 아침」과 「오늘의 기록」이 한 줄에 나란히 놓여요.",""],
   ["◎","별명은 설정 맨 위에서","게시판 별명은 설정 맨 위에서 바로 바꿀 수 있어요(알림은 그 바로 아래). 묵상에서 날짜 ‹ ›·「오늘」을 눌러도 화면이 쓰는 칸으로 내려가지 않고 그 자리에 머물러요.",""],
   ["✅","끝낸 할 일은 아래로","할 일을 체크하면 목록 맨 아래로, 끝낸 순서대로 내려가요. 할 일이 많아지면 목록 안에서 스크롤돼요.",""],
   ["☀","날씨·기분은 요일 옆에서","날짜 옆 동그라미를 누르면 날씨·기분 그림이 아래로 펼쳐져요. 하나만 고르고, 다시 누르면 지워져요. 감사의 「비밀」·「저장」은 작게 한 줄로 모았고, 일기 칸은 남는 자리를 모두 써요.",""],
@@ -2286,7 +2287,7 @@ async function paintSu(){
   if(!SU||SU.date!==date||(SU.src||"su")!==qbK()){ box.innerHTML=`<span class="muted">오늘의 ${qbN()}을 불러오는 중…</span>`;
     try{ SU=await suInfo(date); SUT=null; SUERR=""; }catch(e){ SU=null; SUERR=e.message; } if(gen!==SUGEN||!$("#sucard")) return; }
   const x=new Date(date+"T00:00"), P=suPassage(SU), dayWs=live().filter(w=>w.track==="bible"&&w.date===date), cur=editId&&S.writings.find(w=>w.id===editId), open=suOpen();
-  const nav=`<div class="row sunav" style="gap:6px"><span class="label bible" style="margin:0">${date===today()?`<span class="su-today">오늘의 </span>`:""}<button type="button" class="qbname" onclick="qbMenu(event)" title="묵상지 고르기 — 매일성경 · 생명의 삶">${qbN()}<i>▾</i></button></span><span class="sunavd"><button class="fsbtn" onclick="suMove(-1)" title="전날 매일성경 · 묵상 노트도 그 날짜로" aria-label="전날">‹</button><span class="muted sudate">${x.getMonth()+1}.${x.getDate()}(${WEEK[x.getDay()]})${dayWs.some(w=>w.type==="묵상"&&!wEmpty(w))?`<span class="qtstamp" title="이날 묵상을 썼어요">씀</span>`:""}</span><button class="fsbtn" onclick="suMove(1)" title="다음 날 매일성경 · 묵상 노트도 그 날짜로" aria-label="다음 날">›</button>${date!==today()?`<button class="fsbtn" onclick="suGo(today())">오늘</button>`:""}</span><span class="spacer"></span><button class="btn small ghost bsentry" onclick="bsOpen()" title="묵상한 성경 66권을 책장으로 봐요 — 책등의 점은 묵상한 때, 진하기는 묵상한 장">📚 묵상 책장</button>${SU&&P?``:""}</div>
+  const nav=`<div class="row sunav" style="gap:6px"><span class="label bible" style="margin:0">${date===today()?`<span class="su-today">오늘의 </span>`:""}<button type="button" class="qbname" onclick="qbMenu(event)" title="묵상지 고르기 — 매일성경 · 생명의 삶">${qbN()}<i>▾</i></button></span><span class="sunavd"><button class="fsbtn" onclick="suMove(-1)" title="전날 매일성경 · 묵상 노트도 그 날짜로" aria-label="전날">‹</button><span class="muted sudate">${x.getMonth()+1}.${x.getDate()}(${WEEK[x.getDay()]})${dayWs.some(w=>w.type==="묵상"&&!wEmpty(w))?`<span class="qtstamp" title="이날 묵상을 썼어요">씀</span>`:""}</span><button class="fsbtn" onclick="suMove(1)" title="다음 날 매일성경 · 묵상 노트도 그 날짜로" aria-label="다음 날">›</button>${date!==today()?`<button class="fsbtn" onclick="suGo(today())" title="오늘 본문으로">오늘로</button>`:""}</span><span class="spacer"></span><button class="btn small ghost bsentry" onclick="bsOpen()" title="묵상한 성경 66권을 책장으로 봐요 — 책등의 점은 묵상한 때, 진하기는 묵상한 장">📚 묵상 책장</button>${SU&&P?``:""}</div>
     ${date!==today()&&!cur?`<div class="qtnew">${x.getMonth()+1}월 ${x.getDate()}일 묵상 노트예요 · 쓰면 그날 묵상으로 간직돼요</div>`:""}`;
   if(SU&&P) setTimeout(suNoteWarm,80);   // 길잡이 미리 받기(2026-11-30)
   if(!SU||!P){ box.innerHTML=nav+`<p class="muted" style="margin:6px 0 0">본문을 불러오지 못했어요${SUERR?" ("+esc(SUERR)+")":""}. <a class="muted" href="${esc(QB[qbK()].home(date))}" target="_blank" rel="noopener" onclick="return popBible(this.href)">${QB[qbK()].org}에서 보기 ↗</a></p>`; return; }   // 본문을 못 받아도 날짜는 넘길 수 있게
@@ -3899,9 +3900,9 @@ today(){
       ${noteOpen==="book"?noteForm("book"):""}${todayNotes("book")}`
       :`<div class="tempty">${TG_EMPTY.shelf}<div><p class="te-say">책꽂이 한 칸이 비어 있어요. 요즘 곁에 둔 책이 있으면 꽂아 두세요.</p><button class="btn ink" onclick="go('shelf')">＋ 책 한 권 꽂기</button><p class="te-hint">제목만 적어도 표지를 찾아 드려요</p></div></div>`}
     </section>
-    ${weekCard()}
   </div>
   <div class="grid tgrid2" style="margin-top:30px">
+    ${weekCard()}
     <section class="sheet trec ${tn.length||tw.length?"":"isempty"}">
       <p class="label">오늘의 기록</p>
       <div class="trecin"><div class="trecl">
@@ -4150,8 +4151,9 @@ function addNoteFrom(trk){
 function todayNotes(trk){
   const list=S.notes.filter(n=>n.date===today()&&n.track===trk);
   if(!list.length) return "";
-  return `<div class="todaynotes"><p class="hint" style="margin:0 0 4px">오늘 남긴 밑줄</p>${list.map(n=>`<div class="mini-note"><span class="myeongjo">「${esc(n.text.length>60?n.text.slice(0,60)+"…":n.text)}」</span></div>`).join("")}</div>`;
+  return `<div class="todaynotes"><p class="hint" style="margin:0 0 4px">오늘 남긴 밑줄</p>${list.map(n=>{ const long=n.text.length>60, more=long||n.thought||n.page; return `<div class="mini-note${more?" mn-more":""}"><div class="mn-body"><span class="myeongjo mn-short">「${esc(long?n.text.slice(0,60)+"…":n.text)}」</span>${more?`<div class="mn-full" hidden><p class="myeongjo">「${esc(n.text)}」</p>${n.page?`<p class="mn-meta">${esc(String(n.page))}${n.track==="bible"?"":curBook()?.unit==="pct"?"%":"쪽"}</p>`:""}${n.source?`<p class="mn-meta">${esc(n.source)}</p>`:""}${n.thought?`<p class="mn-th">${esc(n.thought)}</p>`:""}</div><button type="button" class="mn-tog" onclick="mnToggle(this)" aria-expanded="false">더 보기</button>`:""}</div></div>`; }).join("")}</div>`;
 }
+function mnToggle(b){ const box=b.closest(".mini-note"), on=b.getAttribute("aria-expanded")!=="true"; box.querySelector(".mn-full").hidden=!on; box.querySelector(".mn-short").hidden=on; b.setAttribute("aria-expanded",on); b.textContent=on?"접기":"더 보기"; }
 function growNote(id){ const n=S.notes.find(x=>x.id===id); go("write",{track:n.track,fromNote:id}); }
 function delNote(id){
   const n=S.notes.find(x=>x.id===id), pages=[n?.notion?.page].filter(Boolean);
@@ -10212,7 +10214,7 @@ function medGoDate(k){ if(!/^\d{4}-\d{2}-\d{2}$/.test(String(k||""))) return; tr
   const h0=document.querySelector(".gqhead"), top=h0?h0.getBoundingClientRect().top:null, stay=()=>{ const h=document.querySelector(".gqhead"); if(h&&top!=null) scrollTo(0,Math.max(0,h.getBoundingClientRect().top+scrollY-top)); };
   if(w) go("write",{edit:w.id,keep:true}); else go("write",{track:"bible",new:true,date:k,keep:true}); stay(); requestAnimationFrame(stay); setTimeout(stay,120); }
 function vmHeadHtml(d){ const V=vmVirtue(d), x=new Date(d+"T12:00");
-  return `<div class="gqhead vmhead"><p class="vmtitle"><span class="vmk">${V.m}월의 인성</span><b>${esc(V.v)}</b></p><span class="gqdnav">${d!==today()?`<button type="button" class="gqdtoday" onclick="medGoDate(today())" title="오늘 묵상으로">오늘</button>`:""}<button type="button" class="gqdarr" onclick="medGoDate(medShift(${jsArg(d)},-1))" aria-label="전날 묵상" title="전날 묵상">‹</button><label class="gqdate gqdpick" title="날짜를 눌러 다른 날 묵상 보기"><span>${x.getMonth()+1}월 ${x.getDate()}일 ${"일월화수목금토"[x.getDay()]}요일${d!==today()?"":""}</span><input type="date" value="${d}" aria-label="다른 날짜의 묵상 보기" onclick="try{this.showPicker()}catch(_){}" onkeydown="if(!/^(Tab|Escape|Enter)$/.test(event.key))event.preventDefault()" onchange="if(this.value)medGoDate(this.value)"></label><button type="button" class="gqdarr" onclick="medGoDate(medShift(${jsArg(d)},1))" aria-label="다음 날 묵상" title="다음 날 묵상">›</button></span></div>
+  return `<div class="gqhead vmhead"><p class="vmtitle"><span class="vmk">${V.m}월의 인성</span><b>${esc(V.v)}</b></p><span class="gqdnav">${d!==today()?`<button type="button" class="gqdtoday" onclick="medGoDate(today())" title="오늘 묵상으로">오늘로</button>`:""}<button type="button" class="gqdarr" onclick="medGoDate(medShift(${jsArg(d)},-1))" aria-label="전날 묵상" title="전날 묵상">‹</button><label class="gqdate gqdpick" title="날짜를 눌러 다른 날 묵상 보기"><span>${x.getMonth()+1}월 ${x.getDate()}일 ${"일월화수목금토"[x.getDay()]}요일${d!==today()?"":""}</span><input type="date" value="${d}" aria-label="다른 날짜의 묵상 보기" onclick="try{this.showPicker()}catch(_){}" onkeydown="if(!/^(Tab|Escape|Enter)$/.test(event.key))event.preventDefault()" onchange="if(this.value)medGoDate(this.value)"></label><button type="button" class="gqdarr" onclick="medGoDate(medShift(${jsArg(d)},1))" aria-label="다음 날 묵상" title="다음 날 묵상">›</button></span></div>
     <p class="vmvirtue"><span class="vmtrack">${V.tr==="극기"?"극기(克己)의 해 — 나의 가치":"홍익(弘益)의 해 — 우리·모두의 가치"}</span><span class="vmid">${esc(V.id)} <span lang="zh-Hant">${esc(V.hj)}</span></span></p>
     <p class="vmmean">${esc(V.mean)}</p>`; }
 function vmTodayHtml(){ const V=vmVirtue(today()); return V.v?`<button type="button" class="vmtoday" onclick="go('write',{track:'bible'})" title="오늘의 인성 묵상으로"><span class="vmt-k">${V.m}월의 인성</span><b>${esc(V.v)}</b><span class="vmt-id">${esc(V.id)} ${esc(V.hj)}</span><span class="vmt-go">오늘의 말 ›</span></button>`:""; }
