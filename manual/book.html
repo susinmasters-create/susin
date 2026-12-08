@@ -1,0 +1,512 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몸을 가르치는 사람의 아침 — 수신록 상세 매뉴얼</title><meta name="robots" content="noindex"><link rel="icon" href="../favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>/* 수신록 상세 매뉴얼(책) — 종이·먹 빛깔, 본문 명조, 안내 고딕 (웹·인쇄·이북 함께) */
+:root{--paper:#fbf7ef;--ink:#2a2622;--soft:#5b5249;--faint:#857a6e;--line:#e3dccf;--zhu:#b8432f;--zhu-soft:#f6e6df;--bamboo:#4f6b4a;--note:#f3efe4;--data:#eef2ec;--use:#f6ede4;--ai:#ecedf5}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:"Nanum Myeongjo","AppleMyungjo","Batang",serif;font-size:17px;line-height:1.9;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+.book{max-width:34em;margin:0 auto;padding:24px 22px 80px}
+h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+h1.part{font-size:30px;margin:2.6em 0 .2em;padding-top:1.4em;border-top:2px solid var(--ink)}
+h1.part+p{color:var(--soft);font-size:15px;font-family:"Noto Sans KR",sans-serif}
+h2{font-size:24px;margin:2.4em 0 .6em}
+h3{font-size:19px;margin:1.8em 0 .4em;color:var(--bamboo)}
+p{margin:0 0 1em}
+a{color:#2f4d78}
+strong{font-weight:800}
+blockquote{margin:1.2em 0;padding:.2em 0 .2em 1.1em;border-left:3px solid var(--zhu);color:var(--soft)}
+blockquote p{margin:.4em 0}
+ul,ol{padding-left:1.4em} li{margin:.25em 0}
+table{border-collapse:collapse;width:100%;font-family:"Noto Sans KR",sans-serif;font-size:14px;line-height:1.6;margin:1em 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top} th{background:#f2ecdf;font-weight:700}
+.box{margin:1.4em 0;padding:14px 16px 4px;border-radius:12px;font-family:"Noto Sans KR",sans-serif;font-size:15px;line-height:1.75;background:var(--note);border:1px solid var(--line)}
+.box.data{background:var(--data)} .box.use{background:var(--use)} .box.ai{background:var(--ai)} .box.try{background:var(--zhu-soft)}
+.boxlab{font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--zhu);margin-bottom:.5em}
+.box.data .boxlab{color:var(--bamboo)} .box.ai .boxlab{color:#4a4f86}
+figure.fig{margin:1.6em auto;text-align:center;max-width:300px}
+figure.fig.wide{max-width:100%}
+figure.fig img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(60,40,20,.10);background:#fff}
+figcaption{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--faint);margin-top:8px;line-height:1.5}
+.footnote{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--soft);line-height:1.6;margin-top:2em;border-top:1px solid var(--line)}
+.footnote hr{display:none}
+sup{font-size:.7em;line-height:0}
+.cover{margin:0 0 2em;text-align:center}
+.cover .cv{width:100%;max-width:520px;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(60,40,20,.15)}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 1.4em;font-family:"Noto Sans KR",sans-serif}
+.dl a{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-size:14px}
+.colophon{margin-top:4em;padding-top:1em;border-top:1px solid var(--line);font-family:"Noto Sans KR",sans-serif;font-size:12px;color:var(--faint)}
+/* 웹: 왼쪽 차례 */
+.side{position:fixed;left:0;top:0;bottom:0;width:250px;overflow:auto;padding:22px 16px;background:#f4eee2;border-right:1px solid var(--line);font-family:"Noto Sans KR",sans-serif;font-size:13px;line-height:1.5;box-sizing:border-box}
+.side a{display:block;color:var(--soft);text-decoration:none;padding:4px 0}
+.side a.t1{color:var(--ink);font-weight:700;margin-top:12px} .side a.t2{padding-left:10px}
+.side .dl{margin:10px 0} .side .dl a{font-size:12px;padding:5px 10px}
+.sidet{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:16px;color:var(--ink);margin:0 0 6px}
+.sidebtn{display:none}
+@media (min-width:1000px){ body.web .book{margin-left:max(270px,calc(50% - 17em + 125px))} }
+@media (max-width:999px){
+  .side{transform:translateX(-100%);transition:transform .2s;z-index:20;box-shadow:0 0 30px rgba(0,0,0,.15)} body.navon .side{transform:none}
+  .sidebtn{display:block;position:fixed;right:14px;bottom:18px;z-index:21;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px "Noto Sans KR",sans-serif;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+}
+@media (max-width:480px){ body{font-size:16px} .book{padding:16px 16px 80px} h1.part{font-size:26px} h2{font-size:21px} }
+/* 인쇄(PDF): A5 */
+@page{size:148mm 210mm;margin:18mm 16mm 20mm}
+@media print{
+  body.print{font-size:10.5pt;line-height:1.8;background:#fff} html{background:#fff}
+  .print .cover{margin:-18mm -16mm 0;height:210mm;break-after:page} .print .cover .cv{width:148mm;max-width:none;height:210mm;object-fit:cover;border-radius:0;box-shadow:none}
+  .print .toc{break-after:page} .print .toc ol{list-style:none;padding:0;font-family:"Noto Sans KR",sans-serif;font-size:9.5pt;line-height:1.7} .print .toc li.t1{font-weight:700;margin-top:8px} .print .toc li.t2{padding-left:1.2em;color:var(--soft)}
+  h1.part{break-before:page;border-top:0;padding-top:30mm;font-size:22pt} h2{break-before:page;font-size:16pt;margin-top:0} h1.part+p+h2,h1.part+h2{break-before:avoid}
+  h2,h3{break-after:avoid} figure.fig{break-inside:avoid;max-width:58mm} figure.fig.wide{max-width:100%} .box{break-inside:avoid} figure.fig img{box-shadow:none}
+  .side,.sidebtn,.dl{display:none!important}
+}
+/* 이북 */
+body.epub{background:none;font-size:1em;line-height:1.8}
+.epub .cover .cv{box-shadow:none;max-width:100%}
+.epub figure.fig{max-width:70%} .epub figure.fig.wide{max-width:100%}
+</style></head><body class="web">
+<nav class="side" id="side"><p class="sidet">몸을 가르치는 사람의 아침</p><p class="dl"><a href="book.pdf" download>PDF 받기</a><a href="book.epub" download>이북(EPUB) 받기</a></p><a class="t2" href="#머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭">머리말 — 몸을 가르치는 사람에게 아침 15분이 필요한 까닭</a><a class="t1" href="#1부-왜-사범에게-수신인가">1부 · 왜 사범에게 수신인가</a><a class="t2" href="#1장-몸을-가르치는-사람-마음을-비추는-사람">1장 · 몸을 가르치는 사람, 마음을 비추는 사람</a><a class="t2" href="#2장-돌아보는-사범이-자란다">2장 · 돌아보는 사범이 자란다</a><a class="t2" href="#3장-책-읽는-사범">3장 · 책 읽는 사범</a><a class="t2" href="#4장-AI-시대-사람에게-남는-일">4장 · AI 시대, 사람에게 남는 일</a><a class="t2" href="#5장-수신제도의-길-후학회가-붙드는-여섯-낱말">5장 · 수신제도의 길 — 후학회가 붙드는 여섯 낱말</a><a class="t1" href="#2부-수신록으로-사는-하루">2부 · 수신록으로 사는 하루</a><a class="t2" href="#처음-두-걸음-구글에-잇고-별명을-정해요">처음 두 걸음 — 구글에 잇고, 별명을 정해요</a><a class="t2" href="#아침-오늘-화면에서-하루를-열어요">아침 — 오늘 화면에서 하루를 열어요</a><a class="t2" href="#묵상-하루-한-사람-한-문장">묵상 — 하루 한 사람, 한 문장</a><a class="t2" href="#낮-플래너와-집중-시간">낮 — 플래너와 집중 시간</a><a class="t2" href="#저녁-감사-세-가지와-일기-한-줄">저녁 — 감사 세 가지와 일기 한 줄</a><a class="t2" href="#책-읽는-사범의-서가">책 — 읽는 사범의 서가</a><a class="t2" href="#함께-도반과-나누는-아침">함께 — 도반과 나누는 아침</a><a class="t2" href="#AI는-거들-뿐-함께-쓰는-AI">AI는 거들 뿐 — 함께 쓰는 AI</a><a class="t1" href="#3부-자라는-길">3부 · 자라는 길</a><a class="t2" href="#30일-습관의-뼈대를-세워요">30일 — 습관의 뼈대를 세워요</a><a class="t2" href="#100일-기록이-나를-비춰요">100일 — 기록이 나를 비춰요</a><a class="t2" href="#도장으로-넓히기-사범의-아침이-아이들의-저녁이-되도록">도장으로 넓히기 — 사범의 아침이 아이들의 저녁이 되도록</a><a class="t2" href="#막힐-때">막힐 때</a><a class="t1" href="#부록">부록</a><a class="t2" href="#낱말-풀이">낱말 풀이</a><a class="t2" href="#참고한-자료">참고한 자료</a></nav>
+<button class="sidebtn" onclick="document.body.classList.toggle('navon')" aria-label="차례">☰ 차례</button>
+<main class="book"><section class="cover"><img class="cv" src="img/cover.jpg" alt="몸을 가르치는 사람의 아침 — 수신록 상세 매뉴얼 — 태권도 지도자의 성찰·독서·인문학, 그리고 AI 시대"/></section><p class="dl"><a href="book.pdf" download>PDF 받기</a><a href="book.epub" download>이북(EPUB) 받기</a></p><section class="chap" data-src="00_머리말.md"><h2 id="머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭">머리말 — 몸을 가르치는 사람에게 아침 15분이 필요한 까닭</h2>
+<p>태권도 지도자는 하루 종일 몸을 가르쳐요. 발차기의 각도, 품새의 호흡, 겨루기의 거리. 그런데 학부모가 도장에 아이를 보내며 가장 바라는 것은 발차기만이 아니에요. 인사하는 법, 참는 법, 넘어진 친구에게 손을 내미는 법이에요. 몸을 가르치는 사람이 사실은 마음도 가르치고 있는 셈이에요.</p>
+<p>마음을 가르치려면 먼저 내 마음을 들여다봐야 해요. 『대학』은 「천자로부터 보통 사람에 이르기까지 모두 몸을 닦는 것을 근본으로 삼는다」고 했어요. 수신제도후학회(修身齊道後學會)의 「수신제도」는 몸을 닦아 길을 가지런히 한다는 뜻이고, 이 앱의 이름 「수신록(修身錄)」은 그 닦음을 날마다 적어 두는 기록이라는 뜻이에요.</p>
+<p>이 책은 두 가지를 하려고 해요.</p>
+<p>첫째, <strong>왜</strong> 운동 전문가인 태권도 지도자에게 성찰과 독서, 인문학적 소양이 필요한지 연구와 자료로 보여 드려요. 코칭 연구, 독서와 글쓰기 연구, 그리고 특히 AI 시대에 사람에게 남는 힘에 대한 최근 자료들이에요.</p>
+<p>둘째, <strong>어떻게</strong> 수신록이 그 일을 날마다의 습관으로 바꾸는지 실제 화면과 사용 예로 보여 드려요. 하루 한 사람의 말, 감사 세 가지, 책 몇 쪽, 일기 한 줄 — 수련 전 15분이면 충분해요.</p>
+<p>이 책은 앞에서부터 읽어도 되고, 2부부터 읽어도 돼요. 바쁜 날에는 상자만 골라 읽어도 괜찮아요. 「자료로 보면」 상자는 근거를, 「수신록에서는」 상자는 쓰는 법을, 「오늘 해 볼 것」 상자는 바로 해 볼 한 가지를 담았어요.</p>
+<div class="box note"><p class="boxlab">생각해 볼 것 — 이 책을 읽는 방법</p><ul>
+<li><strong>1부 왜</strong> — 사범에게 성찰·독서·인문학이 필요한 까닭(연구와 자료)</li>
+<li><strong>2부 어떻게</strong> — 수신록으로 사는 하루(실제 화면)</li>
+<li><strong>3부 자라기</strong> — 30일·100일 실천과 도장으로 넓히기</li>
+<li><strong>부록</strong> — 용어, 참고한 자료</li>
+</ul></div>
+
+<p>수련은 날마다 하는 것이에요. 이 책도 날마다 조금씩 펼쳐 주세요.</p></section><section class="chap" data-src="10_1부_1장_몸과마음.md"><h1 id="1부-왜-사범에게-수신인가" class="part">1부 · 왜 사범에게 수신인가</h1>
+<p>1부는 「왜」를 묻는 자리예요. 기술을 잘 가르치는 사범에게 왜 묵상과 독서, 인문학이 필요한지 — 코칭 연구, 태권도 연구, 읽기와 쓰기의 자료, 그리고 AI 시대의 연구를 차례로 살펴요. 숫자는 원문을 확인한 것만 옮겼고, 효과가 작은 것은 작다고 적었어요.</p>
+<h2 id="1장-몸을-가르치는-사람-마음을-비추는-사람">1장 · 몸을 가르치는 사람, 마음을 비추는 사람</h2>
+<p>도장에 아이를 보내는 부모님이 바라는 것은 발차기 높이만이 아니에요. 인사하는 아이, 참을 줄 아는 아이, 넘어져도 다시 서는 아이를 바라요. 그런데 아이는 사범의 말보다 사범의 모습을 먼저 배워요. 그래서 사범의 수련은 도복을 벗은 뒤에도 이어져야 해요.</p>
+<h3 id="좋은-지도자는-세-가지를-안다">좋은 지도자는 세 가지를 안다</h3>
+<p>코칭 연구에서 가장 널리 인용되는 정의 가운데 하나는 캐나다의 코테와 미국의 길버트가 2009년에 내놓은 것이에요. 두 사람은 좋은 코치를 「전문 지식, 사람을 대하는 지식, 그리고 자기 자신을 아는 지식을 알맞게 섞어 쓰는 사람」이라고 정의했어요. 그리고 코칭의 결과로 선수의 능력·자신감·관계와 함께 <strong>인격</strong>을 꼽았어요.</p>
+<figure class="fig wide"><img src="img/knowledge-wide.svg" alt="좋은 지도자의 세 가지 앎 — 기술, 사람, 그리고 나" loading="lazy"/><figcaption>좋은 지도자의 세 가지 앎 — 기술, 사람, 그리고 나</figcaption></figure>
+<p>여기서 눈여겨볼 것은 셋째 앎이에요. 품새와 겨루기를 아는 것(전문 지식), 아이와 부모의 마음을 읽는 것(대인 지식)은 많은 사범이 이미 잘해요. 그런데 <strong>나는 어떤 때 화가 나는가, 나는 무엇을 위해 가르치는가</strong>를 아는 「자기 이해」는 저절로 생기지 않아요. 연구자들은 이 앎이 경험을 <strong>돌아볼 때</strong> 쌓인다고 말해요.</p>
+<div class="box data"><p class="boxlab">자료로 보면</p><ul>
+<li>코테·길버트(2009)는 좋은 코치를 전문·대인·자기 이해 지식을 함께 쓰는 사람으로 정의하고, 코칭이 기르는 것에 선수의 인격(character)을 넣었어요.</li>
+<li>국제코칭교육위원회(ICCE)의 『국제 스포츠 코칭 프레임워크』(2013)는 코치의 여섯 가지 기본 기능 가운데 하나로 「배우고 성찰하기」를 두었어요.</li>
+</ul></div>
+
+<h3 id="태권도의-인성-효과는-지도자를-거쳐-온다">태권도의 인성 효과는 지도자를 거쳐 온다</h3>
+<p>태권도가 아이들의 인성에 좋다는 것은 도장마다 하는 말이지만, 자료로도 확인돼요. 국내 연구 28편을 모은 메타분석(2021)에서 태권도 수련은 사회성·인성·예절·학교생활 적응에 모두 긍정 효과를 보였어요. 영국에서는 초등학생 240명을 무작위로 나눠 11주 동안 태권도 수업을 했더니 주의 조절이 좋아지고 교사가 본 문제 행동이 줄었어요.</p>
+<p>그런데 영국 연구에는 눈여겨볼 대목이 하나 더 있어요. 효과는 아이들이 「나를 다스리는 일은 가치 있다」고 여기게 된 데서 나왔어요. 발차기 자체가 아니라, <strong>발차기에 담긴 의미를 아이가 받아들인 것</strong>이 변화를 만들었다는 뜻이에요. 그 의미를 건네는 사람이 바로 사범이에요.</p>
+<div class="box data"><p class="boxlab">자료로 보면</p><ul>
+<li>국내 28편 메타분석(김영준 외, 2021): 5점 척도 평균 차이가 인성 0.45, 예절 0.56, 사회성 0.27이었어요. 다만 28편 가운데 24편이 한 시점 조사라, 연구자들도 더 잘 설계된 실험이 필요하다고 적었어요.</li>
+<li>영국 초등학생 무작위 실험(Ng-Knight 외, 2022): 11주 뒤 주의 조절이 좋아지고 문제 행동이 줄었어요. 충동성 같은 몇 가지는 달라지지 않았어요.</li>
+</ul></div>
+
+<h3 id="도장의-위기-그리고-깊이">도장의 위기, 그리고 깊이</h3>
+<p>도장을 둘러싼 형편은 녹록지 않아요. 학령인구가 줄고, 2023년 한 해에만 태권도장 244곳이 문을 닫았다는 행정안전부 자료가 보도되었어요. 연구자들은 도장이 아이들만의 학원에서 <strong>평생 수련과 지역 공동체의 자리</strong>로 바뀌어야 한다고 권해요. 성인 수련생과 부모님을 오래 머물게 하는 힘은 결국 지도자의 깊이에서 나와요. 한 원로 사범은 이렇게 짚었어요 — 태권도에서 「도」가 빠지고 「태권」만 남으면 오래가지 못한다고요.</p>
+<div class="box use"><p class="boxlab">수신록에서는</p><p>날마다의 인성 묵상은 그날의 덕목 하나를 사범 자신에게 먼저 비춰요. 「오늘 해 볼 것」에 적은 한 가지가 그날 수업의 한마디가 되면, 의미가 아이에게 건너가요.</p></div>
+
+<p><strong>기술은 몸이 가르치고, 의미는 삶이 가르쳐요.</strong></p></section><section class="chap" data-src="11_1부_2장_성찰.md"><h2 id="2장-돌아보는-사범이-자란다">2장 · 돌아보는 사범이 자란다</h2>
+<p>경력이 쌓이면 실력도 저절로 쌓일까요? 연구자들의 답은 「돌아볼 때만」이에요. 같은 10년이라도 하루하루를 돌아본 10년과 그냥 지나간 10년은 다르게 남아요.</p>
+<h3 id="경험에-돌아봄을-더하면">경험에 돌아봄을 더하면</h3>
+<p>미국의 철학자 쇤은 1983년 『성찰하는 실천가』에서, 전문가는 교과서를 그대로 적용하는 사람이 아니라 <strong>일하는 도중에, 그리고 일한 뒤에 스스로 돌아보며</strong> 실력을 쌓는 사람이라고 했어요. 코치 연구는 이 생각을 이어받았어요. 길버트와 트루델은 한 시즌 동안 모범 유소년 코치 여섯 명을 지켜보았는데, 모두가 돌아봄을 통해 지도 방법을 만들고 다듬고 있었어요.</p>
+<p>수업이 끝난 저녁, 「오늘 그 아이에게 왜 목소리를 높였을까」를 한 줄 적는 일이 바로 그 돌아봄이에요. 적지 않으면 흘러가고, 적으면 다음 수업이 달라져요.</p>
+<div class="box data"><p class="boxlab">자료로 보면</p><ul>
+<li>쇤(1983)의 「행위 중 성찰·행위 후 성찰」은 코치 성찰 연구 대부분의 출발점이에요.</li>
+<li>길버트·트루델(2001): 모범 유소년 코치 6명 모두가 성찰로 지도 전략을 다듬었어요(표본이 작은 질적 연구라 「경향」으로 읽어 주세요).</li>
+<li>놀스 외(2001)는 코칭 과정에서 성찰 일지가 코치 발달에 어떻게 작동하는지 살폈어요.</li>
+</ul></div>
+
+<h3 id="보여-주기-위한-반성은-아니에요">보여 주기 위한 반성은 아니에요</h3>
+<p>성찰에는 함정도 있어요. 영국의 쿠션(2018)은 코치 교육에서 성찰이 검사받는 「고백」처럼 굳어지면, 오히려 사람을 길들이는 도구가 될 수 있다고 비판했어요. 돌아봄은 누군가에게 제출하는 보고서가 아니라 <strong>나를 위한 공부</strong>여야 한다는 뜻이에요.</p>
+<div class="box use"><p class="boxlab">수신록에서는</p><p>그래서 일기는 늘 나만 보고, 묵상·감사·책은 「함께」에 올릴지 비밀로 둘지를 사범이 골라요. 도반과 나누는 것은 좋은 일이지만, 나누려고 쓰지는 않도록 만들었어요.</p></div>
+
+<h3 id="쓰는-사람의-몸과-마음">쓰는 사람의 몸과 마음</h3>
+<p>돌아봄은 실력만이 아니라 사범 자신도 지켜요. 도장 지도자는 경영자이자 교육자로서 감정노동을 하고, 오래 가르친 사범일수록 소진을 겪는다는 국내 연구가 있어요. 엘리트 코치의 정신건강을 다룬 개관 연구에서도 가장 많이 다뤄진 문제가 소진이었어요. 쓰기와 감사, 고요히 머무는 시간은 그 회복을 돕는 작지만 검증된 방법이에요.</p>
+<div class="box data"><p class="boxlab">자료로 보면</p><ul>
+<li>표현적 글쓰기: 힘든 일을 하루 15분씩 나흘 적은 대학생들은 이후 반년 동안 건강센터를 덜 찾았어요(Pennebaker·Beall, 1986). 무작위 연구 146편 메타분석은 효과가 있지만 <strong>작다</strong>고 정리했어요(r=.075, Frattaroli 2006).</li>
+<li>감사 일기: 감사한 일을 적은 사람들은 여러 행복 지표가 나아졌고, 가장 뚜렷한 것은 긍정 정서였어요(Emmons·McCullough, 2003).</li>
+<li>명상: 무작위 연구 47편 메타분석에서 8주 프로그램은 불안(0.38)·우울(0.30)을 작거나 중간 정도로 줄였어요(Goyal 외, 2014). 치료를 대신하지는 않아요.</li>
+<li>태권도장 지도자의 감정노동과 직무소진(류동수·김수정, 2016), 사범의 회복탄력성이 직무 스트레스를 줄인다는 국내 연구들이 있어요.</li>
+</ul></div>
+
+<p><strong>하루를 돌아보는 한 줄이, 십 년을 가르치는 힘이 돼요.</strong></p></section><section class="chap" data-src="12_1부_3장_독서.md"><h2 id="3장-책-읽는-사범">3장 · 책 읽는 사범</h2>
+<p>「요즘 누가 책을 읽나요」라는 말은 절반쯤 맞아요. 그래서 책 읽는 사범은 더 귀해요.</p>
+<h3 id="이미-드문-사람">이미 드문 사람</h3>
+<p>문화체육관광부의 「국민 독서실태 조사」에 따르면 2023년 한 해 책을 한 권이라도 읽거나 들은 성인은 43.0%였어요. 1994년 조사를 시작한 이래 가장 낮았어요. 2025년 조사에서는 38.5%로 더 내려갔어요. 읽기 어려운 이유 1·2위는 「일 때문에 시간이 없어서」와 「스마트폰 같은 다른 매체 때문에」였어요. 사범의 하루가 꼭 그래요. 저녁 수업이 끝나면 지치고, 손에는 휴대폰이 있어요.</p>
+<p>거꾸로 말하면, 하루 한 쪽이라도 꾸준히 읽는 사범은 이미 <strong>열 명 가운데 네 명 안에</strong> 드는 사람이에요.</p>
+<div class="box data"><p class="boxlab">자료로 보면</p><ul>
+<li>2023년 국민 독서실태 조사: 성인 종합독서율 43.0%, 1년 독서량 3.9권. 읽기 어려운 이유 「일 때문에 시간 없음」 24.4%, 「책 이외 매체 이용」 23.4%(문화체육관광부, 2024.4 발표).</li>
+<li>2025년 조사: 성인 종합독서율 38.5%, 1년 독서량 2.4권(2026.3 발표).</li>
+</ul></div>
+
+<h3 id="깊이-읽기가-지키는-것">깊이 읽기가 지키는 것</h3>
+<p>인지신경과학자 매리언 울프는 『다시, 책으로』에서, 화면을 훑는 읽기에 익숙해지면 따져 보고, 공감하고, 돌아보는 「느린 읽기」의 힘이 약해질 수 있다고 경고했어요. 자신도 그 힘이 줄어든 것을 느꼈다고 고백하면서, 일부러 깊이 읽는 시간을 내라고 권했어요.</p>
+<p>자료도 비슷한 방향을 가리켜요. 같은 글을 종이로 읽을 때 화면보다 이해가 조금 더 좋았고, 꾸준히 소설을 읽는 사람은 남의 마음을 읽는 능력이 작게나마 높았어요. 50세 넘은 미국인 3,600여 명을 12년 동안 지켜본 연구에서는 책을 읽는 사람의 사망 위험이 20% 낮았어요. 이것은 관찰 연구라 「책이 수명을 늘린다」고 단정할 수는 없지만, 읽는 삶이 건강한 삶과 함께 간다는 것은 보여 줘요.</p>
+<div class="box data"><p class="boxlab">자료로 보면</p><ul>
+<li>종이와 화면 읽기 메타분석(참가자 17만여 명): 종이가 조금 나았어요(g=−0.21, Delgado 외 2018).</li>
+<li>소설 읽기와 공감: 「한 편만 읽어도 공감이 커진다」는 2013년 연구는 다시 해 보니 재현되지 않았고, 14개 연구 메타분석은 <strong>작은</strong> 효과(g=.15)를 확인했어요(Dodell-Feder·Tamir, 2018).</li>
+<li>책 읽는 사람의 12년 사망 위험 20% 감소(Bavishi 외, 2016, 관찰 연구).</li>
+</ul></div>
+
+<h3 id="인문학은-사람을-읽는-공부">인문학은 「사람을 읽는 공부」</h3>
+<p>인문학이라고 하면 어렵게 들리지만, 뜻은 단순해요. <strong>사람이 무엇으로 사는지 묻는 공부</strong>예요. 역사 속 인물이 무너진 자리에서 어떻게 일어섰는지, 고전이 다스림과 배움을 어떻게 말했는지 읽는 일은 곧 수련생을 읽는 눈을 기르는 일이에요. 국내 연구자들은 공자와 맹자의 인성론에 비추어 태권도 지도자에게 필요한 덕목으로 인·의·예·지를 꼽기도 했어요. 체육 지도자의 인문적 소양이 수업이 오래 이어지는 데 영향을 준다는 국내 학위 연구도 있어요.</p>
+<div class="box use"><p class="boxlab">수신록에서는</p><p>「읽는 책」에 지금 읽는 책을 올리고 쪽수를 적으면 진도가 쌓여요. 밑줄을 그은 문장에 한 줄 생각을 달아 두면, 다음 날 묵상과 수업의 재료가 돼요. 다 읽은 책은 서가에 꽂혀 한 해의 공부가 눈에 보여요.</p></div>
+
+<figure class="fig"><img src="img/books.jpg" alt="읽는 사범의 서가 — 읽는 중인 책과 다 읽은 책" loading="lazy"/><figcaption>읽는 사범의 서가 — 읽는 중인 책과 다 읽은 책</figcaption></figure>
+<p><strong>하루 한 쪽이 사범을 남다르게 만들어요.</strong></p></section><section class="chap" data-src="13_1부_4장_AI시대.md"><h2 id="4장-AI-시대-사람에게-남는-일">4장 · AI 시대, 사람에게 남는 일</h2>
+<p>이제 휴대폰에 물으면 품새 순서도, 수업 계획도, 학부모께 보낼 안내문도 몇 초 만에 나와요. 그렇다면 사범이 굳이 읽고, 쓰고, 돌아볼 까닭이 있을까요? 연구들은 오히려 <strong>지금이 그 까닭이 가장 큰 때</strong>라고 말해요. 이 장은 그 이야기를 네 걸음으로 정리해요.</p>
+<h3 id="첫째-걸음-남이-대신-차-준-발차기는-내-것이-되지-않는다">첫째 걸음 — 남이 대신 차 준 발차기는 내 것이 되지 않는다</h3>
+<p>2025년 미국 학술지 『PNAS』에 실린 실험이 있어요. 고등학생 약 1,000명이 수학을 연습할 때, 한 무리는 일반 AI(GPT-4)를 마음껏 쓰게 했어요. 연습 점수는 48%나 올랐어요. 그런데 AI 없이 본 시험에서는 AI를 아예 안 쓴 학생들보다 <strong>17% 더 못했어요.</strong> 답을 그냥 묻는 「목발」로 썼기 때문이에요. 스스로 생각하도록 힌트만 주게 만든 AI를 쓴 무리는 이런 손해가 거의 없었어요.</p>
+<p>도장에서는 너무나 익숙한 이야기예요. 사범이 아이 다리를 잡아 대신 차 주면 그 순간 발은 높이 올라가지만, 그 발차기는 아이 것이 되지 않아요. 생각도 똑같아요.</p>
+<div class="box data"><p class="boxlab">자료로 보면</p><ul>
+<li>고교 수학 현장 실험(Bastani 외, 『PNAS』 2025): AI로 연습한 학생은 연습 점수 +48%, AI 없는 시험 −17%. 무작위 현장 실험이라 이 장에서 가장 강한 근거예요.</li>
+<li>마이크로소프트·카네기멜런 연구(Lee 외, CHI 2025): 지식 노동자 319명의 실제 사례 936개를 보니, AI를 믿을수록 덜 생각했고 <strong>자기 자신을 믿을수록 더 생각했어요.</strong></li>
+<li>스위스 연구자 게를리히(2025): 666명 조사에서 AI를 자주 쓰는 사람일수록 비판적 사고 점수가 낮았고, 그 사이에 「생각을 떠넘기는 습관」이 있었어요(상관 연구라 원인이라고 단정할 수는 없어요).</li>
+<li>MIT 미디어랩(Kosmyna 외, 2025)은 AI로 글을 쓴 사람들이 자기가 쓴 문장을 잘 기억하지 못했다고 보고했어요. <strong>아직 동료 심사를 거치지 않은 연구</strong>예요.</li>
+</ul></div>
+
+<h3 id="둘째-걸음-AI가-흔할수록-나만의-목소리-가-귀해진다">둘째 걸음 — AI가 흔할수록 「나만의 목소리」가 귀해진다</h3>
+<p>2024년 『사이언스 어드밴시스』에 실린 연구에서, AI의 도움을 받은 작가들의 이야기는 하나하나 더 잘 쓴 글로 평가받았어요. 그런데 AI를 쓴 이야기끼리는 <strong>서로 더 비슷해졌어요.</strong> 한 사람은 나아지지만 모두가 닮아 가는 거예요.</p>
+<p>학부모 안내문, 수업 소개, 도장 블로그가 모두 AI로 쓰이는 세상을 생각해 보세요. 매끈하지만 다 비슷해요. 그 속에서 사람의 마음을 움직이는 것은 <strong>그 사범만 쓸 수 있는 문장</strong> — 오늘 아침 묵상에서 건진 한 줄, 지난주 그 아이와 있었던 일, 내가 읽은 책에서 얻은 생각이에요. 그 문장은 날마다 읽고 쓰는 사람에게서만 나와요.</p>
+<div class="box data"><p class="boxlab">자료로 보면</p><ul>
+<li>도시·하우저(『사이언스 어드밴시스』 2024): AI 아이디어를 받은 이야기는 더 창의적이라는 평을 받았지만, AI를 쓴 이야기끼리는 서로 더 비슷했어요.</li>
+</ul></div>
+
+<h3 id="셋째-걸음-세상이-찾는-힘은-사람다운-힘이다">셋째 걸음 — 세상이 찾는 힘은 사람다운 힘이다</h3>
+<p>세계경제포럼은 1,000곳 넘는 고용주에게 물어 『미래 일자리 보고서 2025』를 냈어요. 고용주들은 2030년까지 일하는 사람의 핵심 기술 가운데 <strong>39%가 바뀌거나 낡을 것</strong>으로 내다봤어요. 그리고 지금 가장 중요한 기술 1위로 <strong>분석적 사고</strong>(10곳 중 7곳), 이어서 <strong>회복탄력성·유연성</strong>, <strong>리더십과 사회적 영향력</strong>을 꼽았어요. 앞으로 중요해질 기술에는 AI와 함께 <strong>창의적 사고, 호기심과 평생 학습</strong>이 들었어요.</p>
+<p>한국은행은 국내 일자리 가운데 약 341만 개(12%)가 AI의 영향을 크게 받을 수 있다고 추정했어요. 고학력·고소득 사무직일수록 영향이 컸고, 사람을 마주하고 관계를 맺는 일일수록 영향이 작았어요. 맥킨지도 이미 2018년에, 자동화가 늘수록 리더십과 사람 관리 같은 사회·정서 기술의 수요가 커진다고 내다봤어요.</p>
+<p>사범의 일은 바로 그 「사람을 마주하는 일」이에요. 다만 그 자리를 지키려면, 기계가 줄 수 없는 것 — 생각하는 힘, 다시 일어서는 힘, 사람을 이끄는 힘 — 을 날마다 길러야 해요.</p>
+<div class="box data"><p class="boxlab">자료로 보면</p><ul>
+<li>세계경제포럼 『미래 일자리 보고서 2025』: 2025~2030년 핵심 기술의 39% 변화 예상, 핵심 기술 1위 분석적 사고(고용주 10곳 중 7곳). 고용주의 예측 설문이에요.</li>
+<li>OECD 『학습 나침반 2030』: 배움은 「내다보기 → 해 보기 → 돌아보기」를 되풀이하며 자란다고 정리했어요.</li>
+<li>한국은행 BOK 이슈노트(2023): AI 노출이 큰 일자리 약 341만 개(전체의 12%).</li>
+<li>맥킨지 『기술의 이동』(2018): 2030년까지 사회·정서 기술 수요 24% 증가 예상.</li>
+</ul></div>
+
+<h3 id="넷째-걸음-지키고-깨고-떠나는-길에서-AI의-자리">넷째 걸음 — 지키고, 깨고, 떠나는 길에서 AI의 자리</h3>
+<p>무도의 오랜 배움 단계 수파리(守破離)로 보면 AI의 자리가 또렷해져요. 기본을 익히는 단계(守)에서는 AI가 좋은 조수예요. 자료를 찾아 주고, 순서를 정리해 주고, 모르는 말을 풀어 줘요. 하지만 내 몸과 형편에 맞게 깨는 단계(破), 마침내 나의 길을 내는 단계(離)는 몸으로 걸어온 사람만 갈 수 있어요. 「이 아이를 어떻게 키울까」라는 물음에는 정답이 아니라 <strong>그 아이를 아는 사람의 판단</strong>이 필요하니까요.</p>
+<figure class="fig wide"><img src="img/shuhari-wide.svg" alt="수파리와 AI — 기본은 AI가 거들고, 깨고 떠나는 길은 사람이 걸어요" loading="lazy"/><figcaption>수파리와 AI — 기본은 AI가 거들고, 깨고 떠나는 길은 사람이 걸어요</figcaption></figure>
+<p>그래서 이 시대의 사범에게 필요한 것은 AI를 멀리하는 것이 아니라, <strong>AI에 기대지 않아도 되는 기본기</strong>를 갖춘 채 AI를 부리는 것이에요. 위의 연구에서 「자기를 믿는 사람일수록 더 생각했다」는 결과를 떠올려 보세요. 그 자기 믿음은 날마다 읽고, 쓰고, 돌아본 시간에서 나와요.</p>
+<div class="box ai"><p class="boxlab">AI와 함께 — 수신록의 AI 원칙</p><p>수신록에도 AI가 있지만, 쓰는 사람을 대신하지 않도록 만들었어요. 묵상에서는 질문만 던지고 답을 써 주지 않아요. 감사와 일기는 AI로 아예 보내지 않아요. 맞춤법 같은 다듬기는 제안을 보여 줄 뿐이고, 받아들일지는 사범이 골라요. 생각은 사람이, 정리는 AI가 거드는 순서예요.</p></div>
+
+<div class="box try"><p class="boxlab">오늘 해 볼 것</p><p>오늘 AI에게 묻고 싶은 것이 생기면, 묻기 전에 내 생각을 한 줄 먼저 적어 보세요. 그다음 AI의 답과 견주어 보면, 생각을 떠넘기는 대신 생각을 키우게 돼요.</p></div>
+
+<p><strong>AI가 답을 주는 시대일수록, 물음을 가진 사람이 가르쳐요.</strong></p></section><section class="chap" data-src="15_1부_5장_후학회의길.md"><h2 id="5장-수신제도의-길-후학회가-붙드는-여섯-낱말">5장 · 수신제도의 길 — 후학회가 붙드는 여섯 낱말</h2>
+<p>수신록은 수신제도후학회의 공부에서 태어났어요. 이 장은 후학회 모임에서 되풀이해 다루는 생각들을 여섯 낱말로 정리하고, 그것이 수신록의 어느 자리와 이어지는지 보여 드려요. 모임의 강의와 발표 자료는 회원 전용이라, 여기서는 옮겨 적지 않고 오래된 고전의 낱말로 그 뜻만 풀었어요.</p>
+<figure class="fig"><img src="img/icon.png" alt="수신록의 얼굴 — 펼친 책 위에 곧게 선 대나무 한 줄기" loading="lazy"/><figcaption>수신록의 얼굴 — 펼친 책 위에 곧게 선 대나무 한 줄기</figcaption></figure>
+<h3 id="수신-修身-닦음은-곧-다스림">수신(修身) — 닦음은 곧 다스림</h3>
+<p>후학회에서 수신은 무엇보다 <strong>다스림</strong>이에요. 태권도 수련이 끝내 닿으려는 곳은 화려한 기술이 아니라 자기를 다스리는 힘(극기)이고, 그 순서는 몸에서 마음으로, 마음에서 행동으로 이어져요. 구령을 듣고, 순서를 기억하고, 거리를 재고, 힘을 멈추는 매 순간이 이미 자기조절의 수련이에요. 묵상과 독서는 그 다스림을 몸 밖의 시간까지 넓히는 일이에요.</p>
+<div class="box use"><p class="boxlab">수신록에서는</p><p>날마다의 인성 묵상과 「다짐」 한 줄이 다스림의 연습이에요. 「천천히」 틀의 첫 칸 「숨과 몸」은 숨 셋을 고르고 오늘 닦을 동작 하나를 적게 해요.</p></div>
+
+<h3 id="신독-愼獨-아무도-보지-않을-때의-나">신독(愼獨) — 아무도 보지 않을 때의 나</h3>
+<p>『대학』과 『중용』이 함께 말하는 신독은 혼자 있을 때 더 삼가는 것이에요. 지도자의 권위는 수련생 앞에서보다 아무도 보지 않을 때 무엇을 고르는지에서 나온다고 후학회는 거듭 말해요. 그래서 원우들은 새해마다 날마다 지킬 「신독의 한 가지」를 정해요.</p>
+<div class="box use"><p class="boxlab">수신록에서는</p><p>일기는 늘 나만 봐요. 「함께」에 올리지 않는 비밀 기록이야말로 신독의 자리예요. 「오늘 나는 아이들에게 한 말을 지켰는가」 같은 물음을 일기 첫 줄로 삼아 보세요.</p></div>
+
+<h3 id="지행합일-知行合一-알면-바로-한다">지행합일(知行合一) — 알면 바로 한다</h3>
+<p>왕양명은 앎과 행함을 둘로 나누지 않았어요. 좋은 이야기를 듣고 「좋다」에서 멈추면 아직 안 것이 아니라는 뜻이에요. 백 가지를 알고 하나도 하지 않는 것보다, 하나를 알고 하나를 하는 편이 낫다는 것이 후학회의 공부법이에요.</p>
+<div class="box use"><p class="boxlab">수신록에서는</p><p>묵상 카드 맨 아래 「오늘 해 볼 것」과 노트의 「다짐」 칸이 지행합일의 장치예요. 읽은 것을 그날 수업의 한 장면으로 옮겨야 묵상이 끝나요.</p></div>
+
+<h3 id="수파리-守破離-지키고-깨고-떠난다">수파리(守破離) — 지키고, 깨고, 떠난다</h3>
+<p>무도와 예도의 오랜 배움 단계예요. 먼저 기본을 그대로 지키고(守), 내 몸과 형편에 맞게 깨고(破), 마침내 떠나 자기 것을 만들어요(離). 후학회에서는 이것을 AI 시대의 물음과 함께 생각해요. 지식과 기본(守)은 이제 누구나 기계에게서도 얻을 수 있지만, 그것을 깨고 떠나 「이 아이를 어떻게 키울까」에 답하는 일은 몸으로 걸어온 사람의 몫이라는 것이에요. 4장의 연구들이 같은 이야기를 다른 말로 하고 있어요.</p>
+<h3 id="총명불여둔필-聰明不如鈍筆-적어야-보인다">총명불여둔필(聰明不如鈍筆) — 적어야 보인다</h3>
+<p>총명한 머리도 둔한 붓으로 남긴 기록만 못하다는 옛말이에요. 후학회는 기록과 <strong>복기</strong>(바둑에서 둔 판을 다시 놓아 보듯 지난 일을 다시 짚는 일)를 지도자의 생각 근육으로 봐요. 하루를 감사로 돌아보는 작은 실천, 본 것·배운 것·내일 할 것을 세 줄로 적는 메모가 모두 이 낱말에서 나와요.</p>
+<div class="box use"><p class="boxlab">수신록에서는</p><p>다이어리의 감사 세 가지와 일기 한 줄, 플래너의 「오늘의 한 가지」가 날마다의 복기예요. 밤 10시 알림은 감정·감사·강점·기여·도반에게 전할 마음 가운데 하나라도 적어 보자고 불러요.</p></div>
+
+<h3 id="모소대나무와-문무겸전-文武兼全-뿌리를-먼저-글과-무를-함께">모소대나무와 문무겸전(文武兼全) — 뿌리를 먼저, 글과 무를 함께</h3>
+<p>모소대나무는 몇 해 동안 땅속에 뿌리만 내리다가, 뿌리가 서면 놀랍게 빨리 자란다고 해요. 후학회는 이 대나무를 모임의 상징으로 삼았어요. 당장의 성과보다 뿌리를 먼저 내리자는 뜻이에요. 그 뿌리의 다른 이름이 <strong>문무겸전</strong>, 글(文)과 무(武)를 함께 갖추는 것이에요. 태권도 실력만으로도, 책 속의 지식만으로도 도장은 서지 않아요. 기술을 가르치는 사람이 인문학을 함께 쌓아야 제자를 키울 자양분이 생긴다는 것이 후학회가 거듭 강조하는 대목이에요.</p>
+<div class="box note"><p class="boxlab">생각해 볼 것 — 수신록의 그림이 대나무와 책인 까닭</p><p>수신록의 얼굴은 펼친 책 위에 곧게 선 대나무 한 줄기예요. 대나무는 무(武)의 곧음과 모소대나무의 뿌리를, 책은 문(文)을 뜻해요. 한쪽만으로는 서지 않는다는 뜻을 그림 하나에 담았어요.</p></div>
+
+<h3 id="여섯-낱말과-수신록">여섯 낱말과 수신록</h3>
+<table>
+<thead>
+<tr>
+<th>낱말</th>
+<th>뜻</th>
+<th>수신록의 자리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수신</td>
+<td>닦음은 다스림</td>
+<td>인성 묵상 · 숨과 몸</td>
+</tr>
+<tr>
+<td>신독</td>
+<td>혼자일 때의 나</td>
+<td>일기(늘 나만) · 비밀글</td>
+</tr>
+<tr>
+<td>지행합일</td>
+<td>알면 바로 한다</td>
+<td>오늘 해 볼 것 · 다짐</td>
+</tr>
+<tr>
+<td>수파리</td>
+<td>지키고 깨고 떠난다</td>
+<td>「비추어 보기」 — 내 도장에 맞게 다시 쓰기</td>
+</tr>
+<tr>
+<td>총명불여둔필</td>
+<td>적어야 보인다</td>
+<td>감사 세 가지 · 일기 · 플래너</td>
+</tr>
+<tr>
+<td>문무겸전</td>
+<td>글과 무를 함께</td>
+<td>도서 · 밑줄과 한 줄 생각 · 독후감</td>
+</tr>
+</tbody>
+</table></section><section class="chap" data-src="20_2부_수신록의하루.md"><h1 id="2부-수신록으로-사는-하루" class="part">2부 · 수신록으로 사는 하루</h1>
+<p>1부에서 「왜」를 이야기했다면, 2부는 「어떻게」예요. 한 사범의 하루를 따라가며 수신록의 각 자리가 무엇을 기르는지 보여 드릴게요. 이 장의 「김 사범」은 여러 원우의 쓰임을 모아 만든 <strong>예시 인물</strong>이에요.</p>
+<figure class="fig wide"><img src="img/daycycle-wide.svg" alt="수신록의 하루 — 아침 묵상에서 저녁 감사까지, 그리고 책과 함께" loading="lazy"/><figcaption>수신록의 하루 — 아침 묵상에서 저녁 감사까지, 그리고 책과 함께</figcaption></figure>
+<h2 id="처음-두-걸음-구글에-잇고-별명을-정해요">처음 두 걸음 — 구글에 잇고, 별명을 정해요</h2>
+<p>수신록을 처음 열면 두 걸음을 먼저 안내해요. 하나는 <strong>구글에 잇기</strong>, 또 하나는 <strong>「함께」 별명 만들기</strong>예요.</p>
+<figure class="fig"><img src="img/welcome.jpg" alt="처음 여는 분께 보이는 「처음 두 걸음」 창" loading="lazy"/><figcaption>처음 여는 분께 보이는 「처음 두 걸음」 창</figcaption></figure>
+<p><strong>구글에 잇기</strong>를 하면 쓴 글이 내 구글 드라이브의 「수신록」 폴더에 간직돼요. 수신록은 이 앱이 만든 파일만 보고 고칠 수 있어서, 드라이브의 다른 파일은 볼 수 없어요. 휴대폰을 바꾸거나 도장 컴퓨터에서 열어도 같은 기록이 이어지는 까닭이 여기에 있어요.</p>
+<p><strong>별명</strong>은 「함께」 게시판에서 원우들에게 보일 이름이에요. 메일 주소는 보이지 않아요. 「분당 김사범」, 「새벽발차기」처럼 편하게 지어 주세요.</p>
+<div class="box use"><p class="boxlab">수신록에서는 — 나중에 해도 괜찮아요</p><p>「나중에 할게요」를 눌러도 바로 쓸 수 있어요. 구글 잇기는 설정 맨 위 「기록 지키기」에서, 별명은 설정 맨 위 「게시판 별명」에서 언제든 할 수 있어요.</p></div>
+
+<h2 id="아침-오늘-화면에서-하루를-열어요">아침 — 오늘 화면에서 하루를 열어요</h2>
+<p>김 사범은 새벽 수련을 마치고 커피를 내리며 수신록을 열어요. <strong>오늘 화면</strong>은 하루의 지도예요.</p>
+<figure class="fig"><img src="img/today.jpg" alt="오늘 화면 — 인사, 집중 시계, 네 가지 체크, 이달의 인성, 오늘의 플래너" loading="lazy"/><figcaption>오늘 화면 — 인사, 집중 시계, 네 가지 체크, 이달의 인성, 오늘의 플래너</figcaption></figure>
+<p>맨 위 인사는 시간대(새벽·아침·한낮·저녁·밤)와 절기에 따라 바뀌어요. 그 아래 네 칸 — <strong>감사·일기, 묵상, 책 읽기</strong>(기독교 메뉴를 켜면 큐티도) — 은 오늘 한 일이 체크되는 자리예요. 다 채우지 못해도 괜찮아요. 수신록은 「몇 개를 했나」보다 「이어지고 있나」를 봐요. 맨 위 「🔥 n일째」는 이어진 아침의 수예요.</p>
+<div class="box note"><p class="boxlab">생각해 볼 것 — 왜 체크가 넷뿐일까요</p><p>해야 할 일이 많으면 아무것도 하지 않게 돼요. 수신록은 아침의 일을 넷으로 줄였어요. 묵상 한 편, 감사 세 가지, 책 몇 쪽, 일기 한 줄. 이 정도면 수련 전 15분으로 충분해요.</p></div>
+
+<h2 id="묵상-하루-한-사람-한-문장">묵상 — 하루 한 사람, 한 문장</h2>
+<p><strong>묵상</strong>을 누르면 그날의 인성 묵상이 펼쳐져요. 달마다 하나의 인성 덕목(예: 12월은 「협동」)을 정하고, 날마다 그 덕목을 비추는 명언 하나와 그 말을 남긴 사람의 이야기를 실었어요.</p>
+<figure class="fig"><img src="img/medcard.jpg" alt="묵상 화면 — 이달의 덕목, 사자성어, 그날의 말과 그림" loading="lazy"/><figcaption>묵상 화면 — 이달의 덕목, 사자성어, 그날의 말과 그림</figcaption></figure>
+<p>묵상 카드는 다섯 칸으로 되어 있어요.</p>
+<ol>
+<li><strong>오늘의 말</strong> — 출처가 확인된 말만 실어요. 외국어는 원문을 함께 적고, 성경은 새번역이에요.</li>
+<li><strong>이야기</strong> — 그 말을 한 사람이 어떤 삶에서 그 말을 했는지, 확인된 사실만 짧게 적었어요.</li>
+<li><strong>덕목과 잇기</strong> — 이 말이 이달의 덕목과 어떻게 이어지는지 한두 문장으로 보여 줘요.</li>
+<li><strong>물음 두 가지</strong> — 「요즘 내가 혼자 짊어지고 있는 일은 무엇인가요?」처럼, 사범의 삶과 도장을 돌아보게 하는 물음이에요.</li>
+<li><strong>오늘 해 볼 것</strong> — 「낙법 뒤에는 상대가 일어나도록 손을 내밀어 주기」처럼 그날 수업에서 바로 해 볼 수 있는 한 가지예요.</li>
+</ol>
+<p>읽고 나면 아래 노트에 세 칸을 채워요. 이것이 「짧게」 틀이에요.</p>
+<figure class="fig"><img src="img/med.jpg" alt="묵상 노트 — 「짧게」 틀: 오늘의 말, 비추어 보기, 다짐" loading="lazy"/><figcaption>묵상 노트 — 「짧게」 틀: 오늘의 말, 비추어 보기, 다짐</figcaption></figure>
+<ul>
+<li><strong>오늘의 말</strong> — 마음에 머문 한 구절을 옮겨 적어요. 손으로 옮기는 동안 문장이 한 번 더 몸에 들어와요.</li>
+<li><strong>비추어 보기</strong> — 요즘 도장의 한 장면에 비추어 봐요. 김 사범은 「어제 품새반에서 앞줄 아이가 동작을 잊자 뒷줄 아이가 작게 구령을 붙여 주었다」고 적었어요.</li>
+<li><strong>다짐</strong> — 오늘 누구에게 무엇을 할지 한 문장으로 적어요.</li>
+</ul>
+<p>시간이 넉넉한 날에는 <strong>「천천히」 틀</strong>(숨과 몸 · 오늘의 말 · 이야기에서 · 비추어 보기 · 뿌리 · 다짐)을 골라요. 틀은 묵상 화면 위 「틀: 짧게 ▾」에서 바꿔요.</p>
+<div class="box try"><p class="boxlab">오늘 해 볼 것 — 이 장을 읽은 날 해 볼 것</p><p>오늘 묵상의 「오늘 해 볼 것」을 수업 첫 5분에 그대로 해 보고, 저녁에 일기 한 줄로 어땠는지 남겨 보세요.</p></div>
+
+<h3 id="넓은-화면에서는-오늘의-낙관">넓은 화면에서는 「오늘의 낙관」</h3>
+<p>도장 컴퓨터처럼 넓은 화면에서는 노트 오른쪽에 주홍 도장 <strong>「오늘의 낙관」</strong>이 보여요. 옛 선비들이 글씨를 다 쓰고 도장을 찍었듯, 묵상을 마치고 도장 자리를 누르면 저장되고 「함께」에도 올라가요. 비밀글로 체크하면 나만 보게 저장돼요.</p>
+<figure class="fig wide"><img src="img/medpc.jpg" alt="PC 묵상 화면 — 오른쪽의 「오늘의 낙관」 카드" loading="lazy"/><figcaption>PC 묵상 화면 — 오른쪽의 「오늘의 낙관」 카드</figcaption></figure>
+<h2 id="낮-플래너와-집중-시간">낮 — 플래너와 집중 시간</h2>
+<p><strong>다이어리</strong>의 왼쪽 쪽은 오늘의 플래너예요. 맨 위 「오늘의 한 가지」는 오늘 이것만은 꼭 해낼 일이에요. 아래에 할 일을 적고, 끝내면 체크해요. 끝낸 일은 끝낸 순서대로 아래로 내려가요.</p>
+<figure class="fig"><img src="img/plan.jpg" alt="다이어리 왼쪽 — 오늘의 플래너" loading="lazy"/><figcaption>다이어리 왼쪽 — 오늘의 플래너</figcaption></figure>
+<p>상담 준비처럼 마음을 모아야 할 일은 <strong>집중 시간</strong>을 켜요. 오늘 화면의 시계를 누르면 25분(15·45·50분도) 집중 창이 열리고, 플래너의 할 일 가운데 무엇에 집중할지 고를 수 있어요. 「🔕 방해금지」를 켜면 그동안 음악과 알림창이 멈춰요. 창은 오른쪽 위 ✕로 닫아요.</p>
+<figure class="fig"><img src="img/pomo.jpg" alt="집중 시간 — 할 일 고르기와 방해금지" loading="lazy"/><figcaption>집중 시간 — 할 일 고르기와 방해금지</figcaption></figure>
+<div class="box note"><p class="boxlab">생각해 볼 것 — 사범의 시간은 왜 늘 모자랄까요</p><p>도장의 하루는 수업, 차량, 상담, 행정이 쉴 새 없이 이어져요. 집중 25분은 그 사이에 「나를 위해 따로 떼어 둔 시간」이에요. 끝난 집중은 그날 플래너에 🍅로 남아, 내가 시간을 어디에 썼는지 돌아보게 해 줘요.</p></div>
+
+<h2 id="저녁-감사-세-가지와-일기-한-줄">저녁 — 감사 세 가지와 일기 한 줄</h2>
+<p>수업을 마친 저녁, 다이어리의 오른쪽 쪽을 열어요. <strong>오늘의 감사</strong> 세 칸과 <strong>오늘 일기</strong>가 있어요.</p>
+<figure class="fig"><img src="img/thx.jpg" alt="다이어리 오른쪽 — 오늘의 감사와 일기" loading="lazy"/><figcaption>다이어리 오른쪽 — 오늘의 감사와 일기</figcaption></figure>
+<p>감사는 크지 않아도 돼요. 김 사범은 「차량 운행을 대신 맡아 준 부사범님」, 「오늘 화내지 않고 끝까지 기다려 준 나 자신」을 적었어요. 감사를 나 자신에게도 돌리는 연습은 지친 지도자에게 특히 중요해요.</p>
+<p>일기는 날씨와 기분 그림을 고르고, 오늘 있었던 일을 한두 줄로 적어요. 휴대폰에서는 색 탭 「플래너」·「감사·일기」로 한 쪽씩 넘겨 봐요.</p>
+<figure class="fig wide"><img src="img/diarypc.jpg" alt="PC에서는 두 쪽이 나란히 펼쳐져요" loading="lazy"/><figcaption>PC에서는 두 쪽이 나란히 펼쳐져요</figcaption></figure>
+<div class="box use"><p class="boxlab">수신록에서는 — 하루 세 번 알림</p><p>설정 맨 위 「하루 세 번 알림」을 켜면 아침 8시에 오늘의 문장, 낮 12시에 도장에서 건넬 한마디, 밤 10시에 하루 돌아보기가 와요. 알림을 누르면 쓰는 곳이 바로 열려요. 아이폰은 홈 화면에 추가한 수신록에서 켜 주세요.</p></div>
+
+<h2 id="책-읽는-사범의-서가">책 — 읽는 사범의 서가</h2>
+<p><strong>도서</strong>에서 지금 읽는 책을 꽂아 두고, 읽은 쪽수를 적고, 밑줄을 남겨요. 「새 책 꽂기」에 책 이름이나 지은이를 넣으면 표지와 책 정보를 찾아 줘요. 맨 위 「이달의 추천 책」은 사범님들께 권하는 책이에요.</p>
+<figure class="fig"><img src="img/books.jpg" alt="도서 — 새 책 꽂기와 이달의 추천 책" loading="lazy"/><figcaption>도서 — 새 책 꽂기와 이달의 추천 책</figcaption></figure>
+<figure class="fig"><img src="img/shelf.jpg" alt="읽는 중인 책 — 가운데 꽂힌 책이 「지금 읽는 중」" loading="lazy"/><figcaption>읽는 중인 책 — 가운데 꽂힌 책이 「지금 읽는 중」</figcaption></figure>
+<p>밑줄은 문장과 쪽수, 그리고 <strong>한 줄 생각</strong>을 함께 적어요. 김 사범은 『논어』의 「배우고 때때로 익히면」에 「익힘(習)은 날갯짓을 거듭하는 새의 모습 — 품새 반복과 같다」고 적었어요. 이 한 줄이 인문학이 도장으로 들어오는 문이에요.</p>
+<figure class="fig"><img src="img/notes.jpg" alt="오늘 화면에 다시 떠오르는 「오늘 남긴 밑줄」과 「이번 주의 아침」" loading="lazy"/><figcaption>오늘 화면에 다시 떠오르는 「오늘 남긴 밑줄」과 「이번 주의 아침」</figcaption></figure>
+<p>다 읽은 책에는 독후감을 남겨요. 「책을 읽고 도장에서 무엇을 바꿀까」를 한 문단으로 적는 것만으로도 책은 지식이 아니라 실천이 돼요.</p>
+<h2 id="함께-도반과-나누는-아침">함께 — 도반과 나누는 아침</h2>
+<p>「함께」는 원우들이 묵상, 감사, 책 읽기를 나누는 게시판이에요. 구글로 이어 별명을 정한 원우만 읽을 수 있어요.</p>
+<figure class="fig"><img src="img/board.jpg" alt="「함께」 게시판 — 묵상·감사일기·책읽기" loading="lazy"/><figcaption>「함께」 게시판 — 묵상·감사일기·책읽기</figcaption></figure>
+<ul>
+<li><strong>올리기</strong> — 묵상·감사·독후감은 「저장하고 ‘함께’ 올리기」(넓은 화면은 「오늘의 낙관」)를 누른 글만 올라가요. 쓰는 동안은 내 기록에만 저절로 간직돼요.</li>
+<li><strong>비밀글</strong> — 「비밀」에 체크하면 나만 봐요. 일기는 늘 나만 봐요.</li>
+<li><strong>격려와 댓글</strong> — 원우의 글에 ♡ 격려를 누르고 한 줄 댓글을 남겨요.</li>
+</ul>
+<div class="box note"><p class="boxlab">생각해 볼 것 — 왜 혼자가 아니라 함께일까요</p><p>수련은 혼자 하는 것이지만, 꾸준함은 함께에서 나와요. 같은 덕목, 같은 문장을 읽은 원우가 다른 도장에서 어떻게 살아 냈는지 읽는 일은 그 자체로 배움이에요. 『예기』가 말한 교학상장(敎學相長), 가르치고 배우며 함께 자라는 일이에요.</p></div>
+
+<h2 id="AI는-거들-뿐-함께-쓰는-AI">AI는 거들 뿐 — 함께 쓰는 AI</h2>
+<p>수신록에는 글쓰기를 돕는 AI가 있어요. 열쇠 없이 함께 쓰는 무료 AI가 기본이고, 내 제미나이·클로드 열쇠가 있으면 설정 → 쓰기 → 「AI 열쇠」에 넣어 더 좋은 답을 받을 수 있어요.</p>
+<figure class="fig"><img src="img/aikey.jpg" alt="설정 → 쓰기 → AI 열쇠" loading="lazy"/><figcaption>설정 → 쓰기 → AI 열쇠</figcaption></figure>
+<p>수신록의 AI는 원칙이 분명해요.</p>
+<ul>
+<li><strong>글의 주인은 사람이에요.</strong> AI는 맞춤법을 살피고, 다듬을 곳을 짚고, 물음을 던져요. 고칠지 말지는 사범님이 정해요.</li>
+<li><strong>감사와 일기는 AI로 보내지 않아요.</strong> 가장 사적인 기록은 기기와 내 드라이브에만 머물러요.</li>
+<li><strong>묵상에서 AI는 물음만 해요.</strong> 대신 생각해 주지 않고, 더 깊이 생각하도록 물어요.</li>
+</ul>
+<div class="box ai"><p class="boxlab">AI와 함께 — 왜 이렇게 만들었을까요</p><p>4장에서 보듯, AI에 생각을 통째로 맡기면 스스로 생각하는 힘이 약해질 수 있다는 연구들이 나오고 있어요. 수신록은 AI를 「대신 써 주는 기계」가 아니라 「곁에서 묻는 조교」로 두었어요.</p></div></section><section class="chap" data-src="30_3부_자라는길.md"><h1 id="3부-자라는-길" class="part">3부 · 자라는 길</h1>
+<p>한 번 읽는 것으로는 아무것도 바뀌지 않아요. 품새가 그렇듯, 수신도 되풀이에서 자라요. 3부는 수신록을 30일, 100일 이어 가는 길과, 그 열매를 도장으로 넓히는 길을 담았어요.</p>
+<h2 id="30일-습관의-뼈대를-세워요">30일 — 습관의 뼈대를 세워요</h2>
+<p>처음 30일은 「잘 쓰기」가 아니라 「빠지지 않기」가 목표예요.</p>
+<table>
+<thead>
+<tr>
+<th>주</th>
+<th>이번 주에 할 것</th>
+<th>수신록에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1주</td>
+<td>날마다 묵상 카드 읽기 · 오늘의 말 한 줄 옮기기</td>
+<td>묵상 → 「짧게」 틀의 첫 칸만</td>
+</tr>
+<tr>
+<td>2주</td>
+<td>감사 세 가지 쓰기</td>
+<td>다이어리 → 오늘의 감사</td>
+</tr>
+<tr>
+<td>3주</td>
+<td>비추어 보기 · 다짐까지 쓰기</td>
+<td>묵상 → 「짧게」 틀 세 칸</td>
+</tr>
+<tr>
+<td>4주</td>
+<td>책 한 권 꽂고 밑줄 세 개 + 한 줄 생각</td>
+<td>도서 → 밑줄</td>
+</tr>
+</tbody>
+</table>
+<div class="box try"><p class="boxlab">오늘 해 볼 것 — 첫 주의 약속</p><p>알람 대신 「하루 세 번 알림」의 아침 8시 알림을 켜 두세요. 알림을 누르면 묵상이 바로 열려요.</p></div>
+
+<p>이어진 날이 끊겨도 괜찮아요. 수신록은 끊긴 날을 탓하지 않고, 다시 시작한 날을 반겨요. 주일처럼 쉬는 날은 앞뒤가 이어지면 하루로 봐요.</p>
+<h2 id="100일-기록이-나를-비춰요">100일 — 기록이 나를 비춰요</h2>
+<p>100일쯤 지나면 기록이 쌓여 거울이 돼요.</p>
+<ul>
+<li><strong>묵상을 다시 읽기</strong> — 석 달 전 「다짐」을 다시 읽어 보세요. 지킨 다짐과 잊은 다짐이 보여요.</li>
+<li><strong>감사의 갈래 보기</strong> — 내 감사가 주로 누구를 향하는지(수련생, 가족, 동료, 나 자신) 살펴보세요.</li>
+<li><strong>밑줄 모아 보기</strong> — 한 권을 다 읽으면 밑줄과 한 줄 생각을 이어 붙여 독후감 한 편을 써 보세요.</li>
+<li><strong>글방에서 원고로</strong> — 쌓인 묵상과 독후감은 「글방」에서 원고로 엮을 수 있어요. 도장 소식지, 학부모 편지, 언젠가 쓸 책의 씨앗이 돼요.</li>
+</ul>
+<h2 id="도장으로-넓히기-사범의-아침이-아이들의-저녁이-되도록">도장으로 넓히기 — 사범의 아침이 아이들의 저녁이 되도록</h2>
+<p>사범의 묵상은 결국 수업으로 흘러가야 해요.</p>
+<ol>
+<li><strong>오늘 해 볼 것을 수업에</strong> — 묵상 카드 맨 아래 「오늘 해 볼 것」은 도장에서 바로 쓰도록 만들었어요. 수업 첫 5분, 인사 뒤 한마디로 써 보세요.</li>
+<li><strong>낮 12시 한마디</strong> — 낮 알림의 「도장에서 건넬 한마디」는 출처가 확인된 짧은 말이에요. 저녁 수업 마무리 인사에 그대로 건네 보세요.</li>
+<li><strong>부사범과 함께</strong> — 부사범님도 수신록을 쓰면 「함께」에서 서로의 묵상을 읽을 수 있어요. 사범 회의의 첫 10분을 서로의 다짐 나누기로 열어 보세요.</li>
+<li><strong>학부모 편지</strong> — 한 달의 덕목과 그달에 쓴 묵상 한 편을 다듬어 학부모 소식지로 보내 보세요. 「우리 도장은 인성을 이렇게 가르쳐요」를 가장 잘 보여 주는 글이 돼요.</li>
+</ol>
+<div class="box note"><p class="boxlab">생각해 볼 것 — 가르치는 것은 두 번 배우는 것</p><p>수련생에게 덕목을 가르치려고 준비하는 동안 사범이 가장 많이 배워요. 수신록의 마지막 목표는 사범 한 사람의 성장이 도장 전체의 문화가 되는 것이에요.</p></div>
+
+<h2 id="막힐-때">막힐 때</h2>
+<table>
+<thead>
+<tr>
+<th>이럴 때</th>
+<th>이렇게 해 보세요</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>다른 기기에서 글이 안 보여요</td>
+<td>설정 → 기록 지키기에서 구글에 이어져 있는지 확인해요. 두 기기 모두 같은 구글 계정이어야 해요</td>
+</tr>
+<tr>
+<td>「함께」 글이 안 보여요</td>
+<td>별명을 정했는지(설정 맨 위) 확인해요. 회원만 읽을 수 있어요</td>
+</tr>
+<tr>
+<td>알림이 오지 않아요</td>
+<td>아이폰은 홈 화면에 추가한 수신록에서 켜야 해요. 휴대폰 설정에서 알림 허용도 살펴요</td>
+</tr>
+<tr>
+<td>AI가 답하지 않아요</td>
+<td>함께 쓰는 무료 AI는 하루 횟수가 정해져 있어요. 잠시 뒤 다시 하거나 내 열쇠를 넣어요</td>
+</tr>
+<tr>
+<td>음악을 끄고 싶어요</td>
+<td>맨 위 ▶ 단추로 멈춰요. 집중 시간의 「방해금지」를 켜면 그동안 멈춰요</td>
+</tr>
+</tbody>
+</table></section><section class="chap" data-src="90_부록.md"><h1 id="부록" class="part">부록</h1>
+<h2 id="낱말-풀이">낱말 풀이</h2>
+<table>
+<thead>
+<tr>
+<th>낱말</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수신(修身)</td>
+<td>몸과 마음을 닦아 스스로를 다스리는 일. 『대학』은 모든 사람의 근본이라고 했어요.</td>
+</tr>
+<tr>
+<td>신독(愼獨)</td>
+<td>아무도 보지 않을 때 더 삼가는 마음가짐.</td>
+</tr>
+<tr>
+<td>지행합일(知行合一)</td>
+<td>앎과 행함을 나누지 않는다는 왕양명의 가르침.</td>
+</tr>
+<tr>
+<td>수파리(守破離)</td>
+<td>지키고, 깨고, 떠나는 무도·예도의 배움 단계.</td>
+</tr>
+<tr>
+<td>문무겸전(文武兼全)</td>
+<td>글과 무를 함께 갖춘 사람.</td>
+</tr>
+<tr>
+<td>성찰(reflection)</td>
+<td>경험을 돌아보아 다음 행동을 바꾸는 일. 코칭 연구의 중심 낱말이에요.</td>
+</tr>
+<tr>
+<td>자기 이해 지식</td>
+<td>코칭 연구에서 말하는 「나를 아는 앎」(intrapersonal knowledge).</td>
+</tr>
+<tr>
+<td>생각 떠넘기기</td>
+<td>스스로 할 생각을 도구에 맡겨 버리는 습관(cognitive offloading).</td>
+</tr>
+<tr>
+<td>메타분석</td>
+<td>같은 물음을 다룬 여러 연구를 모아 한꺼번에 따져 보는 방법.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="참고한-자료">참고한 자료</h2>
+<p><strong>코칭과 지도자</strong>
+- Schön, D. A. (1983). <em>The Reflective Practitioner</em>. Basic Books.
+- Gilbert, W. D., &amp; Trudel, P. (2001). Learning to coach through experience. <em>Journal of Teaching in Physical Education</em>, 21(1), 16–34.
+- Côté, J., &amp; Gilbert, W. (2009). An integrative definition of coaching effectiveness and expertise. <em>International Journal of Sports Science &amp; Coaching</em>, 4(3), 307–323.
+- ICCE·ASOIF·Leeds Beckett University (2013). <em>International Sport Coaching Framework</em> v1.2. Human Kinetics.
+- Knowles, Z., et al. (2001). Developing the reflective sports coach. <em>Reflective Practice</em>, 2(2), 185–207.
+- Cushion, C. J. (2018). Reflection and reflective practice discourses in coaching. <em>Sport, Education and Society</em>, 23(1), 82–94.
+- Frost, J., et al. (2024). The Mental Health of Elite-Level Coaches: A Systematic Scoping Review. <em>Sports Medicine – Open</em>, 10.</p>
+<p><strong>태권도와 도장</strong>
+- Kim, Y.-J., et al. (2021). The Psychosocial Effects of Taekwondo Training: A Meta-Analysis. <em>IJERPH</em>, 18(21), 11427.
+- Ng-Knight, T., et al. (2022). Does Taekwondo improve children's self-regulation? <em>Developmental Psychology</em>, 58(3), 522–534.
+- 허승재·이문성 (2020). 유학에 근거한 태권도지도자의 인성 덕목 고찰. 《한국스포츠학회지》 18(3).
+- 류동수·김수정 (2016). 태권도장지도자의 감정노동과 직무소진에 관한 사례연구. 《한국콘텐츠학회논문지》 16(8).
+- 「인구 감소 시대, 태권도장의 위기와 지속 가능성 모색」 (2025). 《세계태권도문화학회지》 16(3).</p>
+<p><strong>읽기·쓰기·묵상</strong>
+- Pennebaker, J. W., &amp; Beall, S. K. (1986). <em>Journal of Abnormal Psychology</em>, 95(3), 274–281.
+- Frattaroli, J. (2006). Experimental disclosure and its moderators. <em>Psychological Bulletin</em>, 132(6), 823–865.
+- Emmons, R. A., &amp; McCullough, M. E. (2003). Counting blessings versus burdens. <em>JPSP</em>, 84(2), 377–389.
+- Goyal, M., et al. (2014). Meditation programs for psychological stress and well-being. <em>JAMA Internal Medicine</em>, 174(3), 357–368.
+- Wolf, M. (2018). <em>Reader, Come Home</em>. HarperCollins. (『다시, 책으로』, 어크로스, 2019)
+- Delgado, P., et al. (2018). Don't throw away your printed books. <em>Educational Research Review</em>, 25, 23–38.
+- Dodell-Feder, D., &amp; Tamir, D. I. (2018). Fiction reading has a small positive impact on social cognition. <em>JEP: General</em>, 147(11).
+- Bavishi, A., Slade, M. D., &amp; Levy, B. R. (2016). A chapter a day. <em>Social Science &amp; Medicine</em>, 164, 44–48.
+- 문화체육관광부, 「2023년 국민 독서실태 조사」(2024)·「2025년 국민 독서실태 조사」(2026).</p>
+<p><strong>AI 시대</strong>
+- Bastani, H., et al. (2025). Generative AI without guardrails can harm learning. <em>PNAS</em>, 122(26).
+- Lee, H.-P., et al. (2025). The Impact of Generative AI on Critical Thinking. <em>CHI '25</em>.
+- Gerlich, M. (2025). AI Tools in Society. <em>Societies</em>, 15(1), 6.
+- Kosmyna, N., et al. (2025). Your Brain on ChatGPT. arXiv:2506.08872 (동료 심사 전).
+- Doshi, A. R., &amp; Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. <em>Science Advances</em>, 10(28).
+- World Economic Forum (2025). <em>The Future of Jobs Report 2025</em>.
+- OECD (2019). <em>OECD Learning Compass 2030</em>.
+- McKinsey Global Institute (2018). <em>Skill Shift</em>.
+- 한국은행 (2023). BOK 이슈노트 「AI와 노동시장 변화」.</p>
+<p><strong>고전</strong>
+- 『대학(大學)』 경 1장.</p></section><footer class="colophon"><p>몸을 가르치는 사람의 아침 · 수신록 0.69판 · 2026년 12월 8일 만듦</p><p>© 2026 임요한 · 수신록</p></footer></main>
+<script>document.querySelectorAll('.side a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('navon')));</script>
+</body></html>
