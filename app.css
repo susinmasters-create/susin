@@ -4512,3 +4512,7 @@ nav.bottom,header{--glass:var(--glass)}
 .mini-note .mn-meta{font-size:12.5px;color:var(--muted,#8a8073)}
 .mini-note .mn-th{font-family:var(--memo-font);font-size:13.5px;color:var(--soft,#5e554b);border-left:2px solid var(--line,#e4ddd2);padding-left:8px}
 .mini-note .mn-tog{display:inline-block;margin-top:2px;padding:2px 0;border:0;background:none;color:var(--accent,#3e7465);font-size:13px;font-family:var(--ui-font);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* 일기 글꼴 = 윤 러브레터(팀장님 2026-12-08 고름, 자주 쓰는 한글 2,350자 + 영문·기호만 남겨 230KB) — 없는 글자는 감자꽃으로 */
+@font-face{font-family:"수신 러브레터";src:url(fonts/diary-loveletter.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{--dfont:"수신 러브레터","Gamja Flower",cursive}
