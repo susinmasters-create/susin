@@ -69,6 +69,7 @@ const GEN_NEWS=[
   ["▶","위쪽 작은 단추로 멈춤","맨 위 수신록 이름 오른쪽의 작은 ▶ 단추로 틀고 멈춰요. 음악이 흐르는 동안엔 잔잔한 물결이 움직여요. 멈춰도 다음에 열면 다시 흘러요. 말씀 듣기나 찬송가를 틀면 잠시 쉬었다가, 끝나면 다시 흘러요.",""],
   ["🎻","피아노·첼로 골라 듣기","맨 위 ▶ 단추 왼쪽의 작은 악기 그림을 누르면 피아노 모음과 첼로 모음이 서로 바뀌어요. 곡마다 듣던 자리를 기억해서, 바꾸면 그 자리부터 서서히 커지며 이어져요.",""],
   ["🗃","맨 위가 가벼워졌어요","글씨 크기(「가가」)는 설정 → 화면 꾸미기 「보기 크기」에서, 서랍은 「글방」 홈의 「내 원고」 줄 오른쪽 「서랍」 단추에서 열어요.",""],
+  ["⏱","집중 시간은 맨 위에","집중을 시작하면 맨 위 「이어진 날」 자리에 도톰한 시계가 떠서 남은 시간이 늘 보여요. 누르면 그 아래에서 멈춤·건너뛰기·그만을 할 수 있어요. 시작할 때 뜨던 알림 허락 창은 없앴어요 — 화면 알림은 설정 → 집중 시간에서 켤 때만 물어봐요.",""],
   ["‹","「함께」 위 단추는 한 층 위로","「함께」 맨 위 왼쪽 단추는 이제 「‹ 목록」·「‹ 오늘」처럼 갈 곳을 보여 줘요 — 펼친 글·책에서는 목록으로, 목록에서는 오늘 화면으로 가요. 휴대폰 뒤로가기·쓸어 넘기기는 지금처럼 지나온 길을 한 걸음씩 되돌아가요.",""],
   ["🔑","구글은 한 번만 이으면 돼요","「구글 드라이브에 잇기」를 한 번만 더 누르고 「허용」하면, 그다음부터는 앱을 다시 열어도 저절로 이어져요. 휴대폰에서 로그인 창을 다녀와도 「구글에 잇는 중…」에 멈추지 않아요.",""],
   ["🔄","새 판은 저절로","수신록이 새로 올라가면 쓰던 글을 먼저 간직하고 저절로 새 판으로 다시 열려요.",""],
@@ -4816,6 +4817,7 @@ function pomoSettingsHtml(){ const c=pomoSet(), num=(k,v,min,max)=>`<input type=
     <div class="row" style="gap:14px;flex-wrap:wrap;margin-top:8px">
       <label class="chk"><input type="checkbox" ${c.sound?"checked":""} onchange="pomoSetSave('sound',this.checked)"> 끝날 때 작은 종소리</label>
       <label class="chk"><input type="checkbox" ${c.autoBreak?"checked":""} onchange="pomoSetSave('autoBreak',this.checked)"> 집중이 끝나면 쉼을 저절로 시작</label>
+      ${window.Notification?`<label class="chk"><input type="checkbox" ${c.notify&&Notification.permission==="granted"?"checked":""} onchange="pomoNotify(this)"> 다른 창을 보고 있을 때 끝나면 화면 알림</label>`:""}
       <label class="chk"><input type="checkbox" ${c.dnd?"checked":""} onchange="pomoSetSave('dnd',this.checked)"> <b>집중하는 동안 방해금지 켜기</b> (맥·아이폰 단축어)</label>
       <label class="chk"><input type="checkbox" ${c.idle?"checked":""} onchange="pomoSetSave('idle',this.checked)"> 집중 중 1분 동안 가만히 두면 집중 화면(화면보호기)으로 <small class="hint" style="display:inline">· 쓰는 화면·글방은 빼고</small></label>
       <label class="chk"><input type="checkbox" ${c.endNote?"checked":""} onchange="pomoSetSave('endNote',this.checked)"> 집중 화면에서 집중이 끝나면 한 줄 남기기 (끄적이기로)</label></div>
@@ -9770,8 +9772,12 @@ function restore(input){ const f=input.files[0]; if(!f) return; const r=new File
 // ───────── 집중 시간 (뽀모도로) ─────────
 // 집중 → 짧은 쉼 → … → 네 번째 뒤 긴 쉼. 끝나는 시각(endsAt)으로 세므로 화면을 옮기거나 새로 고쳐도 이어집니다(이 기기 localStorage seojae.pomo).
 // 머리의 날 수 아래에 작은 시계가 모든 화면에서 보입니다. 맥·아이폰 방해금지는 웹앱이 직접 못 켜서 「단축어」를 불러 켭니다(설정 → 쓰는 동안 조용히).
-const POMO_DEF={focus:25,short:5,long:15,rounds:4,dnd:false,sOn:"수신록 집중 시작",sOff:"수신록 집중 끝",sound:true,autoBreak:true,idle:false,endNote:true};
+const POMO_DEF={focus:25,short:5,long:15,rounds:4,dnd:false,sOn:"수신록 집중 시작",sOff:"수신록 집중 끝",sound:true,autoBreak:true,idle:false,endNote:true,notify:false};
 const pomoSet=()=>{ let o={}; try{ o=JSON.parse(localStorage.getItem("seojae-gen.pomoSet")||"{}"); }catch(_){} return Object.assign({},POMO_DEF,o); };
+async function pomoNotify(el){ if(!el.checked){ pomoSetSave("notify",false); return; }   // 켤 때만 브라우저에 허락을 물음
+  let p="denied"; try{ p=Notification.permission==="default"?await Notification.requestPermission():Notification.permission; }catch(_){}
+  if(p!=="granted"){ el.checked=false; pomoSetSave("notify",false); toast(p==="denied"?"이 브라우저가 알림을 막아 두었어요 — 주소 줄 왼쪽 자물쇠 → 알림에서 「허용」으로 바꿔 주세요":"알림을 허락하지 않으셨어요"); return; }
+  pomoSetSave("notify",true); toast("집중이 끝나면 화면 알림으로도 알려 드려요"); }
 function pomoSetSave(k,v){ const o=pomoSet(); o[k]=v; try{ localStorage.setItem("seojae-gen.pomoSet",JSON.stringify(o)); }catch(_){} if(!P.on){ P.left=pomoLen(P.phase)*60000; pomoSave(); } pomoPaint(true); if(tab==="settings") render(); }
 let P=(()=>{ let o=null; try{ o=JSON.parse(localStorage.getItem("seojae-gen.pomo")||"null"); }catch(_){} return Object.assign({phase:"focus",on:false,endsAt:0,left:null,round:1,waiting:false},o||{}); })();
 const pomoSave=()=>{ try{ localStorage.setItem("seojae-gen.pomo",JSON.stringify(P)); }catch(_){} };
@@ -9791,8 +9797,7 @@ function pomoStart(){
   const left=P.left!=null&&P.left>0?P.left:pomoLen(P.phase)*60000;
   P.on=true; P.endsAt=Date.now()+left; P.left=null; pomoSave();
   if(P.phase==="focus") pomoDnd(true,Math.ceil(left/60000));
-  try{ if(window.Notification&&Notification.permission==="default") Notification.requestPermission(); }catch(_){}
-  pomoAudio(); pomoTick(); pomoPaint(true); }
+  pomoAudio(); pomoTick(); pomoPaint(true); }   // 알림 허락은 여기서 묻지 않음(2026-12-08 팀장님 — 누르자마자 허락 창이 떠 헷갈림) → 설정 「끝나면 화면 알림」을 켤 때만
 function pomoPause(){ if(!P.on) return; P.left=pomoLeft(); P.on=false; pomoSave(); pomoPaint(true); }
 function pomoStop(){ const wasFocus=P.phase==="focus"&&(P.on||P.left!=null); P.on=false; P.left=null; P.phase="focus"; P.round=1; P.waiting=false; P.ctx=""; pomoSave(); if(wasFocus) pomoDnd(false); pomoPaint(true); toast("집중 시간을 마쳤습니다"); }
 function pomoSkip(){ pomoEnd(true); }
@@ -9809,7 +9814,7 @@ function pomoEnd(skipped){
   else P.waiting=true;
   pomoSave(); pomoPaint(true);
   if(!skipped){ const msg=was==="focus"?`집중 ${c.focus}분을 마쳤습니다. ${P.phase==="long"?"길게":""} 쉬어 가세요`:"쉼이 끝났습니다. 다음 집중을 시작해 보세요";
-    pomoChime(was==="focus"); toast(msg); if(was==="focus"&&STAGE&&!STAGE.idle&&c.endNote) setTimeout(stageNote,400); try{ if(window.Notification&&Notification.permission==="granted"&&document.visibilityState!=="visible") new Notification("수신록 · 집중 시간",{body:msg,silent:false}); }catch(_){} } }
+    pomoChime(was==="focus"); toast(msg); if(was==="focus"&&STAGE&&!STAGE.idle&&c.endNote) setTimeout(stageNote,400); try{ if(c.notify&&window.Notification&&Notification.permission==="granted"&&document.visibilityState!=="visible") new Notification("수신록 · 집중 시간",{body:msg,silent:false}); }catch(_){} } }
 let POMO_T=null;
 function pomoTick(){ clearInterval(POMO_T); POMO_T=setInterval(()=>{ if(P.on&&Date.now()>=P.endsAt) pomoEnd(false); pomoPaint(); stageIdleCheck(); if(!pomoActive()){ clearInterval(POMO_T); POMO_T=null; } },1000); }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ if(P.on&&Date.now()>=P.endsAt) pomoEnd(false); pomoPaint(true); if(pomoActive()&&!POMO_T) pomoTick(); } });
@@ -9852,16 +9857,27 @@ let PI=null, PI_OPEN=false;
 function piToggle(e){ e?.stopPropagation(); PI_OPEN=!PI_OPEN; if(PI) PI.dataset.k=""; pomoMini(); }
 document.addEventListener("click",e=>{ if(PI_OPEN&&PI&&!PI.contains(e.target)){ PI_OPEN=false; PI.dataset.k=""; pomoMini(); } });
 function pomoCardInView(){ const c=$("#tgclock"); if(!c||tab!=="today") return false; const r=c.getBoundingClientRect(); return r.bottom>60&&r.top<innerHeight-60; }
-function pomoMini(){ const act=pomoActive(), old=$("#pomomini"); if(old){ old.hidden=true; old.innerHTML=""; }
+// 머리 줄 입체 시계(2026-12-08 팀장님 「뽀모도로 시계는 상단에 예쁘게 입체적으로」): 집중·쉼 동안 이어진 날 알약 자리에 도톰한 시계 단추(#pomomini .hpomo) — 누르면 그 아래로 조작 창(PI .hdrpop)
+//   머리 줄이 화면 밖(컴퓨터에서 내려 읽음·휴대폰에서 쓰는 중 숨음)일 때만 예전 유리 알약(#pisle)이 위 가운데에 뜸
+function hdrInView(){ const h=document.querySelector("body>header"); if(!h) return false; const r=h.getBoundingClientRect(); return r.bottom>8&&!document.documentElement.classList.contains("hdr-hide"); }
+function pomoHdr(act,tm){ const box=$("#pomomini"), col=box?.parentElement; if(!box) return false;
+  const on=act&&!STAGE; col?.classList.toggle("pm-on",on); box.hidden=!on; if(!on){ box.innerHTML=""; box.dataset.k=""; return false; }
+  const k=P.phase+(P.on?"":" paused")+(P.waiting?" waiting":""), ttl=`${PH_LBL()} ${tm} — 눌러서 멈춤·그만`;
+  if(box.dataset.k===k&&box.firstElementChild){ box.querySelector(".hp-dial").innerHTML=pomoClock(26); box.querySelector(".hp-tm").textContent=tm; box.firstElementChild.title=ttl; return true; }
+  box.dataset.k=k; box.innerHTML=`<button type="button" class="hpomo ${k}" onclick="piToggle(event)" title="${ttl}" aria-label="${ttl}"><span class="hp-puck"><span class="hp-dial">${pomoClock(26)}</span></span><span class="hp-ph">${esc(PH_LBL())}</span><b class="hp-tm">${tm}</b></button>`; return true; }
+function pomoMini(){ const act=pomoActive();
   if(!PI){ PI=document.createElement("div"); PI.id="pisle"; PI.className="pisle"; document.body.appendChild(PI); }
-  const show=act&&!STAGE&&!pomoCardInView(); PI.hidden=!show; if(!show){ PI.dataset.k=""; return; }
-  const cls=P.phase+(P.on?"":" paused")+(P.waiting?" waiting":"")+(PI_OPEN?" open":""), tm=P.waiting?"준비":mmss(pomoLeft());
+  const tm0=P.waiting?"준비":mmss(pomoLeft()), inHdr=pomoHdr(act,tm0)&&hdrInView();
+  const show=act&&!STAGE&&(inHdr?PI_OPEN:true); PI.hidden=!show; if(!show){ PI.dataset.k=""; return; }
+  const hb=inHdr?$("#pomomini .hpomo")?.getBoundingClientRect():null;   // 조작 창은 시계 단추 바로 아래, 오른쪽 끝을 맞춤
+  PI.style.top=hb?Math.round(hb.bottom+8)+"px":""; PI.style.right=hb?Math.max(8,Math.round(innerWidth-hb.right-8))+"px":"";
+  const cls=P.phase+(P.on?"":" paused")+(P.waiting?" waiting":"")+(PI_OPEN?" open":"")+(inHdr?" hdrpop":""), tm=tm0;
   if(PI.dataset.k===cls){ PI.querySelector(".pi-dial").innerHTML=pomoClock(24); PI.querySelector(".pi-tm").textContent=tm; const pd=PI.querySelector(".pi-pdial"); if(pd) pd.innerHTML=pomoClock(132); const pt=PI.querySelector(".pi-ptm"); if(pt) pt.textContent=tm; return; }
   PI.dataset.k=cls; PI.className="pisle glass "+cls;
   PI.innerHTML=`<button class="pi-main" onclick="piToggle(event)" title="${PH_LBL()} ${tm} — 눌러서 조작" aria-expanded="${PI_OPEN}"><span class="pi-dial">${pomoClock(24)}</span><span class="pi-ph">${PH_LBL()}</span><b class="pi-tm">${tm}</b></button>
     ${PI_OPEN?`<div class="pi-pop"><div class="pi-pdial">${pomoClock(132)}</div><div class="pi-pinfo"><span class="pph ${P.phase}">${PH_LBL()}</span><b class="pi-ptm">${tm}</b><span class="prounds">${pomoRounds()}</span></div>
       <div class="pctl">${pomoPlayBtn("sm")}${pomoIcoBtn("pomoSkip()","건너뛰기",PI_SKIP)}${pomoIcoBtn("pomoStop()","그만",PI_STOP)}${pomoIcoBtn("PI_OPEN=false;pomoStageOpen()","집중 화면",PI_FULL)}</div></div>`:""}`; }
-addEventListener("scroll",()=>{ if(tab==="today"&&pomoActive()) pomoMini(); },{passive:true});
+addEventListener("scroll",()=>{ if(pomoActive()) pomoMini(); },{passive:true});
 // ───────── 집중 화면 (화면보호기처럼): 큰 아날로그 시계 하나만 — 책·성경을 읽을 때, 또는 가만히 두면(설정) ─────────
 // 조작 막대는 3초 동안 움직임이 없으면 숨고, 움직이면 나타남. 쉼에는 숨 고르기 원. 집중이 끝나면 한 줄을 끄적이기에 담을 수 있음. 가만히 두어 열린 화면은 손을 대면 닫힘
 let STAGE=null, STAGE_T=null, STAGE_CALM=null, STAGE_WAKE=null, LAST_IN=Date.now();

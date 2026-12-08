@@ -4045,3 +4045,31 @@ header .top .streak .n+span{color:var(--ink-soft);line-height:1}
 .sthdrawer{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 13px;border:1px solid var(--line,var(--edge));border-radius:999px;background:var(--fill,transparent);color:var(--ink-soft);font:600 13px/1.2 var(--ui-font,sans-serif);cursor:pointer}
 .sthdrawer svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sthdrawer:hover{color:var(--sepia)} .sthdrawer:active{transform:scale(.96)}
+/* 머리 줄 입체 집중 시계(2026-12-08 팀장님 「뽀모도로 시계는 상단에 예쁘게 입체적으로」) — 집중·쉼 동안 이어진 날 알약 자리에 도톰한 알약 + 볼록한 시계 단추 */
+.stkcol.pm-on .streak{display:none}
+#pomomini{display:block;background:none;border:0;box-shadow:none;padding:0}
+#pomomini[hidden]{display:none}
+.hpomo{position:relative;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 4px;border:0;border-radius:999px;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 92%,#fff),color-mix(in srgb,var(--fill,var(--paper-2)) 85%,var(--paper)));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1.5px 0 rgba(20,30,70,.07),0 1px 2px rgba(20,30,70,.10),0 8px 16px -8px rgba(30,45,110,.38);
+  transition:transform .15s,box-shadow .2s}
+.hpomo:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(20,30,70,.12),0 4px 8px -6px rgba(30,45,110,.3)}
+.hp-puck{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 34% 28%,#fff 0,#f1f3f9 45%,#d5dbea 100%);
+  box-shadow:0 3px 5px -1px rgba(20,30,80,.32),0 1px 1px rgba(20,30,80,.18),inset 0 -2px 3px rgba(20,30,80,.16),inset 0 1px 1px #fff;
+  transform:perspective(70px) rotateX(12deg)}
+.hp-puck::after{content:"";position:absolute;left:5px;right:5px;top:2px;height:45%;border-radius:50% 50% 45% 45%;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none}
+.hp-dial svg{display:block;width:26px;height:26px}
+.hp-ph{font:600 11.5px/1 var(--ui-font,sans-serif);color:var(--sepia);letter-spacing:.02em}
+#pomomini .hp-tm{font:700 16px/1 var(--ui-font,sans-serif);font-variant-numeric:tabular-nums;letter-spacing:.01em;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.hpomo.short .hp-ph,.hpomo.long .hp-ph{color:var(--book)}
+#pomomini .hpomo.paused .hp-tm{opacity:.5} .hpomo.waiting{animation:pmw 1.6s ease-in-out infinite}
+@media (max-width:420px){ .hpomo .hp-ph{display:none} .hpomo{gap:6px;padding-right:11px} }
+@media (prefers-reduced-motion:reduce){ .hpomo.waiting{animation:none} }
+html[data-theme="dark"] .hp-puck,:root.dark .hp-puck{background:radial-gradient(circle at 34% 28%,#4a5068 0,#353a4d 50%,#23263a 100%);box-shadow:0 3px 6px -1px rgba(0,0,0,.6),inset 0 -2px 3px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.18)}
+html[data-theme="dark"] .hp-puck::after,:root.dark .hp-puck::after{background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,0))}
+html[data-theme="dark"] .hp-tm,:root.dark .hp-tm{text-shadow:none}
+/* 머리 줄 시계를 누르면 그 아래로 조작 창 */
+.pisle.hdrpop{left:auto;transform:none;border-radius:22px}
+.pisle.hdrpop .pi-main{display:none} .pisle.hdrpop .pi-pop{padding-top:16px}
+html.bside .pisle.hdrpop{left:auto}
