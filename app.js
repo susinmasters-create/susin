@@ -65,11 +65,11 @@ const GQ_QUESTIONS=["오늘 아침 내 마음의 날씨는 어떤가요?","요�
 const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 자기를 아끼고 사랑할 줄 아는 사람만이 남도 사랑하고 이롭게 할 수 있다.","나를 믿고 소중히 아끼는 마음이에요."],["주도성","솔선수범","率先垂範","남보다 앞장서서 행동하여 모범을 보임.","시키기 전에 스스로 먼저 하는 힘이에요."],["용기","외유내강","外柔內剛","겉은 부드러우나 속마음은 단단한 심성.","두려워도 한 번 더 해 보는 마음이에요."],["열정","칠전팔기","七顚八起","실패를 거듭하여도 굴하지 않고 다시 일어섬.","넘어져도 다시 일어나 온 힘을 다하는 마음이에요."],["예의","선례후학","先禮後學","먼저 예의를 배우고 나중에 학문을 배운다.","바른 말과 행동으로 상대를 존중하는 거예요."],["감사","음수사원","飮水思源","물을 마실 때 그 근원을 생각한다 — 받은 은혜를 잊지 않음.","고마움을 알고 말과 행동으로 전하는 거예요."],["인내","고진감래","苦盡甘來","고생 끝에 낙이 온다.","힘들어도 참고 끝까지 해내는 힘이에요."],["극기","자승자강","自勝者强","남을 이기는 자는 힘이 있고, 자신을 이기는 자가 진정 강하다.(노자 도덕경)","어제의 나를 이기는 진짜 강한 힘이에요."],["정의","행즉사의","行則思義","행동할 때는 그것이 옳은지를 먼저 생각한다.","옳은 것을 먼저 생각하고 행동하는 거예요."],["정직","정정당당","正正堂堂","숨기거나 속이지 않아 바르고 떳떳함.","보는 사람이 없어도 바르게 행동하는 거예요."],["봉사","상애상조","相愛相助","서로 사랑하고 서로 도움. 봉사는 여기서 시작된다.","바라는 것 없이 먼저 돕는 마음이에요."],["사랑","애인여기","愛人如己","남을 내 몸처럼 사랑한다.","마음을 표현해 서로를 아끼는 거예요."]],"홍익":[["긍지·자부심","우공이산","愚公移山","굳센 의지로 밀고 나가면 산도 옮길 수 있다.","노력한 나를 자랑스럽게 여기는 마음이에요."],["도덕성","대의명분","大義名分","사람으로서 마땅히 지켜야 할 바른 도리.","모두를 위해 지켜야 할 바른 도리예요."],["배려","역지사지","易地思之","다른 사람의 입장에서 생각한다.","다른 사람의 입장에서 생각하는 마음이에요."],["책임감","언행일치","言行一致","말과 행동이 하나가 된다.","말한 것을 끝까지 지키고 해내는 거예요."],["존경","존사애제","尊師愛弟","스승을 공경하고 제자를 사랑한다.","스승과 친구의 좋은 점을 높이는 마음이에요."],["겸손·겸양","겸양지덕","謙讓之德","자신을 낮추고 남을 존중하는 미덕.","나를 낮추고 남을 높이는 마음이에요."],["용서","서이해지","恕而解之","상대를 이해하고 미움을 품지 않으며, 용서로 마음의 매듭을 푼다.","실수를 이해하고 마음의 매듭을 푸는 거예요."],["우정","붕우유신","朋友有信","친구 사이에는 믿음이 있어야 한다.","친구와 서로 아끼며 함께 크는 마음이에요."],["정의","사불범정","邪不犯正","그릇된 것은 바름을 이기지 못한다.","모두에게 옳은 쪽을 함께 고르는 거예요."],["정직","무신불립","無信不立","믿음이 없으면 설 수 없다 — 참말이 믿음을 만든다.","서로 믿을 수 있게 참말을 하는 거예요."],["공평","아심여칭","我心如秤","내 마음은 저울과 같아 어느 쪽으로도 치우치지 않는다.","어느 쪽으로도 치우치지 않는 마음이에요."],["협동","십시일반","十匙一飯","열 사람이 한 숟가락씩 보태면 한 사람의 밥이 된다 — 작은 힘도 모으면 큰 도움이 됨.","여럿이 힘을 모아 함께 해내는 거예요."]]};
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
- {id:"2026-12-09d",date:"2026년 12월 9일",title:"『모소의 아침』에 그림이 들어갔어요",items:[
-  ["🖼️","도장의 하루를 그린 장면 여덟 장","저녁에 한 줄을 쓰는 사범, 심사 대기실에서 함께 숨을 내쉬는 모습, 둘러앉아 책 읽는 아이들, 감정카드를 사이에 둔 상담까지 — 글로 읽던 장면을 그림으로 먼저 만나요.",""],
-  ["👤","책에 나오는 사람들의 얼굴","쇤·스타노비치·울프·가트맨 같은 학자와 공자·맹자·왕양명이 처음 나오는 자리에 사진과 짧은 소개를 붙였어요. 누가 어떤 말을 했는지 한눈에 들어와요.",""],
-  ["📊","한눈에 보는 도표 여섯 장","경험의 고리, 하루 몇 쪽이 한 해 몇 권이 되는지, 밑줄 셋·한 줄 생각·수업 한마디, 습관이 자리 잡는 곡선, 뿌리와 계단, 30일·100일·한 해의 길을 그림으로 정리했어요.",""],
-  ["📖","읽던 곳에서 그대로","도서 책장 맨 앞 『모소의 아침』이나 설정 맨 위 책 띠에서 열면 지난번 읽던 곳부터 이어져요. PDF와 이북 파일에도 그림이 함께 들어 있어요.",""]]},
+ {id:"2026-12-09e",date:"2026년 12월 9일",title:"『모소의 아침』이 새 옷을 입었어요",items:[
+  ["🎨","새 표지","새벽빛 하늘 아래 작은 대나무 순 하나, 땅속에는 금빛 뿌리가 넓게 뻗어 있어요. 보이지 않아도 자라는 뿌리 — 이 책의 이야기를 한 장에 담았어요. 지은이는 「수신제도후학회」예요.",""],
+  ["🖼️","도장의 장면과 사람들","저녁에 한 줄 쓰는 사범, 심사 대기실, 둘러앉아 읽는 아이들 같은 장면 그림 여덟 장과, 책에 나오는 학자와 공자·맹자·왕양명의 사진·소개를 실었어요.",""],
+  ["🧭","마음을 다루는 도표","도장 벽에 붙이는 「마음 네 칸」, 마음이 터졌을 때의 다섯 걸음, 겉 마음과 속 마음, 4-6 숨과 운동 세기를 한눈에 보도록 그렸어요. 수업에 바로 옮겨 쓸 수 있어요.",""],
+  ["📜","고전을 눈으로","『대학』의 「몸을 닦는 것이 근본」, 『대학』과 『중용』의 신독(愼獨), 익힐 습(習)의 옛 글자 모양을 원문 그대로 보여 드려요.",""]]},
  {id:"2026-12-09c",date:"2026년 12월 9일",title:"『모소의 아침』에 새 장이 생겼어요",items:[
   ["🌱","6장 「수신록으로 하는 수신」","묵상·플래너·감사·일기·책·「함께」가 저마다 무엇을 닦는지, 왜 날마다 작게 하는지 담았어요. 석 달마다 스스로 묻는 다섯 질문으로, 땅속에서 자라는 뿌리를 눈으로 확인해 보세요.",""],
   ["✍️","왜 쓰면 달라질까","돌아보며 적는 15분이 왜 실력이 되는지 연구로 풀고, 저녁에 쓰는 「사범의 돌아봄 다섯 줄」을 실제 예와 함께 실었어요. 돌아봄과 되새김을 가르는 법도 있어요.",""],
@@ -4116,6 +4116,7 @@ diary(){ return diaryPage(); },
 board(){ return boardHtml(); },
 bible(){ return `<div class="xnpage"><h2 class="xnh">성경읽기</h2>${XN()?todayBibleCard():`<p class="sub">설정 → 아침 → 「기독교 메뉴」를 켜면 볼 수 있어요.</p>`}</div>`; },
 today(){
+  if(GEN) moFixSoon();   // 예전에 꽂힌 『모소의 아침』을 새 표지·지은이로
   const d=new Date(), t=today(), b=curBook();
   const tn=S.notes.filter(n=>n.date===t), tw=live().filter(w=>w.date===t);
   const ly=new Date(); ly.setFullYear(ly.getFullYear()-1); const old=live().filter(w=>w.date===dkey(ly));
@@ -10457,17 +10458,21 @@ function susinBookBand(where){ const lib=where==="lib", {n,tot,last}=sbRead(), p
   <div class="sbk-b">${go}<a class="sbk-lk" href="manual/book.pdf" download onclick="actHit('book')">PDF</a><a class="sbk-lk" href="manual/book.epub" download onclick="actHit('book')">EPUB</a></div>
   <p class="sbk-f">누르면 앱 안에서 바로 펼쳐져요. 읽은 장과 읽던 곳은 저절로 기억되고, 책갈피·밑줄·메모·찾기·글자 크기·밤 화면도 쓸 수 있어요.</p></div></section>`; }
 // 도서 책장 맨 앞에 꽂힌 『모소의 아침』(2026-12-09 팀장님 「책장에 꽂아 줘 · 누르면 바로 책으로 읽히도록」) — 누구에게나 보이는 고정 책(S.books에 넣지 않음), 누르면 앱 안에서 바로 펼침, 읽은 분량은 이북 장치가 남긴 칸으로 저절로
-function moBookCard(bk){ const {n,tot,last}=sbRead(), p=Math.max(tot?Math.round(n/tot*100):0,last&&last.p||0,bk?+bk.page||0:0), cur=bk&&bk.id===S.settings.currentBook;
+function moBookCard(bk){ moFixSoon(); const {n,tot,last}=sbRead(), p=Math.max(tot?Math.round(n/tot*100):0,last&&last.p||0,bk?+bk.page||0:0), cur=bk&&bk.id===S.settings.currentBook;
   return `<div class="bookc mobk${cur?" now":""}" role="button" tabindex="0" onclick="sbkOpen()" onkeydown="if(event.key==='Enter')sbkOpen()" title="『${SUSIN_BOOK}』 — 누르면 바로 읽어요"><span class="nowtag">${cur?"지금 읽는 중":"수신록이 드리는 책"}</span><img class="cover" src="manual/img/cover.jpg?v=${APP_VER}" alt="『${SUSIN_BOOK}』 표지" decoding="async"><div class="t">${SUSIN_BOOK}</div><div class="progress" style="margin:6px 8px 0"><i style="width:${p}%"></i></div><small class="mopg">${bk&&bk.status==="완료"?"다 읽었어요":last||n||p?`${p}% 읽음${tot?` · ${n}/${tot}장`:""}`:"눌러서 바로 읽기"}</small>${bk&&!cur&&bk.status!=="완료"?`<button class="pickbtn" onclick="event.stopPropagation();pickBook('${bk.id}')" title="이 책을 지금 읽는 책으로">이 책 펴기</button>`:""}</div>`; }
 // 읽기 시작하면 내 책장의 진짜 책으로(2026-12-09 팀장님 「모소의 아침도 읽기 시작하면 홈에서 읽는 중으로도, 함께에도」) — 처음 펼칠 때 S.books에 한 권(b.mo=1, 진도는 % 단위),
 //   진도는 이북 장치가 남긴 칸(sbRead)에서 저절로: 늘어날 때만 b.page·오늘 읽은 기록(logPages·mark)·저장 → 「함께」 책읽기 칸은 읽는 책 진도처럼 저절로 올라감
-const MO_COVER="https://susinmasters-create.github.io/susin/manual/img/cover.jpg";   // 게시판 표지는 https 주소만 받음
+const MO_COVER="https://susinmasters-create.github.io/susin/manual/img/cover.jpg?v=20261209";   // 게시판 표지는 https 주소만 받음 · 표지를 새로 만들면 v= 날짜도 바꿀 것(홈·「함께」가 옛 그림을 기억하지 않게)
+const MO_AUTHOR="수신제도후학회";   // 책 지은이(팀장님 2026-12-09)
 const moEntry=()=>S.books.find(b=>b.mo);
 const moPct=()=>{ const {n,tot,last}=sbRead(); return Math.min(100,Math.max(tot?Math.round(n/tot*100):0,last&&last.p||0)); };
 function moStart(){ if(!GEN) return null; let b=moEntry(); if(b) return b;
-  b={id:uid(),mo:1,title:SUSIN_BOOK,authors:["임요한"],publisher:"수신록",cover:MO_COVER,unit:"pct",page:moPct(),total:100,status:"읽는 중",started:today(),description:"뿌리부터 자라는 사범의 성찰·독서·인문학, 그리고 AI 시대 — 수신록 상세 매뉴얼"};
+  b={id:uid(),mo:1,title:SUSIN_BOOK,authors:[MO_AUTHOR],publisher:"수신록",cover:MO_COVER,unit:"pct",page:moPct(),total:100,status:"읽는 중",started:today(),description:"뿌리부터 자라는 사범의 성찰·독서·인문학, 그리고 AI 시대 — 수신록 상세 매뉴얼"};
   S.books.push(b); if(!S.books.some(x=>x.id===S.settings.currentBook&&bkOpenNow(x))) S.settings.currentBook=b.id; save(); return b; }
-function moSync(){ const b=moEntry(); if(!b||b.status!=="읽는 중") return false; const p=moPct(); if(p<=(+b.page||0)) return false; logPages(b,+b.page||0,p); b.page=p; mark("book"); save(); return true; }
+// 이미 꽂아 둔 책도 새 표지·지은이로(2026-12-09) — 기기끼리 합칠 때 이기도록 updated도 새로
+function moFix(){ const b=moEntry(); if(!b||(b.cover===MO_COVER&&(b.authors||[])[0]===MO_AUTHOR)) return false; b.cover=MO_COVER; b.authors=[MO_AUTHOR]; b.updated=new Date().toISOString(); save(); return true; }
+var MO_FIXQ=0; function moFixSoon(){ if(MO_FIXQ||!GEN) return; MO_FIXQ=1; setTimeout(()=>{ MO_FIXQ=0; try{ if(moFix()) render(); }catch(_){} },0); }   // 함수 선언(끌어올림) — 첫 화면이 이 줄보다 먼저 그려져도 괜찮게
+function moSync(){ moFix(); const b=moEntry(); if(!b||b.status!=="읽는 중") return false; const p=moPct(); if(p<=(+b.page||0)) return false; logPages(b,+b.page||0,p); b.page=p; mark("book"); save(); return true; }
 // 새 창(↗)에서 읽고 돌아와도 진도가 맞게 — 앱으로 돌아올 때 한 번
 addEventListener("visibilitychange",()=>{ if(!document.hidden&&GEN&&!$("#sbkview")) try{ if(moSync()) render(); }catch(_){} });
 // 앱 안에서 책 읽기(2026-12-09 팀장님 「클릭하면 바로 책을 읽도록 → 읽은 분량 자동 표기」) — 같은 주소의 manual/book.html을 화면 가득 틀로, 이북 장치가 남기는 칸을 3초마다 읽어 위 줄에 표시, 닫으면 띠를 다시 그림
