@@ -10462,7 +10462,7 @@ function moBookCard(bk){ moFixSoon(); const {n,tot,last}=sbRead(), p=Math.max(to
   return `<div class="bookc mobk${cur?" now":""}" role="button" tabindex="0" onclick="sbkOpen()" onkeydown="if(event.key==='Enter')sbkOpen()" title="『${SUSIN_BOOK}』 — 누르면 바로 읽어요"><span class="nowtag">${cur?"지금 읽는 중":"수신록이 드리는 책"}</span><img class="cover" src="manual/img/cover.jpg?v=${APP_VER}" alt="『${SUSIN_BOOK}』 표지" decoding="async"><div class="t">${SUSIN_BOOK}</div><div class="progress" style="margin:6px 8px 0"><i style="width:${p}%"></i></div><small class="mopg">${bk&&bk.status==="완료"?"다 읽었어요":last||n||p?`${p}% 읽음${tot?` · ${n}/${tot}장`:""}`:"눌러서 바로 읽기"}</small>${bk&&!cur&&bk.status!=="완료"?`<button class="pickbtn" onclick="event.stopPropagation();pickBook('${bk.id}')" title="이 책을 지금 읽는 책으로">이 책 펴기</button>`:""}</div>`; }
 // 읽기 시작하면 내 책장의 진짜 책으로(2026-12-09 팀장님 「모소의 아침도 읽기 시작하면 홈에서 읽는 중으로도, 함께에도」) — 처음 펼칠 때 S.books에 한 권(b.mo=1, 진도는 % 단위),
 //   진도는 이북 장치가 남긴 칸(sbRead)에서 저절로: 늘어날 때만 b.page·오늘 읽은 기록(logPages·mark)·저장 → 「함께」 책읽기 칸은 읽는 책 진도처럼 저절로 올라감
-const MO_COVER="https://susinmasters-create.github.io/susin/manual/img/cover.jpg?v=20261209";   // 게시판 표지는 https 주소만 받음 · 표지를 새로 만들면 v= 날짜도 바꿀 것(홈·「함께」가 옛 그림을 기억하지 않게)
+const MO_COVER="https://susinmasters-create.github.io/susin/manual/img/cover.jpg?v=20261209b";   // 게시판 표지는 https 주소만 받음 · 표지를 새로 만들면 v= 날짜도 바꿀 것(홈·「함께」가 옛 그림을 기억하지 않게)
 const MO_AUTHOR="수신제도후학회";   // 책 지은이(팀장님 2026-12-09)
 const moEntry=()=>S.books.find(b=>b.mo);
 const moPct=()=>{ const {n,tot,last}=sbRead(); return Math.min(100,Math.max(tot?Math.round(n/tot*100):0,last&&last.p||0)); };
