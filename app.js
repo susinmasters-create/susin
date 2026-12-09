@@ -11259,7 +11259,18 @@ function ssOpen(){ if(!brdAdminKnown()) return toast("관리자만 볼 수 있�
   ov.addEventListener("change",e=>{ if(e.target.id==="ssadm"){ SS.adm=e.target.checked; ssPaint(); } });
   ov.addEventListener("pointermove",ssHover); ov.addEventListener("pointerleave",()=>ssHover(null));
   ssPaint(); ssLoad(); }
-async function ssLoad(){ SS.busy=true; SS.err=""; ssPaint(); try{ SS.data=await brdCall("studio",{days:400},{ask:true}); }catch(e){ SS.err=e.message||String(e); } SS.busy=false; ssPaint(); }
+// 집계 시작(2026-12-09 팀장님 「오늘 오후 12시 이전에는 베타 테스트, 원우들에게는 오후 1시 이후 배포 — 스튜디오 데이터는 초기화하고 오후 1시 이후만 집계」)
+// 서버의 기록은 지우지 않고(되돌릴 수 있게), 받은 숫자에서 이 시각 앞의 것을 뺌. 그날 쓰임은 하루 한 줄이라: 연 횟수는 시간대(h)로 정확히, 머문 시간·기능 횟수는 1시 뒤 연 횟수 비율로 나눔
+// 글·댓글·격려는 서버가 시각(5·3·4번째 칸)을 주면 그 시각으로, 없으면 날짜로만(그날 것은 남음)
+const SS_FROM="2026-12-09T13:00:00+09:00", SS_FROM_DAY="2026-12-09", SS_FROM_H=13, SS_FROM_MS=Date.parse(SS_FROM);
+function ssCut(D){ if(!D||!D.today) return D; const day=SS_FROM_DAY, late=(iso,d)=>iso?Date.parse(iso)>=SS_FROM_MS:String(d||"")>=day;
+  D.act=(D.act||[]).filter(r=>r[1]>=day).map(r=>{ if(r[1]!==day) return r; const [uid,d,o,s,f,h]=r, H={}; let oa=0; for(const k in h||{}) if(+k>=SS_FROM_H){ H[k]=h[k]; oa+=h[k]; }
+    if(!oa) return null; const fr=o>0?Math.min(1,oa/o):1, F={}; for(const k in f||{}){ const v=ssIsDo(k)?f[k]:Math.round(f[k]*fr); if(v>0) F[k]=v; } return [uid,d,oa,Math.round(s*fr),F,H]; }).filter(Boolean);
+  D.posts=(D.posts||[]).filter(p=>late(p[4],p[2])); D.comments=(D.comments||[]).filter(c=>late(c[2],c[1])); D.reacts=(D.reacts||[]).filter(r=>late(r[3],r[2]));
+  D.reports=(D.reports||[]).filter(r=>String(r[0]||"")>=day);
+  for(const a of D.accounts||[]){ if(a.first&&a.first<day) a.first=day; if(a.joined&&a.joined<day) a.joined=day; }
+  const n=Math.round((Date.parse(D.today)-Date.parse(day))/864e5)+1; D.days=Math.max(1,Math.min(D.days||400,n)); if(!D.since||D.since<day) D.since=day; D.from=SS_FROM; return D; }
+async function ssLoad(){ SS.busy=true; SS.err=""; ssPaint(); try{ SS.data=ssCut(await brdCall("studio",{days:400},{ask:true})); }catch(e){ SS.err=e.message||String(e); } SS.busy=false; ssPaint(); }
 const ssDays=(end,n)=>{ const r=[], e=new Date(end+"T00:00:00"); for(let i=n-1;i>=0;i--){ const d=new Date(e); d.setDate(e.getDate()-i); r.push(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")); } return r; };
 const ssMin=s=>{ s=Math.round(s/60); return s<60?s+"분":Math.floor(s/60)+"시간"+(s%60?" "+s%60+"분":""); };
 const ssMd=d=>d?`${+d.slice(5,7)}.${+d.slice(8,10)}`:"—";
@@ -11305,7 +11316,7 @@ function ssCal(x,all){ const days=all.slice(-84), mx=Math.max(1,...days.map(d=>x
   return `<div class="sscal">${Array.from({length:first},()=>`<i class="pad"></i>`).join("")}${days.map(d=>{ const v=x.byDay[d]||0, act=x.allAct.has(d); return `<i style="--a:${v?.25+.75*v/mx:act?.18:0}" title="${ssMd(d)} · 열기 ${v}번${act&&!v?" (게시판 활동)":""}"></i>`; }).join("")}</div>`; }
 function ssWhoRow(x){ return `<button type="button" class="sswho" data-who="${esc(x.uid)}"><span class="ssav ${x.dev?"dev":""}">${esc(String(x.label).slice(0,1))}</span><span class="sswt"><b>${esc(x.label)}${x.admin?` <i class="sstag">관리자</i>`:""}${x.role?` <i class="sstag r">${esc(x.role)}</i>`:""}</b><small>${x.dev?"구글 연결 없이 쓰는 기기":esc(x.email||"")}</small></span></button>`; }
 function ssPaint(){ const ov=$("#ssview"); if(!ov) return; SS_CH={}; const M=ssModel();
-  const top=`<div class="sshead"><div><p class="newsk">관리자 스튜디오 · 수신록</p><h3>${SS.who?"사람 자세히":"누가 언제 얼마나"}</h3></div><button class="rtx" data-x aria-label="닫기" title="닫기 (Esc)">✕</button></div>
+  const top=`<div class="sshead"><div><p class="newsk">관리자 스튜디오 · 수신록</p><h3>${SS.who?"사람 자세히":"누가 언제 얼마나"}</h3><p class="sub" style="margin:2px 0 0">집계 시작 12월 9일 오후 1시 — 그 앞(베타 시험)은 세지 않아요</p></div><button class="rtx" data-x aria-label="닫기" title="닫기 (Esc)">✕</button></div>
   <div class="sstool"><div class="ssseg">${[[7,"7일"],[30,"30일"],[90,"90일"],[180,"180일"],[400,"전체"]].map(([n,t])=>`<button type="button" data-days="${n}" class="${SS.days===n?"on":""}">${t}</button>`).join("")}</div>
   <label class="sschk"><input type="checkbox" id="ssadm" ${SS.adm?"checked":""}> 관리자 포함</label><button type="button" class="btn small ghost" onclick="ssLoad()" title="새로 받기">↻ 새로 받기</button>${M?`<button type="button" class="btn small ghost" onclick="ssReport()" title="이 기간 요약을 글로 복사 — 단톡방·메일에 붙여 넣기">요약 복사</button><button type="button" class="btn small ghost" onclick="ssCsv()">CSV 받기</button>`:""}</div>
   ${SS.who?"":`<div class="sstabs" role="tablist" aria-label="스튜디오 보기">${[["todo","살펴볼 것"],["sum","한눈에"],["do","수신 실천"],["people","사람별"],["feat","기능"],["time","시간대"],["board","함께"],["ret","머무름"],["dev","기기·판"]].map(([k,t])=>`<button type="button" data-tab="${k}" class="${SS.tab===k?"on":""}">${t}</button>`).join("")}</div>`}`;
