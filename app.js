@@ -70,7 +70,7 @@ const GEN_NEWS=[
   ["🤲","「마음 헤아리기」","오늘 만난 제자·학부모·동료의 마음을 카드로 짐작해 보고, 내일 건넬 한마디를 얻어요. 이름은 적지 않아요.",""],
   ["📈","「마음 흐름」","최근 7일·30일·90일 동안 내 마음이 어떻게 흘러왔는지 막대로 이어 보여요. 덜 힘들었던 날과 자주 만난 바람을 찾아 플래너에 한 걸음을 적을 수 있어요. 점수가 아니니 일주일에 한 번이면 충분해요. 감정카드는 나만 보고, 「함께」에도 AI에도 보내지 않아요.",""],
   ["🥋","태권도로 하는 한 걸음","작은 한 걸음마다 태권도 동작이 하나씩 있어요. 화에는 숨에 맞춘 느린 태극 1장, 긴장에는 아는 품새 한 번, 지친 날엔 숨차지 않게 5분만. 『모소의 아침』에 수련 지도법과 상담 장면도 실었어요.",""],
-  ["📚","『모소의 아침』이 도서 책장에","도서 책장 맨 앞에 『모소의 아침』을 꽂아 두었어요. 표지를 누르면 앱 안에서 바로 펼쳐지고, 지난번 읽던 곳에서 이어져요. 얼마나 읽었는지는 표지 아래에 저절로 표시돼요.",""]]},
+  ["📚","『모소의 아침』이 도서 책장에","도서 책장 맨 앞에 『모소의 아침』을 꽂아 두었어요. 표지를 누르면 앱 안에서 바로 펼쳐지고, 지난번 읽던 곳에서 이어져요. 얼마나 읽었는지는 저절로 적혀요. 읽기 시작하면 홈의 「읽고 있는 책」과 「함께」의 책읽기에도 올라가요.",""]]},
  {id:"2026-12-09",date:"2026년 12월 9일",title:"책을 이북처럼 읽어요",items:[
   ["📖","설정 맨 위에 책이 있어요","상세 매뉴얼 책의 이름을 『모소의 아침』으로 새로 짓고 설정 맨 위에 두었어요. 모소대나무처럼 뿌리부터 자라는 사범의 아침을 담았어요. 다 읽은 장 수와 지난번 읽던 곳이 보여서, 「이어 읽기」를 누르면 그 자리부터 바로 이어 읽어요.",""],
   ["🔖","책갈피·밑줄·메모·찾기","웹으로 읽을 때 위 띠의 「책갈피」로 읽던 자리를 꽂고, 글을 고르면 네 가지 색 밑줄과 메모를 남길 수 있어요. 「찾기」로 책 안의 말을 찾고, 글자 크기와 밤 화면도 바꿔요. 남긴 것은 「내 표시」에 모여요.",""]]},
@@ -4123,13 +4123,13 @@ today(){
     ${GEN?vmTodayHtml()+planTodayHtml()+thxCard():todayBibleCard()}
     <section class="sheet tape b ${b?"":"isempty"}">
       <p class="label book">읽고 있는 책</p>
-      ${b?`<div class="nowbook"><div class="book3d" onclick="book3dTap(this)" title="${esc(b.title)}"><div class="b3in">${coverHtml(b)}<i class="b3pg" aria-hidden="true"></i><i class="b3bk" aria-hidden="true"></i></div></div><div style="flex:1;min-width:0">
+      ${b?`<div class="nowbook"><div class="book3d" onclick="${b.mo?"sbkOpen()":"book3dTap(this)"}" title="${esc(b.title)}${b.mo?" — 누르면 바로 읽어요":""}"><div class="b3in">${coverHtml(b)}<i class="b3pg" aria-hidden="true"></i><i class="b3bk" aria-hidden="true"></i></div></div><div style="flex:1;min-width:0">
         <div class="big" style="font-size:19px">${esc(b.title)}</div><div class="sub">${esc((b.authors||[]).join(", "))}</div>
         ${b.total?`<div class="progress"><i style="width:${Math.min(100,b.page/b.total*100)}%"></i></div><div class="muted">${b.unit==="pct"?`${b.page||0}%`:`${+b.page||0} / ${+b.total||0}쪽`}</div>`:`<div class="muted">${pgText(b,b.page)}까지</div>`}
         <div class="nowpg"><input id="pg" type="number" placeholder="${b.unit==="pct"?"몇 %까지?":"몇 쪽까지?"}" inputmode="numeric" aria-label="오늘 읽은 자리" ${b.unit==="pct"?'max="100"':""} onkeydown="if(event.key==='Enter'){event.preventDefault();updatePage()}"><button type="button" onclick="updatePage()">기록</button></div>
       </div></div>
       ${(()=>{ const o=S.books.filter(x=>bkOpenNow(x)&&x.id!==b.id); return o.length?`<div class="otherbooks"><span class="muted" style="font-size:13px">함께 읽는 책 · 누르면 그 책으로</span>${o.map(x=>`<button class="minibook" onclick="pickBook('${x.id}')" title="이 책으로 바꾸기">${coverHtml(x,"cover mini")}<span>${esc(x.title)}</span></button>`).join("")}</div>`:""; })()}
-      <div class="bkacts"><button type="button" onclick="toggleNoteForm('book')" title="이 책에서 마음에 남은 문장을 적어요">${ICO.pen}밑줄</button><button type="button" class="pfocus" onclick="pomoStageOpen({ctx:${jsArg("『"+b.title+"』 · "+pgText(b,b.page)+"부터")},start:true})" title="집중 시간을 시작하고 시계만 크게 띄워요">${pomoFocusIco()}집중 읽기</button><button type="button" onclick="go('shelf')" title="책장으로">${ICO.book||""}책장 <span aria-hidden="true">›</span></button></div>
+      <div class="bkacts">${b.mo?`<button type="button" class="moread" onclick="sbkOpen()" title="앱 안에서 바로 펼쳐요 — 읽은 만큼 저절로 적혀요">📖 이어 읽기</button>`:""}<button type="button" onclick="toggleNoteForm('book')" title="이 책에서 마음에 남은 문장을 적어요">${ICO.pen}밑줄</button><button type="button" class="pfocus" onclick="pomoStageOpen({ctx:${jsArg("『"+b.title+"』 · "+pgText(b,b.page)+"부터")},start:true})" title="집중 시간을 시작하고 시계만 크게 띄워요">${pomoFocusIco()}집중 읽기</button><button type="button" onclick="go('shelf')" title="책장으로">${ICO.book||""}책장 <span aria-hidden="true">›</span></button></div>
       ${noteOpen==="book"?noteForm("book"):""}${todayNotes("book")}`
       :`<div class="tempty">${TG_EMPTY.shelf}<div><p class="te-say">책꽂이 한 칸이 비어 있어요. 요즘 곁에 둔 책이 있으면 꽂아 두세요.</p><button class="btn ink" onclick="go('shelf')">＋ 책 한 권 꽂기</button><p class="te-hint">제목만 적어도 표지를 찾아 드려요</p></div></div>`}
     </section>
@@ -4285,13 +4285,13 @@ shelf(){
   const q=(SHELF_Q||"").trim().toLowerCase();
   const sorted=S.books.slice().sort(sorters[sortBy]||sorters.new).filter(b=>!q||(b.title+" "+(b.authors||[]).join(" ")+" "+(b.publisher||"")).toLowerCase().includes(q));
   const reading=sorted.filter(b=>bkOpenNow(b)), done=sorted.filter(b=>b.status==="완료"), recs=sorted.filter(b=>b.status==="추천").sort((a,b)=>String(b.recYm||"").localeCompare(String(a.recYm||"")));
-  const card=b=>b.__mo?moBookCard():`<div class="bookc ${b.id===S.settings.currentBook?"now":""}" onclick="openBook('${b.id}')">${b.id===S.settings.currentBook?`<span class="nowtag">지금 읽는 중</span>`:""}${coverHtml(b)}<div class="t">${esc(b.title)}</div>${b.total?`<div class="progress" style="margin:6px 8px 0"><i style="width:${Math.min(100,(b.page||0)/b.total*100)}%"></i></div>`:""}${b.status!=="완료"&&b.id!==S.settings.currentBook?`<button class="pickbtn" onclick="event.stopPropagation();pickBook('${b.id}')" title="이 책을 지금 읽는 책으로">이 책 펴기</button>`:""}</div>`;
+  const card=b=>b.__mo||b.mo?moBookCard(b.mo?b:null):`<div class="bookc ${b.id===S.settings.currentBook?"now":""}" onclick="openBook('${b.id}')">${b.id===S.settings.currentBook?`<span class="nowtag">지금 읽는 중</span>`:""}${coverHtml(b)}<div class="t">${esc(b.title)}</div>${b.total?`<div class="progress" style="margin:6px 8px 0"><i style="width:${Math.min(100,(b.page||0)/b.total*100)}%"></i></div>`:""}${b.status!=="완료"&&b.id!==S.settings.currentBook?`<button class="pickbtn" onclick="event.stopPropagation();pickBook('${b.id}')" title="이 책을 지금 읽는 책으로">이 책 펴기</button>`:""}</div>`;
   const shelfRow=list=>`<div class="shelf">${list.map(card).join("")||`<p class="muted" style="align-self:center">비어 있는 칸</p>`}</div><div class="plank"></div>`;
   const spines=list=>list.length?`<div class="spines">${list.map(spineHtml).join("")}</div>`:`<p class="muted" style="margin:6px 0 20px">아직 없어요.</p>`;
   const group=(list,of,order)=>{ const g={}; list.forEach(b=>{ const c=of(b); (g[c]=g[c]||[]).push(b); }); return Object.keys(g).sort(order).map(c=>({c,items:g[c]})); };
   const catOrder=(a,b)=>libCatIdx(a)-libCatIdx(b);
   // 읽는 중: 분류별이면 갈래마다 칸, 아니면 한 칸(표지가 많으면 줄을 바꿔 이어짐)
-  const readingHtml=libCase({id:"libread",crown:"열람대 · 읽는 중",front:true,groups:[{name:"읽는 중",items:[...(GEN&&(!q||"모소의 아침 수신록".includes(q))?[{__mo:1}]:[]),...reading]}],item:card,emptyName:"열람대",empty:q?"찾은 책이 없어요.":"읽는 책을 꽂으면 여기 표지로 서요."});
+  const readingHtml=libCase({id:"libread",crown:"열람대 · 읽는 중",front:true,groups:[{name:"읽는 중",items:[...(GEN&&!S.books.some(b=>b.mo)&&(!q||"모소의 아침 수신록".includes(q))?[{__mo:1}]:[]),...reading.filter(b=>b.mo),...reading.filter(b=>!b.mo)]}],item:card,emptyName:"열람대",empty:q?"찾은 책이 없어요.":"읽는 책을 꽂으면 여기 표지로 서요."});
   // 다 읽은 책: 책등으로. 최신·오래된 순은 다 읽은 해마다 한 칸, 분류별은 갈래마다, 별점순은 한 칸
   const doneGroups=sortBy==="cat"?group(done,b=>bookCat(b)||"미정",catOrder):sortBy==="star"?[{c:"",items:done}]:group(done,b=>(b.finished||b.started||"").slice(0,4)||"연도 없음",(a,b)=>sortBy==="old"?a.localeCompare(b):b.localeCompare(a));
   const doneHtml=libCase({id:"libdone",crown:"서고 · 다 읽은 책",groups:[...doneGroups.map(({c,items})=>sortBy==="cat"?{name:libCatName(c),num:libCatNum(c),items}:{name:c?c+(/^\d{4}$/.test(c)?"년":""):"별점 높은 순",items})],item:spineHtml,order:{new:"새로 읽은 차례",old:"읽은 차례",cat:"지은이 가나다순",star:"별점 높은 차례"}[sortBy]||"",emptyName:"서고",empty:q?"찾은 책이 없어요.":"다 읽은 책은 여기에"});
@@ -10447,16 +10447,27 @@ function susinBookBand(where){ const lib=where==="lib", {n,tot,last}=sbRead(), p
   <div class="sbk-b">${go}<a class="sbk-lk" href="manual/book.pdf" download onclick="actHit('book')">PDF</a><a class="sbk-lk" href="manual/book.epub" download onclick="actHit('book')">EPUB</a></div>
   <p class="sbk-f">누르면 앱 안에서 바로 펼쳐져요. 읽은 장과 읽던 곳은 저절로 기억되고, 책갈피·밑줄·메모·찾기·글자 크기·밤 화면도 쓸 수 있어요.</p></div></section>`; }
 // 도서 책장 맨 앞에 꽂힌 『모소의 아침』(2026-12-09 팀장님 「책장에 꽂아 줘 · 누르면 바로 책으로 읽히도록」) — 누구에게나 보이는 고정 책(S.books에 넣지 않음), 누르면 앱 안에서 바로 펼침, 읽은 분량은 이북 장치가 남긴 칸으로 저절로
-function moBookCard(){ const {n,tot,last}=sbRead(), p=Math.max(tot?Math.round(n/tot*100):0,last&&last.p||0);
-  return `<div class="bookc mobk" role="button" tabindex="0" onclick="sbkOpen()" onkeydown="if(event.key==='Enter')sbkOpen()" title="『${SUSIN_BOOK}』 — 누르면 바로 읽어요"><span class="nowtag">수신록이 드리는 책</span><img class="cover" src="manual/img/cover.jpg?v=${APP_VER}" alt="『${SUSIN_BOOK}』 표지" decoding="async"><div class="t">${SUSIN_BOOK}</div><div class="progress" style="margin:6px 8px 0"><i style="width:${p}%"></i></div><small class="mopg">${last||n?`${p}% 읽음${tot?` · ${n}/${tot}장`:""}`:"눌러서 바로 읽기"}</small></div>`; }
+function moBookCard(bk){ const {n,tot,last}=sbRead(), p=Math.max(tot?Math.round(n/tot*100):0,last&&last.p||0,bk?+bk.page||0:0), cur=bk&&bk.id===S.settings.currentBook;
+  return `<div class="bookc mobk${cur?" now":""}" role="button" tabindex="0" onclick="sbkOpen()" onkeydown="if(event.key==='Enter')sbkOpen()" title="『${SUSIN_BOOK}』 — 누르면 바로 읽어요"><span class="nowtag">${cur?"지금 읽는 중":"수신록이 드리는 책"}</span><img class="cover" src="manual/img/cover.jpg?v=${APP_VER}" alt="『${SUSIN_BOOK}』 표지" decoding="async"><div class="t">${SUSIN_BOOK}</div><div class="progress" style="margin:6px 8px 0"><i style="width:${p}%"></i></div><small class="mopg">${bk&&bk.status==="완료"?"다 읽었어요":last||n||p?`${p}% 읽음${tot?` · ${n}/${tot}장`:""}`:"눌러서 바로 읽기"}</small>${bk&&!cur&&bk.status!=="완료"?`<button class="pickbtn" onclick="event.stopPropagation();pickBook('${bk.id}')" title="이 책을 지금 읽는 책으로">이 책 펴기</button>`:""}</div>`; }
+// 읽기 시작하면 내 책장의 진짜 책으로(2026-12-09 팀장님 「모소의 아침도 읽기 시작하면 홈에서 읽는 중으로도, 함께에도」) — 처음 펼칠 때 S.books에 한 권(b.mo=1, 진도는 % 단위),
+//   진도는 이북 장치가 남긴 칸(sbRead)에서 저절로: 늘어날 때만 b.page·오늘 읽은 기록(logPages·mark)·저장 → 「함께」 책읽기 칸은 읽는 책 진도처럼 저절로 올라감
+const MO_COVER="https://susinmasters-create.github.io/susin/manual/img/cover.jpg";   // 게시판 표지는 https 주소만 받음
+const moEntry=()=>S.books.find(b=>b.mo);
+const moPct=()=>{ const {n,tot,last}=sbRead(); return Math.min(100,Math.max(tot?Math.round(n/tot*100):0,last&&last.p||0)); };
+function moStart(){ if(!GEN) return null; let b=moEntry(); if(b) return b;
+  b={id:uid(),mo:1,title:SUSIN_BOOK,authors:["임요한"],publisher:"수신록",cover:MO_COVER,unit:"pct",page:moPct(),total:100,status:"읽는 중",started:today(),description:"뿌리부터 자라는 사범의 성찰·독서·인문학, 그리고 AI 시대 — 수신록 상세 매뉴얼"};
+  S.books.push(b); if(!S.books.some(x=>x.id===S.settings.currentBook&&bkOpenNow(x))) S.settings.currentBook=b.id; save(); return b; }
+function moSync(){ const b=moEntry(); if(!b||b.status!=="읽는 중") return false; const p=moPct(); if(p<=(+b.page||0)) return false; logPages(b,+b.page||0,p); b.page=p; mark("book"); save(); return true; }
+// 새 창(↗)에서 읽고 돌아와도 진도가 맞게 — 앱으로 돌아올 때 한 번
+addEventListener("visibilitychange",()=>{ if(!document.hidden&&GEN&&!$("#sbkview")) try{ if(moSync()) render(); }catch(_){} });
 // 앱 안에서 책 읽기(2026-12-09 팀장님 「클릭하면 바로 책을 읽도록 → 읽은 분량 자동 표기」) — 같은 주소의 manual/book.html을 화면 가득 틀로, 이북 장치가 남기는 칸을 3초마다 읽어 위 줄에 표시, 닫으면 띠를 다시 그림
-function sbkOpen(){ actHit("book"); if($("#sbkview")) return; const {last}=sbRead();
+function sbkOpen(){ actHit("book"); if($("#sbkview")) return; const {last}=sbRead(); moStart();
   const ov=document.createElement("div"); ov.id="sbkview"; ov.className="newsview sbkview"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","『"+SUSIN_BOOK+"』 읽기");
   ov.innerHTML=`<div class="sbkbar"><button type="button" class="sbkx" data-x aria-label="책 닫기" title="닫기 (Esc)">‹ 수신록</button><b class="sbkbt">『${SUSIN_BOOK}』</b><span class="sbkpr" id="sbkpr"></span><a class="sbknew" href="manual/book.html${last?"#resume":""}" target="_blank" rel="noopener" title="새 창에서 읽기">↗</a></div><iframe src="manual/book.html${last?"#resume":""}" title="『${SUSIN_BOOK}』"></iframe>`;
   document.body.appendChild(ov); document.documentElement.classList.add("sbk-open"); try{ ovPush(); }catch(_){}
   const paint=()=>{ const {n,tot,last}=sbRead(), el=$("#sbkpr"); if(el) el.innerHTML=tot?`<i><s style="width:${Math.max(Math.round(n/tot*100),last&&last.p||0)}%"></s></i>읽은 장 <b>${n}</b>/${tot}${last&&last.p!=null?` · ${last.p}%`:""}`:""; };
-  paint(); const iv=setInterval(paint,3000);
-  const close=()=>{ clearInterval(iv); ov.remove(); document.documentElement.classList.remove("sbk-open"); removeEventListener("keydown",k,true); try{ render(); }catch(_){} };
+  paint(); const iv=setInterval(()=>{ paint(); moSync(); },3000);
+  const close=()=>{ clearInterval(iv); moSync(); ov.remove(); document.documentElement.classList.remove("sbk-open"); removeEventListener("keydown",k,true); try{ render(); }catch(_){} };
   const k=e=>{ if(e.key==="Escape"&&$("#sbkview")){ e.preventDefault(); e.stopImmediatePropagation(); close(); } };
   ov.querySelector("[data-x]").onclick=close; addEventListener("keydown",k,true);
   ov.querySelector("iframe").addEventListener("load",function(){ try{ this.contentWindow.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!this.contentDocument.querySelector(".show,[open],.open")) close(); }); }catch(_){} }); }
