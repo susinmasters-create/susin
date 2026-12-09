@@ -10794,7 +10794,11 @@ function brdDaysHtml(L){ const g=new Map(); for(const p of L){ const d=brdDateOf
 const bkKey=p=>String(p.title||"").normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase();
 function brdBooks(){ const m=new Map(); const add=(p,f)=>{ const k=bkKey(p); if(!k) return; if(!m.has(k)) m.set(k,{key:k,title:p.title,author:p.kind==="reading"?p.body:p.tag,img:"",readers:[],reviews:[],last:""}); const b=m.get(k); if(!b.img&&p.img) b.img=p.img; if(!b.img){ const c=bkCovMap()[k]; if(c) b.img=c; } if(!b.author) b.author=p.kind==="reading"?p.body:p.tag; b[f].push(p); const t=String(p.updated||p.created||""); if(t>b.last) b.last=t; };
   BRD.reading.forEach(p=>add(p,"readers")); BRD.posts.forEach(p=>add(p,"reviews"));
+  for(const b of m.values()) b.readers=rdDedup(b.readers);   // 2026-12-09 팀장님: 같은 별명(다른 계정·다른 기기로 꽂은 같은 책)은 더 많이 읽은 한 줄만
   return [...m.values()].sort((a,b)=>b.readers.length-a.readers.length||b.last.localeCompare(a.last)); }
+function rdDedup(L){ const by=new Map(); for(const p of L){ const k=String(p.nick||"").trim().toLowerCase()||("u:"+(p.uid||p.pid||Math.random())), o=by.get(k);
+  if(!o||rdPct(p)>rdPct(o)||(rdPct(p)===rdPct(o)&&String(p.updated||p.created||"")>String(o.updated||o.created||""))) by.set(k,p); }
+  return L.filter(p=>[...by.values()].includes(p)); }
 const rdPct=p=>{ const n=parseInt(String(p.tag||"").split("|")[0],10); return isNaN(n)?0:Math.max(0,Math.min(100,n)); };
 const rdText=p=>String(p.tag||"").split("|")[1]||"";
 const bkCovHtml=(b,cls)=>b.img?`<img class="${cls}" src="${esc(b.img)}" alt="" loading="lazy">`:`<span class="${cls} blank">${esc(String(b.title||"").slice(0,14))}</span>`;
