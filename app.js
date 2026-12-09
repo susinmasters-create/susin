@@ -65,6 +65,11 @@ const GQ_QUESTIONS=["오늘 아침 내 마음의 날씨는 어떤가요?","요�
 const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 자기를 아끼고 사랑할 줄 아는 사람만이 남도 사랑하고 이롭게 할 수 있다.","나를 믿고 소중히 아끼는 마음이에요."],["주도성","솔선수범","率先垂範","남보다 앞장서서 행동하여 모범을 보임.","시키기 전에 스스로 먼저 하는 힘이에요."],["용기","외유내강","外柔內剛","겉은 부드러우나 속마음은 단단한 심성.","두려워도 한 번 더 해 보는 마음이에요."],["열정","칠전팔기","七顚八起","실패를 거듭하여도 굴하지 않고 다시 일어섬.","넘어져도 다시 일어나 온 힘을 다하는 마음이에요."],["예의","선례후학","先禮後學","먼저 예의를 배우고 나중에 학문을 배운다.","바른 말과 행동으로 상대를 존중하는 거예요."],["감사","음수사원","飮水思源","물을 마실 때 그 근원을 생각한다 — 받은 은혜를 잊지 않음.","고마움을 알고 말과 행동으로 전하는 거예요."],["인내","고진감래","苦盡甘來","고생 끝에 낙이 온다.","힘들어도 참고 끝까지 해내는 힘이에요."],["극기","자승자강","自勝者强","남을 이기는 자는 힘이 있고, 자신을 이기는 자가 진정 강하다.(노자 도덕경)","어제의 나를 이기는 진짜 강한 힘이에요."],["정의","행즉사의","行則思義","행동할 때는 그것이 옳은지를 먼저 생각한다.","옳은 것을 먼저 생각하고 행동하는 거예요."],["정직","정정당당","正正堂堂","숨기거나 속이지 않아 바르고 떳떳함.","보는 사람이 없어도 바르게 행동하는 거예요."],["봉사","상애상조","相愛相助","서로 사랑하고 서로 도움. 봉사는 여기서 시작된다.","바라는 것 없이 먼저 돕는 마음이에요."],["사랑","애인여기","愛人如己","남을 내 몸처럼 사랑한다.","마음을 표현해 서로를 아끼는 거예요."]],"홍익":[["긍지·자부심","우공이산","愚公移山","굳센 의지로 밀고 나가면 산도 옮길 수 있다.","노력한 나를 자랑스럽게 여기는 마음이에요."],["도덕성","대의명분","大義名分","사람으로서 마땅히 지켜야 할 바른 도리.","모두를 위해 지켜야 할 바른 도리예요."],["배려","역지사지","易地思之","다른 사람의 입장에서 생각한다.","다른 사람의 입장에서 생각하는 마음이에요."],["책임감","언행일치","言行一致","말과 행동이 하나가 된다.","말한 것을 끝까지 지키고 해내는 거예요."],["존경","존사애제","尊師愛弟","스승을 공경하고 제자를 사랑한다.","스승과 친구의 좋은 점을 높이는 마음이에요."],["겸손·겸양","겸양지덕","謙讓之德","자신을 낮추고 남을 존중하는 미덕.","나를 낮추고 남을 높이는 마음이에요."],["용서","서이해지","恕而解之","상대를 이해하고 미움을 품지 않으며, 용서로 마음의 매듭을 푼다.","실수를 이해하고 마음의 매듭을 푸는 거예요."],["우정","붕우유신","朋友有信","친구 사이에는 믿음이 있어야 한다.","친구와 서로 아끼며 함께 크는 마음이에요."],["정의","사불범정","邪不犯正","그릇된 것은 바름을 이기지 못한다.","모두에게 옳은 쪽을 함께 고르는 거예요."],["정직","무신불립","無信不立","믿음이 없으면 설 수 없다 — 참말이 믿음을 만든다.","서로 믿을 수 있게 참말을 하는 거예요."],["공평","아심여칭","我心如秤","내 마음은 저울과 같아 어느 쪽으로도 치우치지 않는다.","어느 쪽으로도 치우치지 않는 마음이에요."],["협동","십시일반","十匙一飯","열 사람이 한 숟가락씩 보태면 한 사람의 밥이 된다 — 작은 힘도 모으면 큰 도움이 됨.","여럿이 힘을 모아 함께 해내는 거예요."]]};
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
+ {id:"2026-12-09b",date:"2026년 12월 9일",title:"감정카드로 마음에 이름 붙이기",items:[
+  ["🪞","일기에 「내 마음」 감정카드","일기 머리의 기분 그림 대신 「내 마음」을 누르면 감정 낱말 카드 아흔 장 남짓이 펼쳐져요. 가장 가까운 카드, 마음의 크기, 바라는 것, 작은 한 걸음 — 네 칸이면 1분이면 돼요. 더 들여다보고 싶은 날만 몸의 느낌과 떠오른 생각을 펼쳐요. 「일기에 이어 쓰기」를 누르면 첫 문장도 놓아 드려요.",""],
+  ["🤲","「마음 헤아리기」","오늘 만난 제자·학부모·동료의 마음을 카드로 짐작해 보고, 내일 건넬 한마디를 얻어요. 이름은 적지 않아요.",""],
+  ["📈","「마음 흐름」","최근 7일·30일·90일 동안 내 마음이 어떻게 흘러왔는지 막대로 이어 보여요. 덜 힘들었던 날과 자주 만난 바람을 찾아 플래너에 한 걸음을 적을 수 있어요. 점수가 아니니 일주일에 한 번이면 충분해요. 감정카드는 나만 보고, 「함께」에도 AI에도 보내지 않아요.",""],
+  ["🥋","태권도로 하는 한 걸음","작은 한 걸음마다 태권도 동작이 하나씩 있어요. 화에는 숨에 맞춘 느린 태극 1장, 긴장에는 아는 품새 한 번, 지친 날엔 숨차지 않게 5분만. 『모소의 아침』에 수련 지도법과 상담 장면도 실었어요.",""]]},
  {id:"2026-12-09",date:"2026년 12월 9일",title:"책을 이북처럼 읽어요",items:[
   ["📖","설정 맨 위에 책이 있어요","상세 매뉴얼 책의 이름을 『모소의 아침』으로 새로 짓고 설정 맨 위에 두었어요. 모소대나무처럼 뿌리부터 자라는 사범의 아침을 담았어요. 다 읽은 장 수와 지난번 읽던 곳이 보여서, 「이어 읽기」를 누르면 그 자리부터 바로 이어 읽어요.",""],
   ["🔖","책갈피·밑줄·메모·찾기","웹으로 읽을 때 위 띠의 「책갈피」로 읽던 자리를 꽂고, 글을 고르면 네 가지 색 밑줄과 메모를 남길 수 있어요. 「찾기」로 책 안의 말을 찾고, 글자 크기와 밤 화면도 바꿔요. 남긴 것은 「내 표시」에 모여요.",""]]},
@@ -3457,6 +3462,210 @@ async function dShareToggle(){ const d=diaryDate, e=dEntry(d,true), cur=dCur(); 
   if(!on){ toast("이날 일기는 다시 나만 봐요 — 게시판에서 내려요"); try{ brdTakeDown(); }catch(_){} return; }
   if(!dShareText(e)) return toast("일기를 쓰면 「함께」 게시판(감사일기 칸)에 올라가요");
   try{ await brdPublishNow("dy-"+d); }catch(_){} }
+// ───────── 감정카드(2026-12-09 팀장님 「일기 감정 아이콘 오른쪽에 감정카드」 → 「감정카드가 있으면 감정 아이콘은 필요 없고, 내 마음·마음 헤아리기를 나란히」) ─────────
+// 심리학 전문가 검토: 이름 붙이기(Lieberman 외 2007) · 감정 세분화(Kashdan·Barrett·McKnight 2015) · 무드 미터(Brackett, RULER) · 느낌과 바람(NVC, Rosenberg)
+//  · 겉 마음/속 마음(정서중심치료 Greenberg — 묻기만, 「화가 맞아요」도 늘) · 몸·생각 한 문장(인지행동치료 사고 기록 — 반박·왜곡 이름표 없음) · 공감 짐작(정신화)
+// 저장 칸 S.diary[날짜].fc = {w:[낱말…](첫째가 가장 큰 마음), i:세기1~5, b:몸 자리, u:화 아래 마음("="=화가 맞아요), n:[바람], s:무슨 일, th:떠오른 생각, a:한 걸음 id, i2:다시 잰 세기,
+//   o:{who:관계 id, w:[], n:[]}(마음 헤아리기 — 이름은 적지 않음), t}. 일기와 같은 칸이라 합치기·지우기·연결 끊기 그대로. 「함께」 게시판·AI로는 보내지 않음
+const FC_SIDES=[["down","힘든 마음"],["up","좋은 마음"]];
+// 낱말 = 전문가 검토판, 그림 = 유니코드 표준 이모지(전문가가 CLDR 이름으로 고름 — 기도로 읽히는 🙏·비웃음 🙄😏 등은 뺌). 그림은 늘 낱말과 함께, 화면 읽기에는 낱말만
+const FC_G=[
+ {k:"anger",side:"down",t:"화나고 답답한",c:"#c4553a",e:"😠",w:[["화나는","😠"],["열 받는","😡"],["욱하는","🌋"],["짜증 나는","😤"],["약 오르는","💢"],["분한","😣"],["억울한","⚖️"],["답답한","🧱"],["언짢은","😒"],["성가신","🦟"],["샘나는","💚"]]},
+ {k:"fear",side:"down",t:"불안하고 긴장되는",c:"#c98a2b",e:"😟",w:[["불안한","😰"],["걱정되는","😟"],["긴장되는","😬"],["초조한","⏳"],["조급한","⏰"],["두려운","😨"],["겁나는","🫨"],["신경 쓰이는","🫤"],["찜찜한","🌫️"],["막막한","🏜️"],["부담스러운","🏋️"]]},
+ {k:"sad",side:"down",t:"슬프고 서운한",c:"#5f88b8",e:"😢",w:[["슬픈","😢"],["서운한","🙁"],["섭섭한","😔"],["속상한","😖"],["실망스러운","😞"],["아쉬운","🍂"],["씁쓸한","🥲"],["허탈한","🫗"],["외로운","👤"],["허전한","🕳️"],["울적한","🌧️"],["그리운","💭"],["절망스러운","🌑"]]},
+ {k:"tired",side:"down",t:"지치고 기운 없는",c:"#7d8a96",e:"😩",w:[["지친","😩"],["피곤한","😪"],["힘든","😓"],["무기력한","🪫"],["맥 빠지는","🫠"],["의욕이 없는","😑"],["의기소침한","🥀"],["마음이 무거운","🪨"],["지루한","🥱"],["귀찮은","🛌"]]},
+ {k:"shame",side:"down",t:"당황하고 부끄러운",c:"#a06a9a",e:"😳",w:[["당황스러운","😲"],["혼란스러운","😵‍💫"],["어쩔 줄 모르는","🫢"],["어색한","😅"],["민망한","🫣"],["창피한","🙈"],["부끄러운","😳"],["초라한","🫥"],["미안한","🙇"],["마음에 걸리는","🪝"],["후회되는","⏪"]]},
+ {k:"joy",side:"up",t:"기쁘고 힘이 나는",c:"#d9962c",e:"😄",w:[["기쁜","😄"],["즐거운","😆"],["신나는","🥳"],["뿌듯한","🏅"],["자랑스러운","🏆"],["설레는","💓"],["기대되는","🎁"],["자신감이 생기는","💪"],["의욕이 솟는","🔥"],["활기찬","☀️"],["희망찬","🌅"]]},
+ {k:"warm",side:"up",t:"고맙고 따뜻한",c:"#c9734f",e:"🥰",w:[["고마운","💐"],["따뜻한","☕"],["반가운","👋"],["든든한","🤝"],["뭉클한","💗"],["감동한","🥹"],["흐뭇한","😊"],["정다운","🫂"],["애틋한","🫶"]]},
+ {k:"calm",side:"up",t:"차분하고 편안한",c:"#6f9a62",e:"😌",w:[["편안한","🛋️"],["평온한","🕊️"],["차분한","🍵"],["안심되는","😌"],["홀가분한","🎈"],["후련한","🌬️"],["여유로운","🍃"],["느긋한","🐢"],["만족스러운","✅"],["개운한","🚿"]]},
+ {k:"flow",side:"up",t:"몰입하고 궁금한",c:"#4f86a0",e:"🤩",w:[["몰두하는","🥋"],["집중되는","🎯"],["호기심이 생기는","🔍"],["흥미진진한","🤩"],["재미있는","😁"],["영감을 받은","💡"],["생기가 도는","🌱"],["감탄스러운","🌌"]]}];
+const FC_INT=["살짝","조금","꽤","많이","아주 크게"];
+// 바람(욕구) — 누구에게나 있는 바람(방법이 아니라 — 「학부모가 나를 존중해 주기」는 방법, 바람은 「존중」)
+const FC_NEEDS=[["쉼·회복","몸과 마음이 쉬고 다시 채워지기"],["몸의 건강","아프지 않고 힘이 있는 몸"],["안전·안정","걱정 없이 기댈 수 있는 상태"],["존중·인정","내 수고와 존재가 귀하게 여겨지기"],["이해받기·공감","내 사정과 마음을 알아주기"],["함께함·소속","혼자가 아니라 함께라는 느낌"],["배움·성장","어제보다 자라는 것"],["스스로 정하기","내 일을 내가 고르고 정하기"],["의미·보람","하는 일이 뜻있다는 느낌"],["질서·예측","계획대로, 미리 알 수 있게"],["믿음·정직","서로 믿고 솔직하게"],["공정함","고르고 바르게 대접받기"],["보탬이 되기","누군가에게 도움이 되기"],["잘 해내기","맡은 일을 해낼 수 있다는 느낌"],["재미·여유","웃고 쉬어 갈 틈"],["마음의 평화","속이 고요하고 편안한 것"]];
+const FC_NEED_HINT={절망스러운:["안전·안정","이해받기·공감"],억울한:["공정함","존중·인정"],분한:["공정함","존중·인정"],서운한:["이해받기·공감","존중·인정"],섭섭한:["이해받기·공감","함께함·소속"],외로운:["함께함·소속"],그리운:["함께함·소속"],지친:["쉼·회복"],피곤한:["쉼·회복"],힘든:["쉼·회복"],불안한:["안전·안정"],걱정되는:["안전·안정"],막막한:["질서·예측","잘 해내기"],조급한:["질서·예측"],초라한:["존중·인정"],미안한:["믿음·정직"],뿌듯한:["잘 해내기","의미·보람"],자랑스러운:["잘 해내기","의미·보람"],고마운:["보탬이 되기","함께함·소속"],든든한:["함께함·소속","안전·안정"],편안한:["마음의 평화"],평온한:["마음의 평화"]};
+const FC_ACT={
+ anger:[["br","숨 고르기 1분","4초 들이쉬고 6초 내쉬기를 1분 — 날숨을 길게"],["slow","천천히 걷기","10분 천천히 걷기 (세게 치거나 쏟아내면 화가 더 커질 수 있어요)"],["far","한 줄 쓰기","「한 달 뒤의 내가 보면?」 — 바꿀 수 있는 일이면 「내일 건넬 부탁 한 문장」"]],
+ fear:[["br","숨 고르기 1분","4초 들이쉬고 6초 내쉬기를 1분"],["one","할 수 있는 것 하나","걱정을 적고, 그중 내가 할 수 있는 것 하나만 고르기"],["todo","내일 할 일 적고 자기","머릿속에 맴도는 일을 적어 두면 잠들기 쉬웠다는 연구가 있어요"]],
+ sad:[["kind","나에게 한마디","「{만}. 누구라도 그랬을 거야.」"],["tell","한마디 건네기","도반이나 가족에게 짧게 말 걸기"],["tea","따뜻한 차 한 잔","몸을 데우며 잠깐 쉬어 가기"]],
+ tired:[["drop","하나 내려놓기","오늘 할 일 하나를 내일로 미루거나 내려놓기"],["bed","일찍 눕기","오늘은 30분 일찍 눕기"],["str","물 한 잔·스트레칭","물 한 잔 마시고 어깨·목을 천천히 풀기"],["new","새로운 것 하나","지루할 때는 쉼보다 자극이 필요해요 — 안 해 본 동작 하나, 다른 길로 걷기"]],
+ shame:[["jr","후배에게 하듯","같은 일을 겪은 후배에게 해 줄 말을 나에게 하기"],["learn","배운 점 한 줄","무엇을 배웠는지 한 줄 — 다음엔 어떻게 할까"],["sorry","사과 한마디 준비","미안한 일이면 건넬 사과를 한 문장으로"]],
+ up:[["sav","다시 떠올리기","그 순간을 잠깐 다시 떠올리며 머물기"],["share","누군가에게 이야기하기","좋았던 일을 가족·도반에게 나누기"],["thank","고마운 사람에게 전하기","그 마음을 만든 사람에게 한마디"]]};
+["joy","warm","calm","flow"].forEach(k=>FC_ACT[k]=FC_ACT.up.slice());
+// 태권도 수련으로 한 걸음(2026-12-09 운동심리 패널) — 화·긴장은 각성을 낮추고, 지침은 숨차지 않게, 좋은 마음은 정확도·나눔으로
+Object.entries({
+ anger:["숨에 맞춘 태극 1장","반 속도로, 동작마다 길게 내쉬기 — 화가 2쯤 내려온 뒤에야 미트를 잡아요"],
+ fear:["아는 품새 한 번","익숙한 품새를 정해진 속도로 끝까지 — 떨림은 몸이 준비하는 신호예요"],
+ sad:["구령 맞춰 기본동작","수련생들과 소리를 맞춰 지르기 스무 번 — 말하지 않아도 함께예요"],
+ tired:["5분만 움직이기","숨이 차지 않게 스텝과 앞차기 열 번, 5분 뒤 크기를 다시 재요"],
+ shame:["할 줄 아는 동작 세 번","이미 잘하는 동작을 골라 세 번 해내요 — 작은 성공이 마음을 세워요"],
+ joy:["미트 정확히 열 번","신나는 힘을 정확도에 — 끝나면 좋았던 한 장면을 떠올려요"],
+ warm:["후배 품새 봐 주기","한 사람의 품새를 봐 주고 잘한 점 하나를 꼭 말해요"],
+ calm:["한 발 앞차기, 3초 멈춤","균형을 잡고 멈춰 서서 고른 숨을 느껴요"],
+ flow:["두 각도로 차 보기","한 동작을 각도를 바꿔 차 보고 무엇이 다른지 찾아요"]
+}).forEach(([k,[t,d]])=>FC_ACT[k].push(["tkd","🥋 "+t,d]));
+const FC_BODY=["머리","목·어깨","가슴","배","손·주먹","온몸","잘 모르겠어요"];
+const FC_UNDER=["서운한","걱정되는","부끄러운","지친"];
+const FC_WHO=[["stu","제자",0],["par","학부모",1],["col","동료",1],["fam","가족",0]];   // 셋째 = 높여 말하기
+const FC_TXT={
+ intro:"오늘 하루, 마음에 이름을 붙여 봐요. 1분이면 충분해요. 더 들여다보고 싶으면 ▾를 펼쳐요. 맞고 틀린 마음은 없어요.",
+ first:"① 가장 가까운 카드 한 장 ② 얼마나 큰지 ③ 이 마음이 바라는 것 ④ 작은 한 걸음. 맞는 답은 없어요.",
+ despair:"많이 막막하고 절망스러운 날이네요. 혼자 견디지 않아도 돼요. 죽고 싶다는 생각까지 든다면 <b>109</b>(24시간 자살예방 상담전화)에 이야기해 주세요. 지금 위험하다면 <b>119·112</b>.",
+ youMe:"헤아리기 전에, 지금 내 마음은 어때요?",
+ youPriv:"제자·학부모의 이름이나 누구인지 알 수 있는 일은 적지 않아요. 짐작은 사실이 아니에요.",
+ youIntro:"오늘 만난 사람의 마음을 카드로 짐작해 봐요. 이름은 적지 않아요.",
+ flowIntro:"감정카드를 남긴 날의 가장 큰 마음을 이어 봤어요. 좋고 나쁨을 매기는 게 아니라, 흐름을 알아차리는 자리예요. 힘든 마음도 그대로 남겨야 흐름이 보여요. 좋은 날만 고를 필요는 없어요.",
+ youFirst:"오늘은 내 마음부터 돌봐요. 마음 헤아리기는 내일 해도 좋아요.",
+ youEnd:"실제 마음은 다를 수 있어요. 물어서 확인해요. 그분의 마음을 헤아리는 것과, 그 마음을 내가 다 책임지는 것은 달라요. 헤아려 본 것만으로도 좋은 지도자의 한 걸음이에요.",
+ care:"최근 두 주 동안 힘든 마음이 자주, 크게 찾아왔네요. 진단이 아니라, 그동안 고른 카드를 보고 드리는 안내예요. 몸을 다치면 치료받듯, 마음이 오래 무거울 때도 누군가와 나누면 도움이 돼요.<br>· 정신건강 위기상담 <b>1577-0199</b> (24시간)<br>· 죽고 싶다는 생각이 들 만큼 힘들면 <b>109</b> 자살예방 상담전화 (24시간)<br>· 지금 위험하다면 <b>119·112</b>",
+ help:"마음이 오래 무겁거나 혼자 견디기 어려우면 전문가와 이야기해 보세요. 정신건강 위기상담 <b>1577-0199</b>(24시간) · 죽고 싶다는 생각이 들 만큼 힘들면 자살예방 상담전화 <b>109</b>(24시간) · 지금 위험하다면 <b>119·112</b>. 가까운 정신건강복지센터나 병원 상담도 있어요."};
+const FC_ALL=FC_G.flatMap(g=>g.w.map(([w,e])=>({w,e,g})));
+const fcOf=w=>FC_ALL.find(x=>x.w===w)||null;
+const fcEmo=w=>(fcOf(w)||{}).e||"";
+const fcWho=k=>(FC_WHO.find(x=>x[0]===k)||[k,"",0]);
+let FC=null;   // 열린 창의 고르는 중인 값
+// 일기 머리: 날씨 다음에 「내 마음」·「마음 헤아리기」 두 단추(기분 아이콘 대신)
+function fcBtn(d,e){ const f=e.fc||{}, w=f.w&&f.w[0], x=w&&fcOf(w), o=f.o&&f.o.w&&f.o.w.length?f.o:null, ox=o&&fcOf(o.w[0]);
+  const me=`<button type="button" class="fcbtn ${x?"on":""}" style="--c:${x?x.g.c:"var(--faint)"}" onclick="fcOpen('${d}','me')" title="${x?"내 마음 — "+esc(f.w.join(", "))+" (눌러서 보기·바꾸기)":"내 마음 — 감정카드로 지금 마음에 이름 붙이기"}" aria-label="내 마음${x?" "+esc(f.w.join(", ")):""}">${x?`<span class="fcbe" aria-hidden="true">${x.e}</span><span class="fcbw">${esc(w)}${f.w.length>1?`<small>+${f.w.length-1}</small>`:""}</span>`:`<span class="fcbe" aria-hidden="true">🪞</span><span class="fcbw">내 마음</span>`}</button>`;
+  const you=`<button type="button" class="fcbtn you ${ox?"on":""}" style="--c:${ox?ox.g.c:"var(--faint)"}" onclick="fcOpen('${d}','you')" title="마음 헤아리기 — 오늘 만난 사람의 마음을 카드로 짐작하기" aria-label="마음 헤아리기${ox?" "+esc(fcWho(o.who)[1]+" "+o.w.join(", ")):""}">${ox?`<span class="fcbe" aria-hidden="true">${ox.e}</span><span class="fcbw">${esc(fcWho(o.who)[1]||"헤아림")}</span>`:`<span class="fcbe" aria-hidden="true">🤲</span><span class="fcbw">마음 헤아리기</span>`}</button>`;
+  return `<span class="fcbtns">${me}${you}</span>`; }
+function fcOpen(d,mode){ d=d||diaryDate; const e=dEntry(d,false), f=e.fc||{};
+  FC={d,mode:["you","flow"].includes(mode)?mode:"me",fr:30,pick:"",side:(f.w&&f.w[0]&&fcOf(f.w[0])?.g.side)||"down",g:null,w:[...(f.w||[])],i:f.i||0,b:f.b||"",u:f.u||"",n:[...(f.n||[])],s:f.s||"",th:f.th||"",a:f.a||"",dn:!!f.dn,i2:f.i2||0,more:localStorage.getItem("seojae-gen.fcMore")==="1",skipMe:false,o:{who:(f.o&&f.o.who)||"",w:[...((f.o&&f.o.w)||[])],n:[...((f.o&&f.o.n)||[])]},dirty:false};
+  FC.oside=(FC.o.w[0]&&fcOf(FC.o.w[0])?.g.side)||"down";
+  fcSideSync();
+  $("#fcview")?.remove(); const ov=document.createElement("div"); ov.id="fcview"; ov.className="newsview ssview fcview";
+  ov.innerHTML=`<article class="newscard fccard" role="dialog" aria-modal="true" aria-labelledby="fch"></article>`;
+  document.body.appendChild(ov); ovPush(); try{ actHit("feel"); }catch(_){}
+  const k=ev=>{ if(ev.key==="Escape"){ ev.preventDefault(); ev.stopImmediatePropagation(); fcClose(); } };
+  ov._k=k; addEventListener("keydown",k,true);
+  ov.addEventListener("click",ev=>{ if(ev.target===ov) fcClose(); });
+  fcPaint(); }
+function fcSideSync(){ const s=FC.mode==="me"?FC.side:FC.oside; if(!FC.g||FC_G.find(g=>g.k===FC.g)?.side!==s) FC.g=FC_G.find(g=>g.side===s).k; }
+function fcClose(save){ const ov=$("#fcview"); if(!ov) return; if(save!==false&&FC&&FC.dirty) fcSave(true); removeEventListener("keydown",ov._k,true); ov.remove(); FC=null; }
+function fcSave(quiet){ if(!FC) return; const e=dEntry(FC.d,true), cur=FC.d===diaryDate?dCur():null; if(cur!=null){ clearTimeout(dLineT); e.line=cur; }
+  const o=FC.o.w.length?{who:FC.o.who,w:FC.o.w,n:FC.o.n}:null;
+  if(!FC.w.length&&!o){ delete e.fc; }
+  else e.fc=Object.fromEntries(Object.entries({w:FC.w,i:FC.i||0,b:FC.b,u:FC.u,n:FC.n,s:FC.s.trim().slice(0,200),th:FC.th.trim().slice(0,200),a:FC.a,dn:FC.a&&FC.dn?1:0,i2:FC.a&&FC.dn?FC.i2||0:0,o,t:new Date().toISOString()}).filter(([,v])=>v&&(!Array.isArray(v)||v.length)));
+  FC.dirty=false; dTouch(FC.d); if(!quiet) toast(FC.w.length||o?"마음을 남겼어요":"감정카드를 비웠어요"); if(tab==="diary") render(); }
+function fcSet(k,v){ if(!FC) return; FC[k]=v; if(k!=="mode") FC.dirty=true; else if(v!=="flow") fcSideSync(); fcPaint(); }
+function fcSide(s){ if(FC.mode==="me") FC.side=s; else FC.oside=s; FC.g=FC_G.find(g=>g.side===s).k; fcPaint(); }
+function fcPick(w){ if(!FC) return; const me=FC.mode==="me", L=me?FC.w:FC.o.w, max=me?3:2, i=L.indexOf(w);
+  if(i>=0) L.splice(i,1); else { if(L.length>=max) return toast(me?"카드는 세 장까지 골라요 — 하나를 빼고 골라 주세요":"헤아리는 카드는 두 장까지예요"); L.push(w); }
+  if(me&&!(FC.w[0]&&fcOf(FC.w[0])?.g.k==="anger")) FC.u="";
+  FC.dirty=true; fcPaint(); }
+function fcTop(w){ if(!FC) return; const i=FC.w.indexOf(w); if(i>0){ FC.w.splice(i,1); FC.w.unshift(w); FC.dirty=true; fcPaint(); } }
+function fcTog(k,v,max){ if(!FC) return; const L=k==="on"?FC.o.n:FC[k], i=L.indexOf(v); if(i>=0) L.splice(i,1); else { if(L.length>=max) L.shift(); L.push(v); } FC.dirty=true; fcPaint(); }
+const fcChip=(w,on,act,cls="")=>{ const x=fcOf(w)||{e:"",g:{c:"var(--sepia)"}}; return `<button type="button" class="fcc ${cls} ${on?"on":""}" style="--c:${x.g.c}" aria-pressed="${on}" onclick="${act}"><span class="fce" aria-hidden="true">${x.e}</span><span>${esc(w)}</span></button>`; };
+function fcMonth(d){ const ym=d.slice(0,7), cnt={}; let days=0;
+  for(const [k,e] of Object.entries(S.diary||{})) if(k.startsWith(ym)&&e.fc&&e.fc.w&&e.fc.w.length){ days++; e.fc.w.forEach(w=>cnt[w]=(cnt[w]||0)+1); }
+  const srt=side=>Object.entries(cnt).filter(([w])=>fcOf(w)?.g.side===side).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  return {days,kinds:Object.keys(cnt).length,top:[...srt("up"),...srt("down")]}; }
+// 안전 안내(전문가 검토): 최근 14일 가운데 감정카드를 남긴 날이 5일 이상이고, 그 절반 넘게 가장 큰 마음이 힘든 마음·세기 4~5 → 한 번 띄우고 14일 쉼(닫을 수 있음). 일기 글은 훑지 않음
+function fcHeavy(){ const t=new Date(today()+"T12:00"); let rec=0,n=0;
+  for(let i=0;i<14;i++){ const k=new Date(t-i*864e5), ds=`${k.getFullYear()}-${String(k.getMonth()+1).padStart(2,"0")}-${String(k.getDate()).padStart(2,"0")}`, f=S.diary?.[ds]?.fc;
+    if(f&&f.w&&f.w.length){ rec++; if(f.i>=4&&fcOf(f.w[0])?.g.side==="down") n++; } }
+  if(rec<5||n*2<=rec) return false; const seen=+localStorage.getItem("seojae-gen.fcCare")||0; return Date.now()-seen>14*864e5; }
+function fcCareX(){ try{ localStorage.setItem("seojae-gen.fcCare",String(Date.now())); }catch(_){} $("#fcview .fccare")?.remove(); }
+function fcNeedsSorted(W){ const pri=[...new Set(W.flatMap(w=>FC_NEED_HINT[w]||[]))]; return [...FC_NEEDS].sort((a,b)=>(pri.includes(a[0])?pri.indexOf(a[0]):99)-(pri.includes(b[0])?pri.indexOf(b[0]):99)); }
+function fcMan(w){ const t=String(w||""), l=t.slice(-1); const stem=l==="한"?t.slice(0,-1)+"할":l==="운"?t.slice(0,-1)+"울":l==="픈"?t.slice(0,-1)+"플":""; return stem?stem+" 만했어":"그럴 만했어"; }
+function fcFirstHtml(){ try{ if(localStorage.getItem("seojae-gen.fcFirst")) return ""; }catch(_){ return ""; } return `<div class="fcfirst" role="note">${FC_TXT.first} <button type="button" class="fclink" onclick="try{localStorage.setItem('seojae-gen.fcFirst','1')}catch(_){};fcPaint()">알겠어요</button></div>`; }
+function fcDelta(a,b){ return b<a?"조금 내려앉았네요.":b===a?"그대로예요. 이름을 붙인 것만으로도 충분해요.":"더 커졌다면 이 마음이 중요한 걸 알려 주는 중일 수 있어요. 오늘은 여기까지 해도 좋아요."; }
+function fcCards(L){ const s=FC.mode==="me"?FC.side:FC.oside, grp=FC_G.find(g=>g.k===FC.g)||FC_G[0];
+  return `<div class="fcside" role="tablist">${FC_SIDES.map(([k,t])=>`<button type="button" role="tab" aria-selected="${s===k}" onclick="fcSide('${k}')">${t}</button>`).join("")}</div>
+    <div class="fcgrp">${FC_G.filter(g=>g.side===s).map(g=>`<button type="button" class="${g.k===FC.g?"on":""}" style="--c:${g.c}" onclick="FC.g='${g.k}';fcPaint()"><span aria-hidden="true">${g.e}</span>${g.t}</button>`).join("")}</div>
+    <div class="fcgrid">${grp.w.map(([w])=>fcChip(w,L.includes(w),`fcPick('${w}')`,"fcard")).join("")}</div>`; }
+function fcPaint(){ const card=$("#fcview .fccard"); if(!card||!FC) return; const sc=card.scrollTop;
+  const me=FC.mode==="me", big=FC.w[0]&&fcOf(FC.w[0]), down=big&&big.g.side==="down";
+  const dd=new Date(FC.d+"T12:00"), dl=`${dd.getMonth()+1}월 ${dd.getDate()}일`; let n=0; const H=(t,sm)=>`<h4><b>${++n}</b>${t}${sm?` <small>${sm}</small>`:""}</h4>`;
+  let h=`<header class="fchead"><p class="newsk">감정카드 · ${dl}</p><h3 class="newst" id="fch">${me?"지금 마음에 이름 붙이기":FC.mode==="flow"?"내 마음은 어떻게 흘러왔을까":"그 사람의 마음 헤아리기"}</h3>
+    <div class="fcmode" role="tablist">${[["me","🪞 내 마음"],["you","🤲 마음 헤아리기"],["flow","📈 마음 흐름"]].map(([k,t])=>`<button type="button" role="tab" aria-selected="${FC.mode===k}" onclick="fcSet('mode','${k}')">${t}</button>`).join("")}</div>
+    <p class="mansub">${me?FC_TXT.intro:FC.mode==="flow"?FC_TXT.flowIntro:FC_TXT.youIntro}</p></header>`;
+  if(me){
+    const tray=FC.w.length?`<div class="fctray"><span class="fctl">고른 카드</span>${FC.w.map((w,i)=>`<span class="fctw">${fcChip(w,true,`fcPick('${w}')`)}${FC.w.length>1?(i===0?`<em class="fcbig">가장 큰 마음</em>`:`<button type="button" class="fcup" onclick="fcTop('${w}')" title="이 마음을 가장 큰 마음으로" aria-label="${esc(w)}을 가장 큰 마음으로">↑</button>`):""}</span>`).join("")}</div>${FC.w.length>1?`<p class="fchint">그중 가장 큰 마음은? 하나만 골라요(↑). 세기는 이 마음으로 재요.</p>`:""}`:"";
+    h+=`<section class="fcsec">${H("어떤 마음인가요?","가장 가까운 카드를 한두 장 · 세 장까지")}<p class="fchint">딱 맞지 않아도 괜찮아요. <button type="button" class="fclink" onclick="FC.more=true;fcPaint();setTimeout(()=>$('#fcview .fcmore')?.scrollIntoView({block:'start',behavior:'smooth'}),60)">이름이 안 떠오르면, 몸부터 골라 봐도 돼요 ▾</button></p>${fcFirstHtml()}${fcCards(FC.w)}${tray}</section>`;
+    if(FC.w.length){
+      h+=`<section class="fcsec">${H(`「${esc(FC.w[0])}」 마음은 얼마나 큰가요?`)}<div class="fcint">${[1,2,3,4,5].map(k=>`<button type="button" class="${FC.i===k?"on":""}" aria-pressed="${FC.i===k}" onclick="fcSet('i',${FC.i===k?0:k})"><i style="--n:${k}"></i>${FC_INT[k-1]}</button>`).join("")}</div>${FC.w.includes("절망스러운")&&FC.i>=4?`<div class="fccare" role="note">${FC_TXT.despair}</div>`:""}</section>`;
+      h+=`<section class="fcsec">${H("이 마음이 바라는 것","두 가지까지")}<p class="fchint">${down?"마음은 무언가가 필요하다고 알려 줘요. 어떤 바람이 채워지지 않았나요?":"어떤 바람이 채워져서 이런 마음일까요?"}</p><div class="fcrow">${fcNeedsSorted(FC.w).map(([k,t])=>`<button type="button" class="fcn ${FC.n.includes(k)?"on":""}" aria-pressed="${FC.n.includes(k)}" title="${esc(t)}" onclick="fcTog('n','${k}',2)">${k}</button>`).join("")}</div></section>`;
+      h+=`<details class="fcmore" ${FC.more?"open":""} ontoggle="FC.more=this.open;try{localStorage.setItem('seojae-gen.fcMore',this.open?'1':'0')}catch(_){}"><summary>더 들여다보기 ▾ <small>몸 · 무슨 일과 생각${big&&big.g.k==="anger"?" · 화 아래 마음":""}</small></summary>`;
+      h+=`<section class="fcsec"><h4>몸은 어디서 느끼나요? <small>하나만</small></h4><p class="fchint">마음은 몸에도 나타나요. 느껴지는 곳을 골라 보세요.</p><div class="fcrow">${FC_BODY.map(b=>`<button type="button" class="fcb ${FC.b===b?"on":""}" aria-pressed="${FC.b===b}" onclick="fcSet('b',FC.b==='${b}'?'':'${b}')">${b}</button>`).join("")}</div></section>`;
+      if(big&&big.g.k==="anger") h+=`<section class="fcsec"><h4>화 아래에 다른 마음도 있나요? <small>골라도 안 골라도 돼요</small></h4><div class="fcrow">${FC_UNDER.filter(w=>!FC.w.includes(w)).map(w=>fcChip(w,FC.u===w,`fcSet('u',FC.u==='${w}'?'':'${w}')`)).join("")}<button type="button" class="fcb ${FC.u==="="?"on":""}" aria-pressed="${FC.u==="="}" onclick="fcSet('u',FC.u==='='?'':'=')">아니요, 화가 맞아요</button></div>${FC.u?`<p class="fchint fcok">화도, 그 아래 마음도 다 소중한 신호예요.</p>`:""}</section>`;
+      h+=`<section class="fcsec"><h4>무슨 일이 있었고, 어떤 생각이 들었나요? <small>짧게</small></h4>
+        <input class="fcsit" maxlength="200" value="${esc(FC.s)}" placeholder="무슨 일 — 예: 승급 심사에서 아이 셋이 떨어졌다" aria-label="무슨 일이 있었나요" oninput="FC.s=this.value;FC.dirty=true">
+        <input class="fcsit" maxlength="200" value="${esc(FC.th)}" placeholder="그때 떠오른 생각 한 문장 — 예: 또 나만 애쓰는구나" aria-label="그때 떠오른 생각 한 문장" oninput="FC.th=this.value;FC.dirty=true">
+        <p class="fchint">맞고 틀리고는 따지지 않아요. 떠오른 그대로 적어요.</p></section>`;
+      h+=`</details>`;
+      const acts=FC_ACT[big.g.k]||[];
+      h+=`<section class="fcsec">${H(down?"작은 한 걸음":"이 마음을 오래 머금는 한 걸음","하나만 · 안 해도 괜찮아요")}<div class="fcacts">${acts.map(([id,t,s])=>`<button type="button" class="fca ${FC.a===id?"on":""}" aria-pressed="${FC.a===id}" onclick="FC.dn=false;FC.i2=0;fcSet('a',FC.a==='${id}'?'':'${id}')"><b>${t}</b><span>${s.replace("{만}",fcMan(FC.w[0]))}</span></button>`).join("")}</div>
+        ${FC.a&&!FC.dn?`<div class="fcre"><button type="button" class="btn small ghost" onclick="FC.dn=true;FC.dirty=true;fcPaint()">해 봤어요</button> <small class="fcsm">해 본 뒤에 눌러요 — 앱을 닫았다 열어도 이어져요</small></div>`:""}${FC.a&&FC.dn&&FC.i&&down?`<div class="fcre"><p>다시 볼까요? <small>한 걸음 뒤 마음의 크기 · 골라도 안 골라도 돼요</small></p><div class="fcint sm">${[1,2,3,4,5].map(k=>`<button type="button" class="${FC.i2===k?"on":""}" aria-pressed="${FC.i2===k}" onclick="fcSet('i2',${FC.i2===k?0:k})"><i style="--n:${k}"></i>${FC_INT[k-1]}</button>`).join("")}</div>${FC.i2?`<p class="fcdelta">${fcDelta(FC.i,FC.i2)}</p>`:""}</div>`:""}</section>`;
+      if(FC.i2===5&&FC.i2>FC.i) FC.openHelp=true;
+    }
+  } else if(FC.mode==="flow"){ card.innerHTML=h+fcFlowHtml()+`<footer class="fcfoot"><div class="newsacts"><span class="spacer"></span><button type="button" class="btn ghost" onclick="fcClose()">닫기</button></div><details class="fchelp"><summary>마음이 많이 힘들 때</summary><p>${FC_TXT.help}</p></details><p class="fcpriv">${SI("lock")}마음 흐름은 이 기기의 기록에서만 셈해요 — 어디에도 보내지 않아요.</p></footer>`; card.scrollTop=sc; return;
+  } else {
+    if(FC.i>=4&&down) h+=`<p class="fcfirst" role="note">${FC_TXT.youFirst}</p>`;
+    else if(!FC.w.length&&!FC.skipMe) h+=`<div class="fcfirst" role="note">${FC_TXT.youMe} <span class="fcrow" style="margin-top:8px"><button type="button" class="btn small" onclick="fcSet('mode','me')">🪞 한 장 고르기</button><button type="button" class="btn small ghost" onclick="FC.skipMe=true;fcPaint()">괜찮아요</button></span></div>`;
+    h+=`<section class="fcsec">${H("누구의 마음인가요?","이름은 적지 않아요")}<p class="fchint">${FC_TXT.youPriv}</p><div class="fcrow">${FC_WHO.map(([k,t])=>`<button type="button" class="fcb ${FC.o.who===k?"on":""}" aria-pressed="${FC.o.who===k}" onclick="FC.o.who=FC.o.who==='${k}'?'':'${k}';FC.dirty=true;fcPaint()">${t}</button>`).join("")}</div></section>`;
+    h+=`<section class="fcsec">${H("그분은 아마 어떤 마음이었을까요?","한두 장")}${fcCards(FC.o.w)}${FC.o.w.length?`<div class="fctray"><span class="fctl">헤아려 본 마음</span>${FC.o.w.map(w=>fcChip(w,true,`fcPick('${w}')`)).join("")}</div>`:""}</section>`;
+    if(FC.o.w.length) h+=`<section class="fcsec">${H("그분은 무엇이 필요했을까요?","하나")}<div class="fcrow">${fcNeedsSorted(FC.o.w).map(([k,t])=>`<button type="button" class="fcn ${FC.o.n.includes(k)?"on":""}" aria-pressed="${FC.o.n.includes(k)}" title="${esc(t)}" onclick="fcTog('on','${k}',1)">${k}</button>`).join("")}</div></section>`;
+    if(FC.o.w.length) h+=`<section class="fcsec">${H("내일 건넬 한마디")}<p class="fcsay">「${esc(fcYouLine())}」</p><p class="fchint">${FC_TXT.youEnd}</p></section>`;
+  }
+  const m=fcMonth(FC.d), heavy=me&&fcHeavy(), has=me?FC.w.length:FC.o.w.length;
+  h+=`<footer class="fcfoot"><div class="newsacts">${has?`<button type="button" class="btn ghost" onclick="fcToDiary(${me?"":"'you'"})">일기에 이어 쓰기</button>`:""}<span class="spacer"></span><button type="button" class="btn ghost" onclick="fcClose(false)">닫기</button><button type="button" class="btn ink" onclick="fcSave();fcClose(false)">남기기</button></div>
+    ${me&&m.days?`<div class="fcmon"><p><b>이달의 마음</b> · 이번 달에 써 본 마음 낱말 ${m.kinds}가지 <button type="button" class="fclink" onclick="fcSet('mode','flow')">📈 마음 흐름 보기</button></p><div class="fcrow">${m.top.map(([w,c])=>`<span class="fcm" style="--c:${(fcOf(w)||{g:{c:"var(--sepia)"}}).g.c}"><span aria-hidden="true">${fcEmo(w)}</span>${esc(w)} <small>${c}</small></span>`).join("")}</div></div>`:""}
+    ${heavy?`<div class="fccare" role="note">${FC_TXT.care}<button type="button" class="btn small ghost" onclick="fcCareX()">알겠어요</button></div>`:""}
+    <details class="fchelp" ${FC.openHelp?"open":""}><summary>마음이 많이 힘들 때</summary><p>${FC_TXT.help}</p></details>
+    <p class="fcpriv">${SI("lock")}감정카드는 나만 봐요 — 「함께」에도, AI에도 보내지 않아요.</p></footer>`;
+  card.innerHTML=h; card.scrollTop=sc; }
+// 마음 흐름(2026-12-09 팀장님 「나의 감정이 어떻게 변화되었는지 추적」) — 새 저장 칸 없이 S.diary[*].fc에서 그때그때 셈
+// 점수·목표로 보이지 않게: 좋은 마음은 위, 힘든 마음은 아래, 높이 = 세기(안 고르면 중간·옅게), 낱말은 눌러서 봄
+const fcDs=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
+function fcFlowData(days,end){ const t=new Date((end||today())+"T12:00"), out=[];
+  for(let i=days-1;i>=0;i--){ const ds=fcDs(new Date(t-i*864e5)), f=S.diary?.[ds]?.fc, x=f&&f.w&&f.w[0]&&fcOf(f.w[0]); out.push({ds,f:x?f:null,x}); }
+  return out; }
+function fcGroupCount(list){ const c={}; list.forEach(r=>{ if(r.x) c[r.x.g.k]=(c[r.x.g.k]||0)+1; }); return c; }
+function fcFlowHtml(){ const N=FC.fr||30, D=fcFlowData(N), P=fcFlowData(N,fcDs(new Date(new Date(today()+"T12:00")-N*864e5))), rec=D.filter(r=>r.x);
+  const rng=`<div class="fcside fcrange" role="tablist">${[[7,"7일"],[30,"30일"],[90,"90일"]].map(([k,t])=>`<button type="button" role="tab" aria-selected="${N===k}" onclick="FC.fr=${k};FC.pick='';fcPaint()">${t}</button>`).join("")}</div>`;
+  if(!rec.length) return `<section class="fcsec">${rng}<p class="fchint" style="margin-top:12px">이 기간에 남긴 감정카드가 아직 없어요. 「내 마음」에서 하루 한 번 이름을 붙이면, 여기에 마음의 흐름이 그려져요.</p></section>`;
+  const W=Math.max(N*14,320), H=150, mid=75, bw=W/N, rx=Math.min(4,bw*.3);
+  const bars=D.map((r,i)=>{ if(!r.x) return `<circle cx="${(i+.5)*bw}" cy="${mid}" r="1.6" fill="var(--faint,#bbb)"/>`; const k=r.f.i||3, h=10+k*11, up=r.x.g.side==="up", y=up?mid-h:mid;
+    const lab=`${+r.ds.slice(5,7)}월 ${+r.ds.slice(8)}일 ${r.f.w.join(", ")}${r.f.i?" · "+FC_INT[r.f.i-1]:""}`;
+    return `<g class="fcbar ${FC.pick===r.ds?"on":""}" role="button" tabindex="0" aria-label="${esc(lab)}" onclick="fcPickDay('${r.ds}')" onkeydown="if(event.key==='Enter')fcPickDay('${r.ds}')"><title>${esc(lab)}</title><rect x="${i*bw+bw*.18}" y="${y}" width="${bw*.64}" height="${h}" rx="${rx}" fill="${r.x.g.c}" opacity="${r.f.i?1:.5}"/>${new Set(r.f.w.map(w=>fcOf(w)?.g.side)).size>1?`<circle cx="${(i+.5)*bw}" cy="${up?y-6:y+h+6}" r="2.6" fill="${FC_G.find(g=>g.side!==r.x.g.side&&r.f.w.some(w=>fcOf(w)?.g.k===g.k))?.c||"#999"}"><title>섞인 마음</title></circle>`:""}${r.f.i2&&!up?`<rect x="${i*bw+bw*.18}" y="${mid}" width="${bw*.64}" height="${10+r.f.i2*11}" rx="${rx}" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 2"/>`:""}</g>`; }).join("");
+  const ticks=D.map((r,i)=>{ const d=+r.ds.slice(8); return (N<=7||d===1||(N<=30&&d%5===0&&d<28)||(N>30&&d===15))?`<text x="${(i+.5)*bw}" y="${H-2}" text-anchor="middle">${N<=7?"일월화수목금토"[new Date(r.ds+"T12:00").getDay()]:(d===1?+r.ds.slice(5,7)+"월":d)}</text>`:""; }).join("");
+  const chart=`<div class="fcchart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="최근 ${N}일 마음 흐름"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="var(--line,#ddd)"/>${bars}<g class="fcticks">${ticks}</g></svg><div class="fcaxis"><span>▲ 좋은 마음</span><span>▼ 힘든 마음</span></div></div>`;
+  const pk=FC.pick&&D.find(r=>r.ds===FC.pick&&r.f);
+  const pick=pk?`<div class="fcpick"><b>${+pk.ds.slice(5,7)}월 ${+pk.ds.slice(8)}일</b> ${pk.f.w.map(w=>`<span class="fcm" style="--c:${fcOf(w).g.c}"><span aria-hidden="true">${fcEmo(w)}</span>${esc(w)}</span>`).join("")}${pk.f.i?` <small>· ${FC_INT[pk.f.i-1]}${pk.f.i2?` → 한 걸음 뒤 ${FC_INT[pk.f.i2-1]}`:""}</small>`:""}${pk.f.n&&pk.f.n.length?`<p>바람: ${esc(pk.f.n.join(", "))}</p>`:""}${pk.f.s?`<p>${esc(pk.f.s)}</p>`:""}<button type="button" class="btn small ghost" onclick="fcClose();diaryDate='${pk.ds}';go('diary')">그날 일기 보기</button></div>`:`<p class="fchint">막대를 누르면 그날 고른 카드를 볼 수 있어요. 점선은 한 걸음 뒤 다시 잰 크기, 작은 점은 좋은 마음과 힘든 마음이 섞인 날이에요.</p>`;
+  const c=fcGroupCount(D), cp=fcGroupCount(P), pr=P.filter(r=>r.x).length, cmp=rec.length>=7&&pr>=7; let rose="";
+  const grp=FC_G.filter(g=>c[g.k]).map(g=>{ const a=c[g.k]||0, ap=Math.round(a/rec.length*100), bp=Math.round((cp[g.k]||0)/Math.max(pr,1)*100), df=ap-bp;
+    const cm=cmp?(Math.abs(df)<15?"비슷해요":df>0?"지난번보다 조금 많아요":"지난번보다 조금 적어요"):""; if(cmp&&df>=15&&g.side==="down"&&!rose) rose=g.t;
+    return `<div class="fcgr"><span class="fcgl"><span aria-hidden="true">${g.e}</span>${g.t}</span><span class="fcgb"><i style="width:${ap}%;--c:${g.c}"></i></span><span class="fcgn">${a}일${cm?`<small>${cm}</small>`:""}</span></div>`; }).join("");
+  const st={}; D.forEach(r=>{ if(r.f&&r.f.a&&r.f.dn&&r.f.i&&r.f.i2&&r.x.g.side==="down"){ const a=(FC_ACT[r.x.g.k]||[]).find(z=>z[0]===r.f.a); if(!a) return; const o=st[a[1]]||(st[a[1]]={n:0,dn:0}); o.n++; if(r.f.i2<r.f.i) o.dn++; } });
+  const steps=Object.entries(st).filter(([,o])=>o.n>=3).sort((a,b)=>b[1].dn-a[1].dn||b[1].n-a[1].n);
+  const stepH=steps.length?`<section class="fcsec"><h4>한 걸음 뒤에 다시 재 본 날</h4><div class="fcrow">${steps.map(([t,o])=>`<span class="fcm" style="--c:var(--bible,#4f6b4a)">${esc(t)} <small>· 다시 잰 날 ${o.n}번, 작아진 날 ${o.dn}번</small></span>`).join("")}</div><p class="fchint">마음은 시간이 지나면 저절로 가라앉기도 해요. 효과를 재는 표가 아니라, 나에게 맞는 한 걸음을 찾는 실마리예요.</p></section>`:"";
+  const nc={}; rec.filter(r=>r.x.g.side==="down").forEach(r=>(r.f.n||[]).forEach(n=>nc[n]=(nc[n]||0)+1)); const nt=Object.entries(nc).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  const needH=nt.length?`<section class="fcsec"><h4>힘든 마음일 때 자주 고른 바람</h4><div class="fcrow">${nt.map(([n,k])=>`<span class="fcm" style="--c:var(--sepia,#8a6d4b)">${esc(n)} <small>${k}번</small></span>`).join("")}</div><p class="fchint">자주 나오는 바람은 요즘 내 삶이 무엇을 바라는지 알려 줘요.</p></section>`:"";
+  const top=nt[0]&&nt[0][0];
+  const after=`<section class="fcsec fcafter"><h4>흐름을 본 뒤에 <small>모두 건너뛰어도 돼요</small></h4>
+    <p><b>덜 힘들었던 날</b> — 마음이 내려앉았거나 좋은 마음이었던 날의 막대를 하나 눌러 보세요. 그날은 무엇이 달랐나요?</p>
+    ${top?`<p><b>바람에서 한 걸음</b> — 가장 자주 만난 바람은 「${esc(top)}」이에요. 이번 주에 그 바람을 채울 작은 일 하나를 적어 볼까요?</p><div class="fcrow"><input class="fcsit" id="fcplan" maxlength="60" placeholder="예: 목요일 저녁 수업 뒤 30분 쉬기" aria-label="이번 주 작은 일"><button type="button" class="btn small" onclick="fcToPlan()">플래너에 적기</button></div>`:""}
+    <p><b>나에게 한마디</b> — 이 기간을 지나온 나에게, 후배에게 하듯 한마디 건네 볼까요?</p>
+    <p class="fchint">흐름은 일주일에 한 번 보면 충분해요. 다 봤으면 오늘은 여기까지.</p></section>`;
+  const heavy=fcHeavy(); let long=false; if(N>=90){ const L=D.slice(-28).filter(r=>r.x); long=L.length>=8&&L.filter(r=>r.f.i>=4&&r.x.g.side==="down").length*2>L.length; }
+  const care=heavy?`<div class="fccare" role="note">${FC_TXT.care}<button type="button" class="btn small ghost" onclick="fcCareX()">알겠어요</button></div>`:long?`<div class="fccare" role="note">힘든 마음이 꽤 오래 이어졌어요. 혼자 견디지 않아도 돼요. 정신건강 위기상담 <b>1577-0199</b>(24시간) · 죽고 싶다는 생각이 들 만큼 힘들면 <b>109</b>(24시간)</div>`:"";
+  const words=new Set(rec.flatMap(r=>r.f.w)).size;
+  return `${care}<section class="fcsec">${rng}<p class="fcsum">최근 ${N}일 동안 <b>${rec.length}일</b>, 마음에 이름을 붙였어요. 써 본 마음 낱말은 ${words}가지예요.</p>${chart}${pick}</section>
+    <section class="fcsec"><h4>어떤 갈래의 마음이 많았나</h4><div class="fcgrs">${grp}</div>${cmp?`<p class="fchint">지난 ${N}일과 견줄 때는 기록한 날 가운데 차지한 몫으로 견줘요.</p>`:""}${rose?`<p class="fchint fcok">요즘 「${rose}」 마음이 자주 찾아오네요. 무엇이 필요한지 아래 바람을 봐 주세요.</p>`:""}</section>${stepH}${needH}${after}`; }
+function fcToPlan(){ const v=($("#fcplan")?.value||"").trim(); if(!v) return toast("이번 주 작은 일을 한 줄 적어 주세요"); const P=dPl(today(),true), T=P.todo=P.todo||[]; const i=T.findIndex(x=>!(x.t||"").trim()); if(i>=0) T[i].t=v; else T.push({t:v}); dTouch(today()); $("#fcplan").value=""; toast("오늘 플래너 할 일에 적었어요"); }
+function fcPickDay(ds){ FC.pick=FC.pick===ds?"":ds; fcPaint(); }
+// 공감 짐작 한 줄 — 늘 짐작하는 꼴(「혹시 ~?」), 학부모·동료에게는 높여 말함
+const FC_KID={"쉼·회복":"좀 쉬고 싶었어?","몸의 건강":"몸이 힘들었어?","안전·안정":"무서웠어? 괜찮다는 걸 알고 싶었어?","존중·인정":"알아줬으면 했던 거야?","이해받기·공감":"네 마음을 알아줬으면 했어?","함께함·소속":"같이 하고 싶었어?","배움·성장":"더 잘하고 싶었구나?","스스로 정하기":"네가 정하고 싶었어?","의미·보람":"애쓴 게 의미 있었으면 했어?","질서·예측":"어떻게 될지 미리 알고 싶었어?","믿음·정직":"믿어 줬으면 했어?","공정함":"공평하지 않다고 느꼈어?","보탬이 되기":"도움이 되고 싶었어?","잘 해내기":"잘 해내고 싶었구나?","재미·여유":"좀 더 재미있었으면 했어?","마음의 평화":"마음이 편해지고 싶었어?"};
+function fcYouLine(){ const w=FC.o.w.slice(0,2).join("·")+" 마음", nd=FC.o.n[0], hi=fcWho(FC.o.who)[2];
+  return hi?`혹시 ${w}이셨을까 싶어요.${nd?` ${nd}${jp(nd,"이","가")} 필요하셨을지도 모르겠어요.`:""} 제가 미처 몰랐던 게 있으면 말씀해 주세요.`:`혹시 ${w}이었니?${nd?` ${FC_KID[nd]||nd+"이 필요했어?"}`:""}`; }
+function fcToDiary(you){ if(!FC) return; fcSave(true); const d=FC.d; let t;
+  if(you){ const who=fcWho(FC.o.who)[1]||"오늘 만난 사람"; t=`\n${who}의 마음을 헤아려 보았다. 아마 ${FC.o.w.join(", ")} 마음이었을 것 같다.${FC.o.n.length?` ${FC.o.n[0]}${jp(FC.o.n[0],"이","가")} 필요했을지도 모른다.`:""} 내일 물어볼 말은 「${fcYouLine()}」 (짐작일 뿐, 실제 마음은 물어서 확인하기) `; }
+  else { const w=FC.w.join(", "), up=fcOf(FC.w[0])?.g.side==="up", sit=FC.s.trim().replace(/[.。]$/,""), th=FC.th.trim().replace(/[.。]$/,""), nd=FC.n.length?` 아마 ${FC.n.join("과 ")}${jp(FC.n[FC.n.length-1],"이","가")} ${up?"채워졌던":"필요했던"} 것 같다.`:"";
+    t=`\n오늘 나는 ${w} 마음이었다.${sit?` ${sit}.`:""}${th?` 그때 「${th}」 하는 생각이 들었다.`:""}${nd} ${sit?"그래서 알게 된 것은 ":"그때 있었던 일은 "}`; }
+  const e=dEntry(d,true), cur=d===diaryDate?dCur():null; e.line=((cur!=null?cur:e.line)||"").replace(/\s+$/,"")+t; dTouch(d); fcClose(false);
+  if(d!==diaryDate||tab!=="diary"){ diaryDate=d; go("diary"); } else render();
+  setTimeout(()=>{ const ed=document.querySelector(".ddiary .dedit"); if(ed){ ed.focus(); const r=document.createRange(); r.selectNodeContents(ed); r.collapse(false); const s=getSelection(); s.removeAllRanges(); s.addRange(r); ed.scrollIntoView({block:"center",behavior:"smooth"}); } },250);
+  toast("일기 끝에 실마리를 넣었어요 — 이어서 써 보세요"); }
 // 날씨·기분은 갈래마다 두 개까지(팀장님 2026-10-31). 저장은 예전처럼 글자 하나에 고른 차례대로 이어 붙임(예: "⛅🌧️") — 하나만 고른 옛 기록도 그대로 읽힘
 const dPick=(k,v)=>{ v=String(v||""); return (k==="weather"?WEATHER:MOODS).map(x=>[x,v.indexOf(x)]).filter(a=>a[1]>=0).sort((a,b)=>a[1]-b[1]).map(a=>a[0]); };
 function dSet(k,v){ const d=diaryDate, e=dEntry(d,true); const cur=dCur(); if(cur!=null){ clearTimeout(dLineT); e.line=cur; }
@@ -3504,7 +3713,7 @@ function dFlipOne(oc,dir){ const nd=$(".diary"); if(!nd) return; const h=nd.offs
   setTimeout(()=>wrap.remove(),720); }
 let DIARY_VIEW="page", dcalY=null, dcalM=null;
 // 일기 달력: 한 줄 일기·날씨·기분·스티커가 있는 날은 잉크 점(진함), 읽기·글 기록만 있는 날은 옅은 점
-const dHas=k=>{ const e=S.diary?.[k], P=e?.plan; return !!(e&&((e.line||"").trim()||e.mood||e.weather||(e.stickers||[]).length||(P&&((P.one||"").trim()||(P.memo||"").trim()||(P.todo||[]).some(t=>(t.t||"").trim()&&!t.m)||(P.dojo||[]).some(j=>(j.t||"").trim()))))); };
+const dHas=k=>{ const e=S.diary?.[k], P=e?.plan; return !!(e&&((e.line||"").trim()||e.mood||e.weather||(e.fc&&e.fc.w&&e.fc.w.length)||(e.stickers||[]).length||(P&&((P.one||"").trim()||(P.memo||"").trim()||(P.todo||[]).some(t=>(t.t||"").trim()&&!t.m)||(P.dojo||[]).some(j=>(j.t||"").trim()))))); };
 const dSome=k=>{ const L=S.log?.[k]; return !!((L&&(L.read||L.book||L.note||L.write||(L.bible||[]).length||Object.keys(L.books||{}).length))||live().some(w=>w.date===k)); };
 // 일기장이 열리는 첫날: 「이어지는 아침」을 다시 센 날(1일째), 없으면 기록이 처음 생긴 날. 그 앞 날짜는 닫음(기록은 그대로)
 function dMin(){ const f=S.settings.streakFrom; if(f) return f; let m=today(); for(const k of Object.keys(S.diary||{})) if(dHas(k)&&k<m) m=k; for(const k of Object.keys(S.log||{})) if(k<m) m=k; live().forEach(w=>{ if(w.date&&w.date<m) m=w.date; }); return m; }
@@ -3526,7 +3735,7 @@ function dListHtml(){
   const days=[...new Set([...Object.keys(S.diary||{}).filter(dHas),...Object.keys(S.log||{}).filter(dSome),...live().map(w=>w.date)])].filter(k=>k<=today()&&k>=dMin()).sort().reverse();
   if(!days.length) return `<p class="muted">아직 일기가 없어요. 날마다 한 줄이면 충분해요.</p>`;
   return `<div class="dlist">${days.map(k=>{ const e=S.diary?.[k]||{}, ws=live().filter(w=>w.date===k), L=S.log?.[k]||{}, x=new Date(k+"T00:00");
-    return `<a href="#" class="dli" onclick="dOpen('${k}');return false"><span class="dd pen">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")}</span><span class="dw">${WEEK[x.getDay()]}</span><span class="dm">${[...dPick("weather",e.weather),...dPick("mood",e.mood)].map(dIco).join("")}</span>
+    return `<a href="#" class="dli" onclick="dOpen('${k}');return false"><span class="dd pen">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")}</span><span class="dw">${WEEK[x.getDay()]}</span><span class="dm">${[...dPick("weather",e.weather),...dPick("mood",e.mood)].map(dIco).join("")}${GEN&&e.fc&&e.fc.w&&e.fc.w[0]?`<span class="fcle" title="${esc(e.fc.w.join(", "))}">${fcEmo(e.fc.w[0])}</span>`:""}</span>
       <span class="dt">${(e.line||"").trim()?`<span class="pen" style="font-size:19px">${esc(biStrip(stripMk(e.line)).trim().slice(0,60))}</span>`:`<span class="muted">${ws.length?ws.map(w=>"["+esc(wTag(w))+"] "+esc(w.title||w.passage||"")).join(" · "):L.read||(L.bible||[]).length?"말씀을 읽은 날":Object.keys(L.books||{}).length?"책을 읽은 날":""}</span>`}</span>
       <span class="dn muted">${[ws.length?"글 "+ws.length:"",(e.stickers||[]).length?"스티커 "+(e.stickers||[]).length:""].filter(Boolean).join(" · ")}</span></a>`; }).join("")}</div>`;
 }
@@ -3617,7 +3826,7 @@ function diaryPage(){
       ${dRecHtml(d,L,books,notes,ws,DW)}
     </div>
     <div class="pg r ddy">
-      <div class="dhead"><span class="dd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")}</span><span class="dwrow"><span class="dw">${x.getFullYear()} · ${WEEK[x.getDay()]}요일</span><span class="dpks">${dPickBtn("weather",e)}${dPickBtn("mood",e)}</span></span>${dDecoBar()}</div>
+      <div class="dhead"><span class="dd">${x.getMonth()+1}.${String(x.getDate()).padStart(2,"0")}</span><span class="dwrow"><span class="dw">${x.getFullYear()} · ${WEEK[x.getDay()]}요일</span><span class="dpks">${dPickBtn("weather",e)}${GEN?fcBtn(d,e):dPickBtn("mood",e)}</span></span>${dDecoBar()}</div>
       ${GEN?`<div class="dsec dthx"><p class="dl">${DW}의 감사</p>${thxDiaryHtml(d)}</div>`:`<div class="dsec"><p class="dl">${DW} 읽은 말씀</p>${bible}</div>`}
       <div class="dsec ddiary"><p class="dl cr">${DW} 일기 ${GEN?dShareBtn(d,e):`<span class="dlock" title="일기는 늘 나만 봐요 — 게시판에 올라가지 않아요">${SI("lock")}나만 봐요</span>`}</p>
         <div class="crayon"><div class="dline dedit" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="${DW} 일기" data-ph="${dPrompt(d)}" oninput="dInput(this)" onkeydown="dKey(event)" onpaste="dPaste(event)">${dHtmlChars(dParse(e.line||""))}</div></div></div>
@@ -10983,7 +11192,7 @@ if(GEN){
 }
 
 // 스튜디오 화면 — 설정 맨 위 단추(관리자만) → 화면 가득. 숫자는 일꾼 studio(관리자 확인)에서 받아 이 기기 안에서만 셈
-const SS_FN={today:"오늘",qt:"묵상",shelf:"도서",diary:"다이어리",board:"함께",drawer:"서랍",write:"글방",room:"원고",settings:"설정",save:"간직",read:"읽음",rt:"읽기표",rtcheck:"읽기 체크",ai:"AI",also:"함께 읽기",install:"설치",guide:"길잡이",listen:"듣기",hymn:"찬송가",qk:"빠른 메모",bs:"책장",book:"매뉴얼 책",fb:"의견",donate:"후원",open:"열기",tip:"팁",post:"저장·올림",pomo:"집중 시작",bgm:"음악 바꿈",bgmplay:"음악 틀기",thx:"감사 저장",review:"독후감",med:"묵상 날짜"};
+const SS_FN={today:"오늘",qt:"묵상",shelf:"도서",diary:"다이어리",board:"함께",drawer:"서랍",write:"글방",room:"원고",settings:"설정",save:"간직",read:"읽음",rt:"읽기표",rtcheck:"읽기 체크",ai:"AI",also:"함께 읽기",install:"설치",guide:"길잡이",listen:"듣기",hymn:"찬송가",qk:"빠른 메모",bs:"책장",book:"매뉴얼 책",fb:"의견",donate:"후원",open:"열기",tip:"팁",post:"저장·올림",pomo:"집중 시작",bgm:"음악 바꿈",bgmplay:"음악 틀기",thx:"감사 저장",review:"독후감",med:"묵상 날짜",feel:"감정카드"};
 const SS_KIND={thanks:"감사",med:"묵상",review:"책",reading:"읽는 책"}, SS_REACT={cheer:"응원",thanks:"고마워요",with:"함께해요"};
 let SS={days:30,tab:"sum",adm:true,who:null,sort:"score",data:null,err:"",busy:false,feat:""};
 function studioBand(){ if(!GEN||!brdAdminKnown()) return "";
