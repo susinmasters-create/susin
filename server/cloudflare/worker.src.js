@@ -130,7 +130,7 @@ const NOON = [
 ];
 async function pushMsg(slot, t) {
   if (slot === "n") { const [q, w] = NOON[t.doy % NOON.length]; return { slot, title: "도장에서 건넬 한마디", body: q + " — " + w, url: APP_URL + "?go=today" }; }
-  if (slot === "e") return { slot, title: "오늘을 돌아봐요 🌙", body: "지금 감정 · 감사한 일/다행인 일 · 나의 강점 · 오늘의 기여 · 도반에게 전하고 싶은 마음 — 하나 이상 적어 보세요", url: APP_URL + "?go=thx" };
+  if (slot === "e") return { slot, title: "오늘을 돌아봐요 🌙", body: "지금 감정 · 감사한 일/다행인 일 · 나의 강점 · 오늘의 기여 · 원우에게 전하고 싶은 마음 — 하나 이상 적어 보세요", url: APP_URL + "?go=thx" };
   let line = "";
   try { const r = await fetch(`${APP_URL}med/${t.key.slice(0, 7)}.json`, { cf: { cacheTtl: 3600 } }); if (r.ok) { const L = await r.json(), x = (L || []).find(v => v && v.d === t.key); if (x && x.q) line = x.q + (x.who ? " — " + x.who : ""); } } catch (_) {}
   return { slot, title: "살아 있음에 감사합니다 🙏", body: "나를 살리는 오늘의 문장" + (line ? "\n" + line : " — 「묵상」에서 만나요"), url: APP_URL + "?go=qt" };
