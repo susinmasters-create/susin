@@ -66,11 +66,11 @@ const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
  {id:"2026-12-09",date:"2026년 12월 9일",title:"책을 이북처럼 읽어요",items:[
-  ["📖","설정 맨 위에 책이 있어요","『몸을 가르치는 사람의 아침』을 설정 맨 위에 두었어요. 다 읽은 장 수와 지난번 읽던 곳이 보여서, 「이어 읽기」를 누르면 그 자리부터 바로 이어 읽어요.",""],
+  ["📖","설정 맨 위에 책이 있어요","상세 매뉴얼 책의 이름을 『모소의 아침』으로 새로 짓고 설정 맨 위에 두었어요. 모소대나무처럼 뿌리부터 자라는 사범의 아침을 담았어요. 다 읽은 장 수와 지난번 읽던 곳이 보여서, 「이어 읽기」를 누르면 그 자리부터 바로 이어 읽어요.",""],
   ["🔖","책갈피·밑줄·메모·찾기","웹으로 읽을 때 위 띠의 「책갈피」로 읽던 자리를 꽂고, 글을 고르면 네 가지 색 밑줄과 메모를 남길 수 있어요. 「찾기」로 책 안의 말을 찾고, 글자 크기와 밤 화면도 바꿔요. 남긴 것은 「내 표시」에 모여요.",""]]},
  {id:"2026-12-08d",date:"2026년 12월 8일",title:"일기도 「함께」에 · 상세 매뉴얼 책",items:[
   ["🌐","일기도 「함께」에 올릴 수 있어요","다이어리 「오늘 일기」 옆 「나만 봐요」를 누르면 「함께에 올려요」로 바뀌고, 그날 일기가 「함께」 게시판의 감사일기 칸에 올라가요. 날마다 따로 고르고, 처음은 늘 나만 봐요. 다시 누르면 바로 내려요.",""],
-  ["📖","『몸을 가르치는 사람의 아침』","사범에게 왜 묵상·독서·인문학이 필요한지(AI 시대에 더 그런 까닭까지) 연구와 자료로 살피고, 수신록으로 사는 하루를 실제 화면과 함께 담았어요. 설정 → 도움 → 「사용 설명서」에서 웹으로 읽거나 PDF·이북(EPUB)으로 받을 수 있어요.",""]]},
+  ["📖","『모소의 아침』","사범에게 왜 묵상·독서·인문학이 필요한지(AI 시대에 더 그런 까닭까지) 연구와 자료로 살피고, 수신록으로 사는 하루를 실제 화면과 함께 담았어요. 설정 → 도움 → 「사용 설명서」에서 웹으로 읽거나 PDF·이북(EPUB)으로 받을 수 있어요.",""]]},
  {id:"2026-12-08b",date:"2026년 12월 8일",title:"AI를 열쇠 없이, 처음은 두 걸음으로",items:[
   ["✦","열쇠 없이 AI를 써요","맞춤법 살피기·다듬기 같은 AI 도움을 이제 열쇠 없이 함께 쓰는 무료 AI로 쓸 수 있어요(처음 한 번 동의를 여쭤요). 내 제미나이·클로드 열쇠가 있으면 설정 → 쓰기 → 「AI 열쇠」에 넣어 더 좋은 답을 받을 수 있고, 끌 수도 있어요. 감사·일기는 AI로 보내지 않아요.",""],
   ["👣","처음 오신 분은 두 걸음으로","처음 여는 분께는 「구글에 잇기」와 「‘함께’ 별명 만들기」 두 걸음을 먼저 보여 드려요. 구글은 한 번 「허용」하면 그다음부터 앱을 다시 열어도 저절로 이어져요.",""],
@@ -10223,20 +10223,20 @@ function genGuideOpen(first){ $("#manview")?.remove(); const ov=document.createE
   document.body.appendChild(ov); const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); close(); } };
   ov.onclick=e=>{ if(e.target===ov||e.target.closest("[data-x]")) close(); }; addEventListener("keydown",k,true); }
 // 설정 맨 위 책 띠(2026-12-09 팀장님 「설정 상단에 책 이름·꼭 읽어 보도록」) — 웹 책의 이북 장치가 이 기기에 남긴 칸(seojae-gen.manual.read·total·last)으로 「읽은 장」·「이어 읽기」
-const SUSIN_BOOK="몸을 가르치는 사람의 아침";
+const SUSIN_BOOK="모소의 아침";
 function sbRead(){ const g=k=>{ try{ return JSON.parse(localStorage.getItem("seojae-gen.manual."+k)||"null"); }catch(_){ return null; } };
   const r=g("read")||{}, tot=+g("total")||0, last=g("last"); return {n:Object.keys(r).length, tot, last:last&&last.id?last:null}; }
 function susinBookBand(){ const {n,tot,last}=sbRead(), pct=tot?Math.min(100,Math.round(n/tot*100)):0, open=`target="_blank" rel="noopener" onclick="actHit('book')"`;
   const prog=n&&tot?`<div class="sbk-pg"><span>다 읽은 장 <b>${n}</b> / ${tot}</span><i><s style="width:${pct}%"></s></i></div>`:"";
   const go=last?`<a class="sbk-go" href="manual/book.html#resume" ${open}>📖 이어 읽기</a><span class="sbk-at" title="${esc(last.cn||last.t||"")}">「${esc(last.cn||last.t||"")}」에서</span>`:`<a class="sbk-go" href="manual/book.html" ${open}>📖 웹으로 읽기</a>`;
-  return `<section class="sbk" aria-label="수신록이 드리는 책"><a class="sbk-cv" href="manual/book.html${last?"#resume":""}" ${open} aria-label="『${SUSIN_BOOK}』 읽기"><img src="manual/img/cover.jpg" alt="" width="84" height="119" loading="lazy" decoding="async"></a>
+  return `<section class="sbk" aria-label="수신록이 드리는 책"><a class="sbk-cv" href="manual/book.html${last?"#resume":""}" ${open} aria-label="『${SUSIN_BOOK}』 읽기"><img src="manual/img/cover.jpg?v=${APP_VER}" alt="" width="84" height="119" loading="lazy" decoding="async"></a>
   <div class="sbk-t"><p class="sbk-k"><span class="sbk-seal" aria-hidden="true">必讀</span>꼭 읽어 보세요 · 수신록이 드리는 책</p><h3>『${SUSIN_BOOK}』</h3>
-  <p class="sbk-d">왜 사범에게 성찰·독서·인문학이 필요한지(AI 시대까지), 그리고 수신록으로 사는 하루를 담았어요. 하루 한 장, 15분이면 충분해요.</p>${prog}
+  <p class="sbk-d">모소대나무는 몇 해 동안 뿌리를 내린 뒤에야 솟는다고 해요. 왜 사범에게 성찰·독서·인문학이 필요한지(AI 시대까지), 그리고 그 뿌리를 내리는 수신록의 하루를 담았어요. 하루 한 장, 15분이면 충분해요.</p>${prog}
   <div class="sbk-b">${go}<a class="sbk-lk" href="manual/book.pdf" download onclick="actHit('book')">PDF</a><a class="sbk-lk" href="manual/book.epub" download onclick="actHit('book')">EPUB</a></div>
   <p class="sbk-f">웹으로 읽으면 책갈피·밑줄·메모·찾기·이어 읽기·글자 크기·밤 화면을 이북처럼 쓸 수 있어요.</p></div></section>`; }
 function genManualSection(){ return `<section class="sheet tape c compact"><p class="label">사용 설명서</p>
   <div class="mancards"><div class="mancard"><b>간단 안내</b><small>메뉴마다 무엇을 하는지 한눈에 — 처음이라면 여기부터</small><button type="button" class="btn small ink" onclick="genGuideOpen()">간단 안내 읽기</button></div>
-  <div class="mancard"><b>상세 매뉴얼 — 『몸을 가르치는 사람의 아침』</b><small>왜 사범에게 성찰·독서·인문학이 필요한지(AI 시대까지), 그리고 수신록으로 사는 하루를 실제 화면과 함께 담은 책</small><div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn small ink" href="manual/book.html" target="_blank" rel="noopener" onclick="actHit('book')">웹으로 읽기</a><a class="btn small" href="manual/book.pdf" download>PDF 받기</a><a class="btn small" href="manual/book.epub" download>이북(EPUB) 받기</a></div></div></div>
+  <div class="mancard"><b>상세 매뉴얼 — 『모소의 아침』</b><small>왜 사범에게 성찰·독서·인문학이 필요한지(AI 시대까지), 그리고 수신록으로 사는 하루를 실제 화면과 함께 담은 책</small><div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn small ink" href="manual/book.html" target="_blank" rel="noopener" onclick="actHit('book')">웹으로 읽기</a><a class="btn small" href="manual/book.pdf" download>PDF 받기</a><a class="btn small" href="manual/book.epub" download>이북(EPUB) 받기</a></div></div></div>
   <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn small ghost" onclick="genWelcome()">환영 창 다시 보기</button></div>
   <p class="hint">단추 위에 마우스를 올리면(휴대폰은 길게 누르면) 무슨 단추인지 알려 주는 도움말 모드 — 설정 → 화면·기기 → 화면 꾸미기.</p><p class="madeby">수신록 · <b>기록지기 임요한 팀장</b>이 만들었어요.</p></section>`; }
 // ───────── 인성 묵상(2026-12-07 팀장님): 나라차 인성덕목 2년 계획의 이달 덕목 + 날마다 명언 한 편(med/YYYY-MM.json) ─────────
