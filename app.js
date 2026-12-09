@@ -11214,22 +11214,27 @@ function actSend(leaving){ if(!GEN||ACT_BUSY) return; const url=BOARD_GW(); if(!
   const back=L=>{ if(!L.length) return; const q=actGet(); q.days=q.days||{}; L.forEach(d=>{ const a=D[d], b=q.days[d]||(q.days[d]={o:0,s:0,f:{},h:{}}); b.o+=a.o||0; b.s+=a.s||0; for(const k in a.f||{}) b.f[k]=(b.f[k]||0)+a.f[k]; for(const k in a.h||{}) b.h[k]=(b.h[k]||0)+a.h[k]; }); actPut(q); };
   Promise.allSettled(keys.map(d=>fetch(url,{method:"POST",keepalive:!!leaving,body:JSON.stringify({fn:"act",tok:ACT_TOK||undefined,args:[{dev,d,o:D[d].o,s:Math.round(D[d].s),f:D[d].f,h:D[d].h,...meta}]})}).then(r=>r.json()).then(j=>{ if(!j||!j.ok) throw j; })))
     .then(R=>back(keys.filter((d,i)=>R[i].status==="rejected"&&!(R[i].reason&&R[i].reason.ok===false&&/날짜/.test(R[i].reason.error||""))))).finally(()=>{ ACT_BUSY=false; }); }
-async function actTick(){ if(!GEN) return; try{ ACT_TOK=DRV||IS_LOCAL?await brdTok(false):""; }catch(_){ ACT_TOK=""; } actSend(false); }
+// 오늘의 세 가지(감사·일기 / 묵상 / 책 읽기)를 했는지 — 「했다」만 하루 한 번(do_thx·do_med·do_book). 글은 보내지 않음. 스튜디오 「수신 실천」
+function actRoutine(){ if(!GEN) return; try{ const t=today(), L=S.log[t]||{}, tw=live().filter(w=>w.date===t), K="seojae-gen.actDone"; let o={}; try{ o=JSON.parse(localStorage.getItem(K)||"{}")||{}; }catch(_){} if(o.d!==t) o={d:t,k:[]};
+  const on={thx:thxDone(t)||!!(S.diary?.[t]?.line||"").trim(), med:tw.some(w=>w.track==="bible"&&w.type!==THX_T&&w.type!=="큐티"&&!wEmpty(w)), book:!!(L.book||Object.keys(L.books||{}).length)};
+  let ch=false; for(const k in on) if(on[k]&&!o.k.includes(k)){ o.k.push(k); actHit("do_"+k); ch=true; } if(ch) localStorage.setItem(K,JSON.stringify(o)); }catch(_){} }
+async function actTick(){ if(!GEN) return; actRoutine(); try{ ACT_TOK=DRV||IS_LOCAL?await brdTok(false):""; }catch(_){ ACT_TOK=""; } actSend(false); }
 if(GEN){
   actOpen();
   ["pointerdown","keydown","wheel","touchstart","scroll"].forEach(k=>addEventListener(k,()=>{ ACT_IN=Date.now(); },{passive:true,capture:true}));
   setInterval(()=>{ if(document.visibilityState==="visible"&&Date.now()-ACT_IN<180000) actBump(b=>{ b.s+=15; }); },15000);   // 손을 댄 지 3분 안일 때만 머문 시간으로
   setTimeout(actTick,6000); setInterval(actTick,120000);
-  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ ACT_HID=Date.now(); actSend(true); } else { if(ACT_HID&&Date.now()-ACT_HID>30*60000) actOpen(); ACT_HID=0; ACT_IN=Date.now(); } });   // 30분 넘게 떠났다 돌아오면 한 번 더 연 것으로
-  addEventListener("pagehide",()=>actSend(true));
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ ACT_HID=Date.now(); actRoutine(); actSend(true); } else { if(ACT_HID&&Date.now()-ACT_HID>30*60000) actOpen(); ACT_HID=0; ACT_IN=Date.now(); } });   // 30분 넘게 떠났다 돌아오면 한 번 더 연 것으로
+  addEventListener("pagehide",()=>{ actRoutine(); actSend(true); });
 }
 
 // 스튜디오 화면 — 설정 맨 위 단추(관리자만) → 화면 가득. 숫자는 일꾼 studio(관리자 확인)에서 받아 이 기기 안에서만 셈
-const SS_FN={today:"오늘",qt:"묵상",shelf:"도서",diary:"다이어리",board:"함께",drawer:"서랍",write:"글방",room:"원고",settings:"설정",save:"간직",read:"읽음",rt:"읽기표",rtcheck:"읽기 체크",ai:"AI",also:"함께 읽기",install:"설치",guide:"길잡이",listen:"듣기",hymn:"찬송가",qk:"빠른 메모",bs:"책장",book:"매뉴얼 책",fb:"의견",donate:"후원",open:"열기",tip:"팁",post:"저장·올림",pomo:"집중 시작",bgm:"음악 바꿈",bgmplay:"음악 틀기",thx:"감사 저장",review:"독후감",med:"묵상 날짜",feel:"감정카드"};
-const SS_KIND={thanks:"감사",med:"묵상",review:"책",reading:"읽는 책"}, SS_REACT={cheer:"응원",thanks:"고마워요",with:"함께해요"};
-let SS={days:30,tab:"sum",adm:true,who:null,sort:"score",data:null,err:"",busy:false,feat:""};
+const SS_FN={today:"오늘",qt:"묵상",shelf:"도서",diary:"다이어리",board:"함께",drawer:"서랍",write:"글방",room:"원고",settings:"설정",save:"간직",read:"읽음",rt:"읽기표",rtcheck:"읽기 체크",ai:"AI",also:"함께 읽기",install:"설치",guide:"길잡이",listen:"듣기",hymn:"찬송가",qk:"빠른 메모",bs:"책장",book:"매뉴얼 책",fb:"의견",donate:"후원",join:"함께하기",open:"열기",tip:"팁",post:"저장·올림",pomo:"집중 시작",bgm:"음악 바꿈",bgmplay:"음악 틀기",thx:"감사 저장",review:"독후감",med:"묵상 날짜",feel:"감정카드"};
+const SS_DO={med:"묵상",thx:"감사·일기",book:"책 읽기"}, ssIsDo=k=>/^do_/.test(k);
+const SS_KIND={thanks:"감사",med:"묵상",review:"책",reading:"읽는 책",diary:"일기"}, SS_REACT={cheer:"응원",thanks:"고마워요",with:"함께해요"};
+let SS={days:30,tab:"todo",adm:true,who:null,sort:"score",data:null,err:"",busy:false,feat:""};
 function studioBand(){ if(!GEN||!brdAdminKnown()) return "";
-  return `<button type="button" class="ssband" onclick="ssOpen()"><span class="ssbic" aria-hidden="true">${SI("chart")||"▦"}</span><span class="ssbtx"><small>관리자만 보여요</small><b>관리자 스튜디오</b><em>누가 언제 얼마나 쓰는지 — 계정·날짜·기능·시간대</em></span><span class="ssbgo" aria-hidden="true">›</span></button>`; }
+  return `<button type="button" class="ssband" onclick="ssOpen()"><span class="ssbic" aria-hidden="true">${SI("chart")||"▦"}</span><span class="ssbtx"><small>관리자만 보여요</small><b>관리자 스튜디오</b><em>살펴볼 사람 · 수신 실천 · 누가 언제 얼마나 — 요약 복사까지</em></span><span class="ssbgo" aria-hidden="true">›</span></button>`; }
 function ssOpen(){ if(!brdAdminKnown()) return toast("관리자만 볼 수 있어요"); $("#ssview")?.remove(); const ov=document.createElement("div"); ov.id="ssview"; ov.className="newsview ssview"; document.body.appendChild(ov); try{ ovPush(); }catch(_){}
   const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"&&$("#ssview")){ e.preventDefault(); e.stopImmediatePropagation(); if(SS.who){ SS.who=null; ssPaint(); } else close(); } };
   addEventListener("keydown",k,true);
@@ -11245,17 +11250,26 @@ const ssMin=s=>{ s=Math.round(s/60); return s<60?s+"분":Math.floor(s/60)+"시�
 const ssMd=d=>d?`${+d.slice(5,7)}.${+d.slice(8,10)}`:"—";
 function ssModel(){ const D=SS.data; if(!D) return null; const all=ssDays(D.today,Math.min(D.days,400)), days=all.slice(-SS.days), inW=new Set(days), A={}, owner={};
   for(const a of D.accounts) if(a.email) for(const dv in a.devs||{}) owner["d-"+dv]=a.uid;   // 구글로 이은 기기는 그 계정에 합침
-  const acc=uid=>{ uid=owner[uid]||uid; if(!A[uid]){ const src=D.accounts.find(x=>x.uid===uid)||{uid}; A[uid]={...src,label:src.nick||src.email||("기기 "+String(uid).slice(2,7)),dev:!src.email,o:0,s:0,act:new Set(),allAct:new Set(),f:{},h:{},byDay:{},secDay:{},posts:{},pn:0,cm:0,rc:0,devsAll:{...(src.devs||{})}}; } return A[uid]; };
+  const acc=uid=>{ uid=owner[uid]||uid; if(!A[uid]){ const src=D.accounts.find(x=>x.uid===uid)||{uid}; A[uid]={...src,label:src.nick||src.email||("기기 "+String(uid).slice(2,7)),dev:!src.email,o:0,s:0,act:new Set(),allAct:new Set(),f:{},h:{},byDay:{},secDay:{},posts:{},pn:0,cm:0,rc:0,devsAll:{...(src.devs||{})},doAll:{}}; } return A[uid]; };
   for(const a of D.accounts) acc(a.uid); for(const uid in owner){ const a=D.accounts.find(x=>x.uid===uid); if(a){ const o=acc(uid); Object.assign(o.devsAll,a.devs||{}); if(a.first&&(!o.first||a.first<o.first)) o.first=a.first; } }
-  for(const [uid,d,o,s,f,h] of D.act){ const x=acc(uid); x.allAct.add(d); if(!inW.has(d)) continue; x.o+=o; x.s+=s; x.act.add(d); x.byDay[d]=(x.byDay[d]||0)+o; x.secDay[d]=(x.secDay[d]||0)+s; for(const k in f) x.f[k]=(x.f[k]||0)+f[k]; const wd=new Date(d+"T00:00:00").getDay(); for(const k in h){ x.h[k]=(x.h[k]||0)+h[k]; x.wh=x.wh||{}; x.wh[wd+"-"+k]=(x.wh[wd+"-"+k]||0)+h[k]; } }
+  for(const [uid,d,o,s,f,h] of D.act){ const x=acc(uid); x.allAct.add(d); for(const k in f) if(ssIsDo(k)) (x.doAll[k.slice(3)]=x.doAll[k.slice(3)]||new Set()).add(d); if(!inW.has(d)) continue; x.o+=o; x.s+=s; x.act.add(d); x.byDay[d]=(x.byDay[d]||0)+o; x.secDay[d]=(x.secDay[d]||0)+s; for(const k in f) if(!ssIsDo(k)) x.f[k]=(x.f[k]||0)+f[k]; const wd=new Date(d+"T00:00:00").getDay(); for(const k in h){ x.h[k]=(x.h[k]||0)+h[k]; x.wh=x.wh||{}; x.wh[wd+"-"+k]=(x.wh[wd+"-"+k]||0)+h[k]; } }
   for(const [uid,k,d] of D.posts){ const x=acc(uid); x.allAct.add(d); if(!inW.has(d)) continue; x.posts[k]=(x.posts[k]||0)+1; x.pn++; }
   for(const [uid,d] of D.comments){ const x=acc(uid); if(inW.has(d)) x.cm++; } for(const [uid,,d] of D.reacts){ const x=acc(uid); if(inW.has(d)) x.rc++; }
   let L=Object.values(A).filter(x=>!x.uid.startsWith("demo-")&&(SS.adm||!x.admin)).filter(x=>x.allAct.size||x.nick);
   for(const x of L){ const ad=[...x.allAct].sort(); x.lastDay=ad[ad.length-1]||""; x.firstDay=[x.first,x.joined,ad[0]].filter(Boolean).sort()[0]||""; x.ad=x.act.size;
     let st=0; for(let i=all.length-1;i>=0;i--){ if(x.allAct.has(all[i])) st++; else if(i<all.length-1||st) break; } x.streak=st;
-    x.score=x.ad*3+x.o+x.pn*5+x.cm*2+x.rc+Math.round(x.s/600); x.idle=x.lastDay?daysBetween(x.lastDay,D.today):999; }
-  return {D,all,days,L}; }
-function ssKpi(t,v,s){ return `<div class="sskpi"><small>${t}</small><b>${v}</b>${s?`<span>${s}</span>`:""}</div>`; }
+    x.score=x.ad*3+x.o+x.pn*5+x.cm*2+x.rc+Math.round(x.s/600); x.idle=x.lastDay?daysBetween(x.lastDay,D.today):999;
+    x.dn={}; for(const k in SS_DO) x.dn[k]=days.filter(d=>x.doAll[k]?.has(d)).length; x.dAny=days.filter(d=>Object.values(x.doAll).some(S2=>S2.has(d))).length;
+    let ds=0; for(let i=all.length-1;i>=0;i--){ if(Object.values(x.doAll).some(S2=>S2.has(all[i]))) ds++; else if(i<all.length-1||ds) break; } x.doStreak=ds; }
+  return {D,all,days,L,canon:uid=>owner[uid]||uid}; }
+// 기간 견주기 — 같은 길이의 바로 앞 기간과(「전체」는 견주지 않음)
+function ssWin(M,ds){ const set=new Set(ds), keep=new Set(M.L.map(x=>x.uid)), P=new Set(); let o=0,s=0,pn=0,dz=0,ad=0;
+  for(const [uid,d,oo,ss,f] of M.D.act){ const u=M.canon(uid); if(!keep.has(u)||!set.has(d)) continue; P.add(u); o+=oo; s+=ss; ad++; if(Object.keys(f||{}).some(ssIsDo)) dz++; }
+  for(const [uid,,d] of M.D.posts){ const u=M.canon(uid); if(keep.has(u)&&set.has(d)){ P.add(u); pn++; } } return {n:P.size,o,s,pn,dz,ad}; }
+function ssPrev(M){ const n=M.days.length; if(n>=400) return null; const pd=M.all.slice(-2*n,-n); if(pd.length<n) return null; const p=ssWin(M,pd); return p.n||p.o||p.pn?p:{n:0,o:0,s:0,pn:0,dz:0,ad:0,empty:1}; }
+function ssDelta(cur,prev){ if(prev==null) return ""; if(!prev) return cur?`<em class="ssd new">새로</em>`:""; const p=Math.round((cur-prev)/prev*100); return `<em class="ssd ${p>0?"up":p<0?"down":""}" title="바로 앞 같은 길이 기간과 견줘서">${p>0?"▲":p<0?"▼":"="} ${Math.abs(p)}%</em>`; }
+const ssVerLt=(a,b)=>{ const A=String(a).split(".").map(Number), B=String(b).split(".").map(Number); for(let i=0;i<Math.max(A.length,B.length);i++){ const x=A[i]||0, y=B[i]||0; if(x!==y) return x<y; } return false; };
+function ssKpi(t,v,s,dl){ return `<div class="sskpi"><small>${t}</small><b>${v}${dl||""}</b>${s?`<span>${s}</span>`:""}</div>`; }
 // 꺾은선(여러 줄) — 마우스·누름 자리의 날을 쪽지로
 let SS_CH={};
 function ssLine(id,days,series,h=170){ const W=640,P=30,mx=Math.max(1,...series.flatMap(s=>s.v)), X=i=>P+(W-P-10)*(days.length<2?.5:i/(days.length-1)), Y=v=>h-22-(h-38)*(v/mx);
@@ -11278,17 +11292,19 @@ function ssWhoRow(x){ return `<button type="button" class="sswho" data-who="${es
 function ssPaint(){ const ov=$("#ssview"); if(!ov) return; SS_CH={}; const M=ssModel();
   const top=`<div class="sshead"><div><p class="newsk">관리자 스튜디오 · 수신록</p><h3>${SS.who?"사람 자세히":"누가 언제 얼마나"}</h3></div><button class="rtx" data-x aria-label="닫기" title="닫기 (Esc)">✕</button></div>
   <div class="sstool"><div class="ssseg">${[[7,"7일"],[30,"30일"],[90,"90일"],[180,"180일"],[400,"전체"]].map(([n,t])=>`<button type="button" data-days="${n}" class="${SS.days===n?"on":""}">${t}</button>`).join("")}</div>
-  <label class="sschk"><input type="checkbox" id="ssadm" ${SS.adm?"checked":""}> 관리자 포함</label><button type="button" class="btn small ghost" onclick="ssLoad()" title="새로 받기">↻ 새로 받기</button>${M?`<button type="button" class="btn small ghost" onclick="ssCsv()">CSV 받기</button>`:""}</div>
-  ${SS.who?"":`<nav class="sstabs" aria-label="스튜디오 보기">${[["sum","한눈에"],["people","사람별"],["feat","기능"],["time","시간대"],["board","함께"],["ret","머무름"]].map(([k,t])=>`<button type="button" data-tab="${k}" class="${SS.tab===k?"on":""}">${t}</button>`).join("")}</nav>`}`;
+  <label class="sschk"><input type="checkbox" id="ssadm" ${SS.adm?"checked":""}> 관리자 포함</label><button type="button" class="btn small ghost" onclick="ssLoad()" title="새로 받기">↻ 새로 받기</button>${M?`<button type="button" class="btn small ghost" onclick="ssReport()" title="이 기간 요약을 글로 복사 — 단톡방·메일에 붙여 넣기">요약 복사</button><button type="button" class="btn small ghost" onclick="ssCsv()">CSV 받기</button>`:""}</div>
+  ${SS.who?"":`<div class="sstabs" role="tablist" aria-label="스튜디오 보기">${[["todo","살펴볼 것"],["sum","한눈에"],["do","수신 실천"],["people","사람별"],["feat","기능"],["time","시간대"],["board","함께"],["ret","머무름"],["dev","기기·판"]].map(([k,t])=>`<button type="button" data-tab="${k}" class="${SS.tab===k?"on":""}">${t}</button>`).join("")}</div>`}`;
   let body="";
   if(!M) body=`<p class="sub ssmsg">${SS.busy?"숫자를 받는 중…":SS.err?`받지 못했어요 — ${esc(SS.err)}`:""}</p>`;
-  else if(SS.who) body=ssPerson(M); else body=({sum:ssSum,people:ssPeople,feat:ssFeat,time:ssTime,board:ssBoard,ret:ssRet}[SS.tab]||ssSum)(M);
+  else if(SS.who) body=ssPerson(M); else body=({todo:ssTodo,sum:ssSum,do:ssDo,people:ssPeople,feat:ssFeat,time:ssTime,board:ssBoard,ret:ssRet,dev:ssDev}[SS.tab]||ssTodo)(M);
   ov.innerHTML=`<article class="newscard sscard" role="dialog" aria-modal="true" aria-label="관리자 스튜디오">${top}<div class="ssbody">${body}</div>${M?`<p class="ssfoot">기록은 2026년 12월 8일부터 쌓여요 · 구글로 이은 기기는 그 계정으로, 아니면 기기마다 · 머문 시간은 손을 댄 지 3분 안일 때만 셈 · 오늘 ${esc(M.D.today)}</p>`:""}</article>`; }
 function ssDaily(M){ const {days,L,D}=M, dau=days.map(d=>L.filter(x=>x.allAct.has(d)).length), op=days.map(d=>L.reduce((a,x)=>a+(x.byDay[d]||0),0)), nw=days.map(d=>L.filter(x=>x.firstDay===d).length); return {dau,op,nw}; }
 function ssSum(M){ const {D,days,L}=M, t=D.today, last7=new Set(days.slice(-7)), act=L.filter(x=>x.ad||x.pn), {dau,op,nw}=ssDaily(M);
   const todayN=L.filter(x=>x.allAct.has(t)).length, w7=L.filter(x=>[...last7].some(d=>x.allAct.has(d))).length, opens=L.reduce((a,x)=>a+x.o,0), secs=L.reduce((a,x)=>a+x.s,0), pd=L.reduce((a,x)=>a+x.ad,0);
+  const P=ssPrev(M), C=ssWin(M,days), pv=k=>P?(P.empty?0:P[k]):null;
   const top=[...L].sort((a,b)=>b.score-a.score).filter(x=>x.score).slice(0,6), sleep=L.filter(x=>x.idle>=7&&x.idle<999).sort((a,b)=>a.idle-b.idle).slice(0,6);
-  return `<div class="sskpis">${ssKpi("오늘 들어온 사람",todayN,`열기 ${op[op.length-1]||0}번`)}${ssKpi("최근 7일 쓴 사람",w7,`전체 ${L.length}명(기기 포함)`)}${ssKpi(`${days.length===400?"전체":days.length+"일"} 쓴 사람`,act.length,`새로 ${nw.reduce((a,b)=>a+b,0)}명`)}${ssKpi("앱 연 횟수",opens,`하루 평균 ${days.length?Math.round(opens/days.length*10)/10:0}번`)}${ssKpi("머문 시간",ssMin(secs),`한 사람·하루 평균 ${pd?ssMin(secs/pd):"0분"}`)}${ssKpi("게시판 글",L.reduce((a,x)=>a+x.pn,0),`댓글 ${L.reduce((a,x)=>a+x.cm,0)} · 반응 ${L.reduce((a,x)=>a+x.rc,0)}`)}</div>
+  return `<div class="sskpis">${ssKpi("오늘 들어온 사람",todayN,`열기 ${op[op.length-1]||0}번`)}${ssKpi("최근 7일 쓴 사람",w7,`전체 ${L.length}명(기기 포함)`)}${ssKpi(`${days.length===400?"전체":days.length+"일"} 쓴 사람`,act.length,`새로 ${nw.reduce((a,b)=>a+b,0)}명`,ssDelta(C.n,pv("n")))}${ssKpi("앱 연 횟수",opens,`하루 평균 ${days.length?Math.round(opens/days.length*10)/10:0}번`,ssDelta(C.o,pv("o")))}${ssKpi("머문 시간",ssMin(secs),`한 사람·하루 평균 ${pd?ssMin(secs/pd):"0분"}`,ssDelta(C.s,pv("s")))}${ssKpi("게시판 글",L.reduce((a,x)=>a+x.pn,0),`댓글 ${L.reduce((a,x)=>a+x.cm,0)} · 반응 ${L.reduce((a,x)=>a+x.rc,0)}`,ssDelta(C.pn,pv("pn")))}</div>
+  ${P?`<p class="hint ssvs">▲▼는 바로 앞 ${days.length}일(${ssMd(M.all[M.all.length-2*days.length])}–${ssMd(M.all[M.all.length-days.length-1])})과 견준 것이에요${P.empty?" — 그때는 기록이 없어 「새로」로 보여요":""}.</p>`:""}
   <section class="sssec"><h4>날마다</h4>${ssLine("sum",days,[{n:"들어온 사람",v:dau,u:"명"},{n:"앱 연 횟수",v:op,u:"번"},{n:"새로 온 사람",v:nw,u:"명"}])}</section>
   <div class="sscols"><section class="sssec"><h4>잘 쓰는 사람 <small>활동 점수 순</small></h4>${top.length?top.map((x,i)=>`<div class="ssrank" data-who="${esc(x.uid)}"><em>${i+1}</em>${ssWhoRow(x)}<span class="ssrv"><b>${x.ad}일</b><small>열기 ${x.o} · 글 ${x.pn}</small></span></div>`).join(""):`<p class="muted">아직 기록이 없어요</p>`}</section>
   <section class="sssec"><h4>요즘 뜸한 사람 <small>7일 넘게 안 옴</small></h4>${sleep.length?sleep.map(x=>`<div class="ssrank" data-who="${esc(x.uid)}">${ssWhoRow(x)}<span class="ssrv"><b>${x.idle}일 전</b><small>마지막 ${ssMd(x.lastDay)}</small></span></div>`).join(""):`<p class="muted">뜸한 사람이 없어요</p>`}</section></div>
@@ -11302,7 +11318,8 @@ function ssPerson(M){ const x=M.L.find(y=>y.uid===SS.who); if(!x) return `<butto
   const f=Object.entries(x.f).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,v])=>[SS_FN[k]||k,v]), hrs=Array.from({length:24},(_,h)=>[h+"시",x.h[h]||0]).filter(r=>r[1]);
   return `<button type="button" class="btn small ghost" data-back>‹ 사람 목록</button>
   <div class="ssperson"><span class="ssav big ${x.dev?"dev":""}">${esc(String(x.label).slice(0,1))}</span><div><h3>${esc(x.label)}${x.admin?` <i class="sstag">관리자</i>`:""}${x.role?` <i class="sstag r">${esc(x.role)}</i>`:""}</h3><p class="sub">${x.dev?"구글 연결 없이 쓰는 기기":esc(x.email||"")}${x.nick&&x.email?"":""} · 처음 ${ssMd(x.firstDay)} · 마지막 ${x.idle===0?"오늘":x.idle<999?x.idle+"일 전("+ssMd(x.lastDay)+")":"—"}</p></div></div>
-  <div class="sskpis">${ssKpi("쓴 날",x.ad+"일",`연속 ${x.streak}일`)}${ssKpi("앱 연 횟수",x.o,`쓴 날 하루 ${x.ad?Math.round(x.o/x.ad*10)/10:0}번`)}${ssKpi("머문 시간",ssMin(x.s),`쓴 날 하루 ${x.ad?ssMin(x.s/x.ad):"0분"}`)}${ssKpi("게시판",`글 ${x.pn}`,`댓글 ${x.cm} · 반응 ${x.rc}`)}${ssKpi("활동 점수",x.score,"")}</div>
+  <div class="sskpis">${ssKpi("쓴 날",x.ad+"일",`연속 ${x.streak}일`)}${ssKpi("앱 연 횟수",x.o,`쓴 날 하루 ${x.ad?Math.round(x.o/x.ad*10)/10:0}번`)}${ssKpi("머문 시간",ssMin(x.s),`쓴 날 하루 ${x.ad?ssMin(x.s/x.ad):"0분"}`)}${ssKpi("게시판",`글 ${x.pn}`,`댓글 ${x.cm} · 반응 ${x.rc}`)}${ssKpi("수신 실천",x.dAny+"일",`묵상 ${x.dn.med} · 감사 ${x.dn.thx} · 책 ${x.dn.book}${x.doStreak?` · 이어서 ${x.doStreak}일`:""}`)}${ssKpi("활동 점수",x.score,"")}</div>
+  <section class="sssec"><h4>최근 4주 수신 실천 <small>칸이 차면 그날 한 것</small></h4>${ssDoStrip(x,M.all.slice(-28))}</section>
   <section class="sssec"><h4>최근 12주 <small>칸이 진할수록 많이 연 날</small></h4>${ssCal(x,M.all)}</section>
   <section class="sssec"><h4>날마다</h4>${ssLine("p",days,[{n:"앱 연 횟수",v:days.map(d=>x.byDay[d]||0),u:"번"},{n:"머문 분",v:days.map(d=>Math.round((x.secDay[d]||0)/60)),u:"분"}],150)}</section>
   <div class="sscols"><section class="sssec"><h4>많이 쓴 화면·기능</h4>${ssBars(f,"번")}</section><section class="sssec"><h4>여는 시간</h4>${ssBars(hrs,"번")}</section></div>
@@ -11333,8 +11350,60 @@ function ssRet(M){ const {D,all,L}=M, wk=d=>{ const t=new Date(d+"T00:00:00"); t
   <section class="sssec"><h4>처음 온 주마다 — 다음 주에도 왔나</h4><div class="sstw"><table class="sstable ssret"><thead><tr><th>처음 온 주</th><th>사람</th><th>1주 뒤</th><th>2주 뒤</th><th>3주 뒤</th><th>4주 뒤</th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="muted">아직 기록이 없어요</td></tr>`}</tbody></table></div></section>
   <div class="sscols"><section class="sssec"><h4>마지막으로 온 때</h4>${ssBars(groups.map(([n,f])=>[n,L.filter(f).length]),"명")}</section>
   <section class="sssec"><h4>이어서 쓰는 사람</h4>${ssBars(L.filter(x=>x.streak).sort((a,b)=>b.streak-a.streak).slice(0,10).map(x=>[esc(x.label),x.streak,"",x.uid]),"일")}</section></div>`; }
+// ── 살펴볼 것(2026-12-09 팀장님 「데이터로 더 잘 관리하도록」): 숫자에서 관리자가 할 일을 골라 보여 줌 — 사람마다 눌러 자세히, 별명은 한 번에 복사
+let SS_TODO={};
+function ssTodoLists(M){ const {D,L}=M, t=D.today, cur=typeof APP_VER==="string"?APP_VER:"";
+  const before=(x,n)=>{ const e=new Date(x.lastDay+"T00:00:00"); let k=0; for(let i=0;i<n;i++){ const d=new Date(e); d.setDate(e.getDate()-i); if(x.allAct.has(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))) k++; } return k; };
+  const last7=M.all.slice(-7);
+  return [
+    {k:"back",ic:"📞",t:"다시 불러 볼 사람",why:"전에는 자주 왔는데(마지막 4주 동안 3일 넘게) 5일 넘게 소식이 없어요.",how:"안부 한마디나 「함께」 댓글로 먼저 손을 내밀어 보세요.",L:L.filter(x=>x.idle>=5&&x.idle<=45&&x.lastDay&&before(x,28)>=3).sort((a,b)=>a.idle-b.idle),sub:x=>`${x.idle}일 전 · 그전 4주 ${before(x,28)}일`},
+    {k:"stall",ic:"🌱",t:"첫걸음에서 멈춘 사람",why:"두 달 안에 처음 왔는데 이틀 넘게 써 보지 못했어요.",how:"처음 두 걸음(구글 잇기·별명)과 「오늘」 세 가지를 짧게 알려 드리면 좋아요.",L:L.filter(x=>x.firstDay&&daysBetween(x.firstDay,t)<=60&&x.allAct.size<=2&&x.idle>=3).sort((a,b)=>String(b.firstDay).localeCompare(String(a.firstDay))),sub:x=>`처음 ${ssMd(x.firstDay)} · 쓴 날 ${x.allAct.size}일`},
+    {k:"cheer",ic:"👏",t:"칭찬할 사람",why:"7일 넘게 이어서 쓰거나, 최근 7일에 수신 실천을 5일 넘게 했어요.",how:"「함께」에서 응원을 누르거나 모임에서 이름을 불러 주세요. 꾸준함이 이어져요.",L:L.filter(x=>x.streak>=7||last7.filter(d=>Object.values(x.doAll).some(S2=>S2.has(d))).length>=5).sort((a,b)=>b.streak-a.streak),sub:x=>`연속 ${x.streak}일 · 최근 7일 실천 ${last7.filter(d=>Object.values(x.doAll).some(S2=>S2.has(d))).length}일`},
+    {k:"dev",ic:"🔗",t:"구글에 잇지 않은 기기",why:"최근 2주 안에 썼는데 구글에 잇지 않아, 휴대폰을 바꾸거나 지우면 기록이 사라질 수 있어요.",how:"설정 맨 위 「구글로 잇기」를 안내해 주세요. 이으면 이 기기 기록이 그 계정으로 합쳐져 보여요.",L:L.filter(x=>x.dev&&x.idle<=14).sort((a,b)=>a.idle-b.idle),sub:x=>`마지막 ${x.idle===0?"오늘":x.idle+"일 전"} · 쓴 날 ${x.allAct.size}일`},
+    {k:"nick",ic:"🏷️",t:"별명을 아직 안 정한 사람",why:"구글에는 이었지만 별명이 없어 「함께」 게시판에 글을 올리지 못해요.",how:"설정 맨 위 별명 띠에서 정하면 바로 「함께」에 들어올 수 있다고 알려 주세요.",L:L.filter(x=>!x.dev&&!x.nick&&x.idle<=30).sort((a,b)=>a.idle-b.idle),sub:x=>`마지막 ${x.idle===0?"오늘":x.idle+"일 전"}`},
+    {k:"ver",ic:"⟳",t:`옛 판을 쓰는 사람 (지금 ${esc(cur)})`,why:"최근 2주 안에 썼는데 새 판을 아직 받지 못했어요. 새 기능·고침이 안 보여요.",how:"앱을 완전히 닫았다 다시 열면(홈 화면 앱은 위로 밀어 닫기) 새 판을 받아요.",L:cur?L.filter(x=>x.ver&&ssVerLt(x.ver,cur)&&x.idle<=14).sort((a,b)=>ssVerLt(a.ver,b.ver)?-1:1):[],sub:x=>`판 ${esc(x.ver)} · 마지막 ${x.idle===0?"오늘":x.idle+"일 전"}`}]; }
+function ssTodo(M){ const lists=ssTodoLists(M), rep=(M.D.reports||[]).filter(r=>!r[2]&&!r[3]); SS_TODO={}; lists.forEach(c=>SS_TODO[c.k]=c.L);
+  const n=lists.filter(c=>c.L.length).length+(rep.length?1:0);
+  const card=c=>`<section class="sssec sstodo ${c.L.length?"":"none"}"><h4><span aria-hidden="true">${c.ic}</span> ${c.t} <b class="sscnt">${c.L.length}</b>${c.L.length&&c.k!=="dev"?`<button type="button" class="ssmini" onclick="ssCopyNames('${c.k}')" title="별명을 쉼표로 이어 복사">별명 복사</button>`:""}</h4><p class="sswhy">${c.why} <span>${c.how}</span></p>
+    ${c.L.length?c.L.slice(0,12).map(x=>`<div class="ssrank" data-who="${esc(x.uid)}">${ssWhoRow(x)}<span class="ssrv"><small>${c.sub(x)}</small></span></div>`).join("")+(c.L.length>12?`<p class="hint">그 밖에 ${c.L.length-12}명 — 「사람별」에서 줄 세워 보세요</p>`:""):`<p class="muted">지금은 없어요</p>`}</section>`;
+  return `<p class="ssintro">${n?`오늘 살펴볼 것 <b>${n}가지</b>예요. 이름을 누르면 그 사람의 쓰임을 자세히 봐요.`:`지금은 따로 챙길 일이 없어요. 모두 잘 쓰고 있어요 🙂`}</p>
+  ${rep.length?`<section class="sssec sstodo warn"><h4><span aria-hidden="true">🚩</span> 처리하지 않은 신고 <b class="sscnt">${rep.length}</b><button type="button" class="ssmini" onclick="$('#ssview')?.remove();brdAdminOpen('reports')">신고 열기</button></h4><p class="sswhy">「알리기」로 들어왔는데 아직 가리지 않은 글·댓글이에요. <span>살펴보고, 필요하면 게시판에서 가려 주세요.</span></p></section>`:""}
+  <div class="sscols">${lists.map(card).join("")}</div>`; }
+function ssCopyNames(k){ const L=SS_TODO[k]||[], t=L.map(x=>x.nick||x.label).join(", "); if(!t) return; (navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast(`${L.length}명의 별명을 복사했어요`),()=>prompt("복사해 쓰세요",t)); }
+// 수신 실천 — 앱 안 「오늘의 세 가지」를 했는지(했다만, 하루 한 번)
+function ssDoStrip(x,days){ return `<div class="ssdos">${Object.entries(SS_DO).map(([k,n])=>`<div class="ssdor"><span>${n}</span>${days.map(d=>`<i class="${x.doAll[k]?.has(d)?"on":""}" title="${ssMd(d)} ${n} ${x.doAll[k]?.has(d)?"했어요":"—"}"></i>`).join("")}</div>`).join("")}</div>`; }
+function ssDo(M){ const {days,L,D}=M, t=D.today, {dau}=ssDaily(M), has=(x,k,d)=>!!x.doAll[k]?.has(d), any=(x,d)=>Object.keys(SS_DO).some(k=>has(x,k,d)), all3=(x,d)=>Object.keys(SS_DO).every(k=>has(x,k,d));
+  const ser=Object.entries(SS_DO).map(([k,n])=>({n,v:days.map(d=>L.filter(x=>has(x,k,d)).length),u:"명"})), a3=days.map(d=>L.filter(x=>all3(x,d)).length), anyD=days.map(d=>L.filter(x=>any(x,d)).length);
+  const sumA=anyD.reduce((a,b)=>a+b,0), sumU=dau.reduce((a,b)=>a+b,0), rate=sumU?Math.round(sumA/sumU*100):0, todayAny=L.filter(x=>any(x,t)).length, todayIn=L.filter(x=>x.allAct.has(t)).length;
+  const P=ssPrev(M), C=ssWin(M,days), rows=[...L].filter(x=>x.dAny).sort((a,b)=>b.dAny-a.dAny||b.doStreak-a.doStreak);
+  const avg=k=>days.length?Math.round(ser[k].v.reduce((a,b)=>a+b,0)/days.length*10)/10:0;
+  return `<div class="sskpis">${ssKpi("오늘 실천한 사람",todayAny+"명",`오늘 들어온 ${todayIn}명 가운데`)}${ssKpi("실천률",rate+"%","들어온 날 가운데 세 가지 중 하나라도 한 날",P&&!P.empty&&P.ad?(()=>{ const q=Math.round((C.ad?C.dz/C.ad:0)*100)-Math.round(P.dz/P.ad*100); return `<em class="ssd ${q>0?"up":q<0?"down":""}" title="바로 앞 같은 길이 기간과 견줘서">${q>0?"▲":q<0?"▼":"="} ${Math.abs(q)}%p</em>`; })():"")}${ssKpi("세 가지 모두",a3.reduce((a,b)=>a+b,0)+"번","사람·날 합 — 묵상·감사·책을 한 날에")}${ssKpi("하루 평균",`묵상 ${avg(0)}`,`감사·일기 ${avg(1)} · 책 ${avg(2)}명`)}</div>
+  <section class="sssec"><h4>날마다 실천한 사람</h4>${ssLine("do",days,[...ser,{n:"세 가지 모두",v:a3,u:"명"}])}</section>
+  <section class="sssec"><h4>사람마다 <small>이 기간에 한 날 수 · 이름을 누르면 자세히</small></h4><div class="sstw"><table class="sstable"><thead><tr><th>사람</th><th>실천한 날</th><th>묵상</th><th>감사·일기</th><th>책 읽기</th><th>이어서</th><th>최근 4주</th></tr></thead><tbody>${rows.map(x=>`<tr data-who="${esc(x.uid)}"><td>${ssWhoRow(x)}</td><td class="n">${x.dAny}</td><td class="n">${x.dn.med}</td><td class="n">${x.dn.thx}</td><td class="n">${x.dn.book}</td><td class="n">${x.doStreak?x.doStreak+"일":"—"}</td><td>${ssDoStrip(x,M.all.slice(-28)).replace('class="ssdos"','class="ssdos sm"')}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">아직 기록이 없어요</td></tr>`}</tbody></table></div></section>
+  <p class="hint">「오늘」 화면의 세 가지 체크(감사·일기, 묵상, 책 읽기)를 한 날만 세요. 무엇을 썼는지는 받지 않아요. 기록은 0.78 판부터 쌓여요.</p>`; }
+// 기기·판·알림
+function ssDev(M){ const {days,L,D}=M, inW=new Set(days), OS={ios:"아이폰·아이패드",android:"안드로이드",mac:"맥",win:"윈도",etc:"그 밖"}, MD={phone:"휴대폰",tablet:"태블릿",pc:"컴퓨터"}, cnt=(arr)=>{ const o={}; arr.forEach(k=>o[k]=(o[k]||0)+1); return Object.entries(o).sort((a,b)=>b[1]-a[1]); };
+  const devs=L.flatMap(x=>Object.values(x.devsAll||{}).filter(d=>inW.has(d.last))), act=L.filter(x=>x.ad||x.pn);
+  const vers=cnt(act.filter(x=>x.ver).map(x=>x.ver)).sort((a,b)=>ssVerLt(a[0],b[0])?1:-1), cur=typeof APP_VER==="string"?APP_VER:"";
+  const P=D.push||[], on=P.filter(p=>p[4]<3), hr=k=>{ const o={}; on.forEach(p=>{ const h=p[k]; if(h>=0) o[h]=(o[h]||0)+1; }); return Object.entries(o).sort((a,b)=>a[0]-b[0]).map(([h,v])=>[h+"시",v]); };
+  return `<div class="sskpis">${ssKpi("쓴 기기",devs.length+"대",`휴대폰 ${devs.filter(d=>d.m==="phone").length} · 컴퓨터 ${devs.filter(d=>d.m==="pc").length}`)}${ssKpi("홈 화면 앱",devs.filter(d=>d.app==="app").length+"대",devs.length?`설치 비율 ${Math.round(devs.filter(d=>d.app==="app").length/devs.length*100)}%`:"")}${ssKpi("구글에 이은 사람",act.filter(x=>!x.dev).length+"명",`이 기기만 ${act.filter(x=>x.dev).length}`)}${ssKpi("알림 켠 기기",on.length+"대",P.length>on.length?`보내기 실패가 쌓인 기기 ${P.length-on.length}`:"하루 세 번 알림")}${ssKpi("새 판 쓰는 사람",act.filter(x=>x.ver===cur).length+"명",`지금 판 ${esc(cur)}`)}</div>
+  <div class="sscols"><section class="sssec"><h4>기기 <small>이 기간에 쓴 것</small></h4>${ssBars(cnt(devs.map(d=>MD[d.m]||"기기")),"대")}</section><section class="sssec"><h4>운영체제</h4>${ssBars(cnt(devs.map(d=>OS[d.os]||"—")),"대")}</section></div>
+  <div class="sscols"><section class="sssec"><h4>판 번호 <small>사람마다 마지막으로 쓴 판</small></h4>${ssBars(vers.map(([v,n])=>[v===cur?`${esc(v)} (지금)`:esc(v),n]),"명")}</section><section class="sssec"><h4>쓰는 방식</h4>${ssBars(cnt(devs.map(d=>d.app==="app"?"홈 화면 앱":"브라우저")),"대")}${ssBars(cnt(act.filter(x=>x.mode).map(x=>({drive:"구글 드라이브에 간직",local:"이 기기에만",wait:"시작 전"})[x.mode]||x.mode)),"명")}</section></div>
+  <div class="sscols"><section class="sssec"><h4>아침 알림 시각</h4>${ssBars(hr(0),"대")}</section><section class="sssec"><h4>낮·밤 알림 시각</h4>${ssBars([...hr(1).map(([h,v])=>["낮 "+h,v]),...hr(2).map(([h,v])=>["밤 "+h,v])],"대")}</section></div>
+  <p class="hint">알림은 누구의 기기인지 모르고 켠 수·시각만 세요. 기기는 이 기간에 마지막으로 쓴 날이 들어간 것만이에요.</p>`; }
+// 요약 복사 — 단톡방·메일에 붙여 넣는 글
+function ssReport(){ const M=ssModel(); if(!M) return; const {days,L,D}=M, C=ssWin(M,days), P=ssPrev(M), {dau,nw}=ssDaily(M), dl=(c,p)=>p==null?"":!p?(c?" (새로)":""):` (${c>=p?"▲":"▼"} ${Math.abs(Math.round((c-p)/p*100))}%)`, pv=k=>P?(P.empty?0:P[k]):null;
+  const has=(x,k,d)=>!!x.doAll[k]?.has(d), sd=k=>days.reduce((a,d)=>a+L.filter(x=>has(x,k,d)).length,0), lists=ssTodoLists(M), rep=(D.reports||[]).filter(r=>!r[2]&&!r[3]).length;
+  const top=[...L].filter(x=>x.dAny).sort((a,b)=>b.dAny-a.dAny).slice(0,3).map(x=>`${x.nick||x.label}(${x.dAny}일)`).join(", ");
+  const t=[`수신록 스튜디오 요약 — ${days.length>=400?"전체":`최근 ${days.length}일`} (${ssMd(days[0])}~${ssMd(D.today)})`,
+    `· 쓴 사람 ${C.n}명${dl(C.n,pv("n"))}, 새로 온 사람 ${nw.reduce((a,b)=>a+b,0)}명, 하루 평균 ${days.length?Math.round(dau.reduce((a,b)=>a+b,0)/days.length*10)/10:0}명`,
+    `· 앱 연 횟수 ${C.o}번${dl(C.o,pv("o"))}, 머문 시간 ${ssMin(C.s)}`,
+    `· 수신 실천(사람·날) 묵상 ${sd("med")} · 감사·일기 ${sd("thx")} · 책 ${sd("book")}${top?` — 꾸준한 분: ${top}`:""}`,
+    `· 「함께」 글 ${C.pn}편${dl(C.pn,pv("pn"))}, 댓글 ${L.reduce((a,x)=>a+x.cm,0)}, 응원 ${L.reduce((a,x)=>a+x.rc,0)}`,
+    `· 살펴볼 것: ${lists.filter(c=>c.L.length).map(c=>`${c.t.replace(/ \(.*\)/,"")} ${c.L.length}${c.k==="dev"?"대":"명"}`).join(", ")||"없음"}${rep?`, 처리하지 않은 신고 ${rep}건`:""}`].join("\n");
+  (navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast("요약을 복사했어요 — 붙여 넣어 쓰세요"),()=>prompt("복사해 쓰세요",t)); }
 function ssCsv(){ const M=ssModel(); if(!M) return; const q=v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`;
-  const rows=[["별명","메일","등급","관리자","점수","쓴 날","앱 연 횟수","머문 분","게시글","댓글","반응","연속","마지막","처음","많이 쓴 기능"]].concat(M.L.map(x=>[x.nick||"",x.email||(x.dev?"(기기)":""),x.role||"",x.admin?"예":"",x.score,x.ad,x.o,Math.round(x.s/60),x.pn,x.cm,x.rc,x.streak,x.lastDay,x.firstDay,Object.entries(x.f).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>(SS_FN[k]||k)+" "+v).join(" / ")]));
+  const rows=[["별명","메일","등급","관리자","점수","쓴 날","앱 연 횟수","머문 분","게시글","댓글","반응","연속","마지막","처음","묵상 한 날","감사·일기 한 날","책 읽은 날","판","많이 쓴 기능"]].concat(M.L.map(x=>[x.nick||"",x.email||(x.dev?"(기기)":""),x.role||"",x.admin?"예":"",x.score,x.ad,x.o,Math.round(x.s/60),x.pn,x.cm,x.rc,x.streak,x.lastDay,x.firstDay,x.dn.med,x.dn.thx,x.dn.book,x.ver||"",Object.entries(x.f).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>(SS_FN[k]||k)+" "+v).join(" / ")]));
   const blob=new Blob(["﻿"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}), a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`수신록_스튜디오_${M.D.today}_${SS.days===400?"전체":SS.days+"일"}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
 
 // 새 얼굴(2026-12-08) — 예전에 홈 화면에 설치한 안드로이드 앱: 아이콘·시작 화면은 크롬이 앱 정보(manifest)를 다시 읽을 때(앱을 연 뒤 하루 안쯤) 바꿈

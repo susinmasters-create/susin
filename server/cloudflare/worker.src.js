@@ -372,19 +372,23 @@ async function act(env, a, tok, ctx) {
 async function studio(env, a, me) {
   if (!me.admin) throw new E("관리자만 볼 수 있어요");
   const days = Math.max(7, Math.min(400, Math.floor(+a.days || 180))), since = new Date(Date.parse(kstNow().key) - (days - 1) * 864e5).toISOString().slice(0, 10), D = env.DB, AD = admins(env);
-  const [acc, users, act, posts, cms, rcs] = await Promise.all([
+  const [acc, users, act, posts, cms, rcs, psh, rep] = await Promise.all([
     D.prepare("SELECT * FROM uacc").all(), D.prepare("SELECT uid, email, nick, role, at FROM users WHERE uid NOT LIKE 'demo-%'").all(),
     D.prepare("SELECT uid, day, opens, secs, f, h FROM uact WHERE day>=? ORDER BY day").bind(since).all(),
     D.prepare("SELECT uid, kind, substr(created,1,10) d, hidden FROM posts WHERE uid NOT LIKE 'demo-%' AND created>=? ORDER BY created").bind(since).all(),
     D.prepare("SELECT uid, substr(at,1,10) d FROM comments WHERE uid NOT LIKE 'demo-%' AND at>=?").bind(since).all(),
-    D.prepare("SELECT uid, r, substr(at,1,10) d FROM reacts WHERE uid NOT LIKE 'demo-%' AND at>=?").bind(since).all()]);
+    D.prepare("SELECT uid, r, substr(at,1,10) d FROM reacts WHERE uid NOT LIKE 'demo-%' AND at>=?").bind(since).all(),
+    D.prepare("SELECT m, n, e, substr(at,1,10) d, fail FROM push").all(),   // 알림 켠 기기(누구인지는 모름 — 시각·켠 날만)
+    D.prepare("SELECT r.at, r.pid, r.cid, p.hidden ph, c.hidden ch FROM reports r LEFT JOIN posts p ON p.pid=r.pid LEFT JOIN comments c ON c.cid=r.cid WHERE r.at>=? ORDER BY r.id DESC LIMIT 200").bind(since).all()]);
   const A = {};
   for (const u of acc.results) A[u.uid] = { uid: u.uid, email: String(u.email || ""), first: String(u.first || ""), last: String(u.last || ""), devs: jparse(u.devs, {}), ver: String(u.ver || ""), mode: String(u.mode || "") };
   for (const u of users.results) { const x = A[u.uid] || (A[u.uid] = { uid: u.uid, email: "", first: "", last: "", devs: {}, ver: "", mode: "" }); x.email = x.email || String(u.email || ""); x.nick = String(u.nick || ""); x.role = String(u.role || ""); x.joined = String(u.at || "").slice(0, 10); }
   for (const x of Object.values(A)) x.admin = !!x.email && AD.includes(x.email.toLowerCase());
   return { today: kstNow().key, since, days, accounts: Object.values(A),
     act: act.results.map(r => [r.uid, r.day, r.opens | 0, r.secs | 0, jparse(r.f, {}), jparse(r.h, {})]),
-    posts: posts.results.map(p => [p.uid, String(p.kind), String(p.d), p.hidden ? 1 : 0]), comments: cms.results.map(c => [c.uid, String(c.d)]), reacts: rcs.results.map(r => [r.uid, String(r.r), String(r.d)]) };
+    posts: posts.results.map(p => [p.uid, String(p.kind), String(p.d), p.hidden ? 1 : 0]), comments: cms.results.map(c => [c.uid, String(c.d)]), reacts: rcs.results.map(r => [r.uid, String(r.r), String(r.d)]),
+    push: psh.results.map(p => [p.m | 0, p.n | 0, p.e | 0, String(p.d || ""), p.fail | 0]),
+    reports: rep.results.map(r => [String(r.at || "").slice(0, 10), r.cid ? "c" : "p", (r.cid ? r.ch : r.ph) ? 1 : 0, (r.cid ? r.ch == null : r.ph == null) ? 1 : 0]) };   // [날, 글/댓글, 가렸나, 지워졌나]
 }
 
 // ── 베타 본보기: 가상 원우 셋(처음 목록을 볼 때 한 번 — 시트에서 옮겨 왔으면 kv demo=seeded 라 넣지 않음)
