@@ -10445,7 +10445,7 @@ function genWelcome(again){ again=again===true; SETUP_SHOWN=true; $("#wlview")?.
     <p class="wlsub">${sub}</p>
     <div class="obsteps">
       ${step(1,g?"done":"now","구글에 잇기",g?"글이 내 구글 드라이브 「수신록」 폴더에 간직돼요":"글이 내 구글 드라이브에 간직되고, 「함께」 게시판에 들어가는 열쇠가 돼요. 수신록은 이 앱이 만든 파일만 봐요.",g?"":`<button type="button" class="btn ink obbtn" data-g>구글로 잇기</button>`)}
-      ${!BOARD_GW()?"":step(2,j?"done":g?"now":"wait","「함께」 별명",j?`「${esc(S.settings.brd)}」${jp(S.settings.brd,"으로","로")} 원우들과 함께해요`:auto?`「${esc(auto)}」${jp(auto,"으로","로")} 지어 드렸어요. ${g?"마음에 들면 그대로 쓰고, 바꾸고 싶으면 고쳐 주세요.":"구글에 이으면 그대로 쓰거나 바꿀 수 있어요."}`:"원우들 게시판에 보일 이름이에요. 메일 주소는 보이지 않아요.",j?"":g?nickBox:auto?"":`<p class="hint">구글에 이은 뒤 만들 수 있어요.</p>`)}
+      ${!BOARD_GW()?"":step(2,j?"done":g?"now":"wait","「함께」 별명",j?`「${esc(S.settings.brd)}」${jp(S.settings.brd,"으로","로")} 원우들과 함께해요`:auto?`「${esc(auto)}」${jp(auto,"으로","로")} 지어 드렸어요. ${g?"마음에 들면 그대로 쓰고, 바꾸고 싶으면 고쳐 주세요.":"구글에 이으면 그대로 쓰거나 바꿀 수 있어요."}`:"「함께」 게시판에 보일 이름이에요. 메일 주소는 보이지 않아요.",j?"":g?nickBox:auto?"":`<p class="hint">구글에 이은 뒤 만들 수 있어요.</p>`)}
     </div>
     <div class="newsacts">${again?"":`<button type="button" class="btn ghost" data-q>간단 안내 읽기</button>`}<button type="button" class="btn ${all?"ink":"ghost"} newsok" data-x>${all?(again?"닫기":"시작하기"):"나중에 할게요"}</button></div><p class="newsfoot">${all?"구글 연결과 별명은 설정 맨 위에서 볼 수 있어요.":"설정 맨 위에서도 할 수 있어요. 마칠 때까지는 앱을 열 때마다 알려 드려요."}</p></article>`;
     setTimeout(()=>{ const f=again?ov.querySelector("[data-g],[data-n],.newsok"):(ov.querySelector("#obnick")||ov.querySelector("[data-g]")||ov.querySelector(".newsok")); f?.focus({preventScroll:true}); const c=ov.querySelector(".newscard"); if(c) c.scrollTop=0; },50); };
