@@ -3741,6 +3741,21 @@ input,textarea,w-ed,[contenteditable]{text-wrap:wrap;word-break:normal}
 
 /* ───────── 디자인·앱개발 전문가 점검 반영 (2026-12-07) ───────── */
 /* 701~1000px: 위 메뉴가 넘치지 않게(기독교 메뉴·AI까지) */
+/* 「함께」 메뉴 단추(2026-12-10 팀장님) — 어깨를 나란히 한 두 사람 + 작은 주홍 하트, 옅은 댓잎빛 */
+#nav .navham{--hg:#3f6b4f} :root[data-theme="dark"] #nav .navham{--hg:#a9cdb0}
+#nav .navham .hamheart{fill:#c8553d;stroke:none;transform-origin:12px 5px;transition:transform .25s} #nav .navham circle{transition:transform .25s}
+@media (min-width:701px){
+  nav#nav button.navham{display:inline-flex;align-items:center;gap:7px;color:var(--hg)!important;background:color-mix(in srgb,#5f8f66 15%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,#5f8f66 24%,transparent)!important;padding-left:13px!important}
+  nav#nav button.navham .nvi{display:block;flex:none;width:19px;height:19px;padding:0;background:none;box-shadow:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  nav#nav button.navham:hover{background:color-mix(in srgb,#5f8f66 26%,transparent)!important;color:var(--hg)!important}
+  nav#nav button.navham.on{background:linear-gradient(180deg,#4b7a5b,#376046)!important;color:#fff!important;box-shadow:0 3px 10px -4px rgba(45,85,60,.55)!important}
+  nav#nav button.navham.on .hamheart{fill:#ffb59c}
+  #nav .navham:hover .hamheart{transform:scale(1.25)} #nav .navham:hover circle:first-of-type{transform:translateX(.9px)} #nav .navham:hover circle:nth-of-type(2){transform:translateX(-.9px)}
+}
+@media (max-width:700px){
+  nav button.navham.on:not(.navroom):not(.navai){color:var(--hg)} nav button.navham.on .nvi{background:color-mix(in srgb,#5f8f66 22%,transparent);stroke:var(--hg)} nav button.navham .nvi{overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){ #nav .navham *{transition:none!important} #nav .navham:hover circle,#nav .navham:hover .hamheart{transform:none!important} }
 @media (min-width:701px){ nav#nav{flex-wrap:wrap;row-gap:4px} }
 @media (min-width:701px) and (max-width:1000px){ nav#nav button{padding:8px 11px!important;font-size:14px!important} }
 /* 좁은 휴대폰: 머리 줄 「수신록」과 「○일째」 칩이 겹치지 않게 */
