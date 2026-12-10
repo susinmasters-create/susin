@@ -10704,7 +10704,7 @@ function setBand(){ const g=gOn(), j=brdJoined(), nd=nickDone(), nm=S.settings.b
     "구글 연결",!g?"아직 잇지 않았어요":DRV_NEED?"다시 이어 주세요":esc(DRV?.email||"내 드라이브에 이어져 있어요"),!g||DRV_NEED,
     !g?`<button type="button" class="btn small ink" onclick="drvStart(this)">구글로 잇기</button>`:DRV_NEED?`<button type="button" class="btn small ink" onclick="drvStart(this)">다시 잇기</button>`:`<button type="button" class="btn small ghost" onclick="setJump('backup')">자세히</button>`);
   const nr=!BOARD_GW()?"":row("◎",nd?"게시판 별명":nm?"게시판 별명 · 지어 드렸어요":"게시판 별명",nm?esc(nm):"아직 정하지 않았어요",!nd,`<button type="button" class="btn small ${nd?"ghost":"ink"}" onclick="${nd||g?"brdJoinOpen()":"genWelcome(true)"}">${nm?"별명 바꾸기":"별명 정하기"}</button>`);
-  return `<section class="mykeys" aria-label="내 정보">${gr}${nr}${pushBand()}</section>`; }
+  return `<section class="mykeys" aria-label="내 정보">${gr}${nr}${pushBand()}${bgmBand()}</section>`; }
 const brdOn=()=>brdJoined()&&!!BOARD_GW();
 const wSecret=w=>{ const v=w?.meta?.sec; if(v==="1") return true; if(v==="0") return false; try{ return wMs(w)?.genre==="coach"; }catch(_){ return false; } };   /* 오늘 일기(S.diary)는 늘 비밀(게시판에 안 감) · 감사·묵상·글방 글은 비밀로 체크한 것만 빼고 함께 보기(팀장님 2026-12-07) */
 const BRD_KIND={med:["묵상","spark"],thanks:["감사일기","heart"],diary:["일기","pen"],review:["독후감","book"],reading:["읽는 중","book"]};
@@ -11289,7 +11289,16 @@ const BGM_V="1", BGM_K="seojae-gen.bgm", BGM_PK="seojae-gen.bgmPos2", BGM_VOL=0.
 let BGM=null, BGM_AC=null, BGM_G=null, BGM_PLAY=false, BGM_BUSY=false, BGM_WAIT=false, BGM_T=0;
 const BGM_HOLD=new Set();
 // 2026-12-08 팀장님 「끄고 닫았다 다시 열어도 무조건 음악이」 → 멈춤은 이번에 연 동안만(BGM_OFF), 이 기기에 남기지 않음
-let BGM_OFF=false; try{ localStorage.removeItem(BGM_K); }catch(_){}
+// 앱을 열 때 음악(2026-12-10 팀장님 「실행할 때 음악 재생 끄기를 설정 상단에」): 이 기기에만, 처음 값은 켬. 꺼 두어도 맨 위 ▶로는 들을 수 있음
+const BGM_AUTO="seojae-gen.bgmAuto";
+const bgmAuto=()=>{ try{ return localStorage.getItem(BGM_AUTO)!=="off"; }catch(_){ return true; } };
+let BGM_OFF=!bgmAuto();
+function bgmAutoSet(on){ try{ on?localStorage.removeItem(BGM_AUTO):localStorage.setItem(BGM_AUTO,"off"); }catch(_){}
+  if(!on){ BGM_OFF=true; BGM_HOLD.clear(); bgmStop(); }
+  toast(on?"다음에 열 때부터 음악이 흘러요":"이제 열어도 음악이 저절로 나오지 않아요"); renderSettingsKeep(); }
+function bgmBand(){ const on=bgmAuto();
+  return `<div class="nickband bgmband"><span class="nbic" aria-hidden="true">🎵</span><div class="nbtx"><small>앱을 열 때 음악</small><b>${on?"저절로 흘러요":"꺼 두었어요"}</b></div><button type="button" class="bgmsw${on?" on":""}" role="switch" aria-checked="${on}" aria-label="앱을 열 때 음악 재생" title="이 기기에서 앱을 열 때 음악을 저절로 틀지 정해요" onclick="bgmAutoSet(${!on})"><em>${on?"켬":"끔"}</em><span class="sw"><i></i></span></button></div>`; }
+try{ localStorage.removeItem(BGM_K); }catch(_){}
 const bgmWant=()=>!BGM_OFF;
 function bgmSrc(ti){ let u=""; try{ u=BOARD_GW(); }catch(_){} const t=BGM_TRACKS[ti||0]||1; return u?u+"/bgm?v="+BGM_V+(t>1?"&t="+t:""):""; }
 function bgmPosAll(){ let o=null; try{ o=JSON.parse(localStorage.getItem(BGM_PK)||"null"); if(!o){ const old=JSON.parse(localStorage.getItem("seojae-gen.bgmPos")||"null"), ps=Array.isArray(old?.ps)?old.ps:typeof old==="number"?[old]:[]; o={ps:[0,+ps[1]||0,+ps[0]||0]}; } }catch(_){}
@@ -11336,7 +11345,7 @@ function bgmStop(sec){
 function bgmArm(){
   if(BGM_WAIT) return; BGM_WAIT=true; const ev=["click","keydown","touchend","pointerup"];
   const off=()=>ev.forEach(k=>removeEventListener(k,go,true));
-  const go=e=>{ if(e?.target?.closest?.("#bgmbtn,#bgmpick,#bgmhint")){ off(); BGM_WAIT=false; return; } off(); BGM_WAIT=false;
+  const go=e=>{ if(e?.target?.closest?.("#bgmbtn,#bgmpick,#bgmhint,.bgmsw")){ off(); BGM_WAIT=false; return; } off(); BGM_WAIT=false;
     if(bgmWant()&&!BGM_PLAY&&!BGM_HOLD.size) bgmPlay().then(ok=>{ if(!ok&&!BGM_PLAY&&bgmWant()) bgmArm(); }); };
   ev.forEach(k=>addEventListener(k,go,true));
 }
@@ -11382,7 +11391,7 @@ if(GEN){
   ["pause","ended"].forEach(k=>document.addEventListener(k,e=>{ const t=e.target; if(t!==BGM&&t instanceof HTMLMediaElement) bgmHold(t,false); },true));
   addEventListener("pagehide",bgmSavePos);
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) bgmSavePos(); else if(BGM_PLAY&&BGM_AC&&BGM_AC.state!=="running") BGM_AC.resume().catch(()=>{}); });
-  setTimeout(bgmHintShow,3200);
+  setTimeout(()=>{ if(bgmAuto()) bgmHintShow(); },3200);
   setTimeout(()=>{ bgmPaint(); if(bgmWant()&&bgmSrc()) bgmPlay().then(ok=>{ if(!ok&&!BGM_PLAY) bgmArm(); }); },700);
 }
 
