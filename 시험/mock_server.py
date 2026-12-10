@@ -126,6 +126,7 @@ def b_call(req):
     if fn not in ("list", "comments") and not me: return {"ok": False, "auth": False, "error": "구글 연결이 필요해요"}
     R = ["cheer", "thanks", "with"]
     if fn == "join":
+        if a.get("auto") and me["nick"]: return {"ok": True, "result": {"nick": me["nick"], "admin": me["admin"], "kept": True}}
         nick = str(a.get("nick", "")).strip()[:16]
         if len(nick) < 2: return {"ok": False, "error": "별명은 두 글자 이상으로 지어 주세요"}
         if any(u["nick"] == nick and k != me["uid"] for k, u in B["users"].items()): return {"ok": False, "error": "이미 쓰는 별명이에요 — 다른 별명을 골라 주세요"}

@@ -227,6 +227,7 @@ async function roles(env) { const o = {}; const R = await env.DB.prepare("SELECT
 
 // ── 별명 정하기(처음 한 번, 바꾸기도)
 async function join(env, a, me) {
+  if (a.auto && me.nick) return { uid: me.uid, nick: me.nick, admin: me.admin, kept: true };   // 앱이 저절로 지어 준 별명(2026-12-10)은 이미 정한 별명을 덮지 않음
   const nick = clean(a.nick, MAX_NICK).normalize("NFKC").replace(ZW, "").replace(/\s+/g, " ").trim(); if (nick.length < 2) throw new E("별명은 두 글자 이상으로 지어 주세요");
   if (!me.admin && /관리자|운영자|수신록|admin|susin/.test(nickKey(nick))) throw new E("쓸 수 없는 별명이에요");
   const L = (await env.DB.prepare("SELECT uid, email, nick FROM users").all()).results, AD = admins(env);
