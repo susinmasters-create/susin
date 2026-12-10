@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 이북 파일 안에 숨은 코드는 돌지 못하게: 이 폴더의 코드만, 바깥 연결은 글꼴만 (책 속 그림·글꼴은 파일 안의 것만) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' blob: https://fonts.googleapis.com; img-src 'self' blob: data:; font-src 'self' blob: data: https://fonts.gstatic.com; media-src blob: data:; connect-src 'self' blob: data:; frame-src blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>수신록 이북 리더기</title>
+<link rel="stylesheet" href="reader.css?v=1">
+</head>
+<body>
+<div id="app" aria-live="off"></div>
+<input type="file" id="pick" multiple hidden>
+<input type="file" id="pickdir" webkitdirectory hidden>
+<div id="drop" hidden><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.5 9.8 12 14.3l4.5-4.5M4 15.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3.5"/></svg><b>여기에 놓으면 바로 펼쳐요</b><span>이북(EPUB)·PDF·글 파일 — 여러 권을 한꺼번에 놓아도 돼요</span></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="reader.js?v=1"></script>
+</body>
+</html>

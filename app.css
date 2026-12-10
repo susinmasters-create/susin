@@ -4834,3 +4834,13 @@ html.sbk-open,html.sbk-open body{overflow:hidden}
 .bookc.mobk .cover{object-fit:cover;background:#f3ece0}
 .bookc.mobk .mopg{display:block;margin-top:4px;font:600 11.5px var(--ui-font);color:var(--ink-soft,var(--faint))}
 .bookc.mobk .nowtag{font-size:13px}
+
+/* 이북 리더기(2026-12-10) */
+html:has(#ebkview){scrollbar-gutter:auto}#ebkview{position:fixed;inset:0;z-index:2147483000;background:#f3eee3}#ebkview iframe{width:100%;height:100%;border:0;display:block}
+.ebkapp{display:inline-flex;align-items:center;gap:9px;padding:2px 12px 2px 2px;border:0;border-radius:15px;background:none;cursor:pointer;font:600 14.5px var(--ui-font);color:var(--ink);white-space:nowrap}
+.ebkico{width:46px;height:46px;border-radius:13px;display:block;flex:none;background:linear-gradient(160deg,#41638a,#263d58);box-shadow:0 3px 9px rgba(30,45,70,.32),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s}.ebkico svg{width:100%;height:100%;display:block}.ebkico .p{fill:#fdf8ec}.ebkico .l{fill:none;stroke:#9aa6b5;stroke-width:1.5;stroke-linecap:round}.ebkico .m{fill:#c9472f}
+.ebkapp:active .ebkico{transform:scale(.93)}@media (hover:hover){.ebkapp:hover{background:var(--fill,rgba(60,50,35,.07))}.ebkapp:hover .ebkico{transform:translateY(-1px)}}
+@media (max-width:430px){.ebkapp{gap:6px;padding-right:4px;font-size:13.5px}.ebkico{width:38px;height:38px;border-radius:11px}.row:has(>.ebkapp){column-gap:6px}}
+#ebkdrop{position:fixed;inset:0;z-index:8900;background:rgba(47,74,104,.9);padding:18px;pointer-events:none}#ebkdrop>div{height:100%;border:3px dashed rgba(255,255,255,.75);border-radius:24px;color:#fff;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;font:400 16px var(--ui-font)}#ebkdrop b{font:700 25px "Nanum Myeongjo",serif}
+.ebkask .ebkp{font:400 16px/1.7 var(--ui-font);margin:0 0 8px;word-break:keep-all;overflow-wrap:anywhere}.ebkask .ebkrow{gap:8px;flex-wrap:wrap;margin-top:12px}
+.bkcovbtn{position:relative}.bkeb{position:absolute;left:5px;bottom:5px;background:rgba(38,61,88,.92);color:#fff;font:600 11px var(--ui-font);padding:2px 7px;border-radius:7px}

@@ -17,6 +17,18 @@ self.addEventListener("install", e => e.waitUntil((async () => {
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
+  // 다른 앱에서 「공유 → 수신록」으로 보낸 책 파일(안드로이드): 이 기기 보관함에 잠깐 두고 이북 리더기로 엶 (2026-12-10)
+  if (r.method === "POST" && u.origin === location.origin && u.pathname.endsWith("/share-ebook")) {
+    e.respondWith((async () => {
+      try {
+        const F = (await r.formData()).getAll("file").filter(f => f && f.size), L = [];
+        for (const f of F.slice(0, 20)) L.push({ name: f.name, type: f.type, blob: new Blob([await f.arrayBuffer()], { type: f.type }) });
+        if (L.length) await new Promise((ok, no) => { const q = indexedDB.open("seojae-gen", 1); q.onupgradeneeded = () => q.result.createObjectStore("kv"); q.onerror = () => no(q.error); q.onsuccess = () => { const db = q.result, t = db.transaction("kv", "readwrite"); t.objectStore("kv").put(L, "share:ebook"); t.oncomplete = () => { db.close(); ok(); }; t.onerror = () => no(t.error); }; });
+      } catch (_) {}
+      return Response.redirect(new URL("./?go=ebook", self.registration.scope).href, 303);
+    })());
+    return;
+  }
   if (r.method !== "GET" || u.origin !== location.origin) return;
   // 2026-11-14 빠르게 열기: 인터넷을 먼저 기다리되 2초가 넘으면 이 기기에 둔 판으로 먼저 열고, 받는 것은 뒤에서 마저 받아 다음에 씀
   // (version.json 은 늘 인터넷 — 새 판 알림이 늦지 않게)

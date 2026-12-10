@@ -37,5 +37,54 @@
     }
   ],
   "scope": "./",
-  "id": "./"
+  "id": "./",
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/epub+zip": [
+          ".epub"
+        ],
+        "application/pdf": [
+          ".pdf"
+        ],
+        "application/x-mobipocket-ebook": [
+          ".mobi",
+          ".azw3"
+        ]
+      }
+    }
+  ],
+  "share_target": {
+    "action": "./share-ebook",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "files": [
+        {
+          "name": "file",
+          "accept": [
+            "application/epub+zip",
+            "application/pdf",
+            "application/x-mobipocket-ebook",
+            "text/plain",
+            ".epub",
+            ".pdf",
+            ".mobi",
+            ".azw3",
+            ".fb2",
+            ".cbz",
+            ".txt",
+            ".docx",
+            ".hwpx"
+          ]
+        }
+      ]
+    }
+  }
 }

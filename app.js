@@ -65,6 +65,11 @@ const GQ_QUESTIONS=["오늘 아침 내 마음의 날씨는 어떤가요?","요�
 const VT={"극기":[["자기존중","애기애타","愛己愛他","진심으로 자기를 아끼고 사랑할 줄 아는 사람만이 남도 사랑하고 이롭게 할 수 있다.","나를 믿고 소중히 아끼는 마음이에요."],["주도성","솔선수범","率先垂範","남보다 앞장서서 행동하여 모범을 보임.","시키기 전에 스스로 먼저 하는 힘이에요."],["용기","외유내강","外柔內剛","겉은 부드러우나 속마음은 단단한 심성.","두려워도 한 번 더 해 보는 마음이에요."],["열정","칠전팔기","七顚八起","실패를 거듭하여도 굴하지 않고 다시 일어섬.","넘어져도 다시 일어나 온 힘을 다하는 마음이에요."],["예의","선례후학","先禮後學","먼저 예의를 배우고 나중에 학문을 배운다.","바른 말과 행동으로 상대를 존중하는 거예요."],["감사","음수사원","飮水思源","물을 마실 때 그 근원을 생각한다 — 받은 은혜를 잊지 않음.","고마움을 알고 말과 행동으로 전하는 거예요."],["인내","고진감래","苦盡甘來","고생 끝에 낙이 온다.","힘들어도 참고 끝까지 해내는 힘이에요."],["극기","자승자강","自勝者强","남을 이기는 자는 힘이 있고, 자신을 이기는 자가 진정 강하다.(노자 도덕경)","어제의 나를 이기는 진짜 강한 힘이에요."],["정의","행즉사의","行則思義","행동할 때는 그것이 옳은지를 먼저 생각한다.","옳은 것을 먼저 생각하고 행동하는 거예요."],["정직","정정당당","正正堂堂","숨기거나 속이지 않아 바르고 떳떳함.","보는 사람이 없어도 바르게 행동하는 거예요."],["봉사","상애상조","相愛相助","서로 사랑하고 서로 도움. 봉사는 여기서 시작된다.","바라는 것 없이 먼저 돕는 마음이에요."],["사랑","애인여기","愛人如己","남을 내 몸처럼 사랑한다.","마음을 표현해 서로를 아끼는 거예요."]],"홍익":[["긍지·자부심","우공이산","愚公移山","굳센 의지로 밀고 나가면 산도 옮길 수 있다.","노력한 나를 자랑스럽게 여기는 마음이에요."],["도덕성","대의명분","大義名分","사람으로서 마땅히 지켜야 할 바른 도리.","모두를 위해 지켜야 할 바른 도리예요."],["배려","역지사지","易地思之","다른 사람의 입장에서 생각한다.","다른 사람의 입장에서 생각하는 마음이에요."],["책임감","언행일치","言行一致","말과 행동이 하나가 된다.","말한 것을 끝까지 지키고 해내는 거예요."],["존경","존사애제","尊師愛弟","스승을 공경하고 제자를 사랑한다.","스승과 친구의 좋은 점을 높이는 마음이에요."],["겸손·겸양","겸양지덕","謙讓之德","자신을 낮추고 남을 존중하는 미덕.","나를 낮추고 남을 높이는 마음이에요."],["용서","서이해지","恕而解之","상대를 이해하고 미움을 품지 않으며, 용서로 마음의 매듭을 푼다.","실수를 이해하고 마음의 매듭을 푸는 거예요."],["우정","붕우유신","朋友有信","친구 사이에는 믿음이 있어야 한다.","친구와 서로 아끼며 함께 크는 마음이에요."],["정의","사불범정","邪不犯正","그릇된 것은 바름을 이기지 못한다.","모두에게 옳은 쪽을 함께 고르는 거예요."],["정직","무신불립","無信不立","믿음이 없으면 설 수 없다 — 참말이 믿음을 만든다.","서로 믿을 수 있게 참말을 하는 거예요."],["공평","아심여칭","我心如秤","내 마음은 저울과 같아 어느 쪽으로도 치우치지 않는다.","어느 쪽으로도 치우치지 않는 마음이에요."],["협동","십시일반","十匙一飯","열 사람이 한 숟가락씩 보태면 한 사람의 밥이 된다 — 작은 힘도 모으면 큰 도움이 됨.","여럿이 힘을 모아 함께 해내는 거예요."]]};
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
+ {id:"2026-12-10",date:"2026년 12월 10일",title:"「도서」에 이북 리더기가 생겼어요",items:[
+  ["📖","가진 이북과 PDF를 수신록에서 읽어요","「도서」의 「전자책에서 찾기」 옆 「이북 리더기」 그림을 눌러요. 「책 찾아 불러오기」로 고르거나, PC는 책 파일을 화면에 끌어다 놓기만 하면 책장에 꽂혀요. EPUB·PDF·MOBI·글 파일까지 열려요.",""],
+  ["✏️","밑줄과 메모도 함께","책갈피·4색 밑줄·메모·책 안에서 찾기·글자 크기·밤 화면이 있어요. 읽던 곳에서 이어지고, 밑줄은 그 책의 밑줄에 함께 모여요.",""],
+  ["🤝","「함께」에도 보여요","이북으로 읽는 책도 「함께」 책읽기에 책 이름과 읽은 만큼만 보여요. 파일은 올라가지 않으니, 그 책을 읽고 싶으면 원우에게 파일을 부탁해 보세요.",""],
+  ["📜","『모소의 아침』 한자에 음을 달았어요","본문과 그림의 한자마다 한글 음을 적었어요. PC의 두 쪽 보기는 차례를 열어도 두 쪽이 나란히 보여요.",""]]},
  {id:"2026-12-09f",date:"2026년 12월 9일",title:"『모소의 아침』을 여러 학문의 눈으로 다시 읽었어요",items:[
   ["🔭","새 장 「한 장면, 여러 학문의 눈」","심사 대기실에서 우는 아이 한 장면을 운동과학·의학·심리학·상담·인문학·역사·과학의 눈으로 차례로 봐요. 몸이 먼저, 마음이 다음, 뜻과 배움은 맨 나중 — 10분의 차례로 묶었어요.",""],
   ["🩺","안전부터 더 꼼꼼히","겨루기 뒤 짜증·울음이 머리를 맞은 신호일 수 있다는 것, 숨이 가빠진 아이를 보는 세 갈래, 도장 벽에 붙이는 위급할 때 번호 한 장을 넣었어요. 학대가 의심될 때는 보호자에게 먼저 알리지 않고 112예요.",""],
@@ -933,6 +938,7 @@ addEventListener("input",()=>{ LAST_INPUT=Date.now(); },true);
 addEventListener("keydown",()=>{ LAST_INPUT=Date.now(); },true);
 async function tryReload(){
   if(!NEW_BUILD||RELOADING) return;
+  if($("#ebkview")) return setTimeout(tryReload,15000);   // 이북을 읽는 동안은 책을 덮은 뒤에
   if(Date.now()-LAST_INPUT<4000) return setTimeout(tryReload,1500);   // 글자를 치는 중이면 손이 멈출 때까지만
   let n=0; const GK="seojae-gen.reloadedFor";
   try{ const g=JSON.parse(sessionStorage.getItem(GK)||"{}"); if(g.b===NEW_BUILD) n=g.n|0; }catch(_){}
@@ -1894,8 +1900,8 @@ function newsOpen(list){ list=(list&&list.length?list:NEWS.slice(0,1)); $("#news
 const FROM_OLD=(()=>{ try{ const q=new URLSearchParams(location.search); if(q.get("from")!=="old") return null; const r={g:q.get("g")==="1",app:q.get("app")==="1"};
   ["from","g","app"].forEach(k=>q.delete(k)); history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); return r; }catch(_){ return null; } })();
 // 주소로 화면 바로 열기(2026-11-14 — 오픈채팅방 아침 7시 알림 링크용): ?go=qt(묵상)·diary(일기)·shelf(책장)·today. 읽은 뒤 주소 줄에서 지움
-const GO_TO=(()=>{ try{ const q=new URLSearchParams(location.search), g=q.get("go"); if(!g) return null; q.delete("go"); history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); return /^(qt|diary|shelf|today|thx)$/.test(g)?g:null; }catch(_){ return null; } })();
-function goToStart(){ if(!GO_TO||NEED_CONNECT) return; try{ if(GO_TO==="qt") go("write",{track:"bible"}); else if(GO_TO==="thx"){ diaryDate=today(); DIARY_SIDE="r"; go("diary"); } else if(GO_TO!=="today") go(GO_TO); }catch(_){} }
+const GO_TO=(()=>{ try{ const q=new URLSearchParams(location.search), g=q.get("go"); if(!g) return null; q.delete("go"); history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); return /^(qt|diary|shelf|today|thx|ebook)$/.test(g)?g:null; }catch(_){ return null; } })();
+function goToStart(){ if(!GO_TO||NEED_CONNECT) return; try{ if(GO_TO==="qt") go("write",{track:"bible"}); else if(GO_TO==="thx"){ diaryDate=today(); DIARY_SIDE="r"; go("diary"); } else if(GO_TO==="ebook"){ go("shelf"); ebkShared(); } else if(GO_TO!=="today") go(GO_TO); }catch(_){} }
 function moveWelcome(){ if(!FROM_OLD) return; let seen=""; try{ seen=localStorage.getItem("seojae-gen.movedWelcome")||""; localStorage.setItem("seojae-gen.movedWelcome","1"); localStorage.setItem("seojae-gen.manualShown","1"); }catch(_){} if(seen) return;
   newsMark(); const NEWU="https://morningseojae.github.io/seojae-open/sj7k2/";   // 쓰시던 분이라 새 소식·간단 매뉴얼 창은 띄우지 않음
   const cloud=["☁","구글로 쓰셨다면","「구글로 시작하기」를 한 번만 누르시면 내 구글 드라이브의 기록이 그대로 이어져요.",""],
@@ -2917,13 +2923,14 @@ let OV_N=0;
 let BOOK_Y=0, BOOK_OV=0;
 function ovPush(){ try{ history.pushState({...(SJ_CUR||{sj:++SJ,tab,o:{}}),ov:Date.now()},""); OV_N++; }catch(_){} }
 ["click","keyup"].forEach(ev=>addEventListener(ev,()=>setTimeout(()=>{ try{ if(OV_N===0&&sjOverlay()) ovPush(); }catch(_){} },0),true));
-function sjOverlay(){ const b=document.body.classList;
+function sjOverlay(){ const b=document.body.classList; if(document.querySelector(".askview")&&$("#ebkview")) return "esc"; if($("#ebkview")) return "ebk";
   if(document.querySelector(".askview,.newsview,#vspop,#tippop,#dictpop,#rfcard,#sugcard,#qksheet")) return "esc";
   if($("#bsview")) return "bs";
   if(GEN&&tab==="shelf"&&$("#bookdetail")?.firstElementChild) return "book";   // 도서: 펼친 책 정보 → 뒤로 = 책장으로(2026-12-08 팀장님)
   if(brdStep()) return "brd";   // 게시판: 그림·강의록·펼친 글·책·앞 칸을 한 단계씩
   if(b.contains("focus")) return "focus"; if(b.contains("dfull")) return "dfull"; if($("#aipanel")) return "ai"; if(document.querySelector("details.tgrp[open],details.stmore[open],details.stmenu[open]")) return "menu"; return null; }
 function sjCloseOverlay(k){
+  if(k==="ebk"){ try{ ebkBack(); }catch(_){} return; }
   if(k==="bs"){ try{ bsBack(); }catch(_){} return; }
   if(k==="book"){ BOOK_OV=0; const d=$("#bookdetail"); if(d) d.innerHTML=""; try{ REVIEW_OPEN=null; }catch(_){} scrollTo({top:BOOK_Y||0,behavior:"instant"}); return; }
   if(k==="brd"){ try{ brdStepBack(); }catch(_){} return; }
@@ -4140,13 +4147,13 @@ today(){
     ${GEN?vmTodayHtml()+planTodayHtml()+thxCard():todayBibleCard()}
     <section class="sheet tape b ${b?"":"isempty"}">
       <p class="label book">읽고 있는 책</p>
-      ${b?`<div class="nowbook"><div class="book3d" onclick="${b.mo?"sbkOpen()":"book3dTap(this)"}" title="${esc(b.title)}${b.mo?" — 누르면 바로 읽어요":""}"><div class="b3in">${coverHtml(b)}<i class="b3pg" aria-hidden="true"></i><i class="b3bk" aria-hidden="true"></i></div></div><div style="flex:1;min-width:0">
+      ${b?`<div class="nowbook"><div class="book3d" onclick="${b.mo?"sbkOpen()":b.eb?`ebkOpen({open:'${b.id}'})`:"book3dTap(this)"}" title="${esc(b.title)}${b.mo||b.eb?" — 누르면 바로 읽어요":""}"><div class="b3in">${coverHtml(b)}<i class="b3pg" aria-hidden="true"></i><i class="b3bk" aria-hidden="true"></i></div></div><div style="flex:1;min-width:0">
         <div class="big" style="font-size:19px">${esc(b.title)}</div><div class="sub">${esc((b.authors||[]).join(", "))}</div>
         ${b.total?`<div class="progress"><i style="width:${Math.min(100,b.page/b.total*100)}%"></i></div><div class="muted">${b.unit==="pct"?`${b.page||0}%`:`${+b.page||0} / ${+b.total||0}쪽`}</div>`:`<div class="muted">${pgText(b,b.page)}까지</div>`}
         <div class="nowpg"><input id="pg" type="number" placeholder="${b.unit==="pct"?"몇 %까지?":"몇 쪽까지?"}" inputmode="numeric" aria-label="오늘 읽은 자리" ${b.unit==="pct"?'max="100"':""} onkeydown="if(event.key==='Enter'){event.preventDefault();updatePage()}"><button type="button" onclick="updatePage()">기록</button></div>
       </div></div>
       ${(()=>{ const o=S.books.filter(x=>bkOpenNow(x)&&x.id!==b.id); return o.length?`<div class="otherbooks"><span class="muted" style="font-size:13px">함께 읽는 책 · 누르면 그 책으로</span>${o.map(x=>`<button class="minibook" onclick="pickBook('${x.id}')" title="이 책으로 바꾸기">${coverHtml(x,"cover mini")}<span>${esc(x.title)}</span></button>`).join("")}</div>`:""; })()}
-      <div class="bkacts">${b.mo?`<button type="button" class="moread" onclick="sbkOpen()" title="앱 안에서 바로 펼쳐요 — 읽은 만큼 저절로 적혀요">📖 이어 읽기</button>`:""}<button type="button" onclick="toggleNoteForm('book')" title="이 책에서 마음에 남은 문장을 적어요">${ICO.pen}밑줄</button><button type="button" class="pfocus" onclick="pomoStageOpen({ctx:${jsArg("『"+b.title+"』 · "+pgText(b,b.page)+"부터")},start:true})" title="집중 시간을 시작하고 시계만 크게 띄워요">${pomoFocusIco()}집중 읽기</button><button type="button" onclick="go('shelf')" title="책장으로">${ICO.book||""}책장 <span aria-hidden="true">›</span></button></div>
+      <div class="bkacts">${b.mo?`<button type="button" class="moread" onclick="sbkOpen()" title="앱 안에서 바로 펼쳐요 — 읽은 만큼 저절로 적혀요">📖 이어 읽기</button>`:b.eb?`<button type="button" class="moread" onclick="ebkOpen({open:'${b.id}'})" title="이북 리더기로 읽던 자리부터 — 읽은 만큼 저절로 적혀요">📖 이어 읽기</button>`:""}<button type="button" onclick="toggleNoteForm('book')" title="이 책에서 마음에 남은 문장을 적어요">${ICO.pen}밑줄</button><button type="button" class="pfocus" onclick="pomoStageOpen({ctx:${jsArg("『"+b.title+"』 · "+pgText(b,b.page)+"부터")},start:true})" title="집중 시간을 시작하고 시계만 크게 띄워요">${pomoFocusIco()}집중 읽기</button><button type="button" onclick="go('shelf')" title="책장으로">${ICO.book||""}책장 <span aria-hidden="true">›</span></button></div>
       ${noteOpen==="book"?noteForm("book"):""}${todayNotes("book")}`
       :`<div class="tempty">${TG_EMPTY.shelf}<div><p class="te-say">책꽂이 한 칸이 비어 있어요. 요즘 곁에 둔 책이 있으면 꽂아 두세요.</p><button class="btn ink" onclick="go('shelf')">＋ 책 한 권 꽂기</button><p class="te-hint">제목만 적어도 표지를 찾아 드려요</p></div></div>`}
     </section>
@@ -4302,7 +4309,7 @@ shelf(){
   const q=(SHELF_Q||"").trim().toLowerCase();
   const sorted=S.books.slice().sort(sorters[sortBy]||sorters.new).filter(b=>!q||(b.title+" "+(b.authors||[]).join(" ")+" "+(b.publisher||"")).toLowerCase().includes(q));
   const reading=sorted.filter(b=>bkOpenNow(b)), done=sorted.filter(b=>b.status==="완료"), recs=sorted.filter(b=>b.status==="추천").sort((a,b)=>String(b.recYm||"").localeCompare(String(a.recYm||"")));
-  const card=b=>b.__mo||b.mo?moBookCard(b.mo?b:null):`<div class="bookc ${b.id===S.settings.currentBook?"now":""}" onclick="openBook('${b.id}')">${b.id===S.settings.currentBook?`<span class="nowtag">지금 읽는 중</span>`:""}${coverHtml(b)}<div class="t">${esc(b.title)}</div>${b.total?`<div class="progress" style="margin:6px 8px 0"><i style="width:${Math.min(100,(b.page||0)/b.total*100)}%"></i></div>`:""}${b.status!=="완료"&&b.id!==S.settings.currentBook?`<button class="pickbtn" onclick="event.stopPropagation();pickBook('${b.id}')" title="이 책을 지금 읽는 책으로">이 책 펴기</button>`:""}</div>`;
+  const card=b=>b.__mo||b.mo?moBookCard(b.mo?b:null):`<div class="bookc ${b.id===S.settings.currentBook?"now":""}" onclick="openBook('${b.id}')">${b.id===S.settings.currentBook?`<span class="nowtag">지금 읽는 중</span>`:""}${coverHtml(b)}<div class="t">${esc(b.title)}</div>${b.total?`<div class="progress" style="margin:6px 8px 0"><i style="width:${Math.min(100,(b.page||0)/b.total*100)}%"></i></div>`:""}${b.status!=="완료"&&b.id!==S.settings.currentBook?`<button class="pickbtn" onclick="event.stopPropagation();pickBook('${b.id}')" title="이 책을 지금 읽는 책으로">이 책 펴기</button>`:""}${b.eb?`<button class="pickbtn ebkgo" onclick="event.stopPropagation();ebkOpen({open:'${b.id}'})" title="이북 리더기로 펼쳐 읽어요">📖 이북 읽기</button>`:""}</div>`;
   const shelfRow=list=>`<div class="shelf">${list.map(card).join("")||`<p class="muted" style="align-self:center">비어 있는 칸</p>`}</div><div class="plank"></div>`;
   const spines=list=>list.length?`<div class="spines">${list.map(spineHtml).join("")}</div>`:`<p class="muted" style="margin:6px 0 20px">아직 없어요.</p>`;
   const group=(list,of,order)=>{ const g={}; list.forEach(b=>{ const c=of(b); (g[c]=g[c]||[]).push(b); }); return Object.keys(g).sort(order).map(c=>({c,items:g[c]})); };
@@ -4317,7 +4324,7 @@ shelf(){
   return `${GEN?brecHtml():""}<div class="row" style="margin-bottom:18px"><h2>${GEN?"도서":"책장"}</h2><span class="muted" style="font-size:14px">읽는 중 ${S.books.filter(b=>bkOpenNow(b)).length}권 · 다 읽은 책 ${S.books.filter(b=>b.status==="완료").length}권</span>${GEN&&!XN()?"":`<button class="btn small bsentry" style="margin-left:auto" onclick="bsOpen()" title="묵상한 성경 66권을 책장으로 봐요 — 권마다 언제 묵상했는지와 그 글 목록">📚 묵상 책장 <small class="muted">묵상한 말씀</small></button>`}</div>
   <section class="sheet tape" style="margin-bottom:30px">
     <p class="label book">새 책 꽂기</p>
-    <div class="row"><input id="bq" placeholder="책 이름, 저자, 또는 ISBN" style="flex:1" onkeydown="if(event.key==='Enter'&&!event.isComposing)searchBook()"><button class="btn ink" onclick="searchBook()">표지 찾기</button><button class="btn" onclick="if(!$('#bq').value.trim()) return toast('책 이름을 먼저 적어 주세요'); addBook(-1)" title="검색 없이 적은 제목 그대로 꽂아요">제목만으로 꽂기</button>${storeMenu("",{live:true,big:true,label:"전자책에서 찾기"})}</div>
+    <div class="row"><input id="bq" placeholder="책 이름, 저자, 또는 ISBN" style="flex:1" onkeydown="if(event.key==='Enter'&&!event.isComposing)searchBook()"><button class="btn ink" onclick="searchBook()">표지 찾기</button><button class="btn" onclick="if(!$('#bq').value.trim()) return toast('책 이름을 먼저 적어 주세요'); addBook(-1)" title="검색 없이 적은 제목 그대로 꽂아요">제목만으로 꽂기</button>${storeMenu("",{live:true,big:true,label:"전자책에서 찾기"})}${GEN?ebkAppBtn():""}</div>
 
     <div id="bresults"></div>
   </section>
@@ -5879,6 +5886,7 @@ function openBook(id){
   $("#bookdetail").innerHTML=`<section class="sheet tape c" style="margin-bottom:30px">${b.status==="추천"?`<div class="recband"><p><b>${b.recYm?+b.recYm.slice(5,7)+"월의 ":""}추천 책</b>${b.recKind?` · ${esc(b.recKind)}`:""}</p>${b.recWhy?`<p class="sub">${esc(b.recWhy)}</p>`:""}<div class="row" style="gap:6px"><button type="button" class="btn small ink" onclick="recStart('${b.id}')">읽기 시작</button>${storeLinks?storeLinks(b.title):""}</div></div>`:""}<div class="nowbook">${coverHtml(b)}<div style="flex:1;min-width:0">
     <div class="big">${esc(b.title)}</div><div class="sub">${esc((b.authors||[]).join(", "))}${b.publisher?" · "+esc(b.publisher):""}${b.isbn?" · ISBN "+esc(b.isbn):""}</div>
     <div class="muted">${[b.pubDate,b.unit==="pct"?"전자책":(b.total?b.total+"쪽":"")].filter(Boolean).map(esc).join(" · ")}${b.pubDate||b.total?"<br>":""}밑줄 ${notes}개 · 글 ${essays}편 ${b.notionId?"· 노션 독서 목록 ✓":""}${bookPace(b)?`<br>${bookPace(b)}`:""}</div>
+    ${b.eb?`<div class="row" style="margin:8px 0 4px"><button class="btn ink" onclick="ebkOpen({open:'${b.id}'})" title="읽던 자리부터 바로 펼쳐요">📖 이북 리더기로 ${b.page?"이어 읽기":"펼치기"}</button></div>`:""}
     ${REVIEW_OPEN===b.id?"":bookNotesHtml(b.id)}
     <div class="row" style="margin-top:6px"><button class="btn small" onclick="hlImpOpen('${b.id}')" title="리디·교보·밀리·알라딘·예스24에서 복사한 밑줄, 킨들 My Clippings.txt를 이 책 밑줄로 한꺼번에 넣어요">📋 전자책 밑줄 붙여넣기</button></div>
     <div class="row" style="gap:6px;margin-top:6px;align-items:center"><span class="muted" style="font-size:13px">분류</span><select style="width:auto;font-size:13px;padding:2px 6px" onchange="setCat('${b.id}',this.value)"><option value="">${esc(bookCat(b)||"미정")}${b.catMan?"":" (자동)"}</option>${CATS.map(c=>`<option value="${c}" ${b.catMan===c?"selected":""}>${c}</option>`).join("")}</select>${b.kdc?`<span class="muted" style="font-size:12px">KDC ${esc(b.kdc)}</span>`:""}
@@ -5907,7 +5915,7 @@ function finishBook(id){ const b=S.books.find(x=>x.id===id); b.status="완료"; 
 // 여러 권을 같이 읽을 때: 고른 책이 「읽고 있는 책」 기준이 됩니다(쪽수 적기·밑줄의 기본 책)
 function pickBook(id){ const b=S.books.find(x=>x.id===id); if(!b) return; if(b.status==="완료") return toast("다 읽은 책이에요. 「다시 읽기」를 눌러 주세요"); if(b.status==="추천"){ b.status="읽는 중"; b.started=today(); } S.settings.currentBook=id; save(); toast(`「${b.title}」을(를) 지금 읽는 책으로 폈어요`); render(); if(tab==="shelf") openBook(id); }
 function reopenBook(id){ const b=S.books.find(x=>x.id===id); b.status="읽는 중"; S.settings.currentBook=id; save(); syncBook(b); render(); openBook(id); }
-function delBook(id){ if(!confirm("책장에서 뺄까요? 밑줄과 글은 남아요.")) return; tomb(id); S.books=S.books.filter(b=>b.id!==id); if(S.settings.currentBook===id) S.settings.currentBook=null; save(); render(); }
+function delBook(id){ if(!confirm("책장에서 뺄까요? 밑줄과 글은 남아요.")) return; { const eb=S.books.find(b=>b.id===id)?.eb; if(eb) ebkFileDrop(id,eb); } tomb(id); S.books=S.books.filter(b=>b.id!==id); if(S.settings.currentBook===id) S.settings.currentBook=null; save(); render(); }
 function uploadCover(id,input){
   const f=input.files[0]; if(!f) return; const img=new Image(), r=new FileReader();
   r.onload=()=>{ img.onload=()=>{ const s=Math.min(1,400/img.width), c=document.createElement("canvas"); c.width=img.width*s; c.height=img.height*s; c.getContext("2d").drawImage(img,0,0,c.width,c.height);
@@ -10440,7 +10448,7 @@ function genWelcome(){ $("#wlview")?.remove(); const ov=document.createElement("
     if(e.target.closest("[data-q]")){ close(); return genGuideOpen(true); } if(e.target===ov||e.target.closest("[data-x]")){ close(); render(); } };
   addEventListener("keydown",k,true); }
 const GEN_GUIDE=`<h4>하루 한 바퀴</h4><ol class="steps"><li><b>아침 — 묵상</b> · 「묵상」에서 이달의 인성 덕목과 오늘의 말을 읽고, 틀(짧게·천천히·틀 없이)을 따라 적어요.</li><li><b>낮 — 플래너</b> · 오늘 화면이나 「다이어리」 왼쪽 쪽에 오늘의 한 가지와 할 일을 적고, 끝낸 일은 체크해요(맨 아래로 내려가요).</li><li><b>밤 — 감사와 일기</b> · 고마운 일 세 가지와 짧은 일기. 쓰는 대로 저절로 간직돼요.</li><li><b>틈틈이 — 책</b> · 「도서」에서 읽는 책의 쪽수와 밑줄을 남겨요.</li></ol>
-  <h4>메뉴 한눈에</h4><ul class="steps"><li><b>오늘</b> — 인사·오늘의 플래너·감사 세 가지·이달의 인성·읽는 책·집중 시간</li><li><b>묵상</b> — 이달의 인성과 오늘의 말, 묵상 노트</li><li><b>도서</b> — 이달의 추천 책·읽는 책·밑줄·독후감</li><li><b>다이어리</b> — 왼쪽은 플래너, 오른쪽은 감사·날씨·기분·일기(휴대폰은 위쪽 색 탭으로 넘겨요)</li><li><b>함께</b> — 원우들과 묵상·감사·책 이야기를 나누는 게시판(비밀로 둔 글은 올라가지 않아요)</li><li><b>글방</b> — 원고(수신록·지도 일지·에세이·자기계발서 등)를 부·장·꼭지로. 쓴 글을 모두 모아 보는 「서랍」도 여기에</li><li><b>＋</b> — 어디서든 한 줄 메모</li><li><b>✝ 성경읽기·큐티</b> — 설정 → 아침 → 「기독교 메뉴」를 켠 분만</li></ul>
+  <h4>메뉴 한눈에</h4><ul class="steps"><li><b>오늘</b> — 인사·오늘의 플래너·감사 세 가지·이달의 인성·읽는 책·집중 시간</li><li><b>묵상</b> — 이달의 인성과 오늘의 말, 묵상 노트</li><li><b>도서</b> — 이달의 추천 책·읽는 책·밑줄·독후감. <b>「이북 리더기」</b>에 가지고 있는 EPUB·PDF 파일을 끌어다 놓거나 찾아 넣으면 바로 펼쳐 읽어요</li><li><b>다이어리</b> — 왼쪽은 플래너, 오른쪽은 감사·날씨·기분·일기(휴대폰은 위쪽 색 탭으로 넘겨요)</li><li><b>함께</b> — 원우들과 묵상·감사·책 이야기를 나누는 게시판(비밀로 둔 글은 올라가지 않아요)</li><li><b>글방</b> — 원고(수신록·지도 일지·에세이·자기계발서 등)를 부·장·꼭지로. 쓴 글을 모두 모아 보는 「서랍」도 여기에</li><li><b>＋</b> — 어디서든 한 줄 메모</li><li><b>✝ 성경읽기·큐티</b> — 설정 → 아침 → 「기독교 메뉴」를 켠 분만</li></ul>
   <h4>쓰고, 간직하고, 나누기</h4><ul class="steps"><li><b>간직</b> — 쓰는 동안 내 기록에 저절로 남아요(「✓ 간직됨」).</li><li><b>나누기</b> — 묵상은 도장(오늘의 낙관)이나 「저장하고 ‘함께’ 올리기」, 감사는 「저장하고 ‘함께’ 올리기」를 누른 것만 「함께」 게시판에 올라가요.</li><li><b>비밀</b>에 체크하면 눌러도 나만 봐요. 일기·플래너·글방 원고는 늘 나만 봐요.</li></ul>
   <h4>알림과 별명</h4><ul class="steps"><li>설정 맨 위에서 <b>게시판 별명</b>을 바꾸고, 그 아래 <b>하루 세 번 알림</b>(아침 문장·낮 명언·밤 돌아보기)을 켤 수 있어요.</li></ul>
   <h4>기록 지키기</h4><ul class="steps"><li><b>구글로 시작</b>했다면 글은 내 구글 드라이브 「수신록」 폴더에 간직돼요(이 앱이 만든 파일만 볼 수 있는 권한).</li><li><b>이 기기에서만</b> 쓴다면 글은 이 브라우저에만 있어요. 설정 → 기록 지키기에서 가끔 「백업 파일 받기」를 눌러 두세요.</li><li>일기는 AI로 보내지 않아요.</li></ul>`;
@@ -10492,6 +10500,74 @@ function sbkOpen(){ actHit("book"); if($("#sbkview")) return; const {last}=sbRea
   const k=e=>{ if(e.key==="Escape"&&$("#sbkview")){ e.preventDefault(); e.stopImmediatePropagation(); close(); } };
   ov.querySelector("[data-x]").onclick=close; addEventListener("keydown",k,true);
   ov.querySelector("iframe").addEventListener("load",function(){ try{ this.contentWindow.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!this.contentDocument.querySelector(".show,[open],.open")) close(); }); }catch(_){} }); }
+// ───────── 이북 리더기(2026-12-10 팀장님 「도서에서 이북 리더기를 — 이북과 pdf 등을 불러오고, 함께에도 보이게」) ─────────
+// 화면은 따로 된 쪽 ebook/(foliate-js·pdf.js, 자기 보안 규칙으로 책 속 코드를 막음) — 앱 위에 가득 띄우고 이 EBK 로 이야기함.
+// 책 = 책장의 보통 책(S.books)에 b.eb={f 모양,n 파일 이름,s 크기,d 드라이브 파일 번호,p 읽던 자리,bm 책갈피,t 펼친 때} 한 칸만 더함. 파일은 이 기기 IndexedDB 「ebook:번호」 + 내 구글 드라이브 「수신록/이북」(게시판·AI로는 절대 안 감).
+// 밑줄·메모 = S.notes(책 밑줄 모아 보기에 함께) + eb={v 자리,c 색,h 장}. 읽은 %는 앞으로 나아갈 때만.
+const ebkK=id=>"ebook:"+id, EBK_POS="seojae-gen.ebk.pos";
+const ebkBook=id=>S.books.find(b=>b.id===id&&b.eb);
+const ebkPosMap=()=>{ try{ return JSON.parse(localStorage.getItem(EBK_POS)||"{}")||{}; }catch(_){ return {}; } };
+const ebkPosOf=b=>{ const a=ebkPosMap()[b.id], c=b.eb?.p; return a&&(!c||(a.t||0)>=(c.t||0))?a:c||null; };
+let EBK_TAKE={}, EBK_TM=null, EBK_UPB=false;
+const ebkWin=()=>{ try{ return $("#ebkview iframe")?.contentWindow||null; }catch(_){ return null; } };
+const ebkAppBtn=()=>`<button type="button" class="ebkapp" onclick="ebkOpen()" title="가지고 있는 이북(EPUB)·PDF 파일을 읽어요 — 파일을 이 화면에 끌어다 놓아도 돼요"><span class="ebkico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="p" d="M24 15.5c-3.6-2.7-8-3.8-13.5-3.8v21.6c5.5 0 9.9 1.1 13.5 3.8 3.6-2.7 8-3.8 13.5-3.8V11.7c-5.5 0-9.9 1.1-13.5 3.8z"/><path class="l" d="M24 15.5v21.6M14.5 18c2.4.2 4.4.7 6.2 1.5M14.5 23.2c2.4.2 4.4.7 6.2 1.5M14.5 28.4c2.4.2 4.4.7 6.2 1.5"/><path class="m" d="M29.5 12.9v11l2.7-2.1 2.7 2.1V11.9c-1.9.1-3.7.5-5.4 1z"/></svg></span><span class="ebknm">이북 리더기</span></button>`;
+const ebkView=b=>{ const p=ebkPosOf(b); return {id:b.id,title:b.title||"",author:bkAuthor(b),cover:b.eb.cv||b.cover||"",fmt:b.eb.f,name:b.eb.n||"",size:b.eb.s||0,page:bkPct(b),status:b.status,sec:bkSecret(b),t:Math.max(p?.t||0,b.eb.t||0),ch:p?.h||""}; };
+const EBK=window.EBK={
+  list(){ return S.books.filter(b=>b.eb&&!b.trashed).map(ebkView).sort((a,b)=>b.t-a.t); },
+  get(id){ const b=ebkBook(id); return b?ebkView(b):null; },
+  joined:()=>brdJoined(), drive:()=>!!DRV, push(){ ovPush(); }, take(){ const w=EBK_TAKE; EBK_TAKE={}; return w; }, close(){ ebkClose(); },
+  async has(id){ return !!(await idbGet(ebkK(id))); },
+  async blob(id,say){ const b=ebkBook(id); if(!b) throw new Error("책을 찾지 못했어요"); let f=await idbGet(ebkK(id)); if(f) return f;
+    if(b.eb.d&&DRV){ say&&say("내 구글 드라이브에서 책을 가져오고 있어요"); try{ f=await (await drvFetch(DRV_API+"/files/"+b.eb.d+"?alt=media",{},true)).blob(); }catch(e){ throw new Error(e.needLogin?"구글 드라이브에 다시 이으면 책을 가져올 수 있어요 (설정 → 기록 지키기)":e.status===404?"드라이브에서 이 책 파일을 찾지 못했어요. 파일을 다시 넣어 주세요":"인터넷이 끊겨 책을 가져오지 못했어요"); } idbPut(ebkK(id),f).catch(()=>{}); return f; }
+    throw new Error("이 기기에는 책 파일이 없어요. 파일을 다시 불러와 주세요"); },
+  async add(m,file){ const blob=new Blob([await file.arrayBuffer()],{type:file.type||""}); let b=S.books.find(x=>x.eb&&x.eb.n===m.name&&x.eb.s===m.size)||shelfMatch({title:m.title,authors:m.author?[m.author]:[]}); if(b?.mo) b=null; if(b&&b.eb&&(b.eb.n!==m.name||b.eb.s!==m.size)&&b.eb.f!==m.fmt) b=null;   // 같은 제목의 책이 책장에 있으면 그 책에 파일을 이어 둠
+    const id=b?b.id:uid(); try{ await idbPut(ebkK(id),blob); }catch(_){ throw new Error("이 기기의 저장 공간이 모자라 넣지 못했어요"); } try{ navigator.storage?.persist?.(); }catch(_){}
+    if(b) b=S.books.find(x=>x.id===id)||b;
+    if(!b){ b={id,title:m.title,authors:m.author?[m.author]:[],publisher:"",isbn:"",cover:m.cover||"",page:0,total:100,unit:"pct",status:"읽는 중",started:today()}; try{ b.cat=guessCat(b); }catch(_){} S.books.push(b); }
+    else { const p=bkPct(b); b.unit="pct"; b.total=100; b.page=p; if(b.status==="추천"){ b.status="읽는 중"; b.started=today(); } if(!b.cover&&m.cover) b.cover=m.cover; }
+    b.eb={f:m.fmt,n:m.name,s:m.size,t:Date.now(),...(m.cover&&b.cover!==m.cover?{cv:m.cover}:{}),...(b.eb?.bm?{bm:b.eb.bm}:{})}; if(b.status==="읽는 중") S.settings.currentBook=b.id; save(); try{ actHit("ebook"); }catch(_){} setTimeout(ebkUp,1500); return b.id; },
+  async remove(id,all){ const b=ebkBook(id); if(!b) return; ebkFileDrop(id,b.eb); if(all){ tomb(id); S.books=S.books.filter(x=>x.id!==id); if(S.settings.currentBook===id) S.settings.currentBook=null; } else delete b.eb; save(); },
+  rename(id,t,a){ const b=ebkBook(id); if(!b||!t) return; b.title=t; b.authors=a?a.split(/\s*,\s*/):[]; save(); },
+  secret(id,on){ const b=ebkBook(id); if(b&&(on===undefined||on!==bkSecret(b))) bkSecToggle(id); },
+  finish(id){ ebkFlush(id); ebkClose(); const b=S.books.find(x=>x.id===id); if(!b) return; if(!b.page||b.page<100){ logPages(b,b.page||0,100); mark("book"); } if(tab!=="shelf") go("shelf"); finishBook(id); },
+  opened(id){ const b=ebkBook(id); if(!b) return; b.eb.t=Date.now(); if(b.status==="추천"){ b.status="읽는 중"; b.started=today(); } if(b.status==="읽는 중") S.settings.currentBook=id; save(); try{ actHit("ebook"); }catch(_){} },
+  pos(id){ const b=ebkBook(id); return b?ebkPosOf(b):null; },
+  setPos(id,o){ const m=ebkPosMap(); m[id]={...o,t:Date.now()}; try{ localStorage.setItem(EBK_POS,JSON.stringify(m)); }catch(_){} if(!EBK_TM) EBK_TM=setTimeout(()=>ebkFlush(id),20000); },
+  flush(id){ ebkFlush(id); },
+  notes(id){ return S.notes.filter(n=>n.bookId===id).map(n=>({id:n.id,v:n.eb?.v||"",c:n.eb?.c||"y",ch:n.eb?.h||"",text:n.text||"",memo:n.thought||"",pct:+n.page||0})); },
+  noteAdd(id,o){ const n={id:uid(),date:today(),updated:new Date().toISOString(),track:"book",text:o.text,thought:o.memo||"",tags:[],bookId:id,page:o.pct||"",eb:{v:o.v,c:o.c||"y",h:o.ch||""}}; S.notes.push(n); mark("note"); save(); return n.id; },
+  noteSet(nid,o){ const n=S.notes.find(x=>x.id===nid); if(!n) return; if(o.c) n.eb={...(n.eb||{}),c:o.c}; if(o.memo!==undefined) n.thought=o.memo; n.updated=new Date().toISOString(); save(); },
+  noteDel(nid){ tomb(nid); S.notes=S.notes.filter(x=>x.id!==nid); save(); },
+  marks(id){ return ebkBook(id)?.eb.bm||[]; },
+  markAdd(id,m){ const b=ebkBook(id); if(!b) return; b.eb.bm=[...(b.eb.bm||[]).filter(x=>x.v!==m.v),m].slice(-200); save(); },
+  markDel(id,v){ const b=ebkBook(id); if(!b) return; b.eb.bm=(b.eb.bm||[]).filter(x=>x.v!==v); save(); }
+};
+function ebkFlush(id){ clearTimeout(EBK_TM); EBK_TM=null; const b=ebkBook(id), p=ebkPosMap()[id]; if(!b||!p) return; const o=b.eb.p; if(o&&(o.t||0)>=p.t) return; let ch=!o||o.p!==p.p;
+  b.eb.p={p:p.p,c:p.c,h:p.h,t:p.t}; const pc=Math.max(0,Math.min(100,p.max|0)); if(b.unit==="pct"&&b.status==="읽는 중"&&pc>(+b.page||0)){ logPages(b,+b.page||0,pc); b.page=pc; mark("book"); ch=true; } if(ch) save(); }
+function ebkFileDrop(id,eb){ idbDel(ebkK(id)); try{ const m=ebkPosMap(); delete m[id]; localStorage.setItem(EBK_POS,JSON.stringify(m)); }catch(_){} if(eb?.d&&DRV) drvFetch(DRV_API+"/files/"+eb.d,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({trashed:true})}).catch(()=>{}); }
+// 책 파일을 내 구글 드라이브 「수신록/이북」에도 — 다른 기기에서 이어 읽게(뒤에서 조용히, 못 올리면 다음에 다시)
+async function ebkUp(){ if(EBK_UPB||!DRV||!READY||LOCALMODE) return; EBK_UPB=true; try{ for(const x of S.books.filter(b=>b.eb&&!b.eb.d&&!b.trashed).slice(0,12)){ const f=await idbGet(ebkK(x.id)); if(!f) continue; const par=await drvFolder("이북",DRV.root,"ebook");
+      const r=await drvFetch(DRV_UP+"/files?uploadType=resumable&fields=id",{method:"POST",headers:{"Content-Type":"application/json; charset=UTF-8"},body:JSON.stringify({name:x.eb.n||x.title,parents:[par],appProperties:{seojae:"ebookfile"}})},true), loc=r.headers.get("Location"); if(!loc) break;
+      const u=await fetch(loc,{method:"PUT",headers:{"Content-Type":f.type||"application/octet-stream"},body:f}); if(!u.ok) break; const id=(await u.json()).id, b=ebkBook(x.id); if(b&&id&&!b.eb.d){ b.eb.d=id; save(); } } }catch(e){ console.warn("이북 드라이브",e.message); }finally{ EBK_UPB=false; } }
+setTimeout(()=>{ try{ if(GEN) ebkUp(); }catch(_){} },25000);
+function ebkOpen(o={}){ if($("#ebkview")){ const w=ebkWin()?.EBKUI; if(w){ if(o.files?.length) w.importFiles(o.files); else if(o.open) w.openBook(o.open); } else Object.assign(EBK_TAKE,o); return; }
+  EBK_TAKE={...o}; const ov=document.createElement("div"); ov.id="ebkview"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","이북 리더기"); ov.innerHTML=`<iframe src="ebook/index.html" title="이북 리더기" allow="fullscreen; clipboard-write; screen-wake-lock" allowfullscreen></iframe>`;
+  document.body.appendChild(ov); document.documentElement.classList.add("sbk-open"); try{ ovPush(); }catch(_){} ov.querySelector("iframe").addEventListener("load",e=>e.target.focus()); addEventListener("keydown",ebkKey,true); }
+function ebkKey(e){ if(!$("#ebkview")||document.querySelector(".askview")) return; if(e.key!=="Escape"){ ebkWin()?.focus(); return; } e.preventDefault(); e.stopImmediatePropagation(); ebkBack(); }
+function ebkBack(){ let h=false; try{ h=ebkWin()?.EBKUI?.back?.(); }catch(_){} if(!h) ebkClose(); }
+function ebkClose(){ const ov=$("#ebkview"); if(!ov) return; try{ ebkWin()?.dispatchEvent(new Event("pagehide")); }catch(_){} ov.remove(); document.documentElement.classList.remove("sbk-open"); removeEventListener("keydown",ebkKey,true); try{ if(!writingUnsaved()) render(); }catch(_){} if(NEW_BUILD) setTimeout(tryReload,800); }
+// 도서 화면에 파일을 끌어다 놓으면 바로 리더기로 (PC)
+{ let tm=null; const ok=e=>GEN&&tab==="shelf"&&!$("#ebkview")&&!document.querySelector(".newsview,.askview")&&[...(e.dataTransfer?.types||[])].includes("Files"), off=()=>$("#ebkdrop")?.remove();
+  ["dragenter","dragover","dragleave","drop"].forEach(k=>addEventListener(k,e=>{ if(!ok(e)){ off(); return; } e.preventDefault(); clearTimeout(tm); if(k==="drop"){ off(); const F=[...e.dataTransfer.files]; if(F.length) ebkOpen({files:F}); return; }
+    e.dataTransfer.dropEffect="copy"; if(!$("#ebkdrop")){ const d=document.createElement("div"); d.id="ebkdrop"; d.innerHTML=`<div><b>여기에 놓으면 이북 리더기로 펼쳐요</b><span>EPUB·PDF·MOBI·글 파일</span></div>`; document.body.appendChild(d); } tm=setTimeout(off,k==="dragleave"?150:900); })); }
+// 다른 앱에서 「공유 → 수신록」(안드로이드) · 파일을 「수신록으로 열기」(PC에 설치한 앱)
+async function ebkShared(){ const L=await idbGet("share:ebook"); if(L&&L.length){ await idbDel("share:ebook"); return ebkOpen({files:L.map(x=>new File([x.blob],x.name||"책",{type:x.type||""}))}); } ebkOpen(); }
+try{ if(GEN&&"launchQueue" in window) launchQueue.setConsumer(async p=>{ if(!p.files?.length) return; const F=await Promise.all(p.files.map(h=>h.getFile())); let n=0; const t=setInterval(()=>{ if(READY||LOCALMODE||++n>40){ clearInterval(t); go("shelf"); ebkOpen({files:F}); } },250); }); }catch(_){}
+// 「함께」에서 이북 파일로 읽는 책을 꽂으려 할 때(2026-12-10 팀장님 「원우에게 파일을 부탁하라고 메시지가 뜨도록」)
+function ebkAskFile(b){ document.querySelector(".askview")?.remove(); const L=b.ebNick||[], who=L.length?(L.length>2?`${L[0]} 원우님 외 ${L.length-1}분`:L.map(n=>n+" 원우님").join(", ")):"이 책을 읽는 원우님", one=(L[0]||"")+(L[0]?" 원우님":"원우님");
+  const ov=document.createElement("div"); ov.className="askview"; ov.innerHTML=`<section class="asksheet ebkask" role="dialog" aria-modal="true"><p class="label">이북 파일로 읽는 책이에요</p><p class="ebkp">『${esc(b.title)}』은 <b>${esc(who)}</b>이 가지고 있는 이북 파일로 읽고 있어서, 책장에 바로 꽂을 수 없어요.</p><p class="ebkp">꽂고 싶으시면 <b>${esc(one)}께 파일을 부탁해 보세요.</b> 받은 파일을 이북 리더기에 넣으면 내 책장에 꽂혀요.</p><p class="hint">서점에서 산 책처럼 나눌 수 없는 파일도 있으니, 나눠도 되는 책인지 먼저 여쭤 주세요.</p><div class="row ebkrow"><button class="btn ink" data-ask>부탁하는 글 복사</button><button class="btn" data-put>받은 파일 넣기</button><button class="btn ghost" data-no>닫기</button></div></section>`;
+  document.body.appendChild(ov); try{ ovPush(); }catch(_){} const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); close(); } }; addEventListener("keydown",k,true); ov.onmousedown=e=>{ if(e.target===ov) close(); };
+  ov.querySelector("[data-no]").onclick=close; ov.querySelector("[data-put]").onclick=()=>{ close(); ebkOpen(); }; ov.querySelector("[data-ask]").onclick=()=>{ const t=`${one}, 수신록 「함께」에서 『${b.title}』 읽으시는 것을 봤어요. 저도 읽어 보고 싶은데, 나눌 수 있는 파일이면 부탁드려도 될까요?`; navigator.clipboard?.writeText(t).then(()=>toast("부탁하는 글을 복사했어요 — 카카오톡에 붙여 넣어 보내세요"),()=>toast("복사하지 못했어요")); close(); }; setTimeout(()=>ov.querySelector("[data-ask]")?.focus(),30); }
 function genManualSection(){ return `<section class="sheet tape c compact"><p class="label">사용 설명서</p>
   <div class="mancards"><div class="mancard"><b>간단 안내</b><small>메뉴마다 무엇을 하는지 한눈에 — 처음이라면 여기부터</small><button type="button" class="btn small ink" onclick="genGuideOpen()">간단 안내 읽기</button></div>
   <div class="mancard"><b>상세 매뉴얼 — 『모소의 아침』</b><small>왜 사범에게 성찰·독서·인문학이 필요한지(AI 시대까지), 그리고 수신록으로 사는 하루를 실제 화면과 함께 담은 책</small><div class="row" style="gap:6px;flex-wrap:wrap"><a class="btn small ink" href="manual/book.html" target="_blank" rel="noopener" onclick="actHit('book')">웹으로 읽기</a><a class="btn small" href="manual/book.pdf" download>PDF 받기</a><a class="btn small" href="manual/book.epub" download>이북(EPUB) 받기</a></div></div></div>
@@ -10668,17 +10744,17 @@ const thxLine=w=>{ let L=thxItems(w); if(!L[1]&&!L[2]&&!/ \/ /.test(L[0])) L=Str
 function brdPayload(w){ const k=brdKindOf(w), V=k==="med"?vmVirtue(w.date||today()):null;
   return {wid:w.id,kind:k,title:k==="thanks"?"":String(w.title||"").slice(0,120),body:(k==="thanks"?thxLine(w):brdPlain(w.body)).replace(/\[\^\^?[^\]]*\]/g,"").slice(0,6000),date:w.date||"",tag:V?`${V.m}월의 인성 · ${V.v}`:""}; }
 const bkAuthor=b=>(b.authors||[]).join(", ").slice(0,60);
-function bkReadPayload(b){ return {wid:"rd-"+b.id,kind:"reading",title:String(b.title).slice(0,120),body:bkAuthor(b)||"지은이 모름",date:today(),tag:`${bkPct(b)}|${bkProgText(b)}`.slice(0,60),img:bkCover(b)}; }
+function bkReadPayload(b){ return {wid:"rd-"+b.id,kind:"reading",title:String(b.title).slice(0,120),body:bkAuthor(b)||"지은이 모름",date:today(),tag:`${bkPct(b)}|${bkProgText(b)}${b.eb?"|e":""}`.slice(0,60),img:bkCover(b)}; }
 function bkRevPayload(b){ const one=String(b.oneLine||"").trim(), rv=String(b.review||"").trim();
-  return {wid:"bk-"+b.id,kind:"review",title:String(b.title).slice(0,120),body:(one&&rv?one+"\n\n"+rv:one||rv).slice(0,6000),date:String(b.reviewAt||"").slice(0,10)||b.finished||today(),tag:bkAuthor(b),img:bkCover(b)}; }
+  return {wid:"bk-"+b.id,kind:"review",title:String(b.title).slice(0,120),body:(one&&rv?one+"\n\n"+rv:one||rv).slice(0,6000),date:String(b.reviewAt||"").slice(0,10)||b.finished||today(),tag:bkAuthor(b)+(b.eb?(bkAuthor(b)?" · ":"")+"이북":""),img:bkCover(b)}; }
 // 올릴 것 목록: {게시판 칸 번호: {sig, payload}}
 function brdWant(){ const m=new Map();
   for(const w of S.writings) if(brdEligible(w)) m.set(w.id,{sig:w.updated||"1",p:()=>brdPayload(w)});
   // 일기(2026-12-08 팀장님 「다이어리의 일기도 함께에 올릴 수 있도록」): 그날 일기 머리의 「나만 봐요 ↔ 함께에 올려요」를 켠 날만 — 켠 동안은 고치면 저절로 맞춤(읽는 책 진도처럼), 끄면 바로 내림
   for(const [d,e] of Object.entries(S.diary||{})){ const t=dShareText(e); if(t) m.set("dy-"+d,{sig:"y"+brdSig(t),p:()=>({wid:"dy-"+d,kind:"diary",title:"",body:t,date:d,tag:""})}); }
   for(const b of S.books||[]){ if(b.trashed) continue;
-    if(bkReadingOk(b)) m.set("rd-"+b.id,{sig:"r"+brdSig(bkProgText(b)+"|"+b.title+"|"+bkCover(b)+"|"+bkAuthor(b)),p:()=>bkReadPayload(b)});
-    if(bkReviewOk(b)) m.set("bk-"+b.id,{sig:"v"+brdSig(b.title+"|"+b.oneLine+"|"+b.review+"|"+bkCover(b)),p:()=>bkRevPayload(b)}); }
+    if(bkReadingOk(b)) m.set("rd-"+b.id,{sig:"r"+brdSig(bkProgText(b)+"|"+b.title+"|"+bkCover(b)+"|"+bkAuthor(b)+(b.eb?"|e":"")),p:()=>bkReadPayload(b)});
+    if(bkReviewOk(b)) m.set("bk-"+b.id,{sig:"v"+brdSig(b.title+"|"+b.oneLine+"|"+b.review+"|"+bkCover(b)+(b.eb?"|e":"")),p:()=>bkRevPayload(b)}); }
   return m; }
 // 올리기(2026-12-07 팀장님 「자동 저장 때마다 올리면 게시판이 느려져 — 글마다 『저장』을 누르면 바로 게시판에」): 자동 간직은 내 기록에만, 게시판에는 「저장」을 누른 글만(올릴 줄 BRD_Q, 이 기기 기억 — 못 올리면 다음에 다시)
 //   읽는 책의 진도는 그대로 저절로. 비밀·휴지통·지운 것·다 읽은 책의 진도는 언제든 바로 내림 — 한 번에 20개까지, 남으면 다음에
@@ -10793,8 +10869,9 @@ function brdDaysHtml(L){ const g=new Map(); for(const p of L){ const d=brdDateOf
   return [...g.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([d,R])=>`<section class="bday"><h4 class="bdayh">${esc(brdDayLabel(d))}<small>${R.length}편</small></h4><ul class="brows">${R.map(brdRowHtml).join("")}</ul></section>`).join(""); }
 // 책읽기: 같은 책끼리 묶음(제목·지은이) — 표지 옆에 읽는 원우 배지 + 오른쪽 가로 막대(얼마나 읽었나)
 const bkKey=p=>String(p.title||"").normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase();
-function brdBooks(){ const m=new Map(); const add=(p,f)=>{ const k=bkKey(p); if(!k) return; if(!m.has(k)) m.set(k,{key:k,title:p.title,author:p.kind==="reading"?p.body:p.tag,img:"",readers:[],reviews:[],last:""}); const b=m.get(k); if(!b.img&&p.img) b.img=p.img; if(!b.img){ const c=bkCovMap()[k]; if(c) b.img=c; } if(!b.author) b.author=p.kind==="reading"?p.body:p.tag; b[f].push(p); const t=String(p.updated||p.created||""); if(t>b.last) b.last=t; };
+function brdBooks(){ const m=new Map(); const add=(p,f)=>{ const k=bkKey(p); if(!k) return; if(!m.has(k)) m.set(k,{key:k,title:p.title,author:brdBkAuthor(p),img:"",readers:[],reviews:[],last:""}); const b=m.get(k); if(!b.img&&p.img) b.img=p.img; if(!b.img){ const c=bkCovMap()[k]; if(c) b.img=c; } if(!b.author) b.author=brdBkAuthor(p); b[f].push(p); const t=String(p.updated||p.created||""); if(t>b.last) b.last=t; };
   BRD.reading.forEach(p=>add(p,"readers")); BRD.posts.forEach(p=>add(p,"reviews"));
+  for(const b of m.values()){ const A=b.readers.concat(b.reviews); b.eb=A.length>0&&A.every(brdIsEb); b.ebNick=[...new Set(A.filter(brdIsEb).map(p=>p.nick).filter(Boolean))]; }   // 모두 이북 파일로 읽는 책이면 「꽂기」 대신 파일을 부탁하라는 안내(2026-12-10 팀장님)
   for(const b of m.values()) b.readers=rdDedup(b.readers);   // 2026-12-09 팀장님: 같은 별명(다른 계정·다른 기기로 꽂은 같은 책)은 더 많이 읽은 한 줄만
   return [...m.values()].sort((a,b)=>b.readers.length-a.readers.length||b.last.localeCompare(a.last)); }
 function rdDedup(L){ const by=new Map(); for(const p of L){ const k=String(p.nick||"").trim().toLowerCase()||("u:"+(p.uid||p.pid||Math.random())), o=by.get(k);
@@ -10802,14 +10879,18 @@ function rdDedup(L){ const by=new Map(); for(const p of L){ const k=String(p.nic
   return L.filter(p=>[...by.values()].includes(p)); }
 const rdPct=p=>{ const n=parseInt(String(p.tag||"").split("|")[0],10); return isNaN(n)?0:Math.max(0,Math.min(100,n)); };
 const rdText=p=>String(p.tag||"").split("|")[1]||"";
+// 이북 파일로 읽는 책 표시: 진도 글은 꼬리표 셋째 칸 "e", 독후감은 지은이 뒤 「 · 이북」
+const brdIsEb=p=>p.kind==="reading"?String(p.tag||"").split("|")[2]==="e":/(^| · )이북$/.test(String(p.tag||""));
+const brdBkAuthor=p=>p.kind==="reading"?p.body:String(p.tag||"").replace(/(^| · )이북$/,"");
 const bkCovHtml=(b,cls)=>b.img?`<img class="${cls}" src="${esc(b.img)}" alt="" loading="lazy">`:`<span class="${cls} blank">${esc(String(b.title||"").slice(0,14))}</span>`;
 function brdReadersHtml(b){ return b.readers.length?`<ul class="bkreaders">${b.readers.map(p=>`<li>${brdBadge(p.nick,p.role,"sm")}<span class="bkbar" role="img" aria-label="${esc(p.nick)} ${rdPct(p)}% 읽음"><i style="width:${rdPct(p)}%"></i></span><small>${rdPct(p)}%</small></li>`).join("")}</ul>`:`<p class="muted bknone">지금 읽는 원우는 없어요</p>`; }
-function brdBookCardHtml(b){ return `<li class="bkcard"><button type="button" class="bkcovbtn" data-book="${esc(b.key)}" title="이 책의 독후감 보기">${bkCovHtml(b,"bkcov")}${(()=>{ const nc=b.reviews.concat(b.readers).reduce((a,p)=>a+(+p.nc||0),0); return b.reviews.length||nc?`<span class="bkbadges">${b.reviews.length?`<span class="bkrvn" title="독후감 ${b.reviews.length}편" aria-label="독후감 ${b.reviews.length}편">${SI("book")}<i class="bkbl">독후감 </i>${b.reviews.length}</span>`:""}${nc?`<span class="bkrvn cheer" title="응원글 ${nc}개" aria-label="응원글 ${nc}개">${SI("heart")}<i class="bkbl">응원글 </i>${nc}</span>`:""}</span>`:""; })()}</button>
+function brdBookCardHtml(b){ return `<li class="bkcard"><button type="button" class="bkcovbtn" data-book="${esc(b.key)}" title="이 책의 독후감 보기">${bkCovHtml(b,"bkcov")}${b.eb?`<span class="bkeb" title="이북 파일로 읽는 책">이북</span>`:""}${(()=>{ const nc=b.reviews.concat(b.readers).reduce((a,p)=>a+(+p.nc||0),0); return b.reviews.length||nc?`<span class="bkbadges">${b.reviews.length?`<span class="bkrvn" title="독후감 ${b.reviews.length}편" aria-label="독후감 ${b.reviews.length}편">${SI("book")}<i class="bkbl">독후감 </i>${b.reviews.length}</span>`:""}${nc?`<span class="bkrvn cheer" title="응원글 ${nc}개" aria-label="응원글 ${nc}개">${SI("heart")}<i class="bkbl">응원글 </i>${nc}</span>`:""}</span>`:""; })()}</button>
     <div class="bkinfo"><button type="button" class="bktitle" data-book="${esc(b.key)}">${esc(b.title||"")}</button>${b.author?`<small class="bkau">${esc(b.author)}</small>`:""}${brdReadersHtml(b)}<div class="bkmine-row sm">${bkMineBtn(b)}</div></div></li>`; }
 // 다른 원우가 읽는 책을 내 책장에(2026-12-08 팀장님) — 같은 제목이 이미 있으면 그 책을 엶
 const myBookOf=b=>S.books.find(x=>!x.trashed&&recKey(x.title)===recKey(b.title));
 function bkMineBtn(b){ const m=myBookOf(b); return m?`<button type="button" class="btn small ghost bkmine on" data-mybook="${esc(b.key)}">${SI("book")}${m.status==="완료"?"다 읽은 책 · 내 서고":"내 책장에 있어요"}</button>`:`<button type="button" class="btn small ink bkmine" data-mybook="${esc(b.key)}">＋ 내 책장에 꽂기</button>`; }
 async function bkAddMine(key){ const b=brdBooks().find(x=>x.key===key); if(!b) return; const m=myBookOf(b); if(m){ go("shelf"); return setTimeout(()=>openBook(m.id),200); }
+  if(b.eb) return ebkAskFile(b);   // 이북 파일로만 읽는 책 — 파일을 부탁하라는 안내
   const h=GAS?await recFind({title:b.title,author:(b.author||"").split(/[,·]/)[0]}):null, cov=(/^https?:/.test(b.img||"")?b.img:"")||(h&&/^https?:/.test(h.cover||"")?h.cover:"");
   const nb={id:uid(),title:b.title,authors:h?.authors?.length?h.authors:(b.author?[b.author]:[]),publisher:h?.publisher||"",isbn:String(h?.isbn||"").split(" ").pop()||"",cover:String(cov).replace(/^http:/,"https:"),page:0,total:+(h?.pages||0)||0,status:"읽는 중",started:today(),...(h?.description?{description:h.description}:{})};
   S.books.push(nb); if(!S.books.some(x=>x.id===S.settings.currentBook&&bkOpenNow(x))) S.settings.currentBook=nb.id; save(); toast(`『${b.title}』을 내 책장(읽는 중)에 꽂았어요`); brdPaint(); }
@@ -11249,7 +11330,7 @@ if(GEN){
 }
 
 // 스튜디오 화면 — 설정 맨 위 단추(관리자만) → 화면 가득. 숫자는 일꾼 studio(관리자 확인)에서 받아 이 기기 안에서만 셈
-const SS_FN={today:"오늘",qt:"묵상",shelf:"도서",diary:"다이어리",board:"함께",drawer:"서랍",write:"글방",room:"원고",settings:"설정",save:"간직",read:"읽음",rt:"읽기표",rtcheck:"읽기 체크",ai:"AI",also:"함께 읽기",install:"설치",guide:"길잡이",listen:"듣기",hymn:"찬송가",qk:"빠른 메모",bs:"책장",book:"매뉴얼 책",fb:"의견",donate:"후원",join:"함께하기",open:"열기",tip:"팁",post:"저장·올림",pomo:"집중 시작",bgm:"음악 바꿈",bgmplay:"음악 틀기",thx:"감사 저장",review:"독후감",med:"묵상 날짜",feel:"감정카드"};
+const SS_FN={ebook:"이북 리더기",today:"오늘",qt:"묵상",shelf:"도서",diary:"다이어리",board:"함께",drawer:"서랍",write:"글방",room:"원고",settings:"설정",save:"간직",read:"읽음",rt:"읽기표",rtcheck:"읽기 체크",ai:"AI",also:"함께 읽기",install:"설치",guide:"길잡이",listen:"듣기",hymn:"찬송가",qk:"빠른 메모",bs:"책장",book:"매뉴얼 책",fb:"의견",donate:"후원",join:"함께하기",open:"열기",tip:"팁",post:"저장·올림",pomo:"집중 시작",bgm:"음악 바꿈",bgmplay:"음악 틀기",thx:"감사 저장",review:"독후감",med:"묵상 날짜",feel:"감정카드"};
 const SS_DO={med:"묵상",thx:"감사·일기",book:"책 읽기"}, ssIsDo=k=>/^do_/.test(k);
 const SS_KIND={thanks:"감사",med:"묵상",review:"책",reading:"읽는 책",diary:"일기"}, SS_REACT={cheer:"응원",thanks:"고마워요",with:"함께해요"};
 let SS={days:30,tab:"todo",adm:true,who:null,sort:"score",data:null,err:"",busy:false,feat:""};
