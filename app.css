@@ -3693,6 +3693,30 @@ input,textarea,w-ed,[contenteditable]{text-wrap:wrap;word-break:normal}
 .bkreaders li{display:contents!important}
 .bkreaders .bbadge{justify-self:start;max-width:100%!important}
 @media (max-width:420px){ .bkreaders{column-gap:6px;grid-template-columns:minmax(0,1.3fr) minmax(30px,1fr) 32px} }
+/* 책읽기 목록 — 두 줄, 짧은 카드(2026-12-10 팀장님 「2열로, 아래로 너무 길어지지 않도록」): 꽂기 단추는 표지 아래, 읽는 분은 셋까지 */
+.bkshelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bkshelf .bkcard{display:grid;grid-template:"cov hd" auto "cov rd" 1fr "mine rd" auto / 68px minmax(0,1fr);gap:0 14px;padding:14px;min-width:0}
+.bkshelf .bkcovbtn{grid-area:cov;align-self:start} .bkshelf .bkhd{grid-area:hd;min-width:0} .bkshelf .bkrd{grid-area:rd;min-width:0} .bkshelf .bkmine-row{grid-area:mine;margin:10px 0 0;align-self:end}
+.bkshelf .bkcard:has(.bkbadges) .bkmine-row{margin-top:18px}
+.bkshelf .bkcov{width:68px;height:98px}
+.bkshelf .bktitle{font-size:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.bkshelf .bkau{margin:1px 0 8px;font-size:12px}
+.bkshelf .bkreaders{grid-template-columns:minmax(0,auto) minmax(40px,1fr) auto!important;row-gap:6px}
+.bkshelf .bkreaders small,.bkhero .bkreaders small{white-space:nowrap;min-width:34px} .bkhero .bkreaders{grid-template-columns:minmax(0,1.25fr) minmax(36px,1fr) 38px}
+.bkshelf .bkbar{height:6px}
+.bkshelf .bkmine{width:100%;min-height:32px;padding:4px 2px!important;font-size:12.5px!important;justify-content:center;white-space:nowrap;border-radius:10px}
+.bkshelf .bkmine .si{width:13px;height:13px;margin-right:3px}
+.bkmore{all:unset;cursor:pointer;font:600 12.5px var(--ui-font);color:var(--bible);padding:8px 2px 2px} .bkmore:focus-visible{outline:2px solid var(--bible);outline-offset:2px}
+@media (max-width:640px){
+  .bkshelf{gap:8px}
+  .bkshelf .bkcard{grid-template:"cov hd" auto "rd rd" 1fr "mine mine" auto / 48px minmax(0,1fr);gap:0 10px;padding:11px}
+  .bkshelf .bkcov{width:48px;height:70px} .bkshelf .bkcov.blank{font-size:9.5px;padding:3px}
+  .bkshelf .bktitle{font-size:14px;line-height:1.3;-webkit-line-clamp:3;word-break:break-word} .bkshelf .bkau{margin:2px 0 0;font-size:11.5px}
+  .bkshelf .bkrd{margin-top:10px} .bkshelf .bkcard:has(.bkbadges) .bkrd{margin-top:18px} .bkshelf .bkcard:has(.bkbadges) .bkmine-row{margin-top:10px} .bkshelf .bkbl{display:none}
+  .bkshelf .bkreaders{display:flex!important;align-items:stretch;gap:7px!important} .bkshelf .bbadge.sm{font-size:11.5px;gap:3px;padding:2px 6px 2px 2px} .bkshelf .bbadge.sm .bbi{width:16px;height:16px;font-size:9.5px} .bkshelf .bkreaders li{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:3px 6px!important} .bkshelf .bkreaders .bbadge{grid-area:1/1} .bkshelf .bkreaders small{grid-area:1/2} .bkshelf .bkbar{grid-area:2/1/3/3;height:4px}
+  .bkshelf .bkmine{min-height:38px}
+}
+@media (max-width:319px){ .bkshelf{grid-template-columns:minmax(0,1fr)} }
 /* 게시판 관리 창 */
 .brdadmbtn{margin:8px 0 0 6px;vertical-align:top}
 .brdadmbtn .si{width:14px;height:14px;margin-right:3px}
