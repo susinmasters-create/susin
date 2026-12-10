@@ -11425,16 +11425,16 @@ if(GEN){
 const SS_FN={ebook:"이북 리더기",today:"오늘",qt:"묵상",shelf:"도서",diary:"다이어리",board:"함께",drawer:"서랍",write:"글방",room:"원고",settings:"설정",save:"간직",read:"읽음",rt:"읽기표",rtcheck:"읽기 체크",ai:"AI",also:"함께 읽기",install:"설치",guide:"길잡이",listen:"듣기",hymn:"찬송가",qk:"빠른 메모",bs:"책장",book:"매뉴얼 책",fb:"의견",donate:"후원",join:"함께하기",open:"열기",tip:"팁",post:"저장·올림",pomo:"집중 시작",bgm:"음악 바꿈",bgmplay:"음악 틀기",thx:"감사 저장",review:"독후감",med:"묵상 날짜",feel:"감정카드"};
 const SS_DO={med:"묵상",thx:"감사·일기",book:"책 읽기"}, ssIsDo=k=>/^do_/.test(k);
 const SS_KIND={thanks:"감사",med:"묵상",review:"책",reading:"읽는 책",diary:"일기"}, SS_REACT={cheer:"응원",thanks:"고마워요",with:"함께해요"};
-let SS={days:30,tab:"todo",adm:true,who:null,sort:"score",data:null,err:"",busy:false,feat:""};
+let SS={days:30,tab:"todo",mine:true,who:null,sort:"score",data:null,err:"",busy:false,feat:""};
 function studioBand(){ if(!GEN||!brdAdminKnown()) return "";
   return `<button type="button" class="ssband" onclick="ssOpen()"><span class="ssbic" aria-hidden="true">${SI("chart")||"▦"}</span><span class="ssbtx"><small>관리자만 보여요</small><b>관리자 스튜디오</b><em>살펴볼 사람 · 수신 실천 · 누가 언제 얼마나 — 요약 복사까지</em></span><span class="ssbgo" aria-hidden="true">›</span></button>`; }
 function ssOpen(){ if(!brdAdminKnown()) return toast("관리자만 볼 수 있어요"); $("#ssview")?.remove(); const ov=document.createElement("div"); ov.id="ssview"; ov.className="newsview ssview"; document.body.appendChild(ov); try{ ovPush(); }catch(_){}
   const close=()=>{ ov.remove(); removeEventListener("keydown",k,true); }, k=e=>{ if(e.key==="Escape"&&$("#ssview")){ e.preventDefault(); e.stopImmediatePropagation(); if(SS.who){ SS.who=null; ssPaint(); } else close(); } };
   addEventListener("keydown",k,true);
   ov.addEventListener("click",e=>{ if(e.target===ov||e.target.closest("[data-x]")) return close(); const t=e.target.closest("[data-tab]"); if(t){ SS.tab=t.dataset.tab; SS.who=null; return ssPaint(); }
-    const dd=e.target.closest("[data-days]"); if(dd){ SS.days=+dd.dataset.days; return ssPaint(); } const w=e.target.closest("[data-who]"); if(w){ SS.who=w.dataset.who; ov.scrollTop=0; return ssPaint(); }
+    const dd=e.target.closest("[data-days]"); if(dd){ SS.days=+dd.dataset.days; return ssPaint(); } const wp=e.target.closest("[data-wipe]"); if(wp) return void ssWipe(wp.dataset.wipe,wp); const w=e.target.closest("[data-who]"); if(w){ SS.who=w.dataset.who; ov.scrollTop=0; return ssPaint(); }
     if(e.target.closest("[data-back]")){ SS.who=null; return ssPaint(); } const so=e.target.closest("[data-sort]"); if(so){ SS.sort=so.dataset.sort; return ssPaint(); } const fe=e.target.closest("[data-feat]"); if(fe){ SS.feat=fe.dataset.feat; return ssPaint(); } });
-  ov.addEventListener("change",e=>{ if(e.target.id==="ssadm"){ SS.adm=e.target.checked; ssPaint(); } });
+  ov.addEventListener("change",e=>{ if(e.target.id==="ssmine"){ SS.mine=e.target.checked; ssPaint(); } });
   ov.addEventListener("pointermove",ssHover); ov.addEventListener("pointerleave",()=>ssHover(null));
   ssPaint(); ssLoad(); }
 // 집계 시작(2026-12-09 팀장님 「오늘 오후 12시 이전에는 베타 테스트, 원우들에게는 오후 1시 이후 배포 — 스튜디오 데이터는 초기화하고 오후 1시 이후만 집계」)
@@ -11459,7 +11459,7 @@ function ssModel(){ const D=SS.data; if(!D) return null; const all=ssDays(D.toda
   for(const [uid,d,o,s,f,h] of D.act){ const x=acc(uid); x.allAct.add(d); for(const k in f) if(ssIsDo(k)) (x.doAll[k.slice(3)]=x.doAll[k.slice(3)]||new Set()).add(d); if(!inW.has(d)) continue; x.o+=o; x.s+=s; x.act.add(d); x.byDay[d]=(x.byDay[d]||0)+o; x.secDay[d]=(x.secDay[d]||0)+s; for(const k in f) if(!ssIsDo(k)) x.f[k]=(x.f[k]||0)+f[k]; const wd=new Date(d+"T00:00:00").getDay(); for(const k in h){ x.h[k]=(x.h[k]||0)+h[k]; x.wh=x.wh||{}; x.wh[wd+"-"+k]=(x.wh[wd+"-"+k]||0)+h[k]; } }
   for(const [uid,k,d] of D.posts){ const x=acc(uid); x.allAct.add(d); if(!inW.has(d)) continue; x.posts[k]=(x.posts[k]||0)+1; x.pn++; }
   for(const [uid,d] of D.comments){ const x=acc(uid); if(inW.has(d)) x.cm++; } for(const [uid,,d] of D.reacts){ const x=acc(uid); if(inW.has(d)) x.rc++; }
-  let L=Object.values(A).filter(x=>!x.uid.startsWith("demo-")&&(SS.adm||!x.admin)).filter(x=>x.allAct.size||x.nick);
+  let L=Object.values(A).filter(x=>!x.uid.startsWith("demo-")&&(SS.mine||x.uid!==D.me)).filter(x=>x.allAct.size||x.nick);
   for(const x of L){ const ad=[...x.allAct].sort(); x.lastDay=ad[ad.length-1]||""; x.firstDay=[x.first,x.joined,ad[0]].filter(Boolean).sort()[0]||""; x.ad=x.act.size;
     let st=0; for(let i=all.length-1;i>=0;i--){ if(x.allAct.has(all[i])) st++; else if(i<all.length-1||st) break; } x.streak=st;
     x.score=x.ad*3+x.o+x.pn*5+x.cm*2+x.rc+Math.round(x.s/600); x.idle=x.lastDay?daysBetween(x.lastDay,D.today):999;
@@ -11496,7 +11496,7 @@ function ssWhoRow(x){ return `<button type="button" class="sswho" data-who="${es
 function ssPaint(){ const ov=$("#ssview"); if(!ov) return; SS_CH={}; const M=ssModel();
   const top=`<div class="sshead"><div><p class="newsk">관리자 스튜디오 · 수신록</p><h3>${SS.who?"사람 자세히":"누가 언제 얼마나"}</h3><p class="sub" style="margin:2px 0 0">집계 시작 12월 9일 오후 1시 — 그 앞(베타 시험)은 세지 않아요</p></div><button class="rtx" data-x aria-label="닫기" title="닫기 (Esc)">✕</button></div>
   <div class="sstool"><div class="ssseg">${[[7,"7일"],[30,"30일"],[90,"90일"],[180,"180일"],[400,"전체"]].map(([n,t])=>`<button type="button" data-days="${n}" class="${SS.days===n?"on":""}">${t}</button>`).join("")}</div>
-  <label class="sschk"><input type="checkbox" id="ssadm" ${SS.adm?"checked":""}> 관리자 포함</label><button type="button" class="btn small ghost" onclick="ssLoad()" title="새로 받기">↻ 새로 받기</button>${M?`<button type="button" class="btn small ghost" onclick="ssReport()" title="이 기간 요약을 글로 복사 — 단톡방·메일에 붙여 넣기">요약 복사</button><button type="button" class="btn small ghost" onclick="ssCsv()">CSV 받기</button>`:""}</div>
+  <label class="sschk"><input type="checkbox" id="ssmine" ${SS.mine?"checked":""}> 나를 포함</label><button type="button" class="btn small ghost" onclick="ssLoad()" title="새로 받기">↻ 새로 받기</button>${M?`<button type="button" class="btn small ghost" onclick="ssReport()" title="이 기간 요약을 글로 복사 — 단톡방·메일에 붙여 넣기">요약 복사</button><button type="button" class="btn small ghost" onclick="ssCsv()">CSV 받기</button>`:""}</div>
   ${SS.who?"":`<div class="sstabs" role="tablist" aria-label="스튜디오 보기">${[["todo","살펴볼 것"],["sum","한눈에"],["do","수신 실천"],["people","사람별"],["feat","기능"],["time","시간대"],["board","함께"],["ret","머무름"],["dev","기기·판"]].map(([k,t])=>`<button type="button" data-tab="${k}" class="${SS.tab===k?"on":""}">${t}</button>`).join("")}</div>`}`;
   let body="";
   if(!M) body=`<p class="sub ssmsg">${SS.busy?"숫자를 받는 중…":SS.err?`받지 못했어요 — ${esc(SS.err)}`:""}</p>`;
@@ -11517,11 +11517,18 @@ function ssPeople(M){ const S2=SS.sort, L=[...M.L].sort((a,b)=>S2==="name"?Strin
   const th=(k,t)=>`<th><button type="button" data-sort="${k}" class="${S2===k?"on":""}">${t}${S2===k?" ▾":""}</button></th>`;
   return `<p class="hint">이름을 누르면 그 사람의 날마다 쓰임·기능·시간대를 자세히 봐요. 머리 칸을 누르면 그 순서로 줄 세워요.</p><div class="sstw"><table class="sstable"><thead><tr>${th("name","사람")}${th("score","점수")}${th("ad","쓴 날")}${th("o","열기")}${th("s","머문 시간")}${th("pn","글")}${th("cm","댓글")}${th("streak","연속")}${th("last","마지막")}${th("first","처음")}</tr></thead>
   <tbody>${L.map(x=>`<tr data-who="${esc(x.uid)}"><td>${ssWhoRow(x)}</td><td class="n">${x.score}</td><td class="n">${x.ad}</td><td class="n">${x.o}</td><td class="n">${ssMin(x.s)}</td><td class="n">${x.pn}</td><td class="n">${x.cm}</td><td class="n">${x.streak?x.streak+"일":"—"}</td><td class="n">${x.idle===0?"오늘":x.idle<999?x.idle+"일 전":"—"}</td><td class="n">${ssMd(x.firstDay)}</td></tr>`).join("")}</tbody></table></div>`; }
-function ssPerson(M){ const x=M.L.find(y=>y.uid===SS.who); if(!x) return `<button type="button" class="btn small ghost" data-back>‹ 돌아가기</button><p class="muted">이 기간에 보이지 않는 사람이에요(관리자 빼기를 켰거나 기간 밖)</p>`;
+// 사람(또는 기기)의 기록을 서버에서 지움 — 먼저 무엇이 지워지는지 세어 여쭌 뒤에만(서버 wipe)
+const ssWipeBtn=x=>x.uid===SS.data?.me?"":`<button type="button" class="ssmini wipe" data-wipe="${esc(x.uid)}" aria-label="${esc(x.label)} 기록 지우기">지우기</button>`;
+async function ssWipe(uid,btn){ const x=ssModel()?.L.find(y=>y.uid===uid), nm=x?x.label:"이 사람"; if(btn) btn.disabled=true;
+  try{ const r=await brdCall("wipe",{uid},{ask:true}), n=r.n||{}, has=n.posts||n.comments;
+    if(!confirm(`「${nm}」${x?.email?` (${x.email})`:""}의 기록을 지울까요?\n\n${has?`⚠️ 「함께」에 올린 글 ${n.posts}편과 댓글 ${n.comments}개도 함께 지워져요.`:"「함께」에 올린 글과 댓글은 없어요."}\n${x?.dev?"이 기기의 쓰임 기록이":"별명과 쓰임 기록이"} 지워지고 되돌릴 수 없어요.\n\n그분 기기와 드라이브의 글은 그대로예요. 앱을 다시 열면 목록에 새로 나타나요.`)) return;
+    await brdCall("wipe",{uid,ok:true},{ask:true}); SS.who=null; toast(`「${nm}」 기록을 지웠어요`); await ssLoad(); }
+  catch(err){ toast("지우지 못했어요 — "+err.message); } finally{ if(btn) btn.disabled=false; } }
+function ssPerson(M){ const x=M.L.find(y=>y.uid===SS.who); if(!x) return `<button type="button" class="btn small ghost" data-back>‹ 돌아가기</button><p class="muted">이 기간에 보이지 않는 사람이에요(「나를 포함」을 껐거나 기간 밖)</p>`;
   const {days}=M, devs=Object.entries(x.devsAll||{}).sort((a,b)=>String(b[1].last).localeCompare(String(a[1].last))), OS={ios:"아이폰·아이패드",android:"안드로이드",mac:"맥",win:"윈도",etc:"그 밖"}, MD={phone:"휴대폰",tablet:"태블릿",pc:"컴퓨터"};
   const f=Object.entries(x.f).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,v])=>[SS_FN[k]||k,v]), hrs=Array.from({length:24},(_,h)=>[h+"시",x.h[h]||0]).filter(r=>r[1]);
   return `<button type="button" class="btn small ghost" data-back>‹ 사람 목록</button>
-  <div class="ssperson"><span class="ssav big ${x.dev?"dev":""}">${esc(String(x.label).slice(0,1))}</span><div><h3>${esc(x.label)}${x.admin?` <i class="sstag">관리자</i>`:""}${x.role?` <i class="sstag r">${esc(x.role)}</i>`:""}</h3><p class="sub">${x.dev?"구글 연결 없이 쓰는 기기":esc(x.email||"")}${x.nick&&x.email?"":""} · 처음 ${ssMd(x.firstDay)} · 마지막 ${x.idle===0?"오늘":x.idle<999?x.idle+"일 전("+ssMd(x.lastDay)+")":"—"}</p></div></div>
+  <div class="ssperson"><span class="ssav big ${x.dev?"dev":""}">${esc(String(x.label).slice(0,1))}</span><div><h3>${esc(x.label)}${x.admin?` <i class="sstag">관리자</i>`:""}${x.role?` <i class="sstag r">${esc(x.role)}</i>`:""}</h3><p class="sub">${x.dev?"구글 연결 없이 쓰는 기기":esc(x.email||"")}${x.nick&&x.email?"":""} · 처음 ${ssMd(x.firstDay)} · 마지막 ${x.idle===0?"오늘":x.idle<999?x.idle+"일 전("+ssMd(x.lastDay)+")":"—"}</p></div>${ssWipeBtn(x)}</div>
   <div class="sskpis">${ssKpi("쓴 날",x.ad+"일",`연속 ${x.streak}일`)}${ssKpi("앱 연 횟수",x.o,`쓴 날 하루 ${x.ad?Math.round(x.o/x.ad*10)/10:0}번`)}${ssKpi("머문 시간",ssMin(x.s),`쓴 날 하루 ${x.ad?ssMin(x.s/x.ad):"0분"}`)}${ssKpi("게시판",`글 ${x.pn}`,`댓글 ${x.cm} · 반응 ${x.rc}`)}${ssKpi("수신 실천",x.dAny+"일",`묵상 ${x.dn.med} · 감사 ${x.dn.thx} · 책 ${x.dn.book}${x.doStreak?` · 이어서 ${x.doStreak}일`:""}`)}${ssKpi("활동 점수",x.score,"")}</div>
   <section class="sssec"><h4>최근 4주 수신 실천 <small>칸이 차면 그날 한 것</small></h4>${ssDoStrip(x,M.all.slice(-28))}</section>
   <section class="sssec"><h4>최근 12주 <small>칸이 진할수록 많이 연 날</small></h4>${ssCal(x,M.all)}</section>
@@ -11569,7 +11576,7 @@ function ssTodoLists(M){ const {D,L}=M, t=D.today, cur=typeof APP_VER==="string"
 function ssTodo(M){ const lists=ssTodoLists(M), rep=(M.D.reports||[]).filter(r=>!r[2]&&!r[3]); SS_TODO={}; lists.forEach(c=>SS_TODO[c.k]=c.L);
   const n=lists.filter(c=>c.L.length).length+(rep.length?1:0);
   const card=c=>`<section class="sssec sstodo ${c.L.length?"":"none"}"><h4><span aria-hidden="true">${c.ic}</span> ${c.t} <b class="sscnt">${c.L.length}</b>${c.L.length&&c.k!=="dev"?`<button type="button" class="ssmini" onclick="ssCopyNames('${c.k}')" title="별명을 쉼표로 이어 복사">별명 복사</button>`:""}</h4><p class="sswhy">${c.why} <span>${c.how}</span></p>
-    ${c.L.length?c.L.slice(0,12).map(x=>`<div class="ssrank" data-who="${esc(x.uid)}">${ssWhoRow(x)}<span class="ssrv"><small>${c.sub(x)}</small></span></div>`).join("")+(c.L.length>12?`<p class="hint">그 밖에 ${c.L.length-12}명 — 「사람별」에서 줄 세워 보세요</p>`:""):`<p class="muted">지금은 없어요</p>`}</section>`;
+    ${c.L.length?c.L.slice(0,12).map(x=>`<div class="ssrank" data-who="${esc(x.uid)}">${ssWhoRow(x)}<span class="ssrv"><small>${c.sub(x)}</small></span>${c.k==="stall"||c.k==="dev"?ssWipeBtn(x):""}</div>`).join("")+(c.L.length>12?`<p class="hint">그 밖에 ${c.L.length-12}명 — 「사람별」에서 줄 세워 보세요</p>`:""):`<p class="muted">지금은 없어요</p>`}</section>`;
   return `<p class="ssintro">${n?`오늘 살펴볼 것 <b>${n}가지</b>예요. 이름을 누르면 그 사람의 쓰임을 자세히 봐요.`:`지금은 따로 챙길 일이 없어요. 모두 잘 쓰고 있어요 🙂`}</p>
   ${rep.length?`<section class="sssec sstodo warn"><h4><span aria-hidden="true">🚩</span> 처리하지 않은 신고 <b class="sscnt">${rep.length}</b><button type="button" class="ssmini" onclick="$('#ssview')?.remove();brdAdminOpen('reports')">신고 열기</button></h4><p class="sswhy">「알리기」로 들어왔는데 아직 가리지 않은 글·댓글이에요. <span>살펴보고, 필요하면 게시판에서 가려 주세요.</span></p></section>`:""}
   <div class="sscols">${lists.map(card).join("")}</div>`; }

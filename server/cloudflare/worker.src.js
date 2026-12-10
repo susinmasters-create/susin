@@ -170,7 +170,7 @@ export default {
       if (fn === "gTok") return out1({ ok: true, result: await gTok(env, a) });
       if (PUSH_F[fn]) return out1({ ok: true, result: await PUSH_F[fn](env, a) });
       if (fn === "act") return out1({ ok: true, result: await act(env, a, tok, ctx) });   // 관리자 스튜디오 쓰임 기록(2026-12-08) — 구글 열쇠가 없어도 기기 번호로   // 알림(2026-12-08) — 구글 연결 없이도, 앱 주소에서 온 것만   // 구글 자동 잇기(2026-12-08 앱스 스크립트에서 옮김) — 회원 열쇠 없이, 앱 주소에서 온 것만
-      const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg, studio };
+      const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg, studio, wipe };
       if (!F[fn]) return out1({ ok: false, error: "모르는 요청: " + fn });
       const me = await who(env, tok, ctx, q.ts);   // 열쇠 없이 볼 수 있는 것은 없음
       if (!me) return out1({ ok: false, auth: false, error: "구글 연결이 필요해요" });
@@ -385,11 +385,26 @@ async function studio(env, a, me) {
   for (const u of acc.results) A[u.uid] = { uid: u.uid, email: String(u.email || ""), first: String(u.first || ""), last: String(u.last || ""), devs: jparse(u.devs, {}), ver: String(u.ver || ""), mode: String(u.mode || "") };
   for (const u of users.results) { const x = A[u.uid] || (A[u.uid] = { uid: u.uid, email: "", first: "", last: "", devs: {}, ver: "", mode: "" }); x.email = x.email || String(u.email || ""); x.nick = String(u.nick || ""); x.role = String(u.role || ""); x.joined = String(u.at || "").slice(0, 10); }
   for (const x of Object.values(A)) x.admin = !!x.email && AD.includes(x.email.toLowerCase());
-  return { today: kstNow().key, since, days, accounts: Object.values(A),
+  return { me: me.uid, today: kstNow().key, since, days, accounts: Object.values(A),
     act: act.results.map(r => [r.uid, r.day, r.opens | 0, r.secs | 0, jparse(r.f, {}), jparse(r.h, {})]),
     posts: posts.results.map(p => [p.uid, String(p.kind), String(p.d), p.hidden ? 1 : 0, String(p.created || "")]), comments: cms.results.map(c => [c.uid, String(c.d), String(c.at || "")]), reacts: rcs.results.map(r => [r.uid, String(r.r), String(r.d), String(r.at || "")]),   // 끝 칸 = 시각(스튜디오 집계 시작 시각으로 자르기, 2026-12-09)
     push: psh.results.map(p => [p.m | 0, p.n | 0, p.e | 0, String(p.d || ""), p.fail | 0]),
     reports: rep.results.map(r => [String(r.at || "").slice(0, 10), r.cid ? "c" : "p", (r.cid ? r.ch : r.ph) ? 1 : 0, (r.cid ? r.ch == null : r.ph == null) ? 1 : 0]) };   // [날, 글/댓글, 가렸나, 지워졌나]
+}
+
+// 스튜디오 「기록 지우기」(2026-12-10 팀장님 — 다른 계정으로 써 보다 멈춘 것을 지울 수 있게): ok 없이 부르면 무엇이 지워지는지 세어만 줌
+// 지우는 것: 회원(별명·메일)·쓰임 기록·게시판 글·댓글·격려. 그 계정만 쓰던 기기의 구글 잇기 전 기록(d-…)도 함께(남겨 두면 「기기」로 다시 나타남). 내 계정·본보기는 지우지 않음
+async function wipe(env, a, me) {
+  if (!me.admin) throw new E("관리자만 할 수 있어요"); const uid = String(a.uid || ""), D = env.DB;
+  if (!/^[\w-]{3,64}$/.test(uid)) throw new E("누구인지 알 수 없어요"); if (uid === me.uid) throw new E("지금 쓰는 내 계정은 지울 수 없어요"); if (isDemo(uid)) throw new E("본보기 원우는 지울 수 없어요");
+  const acc = (await D.prepare("SELECT uid, devs FROM uacc").all()).results, mine = acc.find(x => x.uid === uid), other = new Set(acc.filter(x => x.uid !== uid && !x.uid.startsWith("d-")).flatMap(x => Object.keys(jparse(x.devs, {}))));
+  const ids = [uid, ...(uid.startsWith("d-") ? [] : Object.keys(jparse(mine && mine.devs, {})).filter(d => !other.has(d)).map(d => "d-" + d))];
+  const one = async (q) => ((await D.prepare(q).bind(uid).first()) || {}).n | 0;
+  const n = { posts: await one("SELECT COUNT(*) n FROM posts WHERE uid=?"), comments: await one("SELECT COUNT(*) n FROM comments WHERE uid=?"), reacts: await one("SELECT COUNT(*) n FROM reacts WHERE uid=?") };
+  if (a.ok !== true) return { n };
+  const Q = ["DELETE FROM reacts WHERE pid IN (SELECT pid FROM posts WHERE uid=?)", "DELETE FROM comments WHERE pid IN (SELECT pid FROM posts WHERE uid=?)", "DELETE FROM posts WHERE uid=?", "DELETE FROM comments WHERE uid=?", "DELETE FROM reacts WHERE uid=?", "DELETE FROM users WHERE uid=?"].map(q => D.prepare(q).bind(uid));
+  for (const i of ids) Q.push(D.prepare("DELETE FROM uact WHERE uid=?").bind(i), D.prepare("DELETE FROM uacc WHERE uid=?").bind(i));
+  await D.batch(Q); return { gone: true, n };
 }
 
 // ── 베타 본보기: 가상 원우 셋(처음 목록을 볼 때 한 번 — 시트에서 옮겨 왔으면 kv demo=seeded 라 넣지 않음)

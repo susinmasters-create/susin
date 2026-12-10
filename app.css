@@ -4465,6 +4465,8 @@ nav.bottom,header{--glass:var(--glass)}
 .sstodo.warn{border-color:color-mix(in srgb,#b5523b 40%,var(--line,#e4ddd2));background:color-mix(in srgb,#b5523b 5%,var(--card,#fff))}
 .ssmini{margin-left:auto;border:1px solid var(--line,#e4ddd2);background:var(--card,#fff);border-radius:999px;padding:5px 10px;font:600 11.5px/1 var(--ui-font);color:var(--ink);cursor:pointer;white-space:nowrap}
 .ssmini:hover{background:var(--fill,rgba(0,0,0,.04))}
+.ssmini.wipe{flex:none;margin-left:4px;padding:12px 12px;color:#9a3b2c} .ssperson .ssmini.wipe{margin-left:auto;align-self:flex-start} .ssmini:disabled{opacity:.5}
+@media (max-width:480px){ .ssrank:has(.wipe){flex-wrap:wrap} .ssrank:has(.wipe) .sswho{flex:1 1 100%} .ssrank:has(.wipe) .ssrv{margin-left:auto} }
 .sswhy{margin:-4px 0 8px;font-size:12.5px;line-height:1.55;color:var(--ink-soft)} .sswhy span{display:block;color:var(--ink)}
 .ssdos{display:flex;flex-direction:column;gap:3px;overflow-x:auto}
 .ssdor{display:grid;grid-template-columns:64px repeat(28,minmax(8px,1fr));gap:2px;align-items:center;min-width:300px}
