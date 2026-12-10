@@ -176,12 +176,12 @@ body.night .pph.l::after,body.night .pgface.sl::after{background:linear-gradient
 .pph.l .rh{left:var(--mo)} .pph.r .rh{right:var(--mo)}
 .pph .eg{position:absolute;top:50%;font-style:normal;font-size:26px;line-height:1;color:var(--faint);opacity:0;transition:opacity .15s;transform:translateY(-50%)}
 .pph.l .eg{left:calc(var(--mo) * .28)} .pph.r .eg{right:calc(var(--mo) * .28)} .pph:hover .eg{opacity:.8}
-body.web.pg main.book{position:fixed;z-index:2;left:var(--pgL);top:var(--pgT);width:var(--pgW);height:var(--pgH);max-width:none;margin:0;padding:0;box-sizing:content-box;overflow:hidden;column-width:var(--pgC);column-gap:var(--pgG);column-fill:auto}
+body.web.pg main.book{position:fixed;z-index:2;left:var(--pgL);top:var(--pgT);width:var(--pgW);height:var(--pgH);max-width:none;margin:0;padding:0;box-sizing:content-box;overflow:hidden;column-count:2;column-width:auto;column-gap:var(--pgG);column-fill:auto}
 body.web.pg main.book.ghost{position:absolute;z-index:auto;top:0;left:0}
 body.web.pg main.book>.dl{display:none}
 body.web.pg main.book>section.chap,body.web.pg main.book>.colophon,body.web.pg .pgpad{break-before:column;-webkit-column-break-before:always}
 body.web.pg .pgpad{display:block;height:1px}
-body.web.pg .cover{margin:0;height:var(--pgH);display:flex;align-items:center;justify-content:center}
+body.web.pg .cover{margin:0;height:calc(var(--pgH) - 4px);display:flex;align-items:center;justify-content:center}
 body.web.pg .cover .cv{width:auto;max-width:100%;max-height:100%}
 body.web.pg section.chap>h2:first-child{margin-top:.3em}
 body.web.pg section.chap>h1.part:first-child{margin-top:calc(var(--pgH) * .2)}
@@ -194,7 +194,7 @@ body.web.pg .colophon{margin-top:0}
 body.web.pg .side{top:48px;transform:translateX(-102%);transition:transform .2s;z-index:40;box-shadow:0 0 30px rgba(0,0,0,.2)}
 body.web.pg.navoff .side{display:block} body.web.pg.navon .side{transform:none}
 body.web.pg .pgnav{display:grid;place-items:center;position:fixed;top:calc(50% + 24px);z-index:5;width:46px;height:46px;margin-top:-23px;padding:0 0 3px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:400 28px/1 "Nanum Myeongjo",serif;box-shadow:0 4px 14px rgba(50,35,15,.18);cursor:pointer}
-body.web.pg .pgnav.prev{left:var(--navX)} body.web.pg .pgnav.next{right:var(--navX)}
+body.web.pg .pgnav.prev{left:var(--navX)} body.web.pg .pgnav.next{right:var(--navR)}
 body.web.pg .pgnav:hover:not([disabled]){border-color:var(--zhu);color:var(--zhu)} body.web.pg .pgnav:active:not([disabled]){transform:translateY(1px)}
 body.web.pg .pgnav:focus-visible{outline:2px solid var(--zhu);outline-offset:2px}
 body.web.pg .pgnav[disabled]{opacity:.3;cursor:default;box-shadow:none}
@@ -209,13 +209,15 @@ body.web.pg #pgFx.on{visibility:visible}
 .pgface.sl .pgshade{background:linear-gradient(to left,rgba(40,25,10,.30),rgba(40,25,10,.08) 40%,rgba(40,25,10,.02))}
 .pgface.sr .pgshade{background:linear-gradient(to right,rgba(40,25,10,.30),rgba(40,25,10,.08) 40%,rgba(40,25,10,.02))}
 .pgface.under.sr .pgshade{background:linear-gradient(to right,rgba(40,25,10,.34),transparent 60%)} .pgface.under.sl .pgshade{background:linear-gradient(to left,rgba(40,25,10,.34),transparent 60%)}
-@media (max-width:999px),(max-height:519px){ #rPage{display:none} }
+#rPage[hidden]{display:none!important}
+.rtop .rview button{font-weight:600;padding:0 11px;white-space:nowrap} .rtop .rview button[aria-pressed="true"]{background:var(--zhu);color:#fff}
+@media (max-width:999px),(max-height:519px){ #rPage{display:none!important} }
 @media print{ body.web.pg{overflow:visible;height:auto} body.web.pg main.book{position:static;width:auto;height:auto;columns:auto;overflow:visible} #pgDesk,#pgFx,.pgnav,.pgpad{display:none!important} }
 </style></head><body class="web">
 <header class="rtop"><button class="rb" type="button" id="rToc" aria-label="차례">☰<span class="lb"> 차례</span></button>
 <div class="rnow"><b id="rNowT"></b><small id="rNowS"></small></div>
 <span class="rsz" role="group" aria-label="글자 크기"><button type="button" data-fs="-1" aria-label="글자 작게">가−</button><button type="button" data-fs="1" aria-label="글자 크게">가＋</button></span>
-<button class="rb" type="button" id="rPage" hidden>📖<span class="lb"> 쪽으로 보기</span></button>
+<span class="rsz rview" id="rPage" role="group" aria-label="보기 방식" hidden><button type="button" data-pm="page" aria-pressed="false" title="두 쪽 보기 — 펼친 책처럼 좌우로 넘겨요">📖 두 쪽 보기</button><button type="button" data-pm="scroll" aria-pressed="false" title="한 쪽 보기 — 위아래로 스크롤해요">↕ 한 쪽 보기</button></span>
 <button class="rb" type="button" id="rNight" aria-pressed="false" aria-label="밤 화면">☾</button>
 <button class="rb" type="button" id="rFind" aria-label="책 안에서 찾기">⌕<span class="lb"> 찾기</span></button>
 <button class="rb" type="button" id="bmBtn" aria-pressed="false" aria-label="책갈피">🔖<span class="lb"> 책갈피</span></button>
@@ -235,7 +237,7 @@ body.web.pg #pgFx.on{visibility:visible}
 <div id="resume" role="status"><span id="resumeT"></span><button class="rbtn ok" type="button" id="resumeGo">이어 읽기</button><button class="rbtn" type="button" id="resumeX" aria-label="닫기">✕</button></div>
 <div id="rdToast" role="status" aria-live="polite"></div>
 <nav class="side" id="side"><p class="sidet">모소의 아침</p><p class="rstat" id="rStat"></p><button class="rmyb" type="button" id="rMySide">✎ 내 표시 · <span id="rMyN"></span></button><p class="dl"><a href="book.pdf" download>PDF 받기</a><a href="book.epub" download>이북(EPUB) 받기</a></p><a class="t2" href="#머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭">머리말 — 몸을 가르치는 사람에게 아침 15분이 필요한 까닭</a><a class="t1" href="#1부-왜-사범에게-수신인가">1부 · 왜 사범에게 수신인가</a><a class="t2" href="#1장-몸을-가르치는-사람-마음을-비추는-사람">1장 · 몸을 가르치는 사람, 마음을 비추는 사람</a><a class="t2" href="#2장-돌아보는-사범이-자란다">2장 · 돌아보는 사범이 자란다</a><a class="t2" href="#3장-책-읽는-사범">3장 · 책 읽는 사범</a><a class="t2" href="#4장-AI-시대-사람에게-남는-일">4장 · AI 시대, 사람에게 남는 일</a><a class="t2" href="#5장-수신제도의-길-후학회가-붙드는-여섯-낱말">5장 · 수신제도의 길 — 후학회가 붙드는 여섯 낱말</a><a class="t2" href="#6장-수신록으로-하는-수신-뿌리는-보이지-않아도-자란다">6장 · 수신록으로 하는 수신 — 뿌리는 보이지 않아도 자란다</a><a class="t2" href="#7장-한-장면-여러-학문의-눈-몸으로-걸어온-사범이-넓게-보는-법">7장 · 한 장면, 여러 학문의 눈 — 몸으로 걸어온 사범이 넓게 보는 법</a><a class="t1" href="#2부-수신록으로-사는-하루">2부 · 수신록으로 사는 하루</a><a class="t2" href="#처음-두-걸음-구글에-잇고-별명을-정해요">처음 두 걸음 — 구글에 잇고, 별명을 정해요</a><a class="t2" href="#아침-오늘-화면에서-하루를-열어요">아침 — 오늘 화면에서 하루를 열어요</a><a class="t2" href="#묵상-하루-한-사람-한-문장">묵상 — 하루 한 사람, 한 문장</a><a class="t2" href="#낮-플래너와-집중-시간">낮 — 플래너와 집중 시간</a><a class="t2" href="#저녁-감사-세-가지와-일기-한-줄">저녁 — 감사 세 가지와 일기 한 줄</a><a class="t2" href="#밤-감정카드로-마음에-이름-붙이기">밤 — 감정카드로 마음에 이름 붙이기</a><a class="t2" href="#책-읽는-사범의-서가">책 — 읽는 사범의 서가</a><a class="t2" href="#함께-원우와-나누는-아침">함께 — 원우와 나누는 아침</a><a class="t2" href="#AI는-거들-뿐-함께-쓰는-AI">AI는 거들 뿐 — 함께 쓰는 AI</a><a class="t1" href="#3부-자라는-길">3부 · 자라는 길</a><a class="t2" href="#30일-습관의-뼈대를-세워요">30일 — 습관의 뼈대를 세워요</a><a class="t2" href="#100일-기록이-나를-비춰요">100일 — 기록이 나를 비춰요</a><a class="t2" href="#먼저-걸은-원우들-도장에서-일어난-여덟-장면">먼저 걸은 원우들 — 도장에서 일어난 여덟 장면</a><a class="t2" href="#도장으로-넓히기-사범의-아침이-아이들의-저녁이-되도록">도장으로 넓히기 — 사범의 아침이 아이들의 저녁이 되도록</a><a class="t2" href="#한-도장의-이야기-나라차태권도">한 도장의 이야기 — 나라차태권도</a><a class="t2" href="#마음을-다루는-사범-감정카드로-하는-자기-관리와-상담">마음을 다루는 사범 — 감정카드로 하는 자기 관리와 상담</a><a class="t1" href="#부록">부록</a><a class="t2" href="#막힐-때">막힐 때</a><a class="t2" href="#낱말-풀이">낱말 풀이</a><a class="t2" href="#참고한-자료">참고한 자료</a></nav>
-<main class="book"><section class="cover"><img class="cv" src="img/cover.jpg?v=0.85" alt="모소의 아침 — 수신록 상세 매뉴얼 — 뿌리부터 자라는 사범의 성찰·독서·인문학, 그리고 AI 시대"/></section><p class="dl"><a href="book.pdf" download>PDF 받기</a><a href="book.epub" download>이북(EPUB) 받기</a></p><section class="chap" data-c="머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭"><h2 id="머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭">머리말 — 몸을 가르치는 사람에게 아침 15분이 필요한 까닭</h2>
+<main class="book"><section class="cover"><img class="cv" src="img/cover.jpg?v=0.86" alt="모소의 아침 — 수신록 상세 매뉴얼 — 뿌리부터 자라는 사범의 성찰·독서·인문학, 그리고 AI 시대"/></section><p class="dl"><a href="book.pdf" download>PDF 받기</a><a href="book.epub" download>이북(EPUB) 받기</a></p><section class="chap" data-c="머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭"><h2 id="머리말-몸을-가르치는-사람에게-아침-15분이-필요한-까닭">머리말 — 몸을 가르치는 사람에게 아침 15분이 필요한 까닭</h2>
 <p>태권도 지도자는 하루 종일 몸을 가르쳐요. 발차기의 각도, 품새의 호흡, 겨루기의 거리. 그런데 학부모가 도장에 아이를 보내며 바라는 것은 발차기만이 아니에요. 인사하는 법, 참는 법, 넘어진 친구에게 손을 내미는 법이에요. 몸을 가르치는 사람이 사실은 마음도 가르치고 있는 셈이에요.</p>
 <p>마음을 가르치려면 먼저 내 마음을 들여다봐야 해요. 『대학』은 「천자로부터 보통 사람에 이르기까지 모두 몸을 닦는 것을 근본으로 삼는다」고 했어요. 나라차태권도 임미화 관장이 노순명 대사범을 모시고 시작해, 태권도 지도자들이 함께 공부하는 모임이 수신제도후학회(修身齊道後學會)예요. 「수신제도」는 몸을 닦아 길을 가지런히 한다는 뜻이고, 이 앱의 이름 「수신록(修身錄)」은 그 닦음을 날마다 적어 두는 기록이라는 뜻이에요.</p>
 <figure class="fig wide"><img src="img/daxue-wide.svg" alt="몸을 닦는 것이 근본이에요 — 『대학』 경 1장, 이 책의 「수신」이 온 곳" loading="lazy"/><figcaption>몸을 닦는 것이 근본이에요 — 『대학』 경 1장, 이 책의 「수신」이 온 곳</figcaption></figure>
@@ -2113,7 +2115,7 @@ body.web.pg #pgFx.on{visibility:visible}
 - 교육부 (2026). 『아동학대 예방 및 대처요령 교육부문 가이드북』 4판. · 「아동학대범죄의 처벌 등에 관한 특례법」 제10조.
 - 정책브리핑 「자살예방 상담전화 109」(2024) · 보건복지부 정신건강 위기상담전화 1577-0199 · 여성가족부 청소년상담 1388.</p>
 <p><strong>모소대나무</strong>
-- Song, X., Peng, C., Zhou, G., Gu, H., Li, Q., &amp; Zhang, C. (2016). Dynamic allocation and transfer of non-structural carbohydrates, a possible mechanism for the explosive growth of Moso bamboo (<em>Phyllostachys heterocycla</em>). <em>Scientific Reports</em>, 6, 25908.</p></section><footer class="colophon"><p>모소의 아침 · 수신록 0.85판 · 2026년 12월 9일 만듦</p><p>지은이 수신제도후학회 · © 2026 수신제도후학회 · 수신록</p><p class="lic">감정카드 그림: 유니코드 표준 이모지를 Google Noto Color Emoji(SIL Open Font License 1.1)로 그렸어요.</p></footer></main>
+- Song, X., Peng, C., Zhou, G., Gu, H., Li, Q., &amp; Zhang, C. (2016). Dynamic allocation and transfer of non-structural carbohydrates, a possible mechanism for the explosive growth of Moso bamboo (<em>Phyllostachys heterocycla</em>). <em>Scientific Reports</em>, 6, 25908.</p></section><footer class="colophon"><p>모소의 아침 · 수신록 0.86판 · 2026년 12월 10일 만듦</p><p>지은이 수신제도후학회 · © 2026 수신제도후학회 · 수신록</p><p class="lic">감정카드 그림: 유니코드 표준 이모지를 Google Noto Color Emoji(SIL Open Font License 1.1)로 그렸어요.</p></footer></main>
 <script>/* 이북처럼 읽기 — 책갈피·밑줄 4색·메모·찾기·이어 읽기·다 읽은 장·글자 크기·밤 화면 (웹판 book.html에만)
    모두 이 기기 브라우저에만 간직(localStorage, 앞머리 NS) — 수신록 앱과 같은 주소라 앱 설정의 책 띠가 「읽은 장」·「이어 읽기」를 읽어 감
    밑줄은 「장 id + 고른 글 + 앞뒤 24자」로 기억 → 책을 다시 만들어 글이 조금 바뀌어도 대부분 제자리를 찾고, 못 찾으면 「내 표시」에 따로 보임 */
@@ -2148,7 +2150,7 @@ applyFs();applyNight();
 /* ── 차례에 장 표시 ── */
 var tocA=[].slice.call(side.querySelectorAll('a[href^="#"]'));
 tocA.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1)),s=t&&secOf(t);if(s&&s.querySelector('h1,h2')===t)a.setAttribute('data-c',chId(s))});
-side.addEventListener('click',function(e){if(e.target.closest('a'))d.body.classList.remove('navon')});
+side.addEventListener('click',function(e){if(e.target.closest('a'))navShut()});
 if(get('navoff',false))d.body.classList.add('navoff');
 d.getElementById('rToc').addEventListener('click',function(){if(PG)d.body.classList.toggle('navon');else if(innerWidth>=1000){var o=!d.body.classList.contains('navoff');d.body.classList.toggle('navoff',o);put('navoff',o)}else d.body.classList.toggle('navon')});
 
@@ -2320,10 +2322,14 @@ function lastEl(){if(!LAST||!LAST.bc||!(LAST.bi>=0))return null;var s=chaps[chIn
 function goLast(){if(!LAST)return;var b=lastEl();if(PG)return pgGoEl(b||d.getElementById(LAST.id),false);
  if(b){scrollTo({top:Math.max(0,b.getBoundingClientRect().top+scrollY-64),behavior:'smooth'});return}goHead(LAST.id,LAST.off)}
 
+/* 차례를 열면 왼쪽 쪽이 그 밑에 가려 한 쪽씩만 넘어가는 것처럼 보이던 것(2026-12-10): 넓은 화면은 차례 옆으로 두 쪽을 나란히 좁히고, 좁으면 넘길 때 차례를 닫음 */
+var side_=side;function pgDock(){return innerWidth>=1180}
+function navShut(){if(!(PG&&pgDock()))d.body.classList.remove('navon')}
+var navWas=false;new MutationObserver(function(){var o=d.body.classList.contains('navon');if(o===navWas)return;navWas=o;if(PG&&pgDock())pgLayout(PGS.anchor)}).observe(d.body,{attributes:true,attributeFilter:['class']});
 function pgGeo(){var vw=innerWidth,vh=innerHeight,f=FS[fs],mo=Math.round(f*3),mi=Math.round(f*2.3),mt=Math.round(f*2.6),mb=Math.round(f*3.2),side=70;
- var ppTop=48+14,ppH=vh-48-14-14,pw=Math.min(Math.round(f*28)+mo+mi,Math.floor((vw-2*side)/2)),col=pw-mo-mi,ppL=Math.round((vw-2*pw)/2),H=ppH-mt-mb;
+ var sw=pgDock()&&d.body.classList.contains('navon')?side_.offsetWidth:0;if(sw)side=36;var ppTop=48+14,ppH=vh-48-14-14,pw=Math.min(Math.round(f*28)+mo+mi,Math.floor((vw-sw-2*side)/2)),col=pw-mo-mi,ppL=sw+Math.round((vw-sw-2*pw)/2),H=ppH-mt-mb;
  PGS.step=col+2*mi;PGS.col=col;PGS.mo=mo;PGS.mi=mi;PGS.pw=pw;PGS.ppL=ppL;PGS.ppTop=ppTop;PGS.ppH=ppH;
- var v={'--ppL':ppL,'--ppTop':ppTop,'--ppW':pw,'--ppH':ppH,'--mo':mo,'--mi':mi,'--mt':mt,'--pgL':ppL+mo,'--pgT':ppTop+mt,'--pgW':2*col+2*mi,'--pgH':H,'--pgC':col,'--pgG':2*mi,'--navX':Math.max(6,ppL-60)};
+ var v={'--ppL':ppL,'--ppTop':ppTop,'--ppW':pw,'--ppH':ppH,'--mo':mo,'--mi':mi,'--mt':mt,'--pgL':ppL+mo,'--pgT':ppTop+mt,'--pgW':2*col+2*mi,'--pgH':H,'--pgC':col,'--pgG':2*mi,'--navX':Math.max(sw+6,ppL-60),'--navR':Math.max(6,vw-ppL-2*pw-60)};
  for(var k in v)d.body.style.setProperty(k,v[k]+'px')}
 function pgCount(){var pad=main.querySelector('.pgpad');pad.style.display='none';var n=Math.max(1,Math.round((main.scrollWidth+2*PGS.mi)/PGS.step));PGS.real=n;
  if(n%2){pad.style.display='';n++}PGS.n=n;return n}   // 마지막 펼침이 왼쪽 한 쪽뿐이면 빈 쪽 하나를 덧대 넘길 수 있게
@@ -2335,7 +2341,7 @@ function pgShow(sp,keep){sp=Math.max(0,Math.min(PGS.n/2-1,sp|0));PGS.sp=sp;main.
  desk.querySelector('.l .rh').textContent=L>0&&L<N?BOOK:'';desk.querySelector('.r .rh').textContent=rs?chName(chId(rs)):'';
  pgPrevB.disabled=sp<=0;pgNextB.disabled=sp>=PGS.n/2-1;if(bar.classList.contains('show'))hideBar();track()}
 function pgGoEl(el,anim){var p=pageOfEl(el);if(p>=0)pgTurnTo(Math.floor(p/2),anim)}
-function pgTurnTo(sp,anim){sp=Math.max(0,Math.min(PGS.n/2-1,sp|0));if(PGS.done)PGS.done();if(sp===PGS.sp)return pgShow(sp);
+function pgTurnTo(sp,anim){navShut();sp=Math.max(0,Math.min(PGS.n/2-1,sp|0));if(PGS.done)PGS.done();if(sp===PGS.sp)return pgShow(sp);
  if(anim===false||rmq.matches||!fx||!fx.animate)return pgShow(sp);pgAnimate(PGS.sp,sp)}
 function pgNext(){if(PGS.done){var t=PGS.to;PGS.done();return pgTurnTo(t+1,true)}pgTurnTo(PGS.sp+1,true)}
 function pgPrev(){if(PGS.done){var t=PGS.to;PGS.done();return pgTurnTo(t-1,true)}pgTurnTo(PGS.sp-1,true)}
@@ -2351,7 +2357,7 @@ function pgAnimate(a,b){if(!G||PGS.gDirty)gBuild();var fwd=b>a,un=fx.querySelect
  face(un,fwd?'r':'l',b);face(fr,fwd?'r':'l',a);face(bk,fwd?'l':'r',b);
  var spine=PGS.ppL+PGS.pw;un.style.left=(fwd?spine:PGS.ppL)+'px';lf.style.left=(fwd?spine:PGS.ppL)+'px';lf.style.transformOrigin=fwd?'left center':'right center';
  fx.style.perspectiveOrigin=spine+'px '+(PGS.ppTop+PGS.ppH/2)+'px';fx.classList.add('on');
- var o={duration:640,easing:'cubic-bezier(.36,.06,.24,1)',fill:'forwards'},deg=fwd?-180:180,an=[
+ var o={duration:720,easing:'cubic-bezier(.4,.05,.25,1)',fill:'forwards'},deg=fwd?-180:180,an=[
   lf.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+deg*.5+'deg) translateZ(18px)',offset:.5},{transform:'rotateY('+deg+'deg)'}],o),
   fr.querySelector('.pgshade').animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-in',fill:'forwards'}),
   bk.querySelector('.pgshade').animate([{opacity:1},{opacity:1,offset:.5},{opacity:0}],o),
@@ -2362,7 +2368,7 @@ function pgAnimate(a,b){if(!G||PGS.gDirty)gBuild();var fwd=b>a,un=fx.querySelect
 function pgBuildUi(){if(desk)return;
  desk=d.createElement('div');desk.id='pgDesk';desk.innerHTML='<div class="pph l"><span class="rh"></span><span class="pn"></span><i class="eg">‹</i></div><div class="pph r"><span class="rh"></span><span class="pn"></span><i class="eg">›</i></div>';
  d.body.insertBefore(desk,main);
- desk.addEventListener('click',function(e){if(d.body.classList.contains('navon'))return d.body.classList.remove('navon');var s=getSelection();if(s&&!s.isCollapsed)return;e.clientX<innerWidth/2?pgPrev():pgNext()});
+ desk.addEventListener('click',function(e){if(d.body.classList.contains('navon')&&!pgDock())return d.body.classList.remove('navon');var s=getSelection();if(s&&!s.isCollapsed)return;e.clientX<PGS.ppL+PGS.pw?pgPrev():pgNext()});
  pgPrevB=d.createElement('button');pgPrevB.type='button';pgPrevB.className='pgnav prev';pgPrevB.textContent='‹';pgPrevB.setAttribute('aria-label','앞 쪽으로');pgPrevB.title='앞 쪽으로 (←)';
  pgNextB=d.createElement('button');pgNextB.type='button';pgNextB.className='pgnav next';pgNextB.textContent='›';pgNextB.setAttribute('aria-label','다음 쪽으로');pgNextB.title='다음 쪽으로 (→)';
  pgPrevB.addEventListener('click',pgPrev);pgNextB.addEventListener('click',pgNext);d.body.appendChild(pgPrevB);d.body.appendChild(pgNextB);
@@ -2377,9 +2383,8 @@ function pgSet(on,anchor){if(on===PG)return;anchor=anchor||(on?firstVis():PGS.an
  if(on){pgBuildUi();[].forEach.call(main.querySelectorAll('img[loading]'),function(i){i.removeAttribute('loading')});scrollTo(0,0);PGS.anchor=anchor;pgLayout(anchor)}
  else{main.scrollLeft=0;if(anchor)scrollTo(0,Math.max(0,anchor.getBoundingClientRect().top+scrollY-64))}
  pgBtnSync();track()}
-function pgBtnSync(){if(!pgB)return;pgB.hidden=!pgFits();pgB.innerHTML=PG?'↕<span class="lb"> 이어서 보기</span>':'📖<span class="lb"> 쪽으로 보기</span>';
- pgB.title=PG?'아래로 이어서 읽기':'펼친 책처럼 두 쪽씩, 좌우로 넘기며 읽기';pgB.setAttribute('aria-label',PG?'이어서 보기로 바꾸기':'쪽으로 보기로 바꾸기')}
-if(pgB)pgB.addEventListener('click',function(){var on=!PG;put('pm',on?'page':'scroll');pgSet(on);toast(on?'쪽으로 봐요 — ← → 키, 쪽 가장자리, 쓸기로 넘겨요':'아래로 이어서 봐요')});
+function pgBtnSync(){if(!pgB)return;pgB.hidden=!pgFits();[].forEach.call(pgB.querySelectorAll('[data-pm]'),function(x){x.setAttribute('aria-pressed',(x.getAttribute('data-pm')==='page')===PG?'true':'false')})}
+if(pgB)pgB.addEventListener('click',function(e){var x=e.target.closest('[data-pm]');if(!x)return;var on=x.getAttribute('data-pm')==='page';put('pm',on?'page':'scroll');if(on===PG)return;pgSet(on);toast(on?'두 쪽 보기 — ← → 키, 쪽 가장자리, 쓸기로 넘겨요':'한 쪽 보기 — 위아래로 스크롤해요')});   // 고른 보기는 이 기기에 기억(pm)
 var rzt=null;addEventListener('resize',function(){clearTimeout(rzt);rzt=setTimeout(function(){pgBtnSync();var want=pgFits()&&pgWant();if(want!==PG)pgSet(want);else if(PG)pgLayout(PGS.anchor)},160)});
 function busyUi(){return memo.classList.contains('show')||my.classList.contains('open')}
 d.addEventListener('keydown',function(e){if(!PG||e.metaKey||e.ctrlKey||e.altKey||busyUi())return;var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;var k=e.key;
@@ -2392,7 +2397,7 @@ var tch=null;d.addEventListener('touchstart',function(e){tch=PG&&e.touches.lengt
 d.addEventListener('touchend',function(e){if(!PG||!tch)return;var c=e.changedTouches[0],dx=c.clientX-tch.x,dy=c.clientY-tch.y,s=getSelection();
  if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy)&&Date.now()-tch.t<900&&(!s||s.isCollapsed)&&!(e.target.closest&&e.target.closest('.side,#my,#memo,#selbar')))dx<0?pgNext():pgPrev();tch=null},{passive:true});
 d.addEventListener('click',function(e){if(!PG||e.defaultPrevented)return;var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var t=d.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
- if(!t||!main.contains(t))return;e.preventDefault();d.body.classList.remove('navon');pgGoEl(t,true)});   // 차례·장 넘기기·각주 고리 — 쪽 모드에선 그 쪽으로 넘김
+ if(!t||!main.contains(t))return;e.preventDefault();navShut();pgGoEl(t,true)});   // 차례·장 넘기기·각주 고리 — 쪽 모드에선 그 쪽으로 넘김
 addEventListener('hashchange',function(){if(!PG)return;var h=location.hash.slice(1),t=h&&h!=='resume'&&d.getElementById(decodeURIComponent(h));if(t&&main.contains(t))pgGoEl(t,false)});
 pgBtnSync();if(pgFits()&&pgWant()){pgSet(true,null);var h0=location.hash.slice(1),t0=h0&&h0!=='resume'&&d.getElementById(decodeURIComponent(h0));if(t0&&main.contains(t0))pgGoEl(t0,false);if(self!==top)setTimeout(function(){try{window.focus()}catch(_){}},300)}   // 앱 안 틀에서 열리면 바로 ← → 키가 먹게
 
