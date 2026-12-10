@@ -157,6 +157,8 @@ mark.rhl.flash,.rfound{outline:2px solid var(--zhu);outline-offset:2px}
 #rdToast.show{display:block}
 @media (max-width:640px){ .rtop{gap:4px;padding:0 6px} .rtop .rb{padding:0 9px} .rtop .rb .lb{display:none} .rtop .rsz button{padding:0 7px} }
 @media (max-width:380px){ .rtop .rnow small{display:none} .rtop .rsz{display:none} }
+@media screen and (max-width:380px){ body.web main.book th,body.web main.book td{font-size:13px;padding:6px 5px} }   /* 폴드 접은 화면(344) — 세·네 칸 표가 화면 밖으로 4px 나가던 것 */
+#resume button{white-space:nowrap;flex:none}
 @media print{ .rtop,#selbar,#memo,#my,#myScrim,#resume,#rdToast,.rnext{display:none!important} body.web{padding-top:0} }
 /* ── 쪽으로 보기(PC) — 책상 위에 펼친 두 쪽. 본문 main을 단(column)으로 흘려 한 단 = 한 쪽 (reader.js 「쪽으로 보기」) ── */
 #pgDesk,#pgFx,.pgnav,.pgpad{display:none}
