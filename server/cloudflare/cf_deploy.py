@@ -50,6 +50,9 @@ def deploy(which):
     os.system(f'python3 "{os.path.join(H, "build.py")}" > /dev/null')
     src = open(os.path.join(H, "worker.js"), "rb").read()
     binds = [{"type": "d1", "name": "DB", "id": db}, {"type": "plain_text", "name": "ADMINS", "text": admins()}]
+    kp = os.path.join(H, "..", "..", "..", "매뉴얼", "수신록", "book.key")   # 『모소의 아침』을 여는 열쇠(비공개 저장소에만 있음, 2026-12-10) — 대사범·정예원우에게만 일꾼이 내어 줌
+    if os.path.exists(kp): binds.append({"type": "secret_text", "name": "BOOK_KEY", "text": open(kp).read().strip()})
+    elif which == "prod": raise SystemExit("매뉴얼/수신록/book.key 가 없어요 — 안내서 저장소를 git pull 한 뒤 다시 해 주세요(없이 올리면 아무도 책을 못 엶)")
     if which == "test":   # 시험 일꾼: local-* 열쇠는 이 맥에만 있는 시험 비밀값(~/.susin_test_secret)과 함께 와야 받음(2026-12-08 보안 점검)
         tp = os.path.expanduser("~/.susin_test_secret")
         if not os.path.exists(tp):

@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS users (uid TEXT PRIMARY KEY, email TEXT DEFAULT '', n
 CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT DEFAULT '', uid TEXT DEFAULT '', pid TEXT DEFAULT '', cid TEXT DEFAULT '', why TEXT DEFAULT '');
 CREATE INDEX IF NOT EXISTS reports_uid ON reports(uid, at);
 CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT DEFAULT '');
--- 강의록(수신제도후학회 노트, 2026-12-07): 대사범·원우·관리자만 읽음. body = 안전한 HTML 조각(앱이 허용 태그만 남겨 보임)
+-- 강의록(수신제도후학회 노트, 2026-12-07): 권한이 있는 회원만 읽음(아래 uroles·lecgrant). body = 안전한 HTML 조각(앱이 허용 태그만 남겨 보임)
 CREATE TABLE IF NOT EXISTS lectures (id TEXT PRIMARY KEY, grp TEXT DEFAULT '', ord INTEGER DEFAULT 0, title TEXT DEFAULT '', sub TEXT DEFAULT '', kind TEXT DEFAULT '', date TEXT DEFAULT '', icon TEXT DEFAULT '', body TEXT DEFAULT '', updated TEXT DEFAULT '', hidden TEXT DEFAULT '');
 CREATE INDEX IF NOT EXISTS lectures_grp ON lectures(grp, ord);
 CREATE TABLE IF NOT EXISTS lecimgs (lid TEXT NOT NULL, n INTEGER NOT NULL, mime TEXT DEFAULT 'image/png', data TEXT DEFAULT '', PRIMARY KEY (lid, n));
@@ -28,3 +28,7 @@ CREATE INDEX IF NOT EXISTS push_e ON push(e);
 CREATE TABLE IF NOT EXISTS uact (uid TEXT NOT NULL, day TEXT NOT NULL, opens INTEGER DEFAULT 0, secs INTEGER DEFAULT 0, f TEXT DEFAULT '{}', h TEXT DEFAULT '{}', last TEXT DEFAULT '', PRIMARY KEY (uid, day));
 CREATE INDEX IF NOT EXISTS uact_day ON uact(day);
 CREATE TABLE IF NOT EXISTS uacc (uid TEXT PRIMARY KEY, email TEXT DEFAULT '', first TEXT DEFAULT '', last TEXT DEFAULT '', devs TEXT DEFAULT '{}', ver TEXT DEFAULT '', mode TEXT DEFAULT '');
+-- 등급·권한(2026-12-10 관장님): 해마다의 등급(대사범·정예원우·초청원우) · 참석한 모임의 강의록 권한(k = 모임 날짜) · 책 수록 동의(y·n). 일꾼 ensure()도 같은 표를 만듦
+CREATE TABLE IF NOT EXISTS uroles (uid TEXT NOT NULL, y INTEGER NOT NULL, role TEXT DEFAULT '', PRIMARY KEY (uid, y));
+CREATE TABLE IF NOT EXISTS lecgrant (uid TEXT NOT NULL, k TEXT NOT NULL, at TEXT DEFAULT '', PRIMARY KEY (uid, k));
+CREATE TABLE IF NOT EXISTS agree (uid TEXT PRIMARY KEY, book TEXT DEFAULT '', at TEXT DEFAULT '');

@@ -33,7 +33,7 @@ self.addEventListener("fetch", e => {
   // 2026-11-14 빠르게 열기: 인터넷을 먼저 기다리되 2초가 넘으면 이 기기에 둔 판으로 먼저 열고, 받는 것은 뒤에서 마저 받아 다음에 씀
   // (version.json 은 늘 인터넷 — 새 판 알림이 늦지 않게)
   const net = fetch(r).then(res => {
-    if (res.ok && !u.pathname.endsWith("version.json") && !/\/manual\/.*\.(pdf|epub)$/.test(u.pathname)) { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp).then(() => APPF.test(u.pathname) && u.search ? tidy(c) : 0)); }
+    if (res.ok && !u.pathname.endsWith("version.json") && !/\/manual\/.*\.(pdf|epub)(\.enc)?$/.test(u.pathname)) { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp).then(() => APPF.test(u.pathname) && u.search ? tidy(c) : 0)); }
     return res;
   });
   // loose = 인터넷이 끊겼을 때만: 앱 코드·모양은 판(?v=)이 달라도 기기에 둔 마지막 것으로 (2초 늦을 때는 같은 판만 — 화면과 코드가 엇갈리지 않게)

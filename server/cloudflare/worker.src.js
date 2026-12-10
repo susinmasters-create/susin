@@ -3,7 +3,7 @@
  * 저장: D1 (schema.sql) · 글쓴이 확인: 앱이 보내는 구글 이용 열쇠를 구글 tokeninfo 로 확인 → 메일 → uid(메일 SHA-256 앞 16자리)
  * 설정(일꾼 환경 변수): DB(D1 묶음) · ADMINS(관리자 메일, 쉼표) · G_CLIENT_ID(앱의 구글 OAuth 클라이언트) · TEST_TOKENS="1"(시험 일꾼만 — local-* 열쇠 허락)
  * gTok(구글 자동 잇기)는 비밀번호가 필요해 앱스 스크립트에 그대로 둠 — 앱이 그쪽으로 부름
- * 보안: 우리 앱 주소(ORIGINS)에서 온 요청만 · 모든 요청에 구글 열쇠 · 글·댓글은 별명을 정한 회원만 · 강의록은 대사범·원우 등급만
+ * 보안: 우리 앱 주소(ORIGINS)에서 온 요청만 · 모든 요청에 구글 열쇠 · 글·댓글은 별명을 정한 회원만 · 강의록은 대사범·정예원우(연도별)와 회차 권한을 받은 초청원우만
  * 이 파일은 공개 저장소에 있으니 메일·열쇠를 적지 말 것(환경 변수로)
  * 만들기: python3 build.py → worker.js (가상 원우 본보기를 Code.js에서 옮겨 넣음)
  */
@@ -12,7 +12,10 @@ const KINDS = ["thanks", "med", "review", "reading", "diary"];   // diary = 다�
 const MAX_BODY = 6000, MAX_TITLE = 120, MAX_COMMENT = 500, MAX_NICK = 16;
 const DEF_CID = "60266983515-oulnc9kb8lf5ce8l14ogngb2l9b5palm.apps.googleusercontent.com";
 const DEMO = /*DEMO*/null;
-const LEC_ROLES = ["대사범", "원우"];   // 강의록(수신제도후학회 노트)을 볼 수 있는 등급 — 관리자도 봄(팀장님 2026-12-07)
+// 등급(2026-12-10 관장님): 대사범 · 정예원우 · 초청원우(예전 이름 「원우」「예비원우」는 ensure()가 한 번 옮기고, 옛 앱이 보내도 바꿔 받음)
+const ROLES = ["대사범", "정예원우", "초청원우"], ROLE_OLD = { "원우": "정예원우", "예비원우": "초청원우" };
+const LEC_ROLES = ["대사범", "정예원우"];   // 그해 강의록을 모두, 『모소의 아침』도 볼 수 있는 등급 — 관리자도 봄
+const roleOf = r => { r = clean(r, 12).trim(); r = ROLE_OLD[r] || r; return ROLES.includes(r) ? r : ""; };
 
 // 보안(2026-12-07 팀장님 「우리 앱 게시글은 절대 다른 곳에서 퍼갈 수 없어야」): ① 우리 앱 주소에서 온 요청만 받음(다른 누리집·주소 없는 요청은 거절)
 //   ② 글·댓글도 구글로 이은 「함께」 회원(별명을 정한 사람)에게만 — 예전엔 목록·댓글을 누구나 받아 갈 수 있었음
@@ -170,8 +173,9 @@ export default {
       if (fn === "gTok") return out1({ ok: true, result: await gTok(env, a) });
       if (PUSH_F[fn]) return out1({ ok: true, result: await PUSH_F[fn](env, a) });
       if (fn === "act") return out1({ ok: true, result: await act(env, a, tok, ctx) });   // 관리자 스튜디오 쓰임 기록(2026-12-08) — 구글 열쇠가 없어도 기기 번호로   // 알림(2026-12-08) — 구글 연결 없이도, 앱 주소에서 온 것만   // 구글 자동 잇기(2026-12-08 앱스 스크립트에서 옮김) — 회원 열쇠 없이, 앱 주소에서 온 것만
-      const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg, studio, wipe };
+      const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg, studio, wipe, hello, agree, grades, lecGrant };
       if (!F[fn]) return out1({ ok: false, error: "모르는 요청: " + fn });
+      await ensure(env);
       const me = await who(env, tok, ctx, q.ts);   // 열쇠 없이 볼 수 있는 것은 없음
       if (!me) return out1({ ok: false, auth: false, error: "구글 연결이 필요해요" });
       if ((fn === "list" || fn === "comments") && !me.nick) return out1({ ok: false, error: "먼저 별명을 정해 주세요 — 게시판 글은 「함께」 원우만 볼 수 있어요" });
@@ -225,6 +229,46 @@ async function who(env, tok, ctx, ts) {
 const admins = env => String(env.ADMINS || "").toLowerCase().split(/[,\s]+/).filter(Boolean);
 async function roles(env) { const o = {}; const R = await env.DB.prepare("SELECT uid, role FROM users WHERE role<>'' AND uid NOT LIKE 'demo-%'").all(); for (const u of R.results) o[u.uid] = String(u.role); return o; }
 
+// ── 등급의 해(2026-12-10): uroles = 사람마다 「그해의 등급」, lecgrant = 참석한 모임의 강의록 권한, agree = 책 수록 동의
+//    users.role 은 늘 「올해 등급」(게시판 표지). 그해 줄이 없으면 바로 앞해 등급이 이어짐 → 해가 바뀌면 ensure()가 users.role 을 다시 맞춤
+const thisYear = () => kstNow().y;
+let ENSURED = 0;
+async function ensure(env) {
+  const Y = thisYear(); if (ENSURED === Y) return; const D = env.DB;
+  await D.batch([D.prepare("CREATE TABLE IF NOT EXISTS uroles (uid TEXT NOT NULL, y INTEGER NOT NULL, role TEXT DEFAULT '', PRIMARY KEY (uid, y))"),
+    D.prepare("CREATE TABLE IF NOT EXISTS lecgrant (uid TEXT NOT NULL, k TEXT NOT NULL, at TEXT DEFAULT '', PRIMARY KEY (uid, k))"),
+    D.prepare("CREATE TABLE IF NOT EXISTS agree (uid TEXT PRIMARY KEY, book TEXT DEFAULT '', at TEXT DEFAULT '')")]);
+  if (!(await D.prepare("SELECT v FROM kv WHERE k='roles26'").first())) await D.batch([   // 처음 한 번: 등급 이름을 새 이름으로, 지금 등급을 2026년 등급으로
+    D.prepare("UPDATE users SET role='정예원우' WHERE role='원우'"), D.prepare("UPDATE users SET role='초청원우' WHERE role='예비원우'"),
+    D.prepare("INSERT OR IGNORE INTO uroles(uid,y,role) SELECT uid, 2026, role FROM users WHERE role<>'' AND uid NOT LIKE 'demo-%'"),
+    D.prepare("INSERT INTO kv(k,v) VALUES('roles26','done') ON CONFLICT(k) DO NOTHING")]);
+  await D.prepare("UPDATE users SET role=(SELECT r.role FROM uroles r WHERE r.uid=users.uid AND r.y<=?1 ORDER BY r.y DESC LIMIT 1) WHERE uid IN (SELECT uid FROM uroles WHERE y<=?1)").bind(Y).run();
+  ENSURED = Y;
+}
+// 그 해의 등급 — 그해 줄, 없으면 앞선 해 가운데 가장 가까운 것(없으면 빈칸)
+const roleIn = (L, y) => { let b = null; for (const r of L) if (r.y <= y && (!b || r.y > b.y)) b = r; return b ? String(b.role || "") : ""; };
+const lecYear = l => { const m = /(20\d\d)/.exec(String(l.date || "") + " " + String(l.grp || "")); return m ? +m[1] : 2026; };
+const lecKey = l => String(l.date || "").trim() || String(l.grp || "").trim();   // 모임 하나 = 모임 날짜(없으면 모임 이름)
+// 강의록 권한: all(관리자·대사범) · 정예원우였던 해 · 참석한 모임. 올해 등급이 없는 사람(새 회원·등급을 뺀 사람)은 아무것도 못 봄
+async function lecPerm(env, me) {
+  if (!me) return { any: false, can: () => false }; if (me.admin) return { any: true, all: true, can: () => true };
+  if (!me.nick || !ROLES.includes(me.role)) return { any: false, can: () => false };
+  if (me.role === "대사범") return { any: true, all: true, can: () => true };
+  const [R, G] = await Promise.all([env.DB.prepare("SELECT y, role FROM uroles WHERE uid=?").bind(me.uid).all(), env.DB.prepare("SELECT k FROM lecgrant WHERE uid=?").bind(me.uid).all()]);
+  const L = R.results, g = new Set(G.results.map(x => x.k)), full = y => LEC_ROLES.includes(roleIn(L, y));
+  return { any: g.size > 0 || L.some(r => LEC_ROLES.includes(r.role)), all: false, can: l => full(lecYear(l)) || g.has(lecKey(l)) };
+}
+const bookOk = me => !!(me && (me.admin || (me.nick && LEC_ROLES.includes(me.role))));   // 『모소의 아침』 — 올해 등급이 대사범·정예원우
+// 앱을 열 때 한 번: 내 등급·강의록·책 열쇠·책 수록 동의. 책은 잠가서(암호) 올려 두고 여는 열쇠만 여기서 줌(일꾼 비밀 칸 BOOK_KEY)
+async function hello(env, a, me) {
+  const g = await env.DB.prepare("SELECT book FROM agree WHERE uid=?").bind(me.uid).first(), bk = bookOk(me);
+  return { nick: me.nick, role: me.role, admin: me.admin, lec: (await lecPerm(env, me)).any, book: bk, key: bk ? String(env.BOOK_KEY || "") : "", agree: g ? String(g.book || "") : "" };
+}
+async function agree(env, a, me) {   // 책 수록 동의: y(동의)·n(동의하지 않음) — 언제든 바꿀 수 있음
+  const v = a.v === "y" ? "y" : a.v === "n" ? "n" : ""; if (!v) throw new E("동의 여부를 알 수 없어요");
+  await env.DB.prepare("INSERT INTO agree(uid,book,at) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET book=excluded.book, at=excluded.at").bind(me.uid, v, now()).run(); return { v };
+}
+
 // ── 별명 정하기(처음 한 번, 바꾸기도)
 async function join(env, a, me) {
   if (a.auto && me.nick) return { uid: me.uid, nick: me.nick, admin: me.admin, kept: true };   // 앱이 저절로 지어 준 별명(2026-12-10)은 이미 정한 별명을 덮지 않음
@@ -264,7 +308,7 @@ async function list(env, a, me) {
       re: REACTS.reduce((o, r) => (o[r] = R.filter(x => x.pid === p.pid && x.r === r).length, o), {}), my: me ? R.filter(x => x.pid === p.pid && x.uid === me.uid).map(x => x.r) : [],
       nc: C.filter(c => c.pid === p.pid).length, cm: a.cm ? cmView(C.filter(c => c.pid === p.pid), p.uid, me, RO) : undefined
     })),
-    more: P.length > lim, me: me ? { nick: me.nick, admin: me.admin, lec: lecOk(me) } : null
+    more: P.length > lim, me: me ? { nick: me.nick, admin: me.admin, role: me.role, lec: (await lecPerm(env, me)).any } : null
   };
 }
 async function upsert(env, a, me) {
@@ -322,7 +366,7 @@ async function mine(env, a, me) { return (await env.DB.prepare("SELECT wid, pid 
 async function leave(env, a, me) {
   const D = env.DB, Q = [D.prepare("DELETE FROM reacts WHERE pid IN (SELECT pid FROM posts WHERE uid=?)").bind(me.uid), D.prepare("DELETE FROM comments WHERE pid IN (SELECT pid FROM posts WHERE uid=?)").bind(me.uid),
     D.prepare("DELETE FROM posts WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM comments WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM reacts WHERE uid=?").bind(me.uid)];
-  if (a.forget) Q.push(D.prepare("DELETE FROM users WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM uact WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM uacc WHERE uid=?").bind(me.uid));
+  if (a.forget) Q.push(D.prepare("DELETE FROM users WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM uact WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM uacc WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM uroles WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM lecgrant WHERE uid=?").bind(me.uid), D.prepare("DELETE FROM agree WHERE uid=?").bind(me.uid));
   await D.batch(Q); return { gone: true };
 }
 // ── 관리자
@@ -341,9 +385,32 @@ async function reports(env, a, me) {
   }
   return res;
 }
-async function setRole(env, a, me) {
-  if (!me.admin) throw new E("관리자만 할 수 있어요"); const u = await env.DB.prepare("SELECT uid FROM users WHERE nick=?").bind(String(a.nick || "")).first(); if (!u) throw new E("그 별명을 찾지 못했어요");
-  const role = clean(a.role, 12).trim(); await env.DB.prepare("UPDATE users SET role=? WHERE uid=?").bind(role, u.uid).run(); return { ok: true, role };
+async function setRole(env, a, me) {   // y = 어느 해의 등급(없으면 올해). 별명이 같은 사람이 있을 수 있어 uid가 오면 uid로
+  if (!me.admin) throw new E("관리자만 할 수 있어요"); const D = env.DB;
+  const u = a.uid ? await D.prepare("SELECT uid FROM users WHERE uid=?").bind(String(a.uid)).first() : await D.prepare("SELECT uid FROM users WHERE nick=?").bind(String(a.nick || "")).first(); if (!u) throw new E("그 별명을 찾지 못했어요");
+  const Y = thisYear(), y = Math.floor(+a.y || Y), role = roleOf(a.role); if (!(y >= 2026 && y <= Y + 1)) throw new E("그 해의 등급은 정할 수 없어요"); if (role === "" && String(a.role || "").trim()) throw new E("모르는 등급이에요");
+  const Q = [];
+  if (y < Y) { const L = (await D.prepare("SELECT y, role FROM uroles WHERE uid=?").bind(u.uid).all()).results;   // 지난해 등급을 바꿔도 그 뒤 해는 그대로 — 다음 해 줄이 없으면 지금 등급을 먼저 적어 둠
+    if (!L.some(r => r.y === y + 1)) Q.push(D.prepare("INSERT OR IGNORE INTO uroles(uid,y,role) VALUES(?,?,?)").bind(u.uid, y + 1, roleIn(L, y + 1))); }
+  Q.push(D.prepare("INSERT INTO uroles(uid,y,role) VALUES(?,?,?) ON CONFLICT(uid,y) DO UPDATE SET role=excluded.role").bind(u.uid, y, role),
+    D.prepare("UPDATE users SET role=COALESCE((SELECT r.role FROM uroles r WHERE r.uid=users.uid AND r.y<=?1 ORDER BY r.y DESC LIMIT 1),'') WHERE uid=?2").bind(Y, u.uid));
+  await D.batch(Q); return { ok: true, role, y };
+}
+// 관리 화면: 사람마다 해별 등급·참석한 모임·책 수록 동의 + 강의록 모임 목록
+async function grades(env, a, me) {
+  if (!me.admin) throw new E("관리자만 볼 수 있어요"); const D = env.DB, A = admins(env), Y = thisYear();
+  const [U, R, G, B, L] = await Promise.all([D.prepare("SELECT u.uid, u.nick, u.email, u.role, (SELECT COUNT(*) FROM posts p WHERE p.uid=u.uid) n FROM users u WHERE u.uid NOT LIKE 'demo-%'").all(),
+    D.prepare("SELECT uid, y, role FROM uroles").all(), D.prepare("SELECT uid, k FROM lecgrant").all(), D.prepare("SELECT uid, book FROM agree").all(), D.prepare("SELECT grp, date FROM lectures WHERE hidden='' ORDER BY grp, ord").all()]);
+  const meets = []; for (const l of L.results) { const k = lecKey(l), m = meets.find(x => x.k === k); if (m) m.n++; else meets.push({ k, name: String(l.grp || "").replace(/^\d+\s*/, ""), y: lecYear(l), n: 1 }); }
+  const ys = [...new Set([2026, Y, ...(kstNow().mo === 12 ? [Y + 1] : []), ...meets.map(m => m.y), ...R.results.map(r => r.y)])].filter(y => y >= 2026 && y <= Y + 1).sort();
+  return { y: Y, years: ys, meets, members: U.results.map(u => { const rl = R.results.filter(r => r.uid === u.uid); return { uid: u.uid, nick: String(u.nick || ""), email: String(u.email || ""), role: String(u.role || ""), admin: A.includes(String(u.email || "").toLowerCase()), posts: u.n,
+    roles: Object.fromEntries(ys.map(y => [y, roleIn(rl, y)])), own: rl.map(r => r.y), meets: G.results.filter(g => g.uid === u.uid).map(g => g.k), agree: String((B.results.find(b => b.uid === u.uid) || {}).book || "") }; })
+    .sort((x, y) => (y.admin - x.admin) || x.nick.localeCompare(y.nick, "ko")) };
+}
+async function lecGrant(env, a, me) {   // 참석한 모임의 강의록 열어 주기·거두기
+  if (!me.admin) throw new E("관리자만 할 수 있어요"); const uid = String(a.uid || ""), k = clean(a.k, 120).trim(); if (!k || !(await env.DB.prepare("SELECT 1 FROM users WHERE uid=?").bind(uid).first())) throw new E("누구의 어느 모임인지 알 수 없어요");
+  if (a.on === false) await env.DB.prepare("DELETE FROM lecgrant WHERE uid=? AND k=?").bind(uid, k).run(); else await env.DB.prepare("INSERT OR IGNORE INTO lecgrant(uid,k,at) VALUES(?,?,?)").bind(uid, k, now()).run();
+  return { ok: true, on: a.on !== false };
 }
 
 // ── 관리자 스튜디오(2026-12-08 팀장님): 앱이 쓰는 동안 2분마다·떠날 때 보낸 쓰임(열기·머문 시간·기능 횟수·시간대)을 계정마다 하루 한 줄로 모음
@@ -373,17 +440,18 @@ async function act(env, a, tok, ctx) {
 async function studio(env, a, me) {
   if (!me.admin) throw new E("관리자만 볼 수 있어요");
   const days = Math.max(7, Math.min(400, Math.floor(+a.days || 180))), since = new Date(Date.parse(kstNow().key) - (days - 1) * 864e5).toISOString().slice(0, 10), D = env.DB, AD = admins(env);
-  const [acc, users, act, posts, cms, rcs, psh, rep] = await Promise.all([
+  const [acc, users, act, posts, cms, rcs, psh, rep, agr] = await Promise.all([
     D.prepare("SELECT * FROM uacc").all(), D.prepare("SELECT uid, email, nick, role, at FROM users WHERE uid NOT LIKE 'demo-%'").all(),
     D.prepare("SELECT uid, day, opens, secs, f, h FROM uact WHERE day>=? ORDER BY day").bind(since).all(),
     D.prepare("SELECT uid, kind, substr(created,1,10) d, hidden, created FROM posts WHERE uid NOT LIKE 'demo-%' AND created>=? ORDER BY created").bind(since).all(),
     D.prepare("SELECT uid, substr(at,1,10) d, at FROM comments WHERE uid NOT LIKE 'demo-%' AND at>=?").bind(since).all(),
     D.prepare("SELECT uid, r, substr(at,1,10) d, at FROM reacts WHERE uid NOT LIKE 'demo-%' AND at>=?").bind(since).all(),
     D.prepare("SELECT m, n, e, substr(at,1,10) d, fail FROM push").all(),   // 알림 켠 기기(누구인지는 모름 — 시각·켠 날만)
-    D.prepare("SELECT r.at, r.pid, r.cid, p.hidden ph, c.hidden ch FROM reports r LEFT JOIN posts p ON p.pid=r.pid LEFT JOIN comments c ON c.cid=r.cid WHERE r.at>=? ORDER BY r.id DESC LIMIT 200").bind(since).all()]);
+    D.prepare("SELECT r.at, r.pid, r.cid, p.hidden ph, c.hidden ch FROM reports r LEFT JOIN posts p ON p.pid=r.pid LEFT JOIN comments c ON c.cid=r.cid WHERE r.at>=? ORDER BY r.id DESC LIMIT 200").bind(since).all(), D.prepare("SELECT uid, book FROM agree").all()]);
   const A = {};
   for (const u of acc.results) A[u.uid] = { uid: u.uid, email: String(u.email || ""), first: String(u.first || ""), last: String(u.last || ""), devs: jparse(u.devs, {}), ver: String(u.ver || ""), mode: String(u.mode || "") };
   for (const u of users.results) { const x = A[u.uid] || (A[u.uid] = { uid: u.uid, email: "", first: "", last: "", devs: {}, ver: "", mode: "" }); x.email = x.email || String(u.email || ""); x.nick = String(u.nick || ""); x.role = String(u.role || ""); x.joined = String(u.at || "").slice(0, 10); }
+  for (const g of agr.results) if (A[g.uid]) A[g.uid].agree = String(g.book || "");
   for (const x of Object.values(A)) x.admin = !!x.email && AD.includes(x.email.toLowerCase());
   return { me: me.uid, today: kstNow().key, since, days, accounts: Object.values(A),
     act: act.results.map(r => [r.uid, r.day, r.opens | 0, r.secs | 0, jparse(r.f, {}), jparse(r.h, {})]),
@@ -402,7 +470,7 @@ async function wipe(env, a, me) {
   const one = async (q) => ((await D.prepare(q).bind(uid).first()) || {}).n | 0;
   const n = { posts: await one("SELECT COUNT(*) n FROM posts WHERE uid=?"), comments: await one("SELECT COUNT(*) n FROM comments WHERE uid=?"), reacts: await one("SELECT COUNT(*) n FROM reacts WHERE uid=?") };
   if (a.ok !== true) return { n };
-  const Q = ["DELETE FROM reacts WHERE pid IN (SELECT pid FROM posts WHERE uid=?)", "DELETE FROM comments WHERE pid IN (SELECT pid FROM posts WHERE uid=?)", "DELETE FROM posts WHERE uid=?", "DELETE FROM comments WHERE uid=?", "DELETE FROM reacts WHERE uid=?", "DELETE FROM users WHERE uid=?"].map(q => D.prepare(q).bind(uid));
+  const Q = ["DELETE FROM reacts WHERE pid IN (SELECT pid FROM posts WHERE uid=?)", "DELETE FROM comments WHERE pid IN (SELECT pid FROM posts WHERE uid=?)", "DELETE FROM posts WHERE uid=?", "DELETE FROM comments WHERE uid=?", "DELETE FROM reacts WHERE uid=?", "DELETE FROM users WHERE uid=?", "DELETE FROM uroles WHERE uid=?", "DELETE FROM lecgrant WHERE uid=?", "DELETE FROM agree WHERE uid=?"].map(q => D.prepare(q).bind(uid));
   for (const i of ids) Q.push(D.prepare("DELETE FROM uact WHERE uid=?").bind(i), D.prepare("DELETE FROM uacc WHERE uid=?").bind(i));
   await D.batch(Q); return { gone: true, n };
 }
@@ -421,22 +489,22 @@ async function demoSeed(env) {
   await D.batch(Q); SEEDED = true;
 }
 
-// ── 강의록(수신제도후학회 노트) — 대사범·원우 등급과 관리자만. 글은 관리자가 D1에 직접 넣음(노션에서 옮김), 앱은 읽기만
-//    공개 저장소·앱 파일에는 강의록 내용이 없음 — 이 서버가 등급을 확인한 뒤에만 내어 줌
-const lecOk = me => !!(me && (me.admin || (me.nick && LEC_ROLES.includes(me.role))));
-const LEC_NO = "강의록은 대사범·원우 등급 원우만 볼 수 있어요";
+// ── 강의록(수신제도후학회 노트) — 누가 무엇을 보는지는 lecPerm(연도별 등급 + 참석한 모임). 글은 관리자가 D1에 직접 넣음(노션에서 옮김), 앱은 읽기만
+//    공개 저장소·앱 파일에는 강의록 내용이 없음 — 이 서버가 강의록 하나하나마다 권한을 확인한 뒤에만 내어 줌
+const LEC_NO = "강의록은 대사범·정예원우와, 참석한 모임의 초청원우만 볼 수 있어요", LEC_ONE = "이 모임의 강의록은 볼 수 없어요 — 참석한 모임이면 관리자께 알려 주세요";
 async function lectures(env, a, me) {
-  if (!lecOk(me)) throw new E(LEC_NO, { lec: false });
-  const R = await env.DB.prepare("SELECT id, grp, ord, title, sub, kind, date, icon, length(body) AS n, updated FROM lectures WHERE hidden='' ORDER BY grp, ord").all();
-  return { items: R.results, role: me.admin ? "관리자" : me.role };
+  const P = await lecPerm(env, me); if (!P.any) throw new E(LEC_NO, { lec: false });
+  const R = (await env.DB.prepare("SELECT id, grp, ord, title, sub, kind, date, icon, length(body) AS n, updated FROM lectures WHERE hidden='' ORDER BY grp, ord").all()).results, items = R.filter(P.can);
+  return { items, role: me.admin ? "관리자" : me.role, all: !!P.all, locked: [...new Set(R.filter(l => !P.can(l)).map(l => String(l.grp || "")))] };   // locked = 볼 수 없는 모임 이름만(제목·내용은 주지 않음)
 }
 async function lecture(env, a, me) {
-  if (!lecOk(me)) throw new E(LEC_NO, { lec: false });
+  const P = await lecPerm(env, me); if (!P.any) throw new E(LEC_NO, { lec: false });
   const r = await env.DB.prepare("SELECT id, grp, ord, title, sub, kind, date, icon, body, updated FROM lectures WHERE id=? AND hidden=''").bind(clean(a.id, 64)).first();
-  if (!r) throw new E("없는 강의록이에요"); return r;
+  if (!r) throw new E("없는 강의록이에요"); if (!P.can(r)) throw new E(LEC_ONE); return r;
 }
-async function lecImg(env, a, me) {   // 강의록 속 그림 한 장(노션에서 옮김) — 같은 등급 확인
-  if (!lecOk(me)) throw new E(LEC_NO, { lec: false });
+async function lecImg(env, a, me) {   // 강의록 속 그림 한 장(노션에서 옮김) — 그 강의록의 권한 확인
+  const P = await lecPerm(env, me); if (!P.any) throw new E(LEC_NO, { lec: false });
+  const l = await env.DB.prepare("SELECT grp, date FROM lectures WHERE id=? AND hidden=''").bind(clean(a.id, 64)).first(); if (!l) throw new E("그림이 없어요"); if (!P.can(l)) throw new E(LEC_ONE);
   const r = await env.DB.prepare("SELECT mime, data FROM lecimgs WHERE lid=? AND n=?").bind(clean(a.id, 64), Number(a.n) | 0).first();
   if (!r) throw new E("그림이 없어요"); return { mime: r.mime, data: r.data };
 }
