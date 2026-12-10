@@ -5,7 +5,7 @@
 <script>/* 카카오톡에서 열면 앱 코드를 받기 전에 바로 크롬·사파리로 넘김(2026-12-07 팀장님) — 넘어가지 않으면 아래 안내 화면이 뜸. 20초 안에 다시 열면 되풀이하지 않음 */
 (function(){var ua=navigator.userAgent||"";if(!/KAKAOTALK/i.test(ua))return;var u=location.href.split("#")[0],k="seojae.kkTry",t=0;try{t=+sessionStorage.getItem(k)||0;}catch(_){}if(Date.now()-t<20000)return;try{sessionStorage.setItem(k,String(Date.now()));}catch(_){}location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(u);})();</script>
 <!-- 보안(2026-11-30 팀장님 「개인적인 내용을 쓰는 곳 — 데이터가 새지 않게」): 이 화면이 글을 주고받을 수 있는 곳을 아래 목록으로만 잠금(CSP). 바깥에 새로 연결하는 기능을 만들면 connect-src(또는 script·frame)에 그 주소를 더할 것 — 빠지면 그 기능이 조용히 막힘 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://accounts.google.com/gsi/ https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://susin-board.susindee503.workers.dev https://susin-board-test.susindee503.workers.dev https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/ https://api.getbible.net https://bible-api.com https://api.dictionaryapi.dev https://api.mymemory.translated.net https://generativelanguage.googleapis.com https://api.anthropic.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://accounts.google.com/gsi/; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://accounts.google.com/gsi/ https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://susin-board.susindee503.workers.dev https://susin-board-test.susindee503.workers.dev https://seojae-push.susindee503.workers.dev https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/ https://api.getbible.net https://bible-api.com https://api.dictionaryapi.dev https://api.mymemory.translated.net https://generativelanguage.googleapis.com https://api.anthropic.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://accounts.google.com/gsi/; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* 보안(2026-11-30): 다른 누리집이 이 앱을 틀(iframe) 안에 넣어 겹쳐 누르게 하는 것을 막음 — 같은 출처(앱 안 매뉴얼 창)만 허용 */if(window.top!==window.self){try{if(window.top.location.origin!==location.origin)throw 0}catch(e){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" id="vpmeta" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -85,7 +85,7 @@ applyLook();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" href="app.js?v=99cdb82424" as="script">
+<link rel="preload" href="app.js?v=b0934246aa" as="script">
 <link rel="stylesheet" href="app.css?v=780a88635d">
 </head>
 <body>
@@ -119,8 +119,8 @@ addEventListener("DOMContentLoaded",function(){ var d=new Date(document.lastModi
 <div class="toast" id="toast"></div>
 
 <script src="plans.js"></script>
-<script>const APP_BUILD="9f7928eb62"; const APP_VER="0.88";   // 판 번호: 배포할 때마다 도구/판올리기.py 가 0.1씩 올림 (1.9 다음은 2.0) — 손으로 고치지 말 것</script>
-<script src="app.js?v=99cdb82424"></script>
+<script>const APP_BUILD="10ef05e98d"; const APP_VER="0.89";   // 판 번호: 배포할 때마다 도구/판올리기.py 가 0.1씩 올림 (1.9 다음은 2.0) — 손으로 고치지 말 것</script>
+<script src="app.js?v=b0934246aa"></script>
 <script>
 /* 앱 안 브라우저(카카오톡·네이버·인스타그램 등) 안내 (2026-10-30): 여기서는 설치·구글 로그인이 막히고 저장 공간이 지워지기 쉬움
    ① 카카오톡이면 「외부 브라우저로 열기」(kakaotalk://web/openExternal)로 한 번 저절로 넘김 ② 그래도 남아 있거나 다른 앱이면 화면 가득 안내 */

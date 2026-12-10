@@ -11217,6 +11217,62 @@ async function invReady(force){ if(GEN&&!force) return;   // 수신록: 앱은 �
       if(!ok){ msg.textContent="암호가 맞지 않아요. 초대해 주신 분께 다시 확인해 주세요"; inp.select(); return; }
       try{ localStorage.setItem(INV_KEY,v); }catch(_){}
       ov.remove(); done(); }; }); }
+/*책잇기-시작*/
+/* ── 책 잇기 (2026-12-10 팀장님 「내가 보는 책은 아침 서재·범용 아침 서재·수신록 모두에서 연동되고, 세 곳 ‘함께’에도 모두 보이도록」)
+   세 프로그램이 같은 코드 — 고칠 곳은 안내서 저장소 책잇기/books.js, 넣기는 `python3 책잇기/넣기.py`. 서버는 알림서버/worker.src.js 「책 잇기」(mbSync)
+   만든 사람의 구글 계정에서만 켜짐(서버가 로그인 표로 다시 확인) — 다른 분의 책은 어디로도 가지 않음
+   잇는 것: 읽는 책의 제목·지은이·표지·쪽수·읽는 중/완료·비밀 표시. 밑줄·독후감·메모는 잇지 않음. 한 곳에서 책을 빼도 다른 곳의 책은 그대로 둠(밑줄을 잃지 않게) */
+const MB_APP=typeof GEN!=="undefined"&&GEN?"su":typeof PUB!=="undefined"&&PUB?"sjo":"sj", MB_K={su:"seojae-gen",sjo:"seojae-open",sj:"seojae"}[MB_APP]+".mybooks";
+const MB_LOCAL=["localhost","127.0.0.1"].includes(location.hostname), MB_URL=MB_LOCAL?location.origin+"/tg":"https://seojae-push.susindee503.workers.dev";
+const mbOn=()=>{ if(!READY||NEED_CONNECT) return false; if(MB_LOCAL) return localStorage.getItem(MB_K+".test")==="1"; return MB_APP==="sj"?!!GAS:isAdmin(); };
+const mbP=()=>{ try{ return JSON.parse(localStorage.getItem(MB_K)||"null")||{}; }catch(_){ return {}; } }, mbPut=p=>{ try{ localStorage.setItem(MB_K,JSON.stringify(p)); }catch(_){} };   // 이 기기 기억 {이은 책 번호: {l:이 앱의 책 번호, s:지난번 서버 모양, m:지난번 이 앱 모양}}
+async function mbCall(a){ if(MB_LOCAL) a.key="t"; else if(MB_APP==="sj") a.key=await hamKey(); else a.tok=await drvToken(false);
+  const r=await fetch(MB_URL,{method:"POST",body:JSON.stringify({fn:"mbSync",args:[{...a,app:MB_APP}]})}), j=await r.json().catch(()=>({})); if(!j.ok) throw new Error(j.error||"책을 잇지 못했어요"); return j.result; }
+const mbSec=b=>MB_APP==="su"?b.sec==="1":b.ham==="0";
+const mbView=b=>({u:b.unit==="pct"?"pct":"",p:+b.page||0,t:+b.total||0,s:b.status==="완료"?"완료":b.status==="추천"?"추천":"읽는 중",d:b.started||"",f:b.status==="완료"?b.finished||"":"",x:mbSec(b)?1:0});
+const mbSig=v=>[v.u,v.p,v.t,v.s,v.d,v.f,v.x].join("|");
+const mbFrac=v=>v.s==="추천"?-1:v.s==="완료"?2:v.u==="pct"?v.p/100:v.t?v.p/v.t:v.p/1e5;   // 얼마나 읽었나(서로 견주기)
+const mbT=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g,"").replace(/[^0-9a-z가-힣]/g,""), mbI=s=>(String(s||"").match(/97[89]\d{10}/)||[""])[0];
+const mbSame=(b,r)=>!b.mo&&(mbI(b.isbn)&&mbI(b.isbn)===mbI(r.isbn)||!!mbT(b.title)&&mbT(b.title)===mbT(r.title));
+const mbRow=(b,id)=>({id:id||b.id,title:String(b.title||"").slice(0,200),authors:(b.authors||[]).slice(0,6),isbn:String(b.isbn||"").slice(0,40),publisher:String(b.publisher||"").slice(0,80),cover:/^https?:/.test(b.cover||"")?String(b.cover).slice(0,500):"",v:mbView(b)});
+const mbWant=b=>!!b.title&&!b.mo&&!b.trashed&&b.status!=="완료"&&b.status!=="추천";   // 새로 이을 책: 읽는 중(수신록의 『모소의 아침』은 그 앱의 안내 책이라 빼 둠)
+function mbSecSet(b,id,sec){ if(MB_APP==="su"){ if((b.sec==="1")!==!!sec) b.sec=sec?"1":""; return; }
+  const v=sec||MB_APP==="sjo"&&b.id!==id?"0":"1"; if((b.ham||"")!==v&&!(b.ham==="a"&&v==="1")) b.ham=v; }   // 범용·개인용 「함께」는 한 자리 — 책 번호가 다르면 범용 쪽은 올리지 않음(같은 책이 두 번 보이지 않게)
+function mbApply(b,r,log){ const v=r.v, was=+b.page||0, lu=b.unit==="pct"?"pct":"";
+  if(v.u===lu||!b.eb&&!b.page&&!b.total){ if(v.u) b.unit=v.u; else if(b.unit==="pct") delete b.unit; b.page=v.p; if(v.t) b.total=v.t; }
+  else{ const f=v.u==="pct"?v.p/100:v.t?v.p/v.t:null; if(f!=null&&(lu==="pct"||b.total)) b.page=Math.round(f*(lu==="pct"?100:b.total)); }
+  if(v.s==="완료"&&b.status!=="완료"){ b.status="완료"; b.finished=v.f||today(); if(S.settings.currentBook===b.id) S.settings.currentBook=S.books.find(x=>x.id!==b.id&&x.status!=="완료"&&x.status!=="추천")?.id||null; }
+  else if(v.s==="읽는 중"&&b.status!=="읽는 중"){ b.status="읽는 중"; delete b.finished; }
+  if(!b.started&&v.d) b.started=v.d;
+  if(log&&b.page>was&&dkey(new Date(r.at))===today()){ try{ logPages(b,was,b.page); mark("book"); }catch(_){} }   // 오늘 다른 프로그램에서 읽은 것은 오늘 읽은 기록으로
+  mbSecSet(b,r.id,v.x); }
+let MB_BUSY=false, MB_AT=0;
+async function mbSync(){ if(!mbOn()||MB_BUSY||document.hidden) return false; MB_BUSY=true; let ch=false;
+  try{ const r=await mbCall({}), P=mbP(), rows=r.rows||[], used=new Set(), put=[], gone=[], take=row=>{ put.push(row); return row; }; MB_AT=Date.now();
+    for(const row of rows){ const p=P[row.id]; let b=S.books.find(x=>x.id===row.id)||p&&S.books.find(x=>x.id===p.l)||S.books.find(x=>!used.has(x.id)&&mbSame(x,row));
+      if(!b){ if(p||row.v.s!=="읽는 중"||S.deleted?.[row.id]) continue;   // 이 앱에서 뺀 책은 다시 꽂지 않음
+        b={id:row.id,title:row.title,authors:row.authors||[],publisher:row.publisher||"",isbn:row.isbn||"",cover:row.cover||"",page:0,total:0,status:"읽는 중",started:row.v.d||today()}; try{ b.cat=guessCat(b); }catch(_){}
+        S.books.push(b); mbApply(b,row); if(!S.books.some(x=>x.id===S.settings.currentBook&&x.status!=="완료")) S.settings.currentBook=b.id; used.add(b.id); P[row.id]={l:b.id,s:mbSig(row.v),m:mbSig(mbView(b))}; ch=true; continue; }
+      if(used.has(b.id)) continue; used.add(b.id);
+      if(MB_APP==="sj"&&b.id!==row.id&&!rows.some(x=>x.id===b.id)){ gone.push(row.id); delete P[row.id]; const L=mbView(b), H=row.v, n={...mbRow(b),v:mbFrac(L)>=mbFrac(H)?{...L,x:L.x||H.x}:{...H,x:L.x||H.x}}; mbApply(b,{...row,id:b.id,v:n.v}); take(n); n.v=mbView(b); P[b.id]={l:b.id,s:mbSig(n.v),m:mbSig(n.v)}; ch=true; continue; }   // 책 번호는 개인용 것으로 맞춤
+      const L=mbView(b), H=row.v, lm=mbSig(L), hs=mbSig(H), mine=!p||p.m!==lm, theirs=!p||p.s!==hs; let win="";
+      if(!mine&&!theirs) continue;
+      if(mine&&theirs&&lm!==hs){ const a=mbFrac(L), c=mbFrac(H); win=Math.abs(a-c)<.011&&L.x===H.x&&L.s===H.s?"":a>=c?"L":"H"; } else if(lm!==hs) win=mine?"L":"H";
+      if(win==="H"){ mbApply(b,{...row,v:{...H,x:!p?L.x||H.x:H.x}},!!p); ch=true; } else if(MB_APP!=="su"&&!p){ const o=b.ham; mbSecSet(b,row.id,L.x||H.x); if(o!==b.ham) ch=true; }
+      const V=mbView(b); if(win==="L"||!p&&V.x!==H.x&&b.id===row.id) take({...mbRow(b,row.id),v:MB_APP==="sjo"&&b.id!==row.id?{...V,x:H.x}:V});
+      P[row.id]={l:b.id,s:mbSig(win==="L"||put.some(x=>x.id===row.id)?put.find(x=>x.id===row.id).v:H),m:mbSig(V)}; }
+    for(const b of S.books) if(mbWant(b)&&!used.has(b.id)&&!rows.some(x=>x.id===b.id)&&!Object.values(P).some(x=>x.l===b.id)){ mbSecSet(b,b.id,mbSec(b)); const n=take(mbRow(b)); P[b.id]={l:b.id,s:mbSig(n.v),m:mbSig(n.v)}; ch=true; }
+    for(let i=0;i<put.length||i===0&&gone.length;i+=20) await mbCall({put:put.slice(i,i+20),del:i?[]:gone});
+    if(MB_APP!=="su"&&r.nick&&(S.settings.hamNick!==r.nick||MB_APP==="sjo"&&r.key&&S.settings.hamKey!==r.key)){ S.settings.hamNick=r.nick; if(MB_APP==="sjo"&&r.key){ S.settings.hamKey=r.key; S.settings.hamOk=S.settings.hamOk||today(); } ch=true; }   // 「함께」 별명도 한 이름으로
+    mbPut(P); if(ch){ save(); if(MB_APP==="su") brdKick(true); else hamKick(800);
+      const a=document.activeElement; if(["today","shelf","ham","board"].includes(tab)&&!document.querySelector(".newsview,.askview,#bookdetail>*")&&!(a&&a.matches?.("input,textarea,select,w-ed,[contenteditable]"))){ const y=scrollY; render(); scrollTo(0,y); } }
+    return true; }
+  catch(_){ return false; } finally{ MB_BUSY=false; } }
+const mbDirty=()=>{ const P=mbP(), by={}; for(const k in P) by[P[k].l]=P[k]; return S.books.some(b=>by[b.id]?by[b.id].m!==mbSig(mbView(b)):mbWant(b)); };
+setTimeout(function mb0(){ if(!READY||NEED_CONNECT) return setTimeout(mb0,2000); mbSync(); },4500);
+setInterval(()=>{ try{ if(!document.hidden&&mbOn()&&(Date.now()-MB_AT>3e5||Date.now()-MB_AT>15e3&&mbDirty())){ MB_AT=Date.now(); mbSync(); } }catch(_){} },10000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&Date.now()-MB_AT>30000) setTimeout(mbSync,2500); });
+/*책잇기-끝*/
 invReady().then(()=>load()).then(()=>{ ensurePlan(); ensureMs(); try{ qtTplMigrate(); }catch(_){} render(); try{ splashOff(); }catch(_){} goToStart(); setTimeout(()=>{ try{ pushKeep(); }catch(_){} },4000); setTimeout(checkUpdate,1500); setTimeout(moveWelcome,1200); setTimeout(newsCheck,1800); setTimeout(manualFirst,2200); setTimeout(streakBreakCheck,2600); setTimeout(setupCheck,3400); statHit("open"); setTimeout(statPing,5000); });
 
 

@@ -85,6 +85,12 @@ class H(http.server.SimpleHTTPRequestHandler):
                 return self._json({"ok": True, "mode": m, "ccm": [{"song": "%s %d" % (nm, k * 7 + i + 1), "artist": "사역팀 %d" % (i % 4 + 1), "why": "목자 되신 주님" if m == "word" else "", "views": 0 if m == "word" else 1250000 - i * 90000,
                     "id": ("m%s%dxxxxxxxxxx" % (m[0], k * 7 + i))[:11], "title": "%s %d" % (nm, k * 7 + i + 1), "ym": i % 2 == 0} for i in range(7)]})
             return self._json({"ok": True, "hymn": {"id": "hymnxxxxxxx", "title": "새찬송가 %s장" % b.get("hymn", ""), "ch": "합창 - Topic", "ym": True}})
+        if p == "/tg":   # 책 잇기 시험: 아침서재개발/시험/tg_server.mjs(8899)로 넘김
+            import urllib.request
+            try:
+                return self._json(json.loads(urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:8899/", data=body.encode(), headers={"X-App": "su"}), timeout=10).read()))
+            except Exception as e:
+                return self._json({"ok": False, "error": str(e)}, 502)
         if p == "/board":
             try:
                 req = json.loads(body or "{}")
