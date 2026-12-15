@@ -11347,7 +11347,7 @@ invReady().then(()=>load()).then(()=>{ ensurePlan(); ensureMs(); try{ qtTplMigra
 const BGM_TRACKS=[3,2,1], BGM_NAME=["피아노 1","첼로","피아노 2"], BGM_ICO=["🎹","🎻","🎹"], BGM_TK="seojae-gen.bgmTrack2";
 let BGM_TI=0, BGM_SEEK=0;
 const BGM_V="1", BGM_K="seojae-gen.bgm", BGM_PK="seojae-gen.bgmPos2", BGM_VOL=0.55, BGM_FADE=4;
-let BGM=null, BGM_AC=null, BGM_G=null, BGM_PLAY=false, BGM_BUSY=false, BGM_WAIT=false, BGM_T=0;
+let BGM=null, BGM_AC=null, BGM_G=null, BGM_PLAY=false, BGM_BUSY=0, BGM_WAIT=false, BGM_T=0;
 const BGM_HOLD=new Set();
 // 2026-12-08 팀장님 「끄고 닫았다 다시 열어도 무조건 음악이」 → 멈춤은 이번에 연 동안만(BGM_OFF), 이 기기에 남기지 않음
 // 앱을 열 때 음악(2026-12-10 팀장님 「실행할 때 음악 재생 끄기를 설정 상단에」): 이 기기에만, 처음 값은 켬. 꺼 두어도 맨 위 ▶로는 들을 수 있음
@@ -11388,17 +11388,20 @@ function bgmRamp(to,sec){
   const step=()=>{ const k=Math.min(1,(performance.now()-t0)/(sec*1000)); try{ BGM.volume=from+(to-from)*k; }catch(_){} if(k<1&&BGM._ramp===step) requestAnimationFrame(step); };
   BGM._ramp=step; requestAnimationFrame(step);
 }
-async function bgmPlay(fade){
-  const a=bgmEl(); if(!a||BGM_BUSY) return false; BGM_BUSY=true;
+async function bgmPlay(fade,human){
+  if(BGM_BUSY&&Date.now()-BGM_BUSY<15000) return false; BGM_BUSY=0;   // 지난 부름이 멈춘 채 남아 있으면 15초 뒤 풀어 줌(예전엔 한 번 멈추면 계속 막힘)
+  const a=bgmEl(); if(!a) return false; const me=BGM_BUSY=Date.now();
   try{
     bgmGraph();
-    if(BGM_AC&&BGM_AC.state!=="running"){ await Promise.race([BGM_AC.resume().catch(()=>{}),new Promise(r=>setTimeout(r,400))]); if(BGM_AC.state!=="running") return false; }   // 누르기 전이라 소리가 막힘
+    if(BGM_AC&&BGM_AC.state!=="running"){ await Promise.race([BGM_AC.resume().catch(()=>{}),new Promise(r=>setTimeout(r,human?2000:400))]); if(BGM_AC.state!=="running") return false; }   // 누르기 전이면 소리가 막힘 · 잠에서 깬 휴대폰은 조금 늦게 깸
     if(BGM_G) BGM_G.gain.value=0.0001; else try{ a.volume=0; }catch(_){}
-    await a.play();
+    await Promise.race([a.play(),new Promise((_,no)=>setTimeout(()=>no(new Error("늦음")),12000))]);   // 소리가 오지 않고 멈춰 버리는 때
+    if(BGM!==a) return false;
     BGM_PLAY=true; bgmRamp(BGM_VOL,fade||BGM_FADE); bgmPaint(); return true;
   }catch(_){ BGM_PLAY=false; bgmPaint(); return false; }
-  finally{ BGM_BUSY=false; }
+  finally{ if(BGM_BUSY===me) BGM_BUSY=0; }
 }
+function bgmReset(){ BGM_BUSY=0; const a=BGM; if(!a) return; bgmSavePos(); BGM=null; try{ a.pause(); a.removeAttribute("src"); a.load(); }catch(_){} try{ BGM_AC&&BGM_AC.close(); }catch(_){} BGM_AC=null; BGM_G=null; BGM_BUSY=0; }   // 막힌 음악을 버리고 다음에 새로(듣던 자리는 남김)
 function bgmStop(sec){
   sec=sec||0.8; const was=BGM_PLAY; BGM_PLAY=false; bgmPaint(); if(!BGM||!was) return;
   bgmRamp(0,sec); const a=BGM; setTimeout(()=>{ if(!BGM_PLAY){ try{ a.pause(); }catch(_){} bgmSavePos(); } },sec*1000+80);
@@ -11407,14 +11410,14 @@ function bgmArm(){
   if(BGM_WAIT) return; BGM_WAIT=true; const ev=["click","keydown","touchend","pointerup"];
   const off=()=>ev.forEach(k=>removeEventListener(k,go,true));
   const go=e=>{ if(e?.target?.closest?.("#bgmbtn,#bgmpick,#bgmhint,.bgmsw")){ off(); BGM_WAIT=false; return; } off(); BGM_WAIT=false;
-    if(bgmWant()&&!BGM_PLAY&&!BGM_HOLD.size) bgmPlay().then(ok=>{ if(!ok&&!BGM_PLAY&&bgmWant()) bgmArm(); }); };
+    if(bgmWant()&&!BGM_PLAY&&!BGM_HOLD.size) bgmPlay(0,true).then(ok=>{ if(!ok&&!BGM_PLAY&&bgmWant()) bgmArm(); }); };
   ev.forEach(k=>addEventListener(k,go,true));
 }
 function bgmToggle(){ try{ actHit("bgmplay"); }catch(_){}
   if(BGM_PLAY){ BGM_OFF=true; BGM_HOLD.clear(); bgmStop(); return; }
   BGM_OFF=false; BGM_HOLD.clear();
   const b=$("#bgmbtn"); b&&b.classList.add("wait");
-  bgmPlay(1.5).then(ok=>{ b&&b.classList.remove("wait"); if(!ok&&!BGM_PLAY) toast("음악을 불러오지 못했어요 — 인터넷 연결을 확인해 주세요"); });
+  bgmPlay(1.5,true).then(ok=>ok||BGM_PLAY?ok:(bgmReset(),bgmPlay(1.5,true))).then(ok=>{ b&&b.classList.remove("wait"); if(!ok&&!BGM_PLAY){ bgmReset(); toast("음악을 불러오지 못했어요 — 인터넷 연결을 확인해 주세요"); } });   // 한 번 막히면 새로 만들어 한 번 더
 }
 function bgmHold(k,on){
   if(on){ if(BGM_PLAY){ BGM_HOLD.add(k); bgmStop(0.6); } else if(BGM_HOLD.size) BGM_HOLD.add(k); return; }
