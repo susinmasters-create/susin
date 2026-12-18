@@ -1628,7 +1628,7 @@ body.stdragging,body.stdragging *{user-select:none!important;-webkit-user-select
 .staddrow{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-left:30px} .staddrow .stadd{flex:none;margin:4px 0 0} .staddrow .stadd.minor{opacity:.7} .staddrow .stadd.q{font-weight:700}
 .strules{width:100%;border-collapse:collapse;font-size:14px} .strules th,.strules td{border-bottom:1px solid var(--edge);padding:6px 8px;text-align:left;vertical-align:top} .strl{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px} .stnode.part{color:var(--ink-soft);font-weight:600} .stnode.part .sti{font-size:10px}
 .sttabrow>.sttab:first-child{position:sticky;left:0;z-index:2;background:var(--desk,var(--paper-2));box-shadow:6px 0 8px -6px rgba(0,0,0,.15)}   /* 탭이 넘쳐도 「홈」은 늘 보이게 */
-@media (max-width:700px){ .toolbar .discardbtn{display:none} }   /* 휴대폰: 휴지통은 「다듬기 ▾」 안에만 (간직하기 옆에서 잘못 누르지 않게, 도구 줄이 세 줄이 되지 않게) */
+/* 2026-12-18: 「간직」 옆 「버리기」는 휴대폰에서도 늘 보임 */   /* 휴대폰: 휴지통은 「다듬기 ▾」 안에만 (간직하기 옆에서 잘못 누르지 않게, 도구 줄이 세 줄이 되지 않게) */
 .vrform{display:grid;gap:6px;border:1px solid var(--edge);border-radius:10px;padding:10px;background:var(--paper-2)} .vrlist{display:grid;gap:6px;max-height:46vh;overflow:auto}
 .vrrow{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--edge);border-radius:10px;padding:8px 10px;background:var(--paper)} .vrrow.off{opacity:.5} .vrrow textarea,.vrrow input{width:100%;margin-top:4px;font-size:14px}
 .vrcheck{border-left:3px solid #7a5aa8;padding:6px 10px;background:var(--paper);font-size:14px}
