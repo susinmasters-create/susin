@@ -1230,32 +1230,6 @@ function sideTip(){ if(document.querySelector(".sidetip")) return; const mac=IS_
   document.body.appendChild(ov); const done=()=>{ try{ localStorage.setItem("seojae-gen.sideTip","1"); }catch(_){} ov.remove(); };
   ov.querySelector("[data-ok]").onclick=done; ov.querySelector("[data-x]").onclick=done; ov.onclick=e=>{ if(e.target===ov) done(); }; }
 // 매일성경 해설·음성 듣기는 공개판에서 뺐습니다(2026-11-16 팀장님 — 성서유니온 저작물, 허락을 여쭙는 중). 해설·음성은 「매일성경에서 보기 ↗」로
-// ───────── 매일성경 듣기: 앱 안 작은 재생기 — 메뉴를 옮겨도 계속, 빠르기·10초 이동, 들은 자리 기억, 잠금 화면 조절 ─────────
-function suListen(){ if(!SU?.audio) return; statHit("listen"); let el=$("#suplayer"); const a0=el?.querySelector("audio");
-  if(el&&el.dataset.src===SU.audio){ el.hidden=false; el.classList.remove("min"); suPlace(el); if(a0.paused) a0.play().catch(()=>{}); return; }
-  if(!el){ el=document.createElement("div"); el.id="suplayer"; el.className="suplayer"; document.body.appendChild(el); }
-  let rate=1; try{ rate=+localStorage.getItem("seojae-gen.suRate")||1; }catch(_){}
-  const src=SU.audio, title=`${SU.title||"매일성경"}`, sub=`${SU.book||""} ${SU.range||""}`.trim();
-  el.dataset.src=src; el.hidden=false; el.classList.remove("min");
-  el.innerHTML=`<div class="spl-t"><span class="spl-ic">🎧</span><div><b>${esc(title)}</b><small>매일성경 · ${esc(sub)}</small></div><span class="spacer"></span><button class="spl-pp" data-pp title="재생 / 멈춤">▶</button><button data-min title="작게 / 크게">▾</button><button data-x title="닫기">✕</button></div>
-    <audio controls preload="metadata" src="${esc(src)}"></audio>
-    <div class="spl-b"><button data-sk="-10">↺ 10초</button><button data-sk="10">10초 ↻</button><span class="spacer"></span>${[0.8,1,1.2,1.5].map(r=>`<button data-r="${r}" class="${r===rate?"on":""}">${r}×</button>`).join("")}</div>`;
-  const a=el.querySelector("audio"); a.playbackRate=rate;
-  try{ const p=JSON.parse(localStorage.getItem("seojae-gen.suAudio")||"null"); if(p?.src===src&&p.t>5) a.addEventListener("loadedmetadata",()=>{ if(p.t<a.duration-5) a.currentTime=p.t; },{once:true}); }catch(_){}
-  let lastSave=0; a.ontimeupdate=()=>{ if(Date.now()-lastSave<4000) return; lastSave=Date.now(); try{ localStorage.setItem("seojae-gen.suAudio",JSON.stringify({src,t:Math.floor(a.currentTime)})); }catch(_){} };
-  a.onended=()=>{ try{ localStorage.removeItem("seojae-gen.suAudio"); }catch(_){} el.classList.remove("playing"); };
-  const pp=el.querySelector("[data-pp]"); a.onplay=()=>{ el.classList.add("playing"); pp.textContent="❚❚"; try{ if(MUSIC.playing) MP?.pauseVideo(); }catch(_){} }; a.onpause=()=>{ el.classList.remove("playing"); pp.textContent="▶"; };   // 말씀 듣기를 켜면 찬송가·CCM은 멈춤
-  pp.onclick=()=>{ a.paused?a.play().catch(()=>{}):a.pause(); };
-  a.addEventListener("timeupdate",()=>{ if(a.duration) el.style.setProperty("--p",(a.currentTime/a.duration*100).toFixed(1)); });
-  a.onerror=()=>toast("듣기 파일을 받지 못했어요 — 인터넷 연결을 확인해 주세요");
-  el.querySelector("[data-x]").onclick=()=>{ a.pause(); el.hidden=true; };
-  el.querySelector("[data-min]").onclick=()=>{ el.classList.toggle("min"); suPlace(el); };
-  suDrag(el); suPlace(el);
-  el.querySelectorAll("[data-sk]").forEach(b=>b.onclick=()=>{ a.currentTime=Math.max(0,Math.min((a.duration||1e9)-1,a.currentTime+(+b.dataset.sk))); });
-  el.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ a.playbackRate=+b.dataset.r; try{ localStorage.setItem("seojae-gen.suRate",b.dataset.r); }catch(_){} el.querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",x===b)); });
-  if("mediaSession" in navigator){ try{ navigator.mediaSession.metadata=new MediaMetadata({title,artist:"매일성경 · 성서유니온",album:sub});
-    navigator.mediaSession.setActionHandler("seekbackward",()=>{ a.currentTime=Math.max(0,a.currentTime-10); }); navigator.mediaSession.setActionHandler("seekforward",()=>{ a.currentTime+=10; }); }catch(_){} }
-  a.play().catch(()=>{}); }
 // 재생기 끌어 옮기기: 위 줄(작게일 때는 어디든)을 잡고 끕니다. 자리는 이 기기에 기억(seojae.suPos), 화면 밖으로는 못 나감
 function suPlace(el,key="seojae-gen.suPos"){ let p=null; try{ p=JSON.parse(localStorage.getItem(key)||"null"); }catch(_){} if(!p){ el.style.left=el.style.top=el.style.right=el.style.bottom=""; return; }
   Object.assign(el.style,{right:"auto",bottom:"auto"}); const r=el.getBoundingClientRect(), x=Math.max(6,Math.min(innerWidth-r.width-6,p.x)), y=Math.max(6,Math.min(innerHeight-r.height-6,p.y)); Object.assign(el.style,{left:x+"px",top:y+"px"}); }   // 크기가 바뀐 즉시 화면 안으로

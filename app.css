@@ -3161,7 +3161,7 @@ html.use-nowriter #wcount{display:none!important}
 
 /* 해설 영상 크기 고르기(영상 아래, 해설 영상일 때만) */
 .mp-szbar{display:flex;align-items:center;justify-content:center;gap:4px;margin:4px 0 2px;font:12px var(--ui-font);color:var(--ink-soft)} .mp-szbar[hidden]{display:none}
-.mp-szbar button{padding:3px 9px;border-radius:999px;border:1px solid var(--line,var(--edge));background:transparent;color:var(--ink);font:12px var(--ui-font);cursor:pointer} .mp-szbar button.on{background:var(--accent-soft,color-mix(in srgb,var(--sepia) 16%,var(--paper)));border-color:var(--sepia)}
+.mp-szbar button{padding:3px 9px;border-radius:999px;border:1px solid var(--line,var(--edge));background:transparent;color:var(--ink);font:12px var(--ui-font);cursor:pointer} .mp-szbar button.on{color:var(--sepia);font-weight:700;background:var(--accent-soft,color-mix(in srgb,var(--sepia) 16%,var(--paper)));border-color:var(--sepia)}
 
 /* 원고지 분량·AI 도움 줄 — 노트 바깥 아래(2026-11-30) */
 .wstats{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:8px 6px 0;font:12.5px/1.5 var(--ui-font);color:var(--ink-soft)}
