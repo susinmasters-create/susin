@@ -53,7 +53,7 @@ async function readOne(file) {   // 파일 하나를 알아보고 책 이름·�
   file = new File([file], file.name, { type: file.type });   // 책장에 끌어다 놓은 파일은 바깥 화면의 것이라, 사파리가 압축을 못 풂 → 이 화면의 파일로 바꿔 씀
   if (file.size > 300e6) throw new Error("파일이 너무 커요(300MB까지)"); const fmt = await sniff(file); if (!fmt || fmt[0] === "!") throw new Error(REFUSE[fmt] || REFUSE[""]); if (fmt === "epub" && await locked(file)) throw new Error("서점의 잠금(DRM)이 걸린 책이에요. 산 곳의 앱에서만 열려요.");
   const name = baseName(file.name); let m, close = () => {};
-  try { if (fmt === "pdf") { const { pdfOpen, pdfMeta } = await import("./pdf.js"); const d = await pdfOpen(file, askPw); close = () => d.destroy(); m = await pdfMeta(d, name); } else { const { makeFlow, flowMeta } = await import("./flow.js"); const b = await makeFlow(file, fmt); close = () => b.destroy?.(); m = flowMeta(b); if (!b.sections?.length) throw new Error("안이 비어 있는 파일이에요"); } }
+  try { if (fmt === "pdf") { const { pdfOpen, pdfMeta } = await import("./pdf.js?v=2"); const d = await pdfOpen(file, askPw); close = () => d.destroy(); m = await pdfMeta(d, name); } else { const { makeFlow, flowMeta } = await import("./flow.js"); const b = await makeFlow(file, fmt); close = () => b.destroy?.(); m = flowMeta(b); if (!b.sections?.length) throw new Error("안이 비어 있는 파일이에요"); } }
   catch (x) { console.warn(x); throw new Error(/destroy|password/i.test(x.message) ? "비밀번호가 걸린 파일이라 열지 못했어요" : /^[가-힣]/.test(x.message || "") ? x.message : "파일이 상했거나 읽을 수 없는 모양이에요"); }
   const cov = isText(fmt) ? "" : await smallCover(await Promise.race([m.cover(), new Promise(r => setTimeout(() => r(null), 8000))]).catch(() => null)); try { close(); } catch (_) {}
   return { fmt, title: (m.title || name).replace(/\s+/g, " ").slice(0, 120), author: (m.author || "").replace(/\s+/g, " ").slice(0, 60), cover: cov, name: file.name, size: file.size };
@@ -75,7 +75,7 @@ async function openBook(id, fresh) {
   paintTitle(b);
   try {
     const blob = await P.blob(id, m => { const t = $(".opening b"); if (t) t.textContent = m; }); if (tok !== TOK) return; const file = new File([blob], b.name || "book." + b.fmt, { type: blob.type });
-    const M = b.fmt === "pdf" ? await import("./pdf.js") : await import("./flow.js"); if (tok !== TOK) return;
+    const M = b.fmt === "pdf" ? await import("./pdf.js?v=2") : await import("./flow.js"); if (tok !== TOK) return;
     const host = document.createElement("div"); host.className = "view"; $(".stage").prepend(host);
     R = { id, b, tok, host, fmt: b.fmt, turns: 0, max: b.page || 0, shown: false }; const V = R.V = new (M.PdfView || M.FlowView)(host, CB, askPw);
     const pos = P.pos(id); V.setNotes(noteList()); await V.open(file, b.fmt, pos?.p || "", pos?.c || 0, prefs); if (tok !== TOK) return; V.setNotes(noteList());
