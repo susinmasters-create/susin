@@ -4973,3 +4973,24 @@ html:has(#ebkview){scrollbar-gutter:auto}#ebkview{position:fixed;inset:0;z-index
 .badmag{font-style:normal;font-size:11.5px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--ink-soft)} .badmag.y{color:var(--hg,#3f6b4f);border-color:currentColor}
 .badmchk{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:32px} .badmchk input{width:20px;height:20px;flex:none} .badmchk small{margin-left:auto;color:var(--faint)}
 .badmh{margin:14px 0 6px} .badmnames{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-soft);word-break:keep-all}
+/* 묵상 날짜 달력(2026-12-26) — 날짜를 누르면 그 자리에, 휴대폰은 엄지 닿는 아래쪽에 */
+.sunav .sunavd{position:relative}
+.sunav button.sudatebtn{border:0;background:transparent;cursor:pointer;min-height:26px;padding:0 6px;border-radius:9px;-webkit-tap-highlight-color:transparent}
+.sunav button.sudatebtn i{font-style:normal;font-size:9px;color:var(--faint);margin-left:-1px}
+.sunav button.sudatebtn:hover,.sunav button.sudatebtn[aria-expanded="true"]{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.sunav button.sudatebtn:focus-visible{outline:2px solid var(--accent,var(--sepia));outline-offset:1px}
+@media (pointer:coarse){ .sunav button.sudatebtn{min-height:34px;padding:0 7px} }
+.sucalpop{position:absolute;left:0;top:calc(100% + 8px);z-index:66;width:312px;max-width:calc(100vw - 24px);white-space:normal}
+.sucalpop .calcard{margin:0;padding:12px 12px 10px;box-shadow:0 14px 34px -12px rgba(0,0,0,.45);font-family:var(--ui-font)}
+.sucalpop .calhead .t{font:700 15.5px/1 var(--ui-font);letter-spacing:-.01em}
+.sucalpop .calhead button{width:34px;height:34px;min-width:34px;font-size:17px}
+.sucalpop .cal .d{height:38px;font-variant-numeric:tabular-nums}
+.sucalpop .cal .d.today{box-shadow:none;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.sucalpop .cal .d.cur{box-shadow:inset 0 0 0 2px var(--sepia);color:var(--ink);font-weight:800}
+.sucalpop .cal .d.gd::after{content:"";position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--sepia)}
+.sucalpop .cal .d.fut{opacity:.28;cursor:default}
+.sucalpop .cal .d:focus-visible{outline:2px solid var(--sepia);outline-offset:-1px}
+.sucalft{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line,var(--edge));font:500 12px/1.3 var(--ui-font);color:var(--ink-soft)}
+.sucalft span{display:inline-flex;align-items:center;gap:5px} .sucalft i.q{width:12px;height:12px;border-radius:50%;background:rgba(247,214,92,.75)} .sucalft i.g{width:6px;height:6px;border-radius:50%;background:var(--sepia)}
+.sucalft button{margin-left:auto;font:600 12.5px/1 var(--ui-font);color:var(--ink);border:1px solid var(--line-strong,var(--edge));background:var(--fill,transparent);border-radius:10px;padding:8px 11px;cursor:pointer}
+@media (max-width:700px){ .sucalpop{position:fixed;left:12px;right:12px;top:auto;bottom:calc(88px + env(safe-area-inset-bottom));width:auto;max-width:420px;margin:0 auto!important;z-index:72} .sucalpop .cal .d{height:42px;font-size:15px} .sucalpop .calhead button{width:40px;height:40px} }
