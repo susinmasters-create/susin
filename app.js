@@ -612,7 +612,7 @@ async function drvStart(btn){ if(GEN&&!G_READY) return toast("구글 연결은 �
   try{ await drvToken(true); await drvSetup(); GAS=true; NEED_CONNECT=false; DRV_NEED=false; AUTH_FAIL=false;
     if(fromLocal){ try{ await snapPut("구글 잇기 전",await locRead()); }catch(_){} LOCALMODE=false; try{ localStorage.removeItem(LOC_KEY); }catch(_){} setDirty(true); READY=false; CACHED_REV=null; }   // 이 기기 글을 드라이브 기록과 합쳐 올림(덮지 않음)
     toast(fromLocal?"이 기기의 글을 구글 드라이브 「수신록」 폴더로 합쳐 올려요":DRV.email?DRV.email+" 드라이브의 「수신록」 폴더에 간직해요":"내 구글 드라이브 「수신록」 폴더에 간직해요");
-    await fetchFresh(fresh); if(fresh&&SERVER){ ensurePlan(); ensureMs(); render(); } if(fresh) setTimeout(manualFirst,900); if(GEN){ setTimeout(helloLoad,600); setTimeout(agreeCheck,fresh?2400:1400); setTimeout(setupCheck,fresh?2500:1500); } }
+    await fetchFresh(fresh); if(fresh&&SERVER){ ensurePlan(); ensureMs(); render(); } if(fresh) setTimeout(manualFirst,900); if(GEN){ if(MAG_GO) magGo(); setTimeout(helloLoad,600); setTimeout(agreeCheck,fresh?2400:1400); setTimeout(setupCheck,fresh?2500:1500); } }
   catch(e){ toast(e.message); if(btn){ btn.disabled=false; btn.textContent=btn.dataset.t||"구글로 시작하기"; } }
 }
 // 이 기기에서 잇기 끊기(2026-11-30 보안 점검 — 「이 기기의 사본은 지웁니다」를 말 그대로): 함께 쓰는 컴퓨터에 글이 남지 않게
@@ -663,6 +663,7 @@ function genConnectView(){
     <img class="wlmascot" src="icon.svg" alt="" width="96" height="96">
     <h2 style="margin:6px 0 4px">수신록</h2>
     <p class="sub" style="margin:0 0 18px">사범의 아침 — 몸을 닦고 도를 잇는 하루 한 쪽<br>인성 묵상 · 다이어리 · 독서와 글쓰기</p>
+    ${magInvite()}
     ${(()=>{ const E=installEnv(); if(!E.mobile||isApp()||E.inapp) return ""; return `<div class="startcard instfirst" style="text-align:left;margin-bottom:12px"><span class="startbadge">먼저 해 주세요</span>
       <p class="sub" style="margin-top:4px"><b>홈 화면에 앱으로 설치한 뒤, 생긴 「수신록」 아이콘으로 열어 시작하세요.</b>${E.ios?" 아이폰은 사파리와 설치한 앱의 저장 공간이 달라서, 설치한 앱에서 시작해야 글이 한곳에 모여요.":" 바탕화면 아이콘으로 바로 열리고, 앱처럼 화면 가득 쓸 수 있어요."}</p>
       ${E.android?`<button class="btn ink startbtn" onclick="installApp()">앱 설치하기</button><p class="hint" style="margin:4px 0 0">단추가 반응하지 않으면 아래 순서대로 해 주세요.</p>`:""}${instHow(instCur(E))}</div>`; })()}
@@ -978,6 +979,7 @@ async function tryReload(){
   try{ nmAuto(); }catch(_){} try{ if(SCRIV_EDIT&&$("#scta")) scrivAuto(true); }catch(_){} try{ autoKeepNow(); }catch(_){}
   try{ if(THX_TM){ clearTimeout(THX_TM); THX_TM=null; thxSave(); } }catch(_){}
   try{ saveDraft(); draftCloud(); }catch(_){} try{ flushSave(); }catch(_){}
+  try{ if($("#magview")&&MAG.m) localStorage.setItem(MAG_GK,JSON.stringify({m:MAG.m,at:Date.now()})); }catch(_){}
   try{ bgmSavePos(); }catch(_){}
   toast("새 판이 나와 다시 열어요 — 쓰던 글은 간직했어요");
   const t0=Date.now(); while((saveT||SAVING||PENDING||SYNCING)&&Date.now()-t0<10000) await new Promise(r=>setTimeout(r,400));
@@ -1834,7 +1836,7 @@ const newsMark=()=>{ try{ localStorage.setItem("seojae-gen.newsSeen",NEWS[0]?.id
 // 처음 쓰는 분께 간단 매뉴얼(2026-11-01 팀장님): 기록이 하나도 없는 기기에서 처음 한 번 — 앱 안 창(manual/quick.html), 이 기기에 본 표시(PRE.manualShown)
 // 이미 기록이 있는 분(새 기기에서 로그인)에게는 띄우지 않고 본 것으로만 둠. 다시 보기는 설정 → 도움 → 사용 설명서
 const hasRecords=()=>!!(live().length||Object.keys(S.diary||{}).length||(S.books||[]).length||(S.notes||[]).length||(S.jots||[]).length);
-function manualFirst(){ if(NEED_CONNECT||AUTH_FAIL) return; let seen=""; try{ seen=localStorage.getItem("seojae-gen.manualShown")||""; }catch(_){} if(seen) return;
+function manualFirst(){ if(NEED_CONNECT||AUTH_FAIL) return; if(MAG_HUSH) return void setTimeout(manualFirst,1500); let seen=""; try{ seen=localStorage.getItem("seojae-gen.manualShown")||""; }catch(_){} if(seen) return;
   try{ localStorage.setItem("seojae-gen.manualShown",today()); }catch(_){}
   if(hasRecords()) return; if($("#newsview")||$("#manview")) return; if(useGet()==null) return useOpen(welcomeOpen); welcomeOpen(); }
 // 처음 오신 분 환영 창(2026-11-30 팀장님 「처음 열어보는 사람에게 웰컴 인사와 함께 매뉴얼(간단, 상세)」) — manualFirst가 기기마다 한 번, 기록이 없을 때만. 새 소식은 두 번째 여는 때부터(newsCheck)
@@ -1891,7 +1893,7 @@ function tipOpen(list){ list=list||[]; $("#newsview")?.remove(); let i=tipNext()
   ov.onclick=e=>{ if(e.target.closest("[data-tipnext]")){ statHit("tip"); i=tipNext(); ov.querySelector(".tipslot").innerHTML=tipCardHtml(i); ov.querySelector("[data-tipnext]")?.focus(); return; } if(e.target.closest("[data-tipoff]")){ try{ localStorage.setItem(TIP_OFF,"1"); }catch(_){} close(); return toast("팁 창을 띄우지 않아요 · 설정 → 도움 → 「새 소식」에서 다시 켤 수 있어요"); } if(e.target.closest("[data-tipman]")){ statHit("tip"); return; } if(e.target===ov||e.target.closest("[data-x]")) close(); }; addEventListener("keydown",k,true);
   setTimeout(()=>{ ov.querySelector(".newsok")?.focus({preventScroll:true}); const c=ov.querySelector(".newscard"); if(c) c.scrollTop=0; },50); }
 function tipSet(on){ try{ on?localStorage.removeItem(TIP_OFF):localStorage.setItem(TIP_OFF,"1"); }catch(_){} render(); toast(on?"들어오실 때마다 팁을 보여 드려요":"팁 창을 띄우지 않아요"); }
-function newsCheck(){ if(NEED_CONNECT||AUTH_FAIL||!NEWS.length||document.documentElement.classList.contains("pomo-quiet")) return; const seen=newsSeen();
+function newsCheck(){ if(MAG_HUSH||NEED_CONNECT||AUTH_FAIL||!NEWS.length||document.documentElement.classList.contains("pomo-quiet")) return; const seen=newsSeen();
   if(!seen){ newsMark(); if(!hasRecords()) manualFirst(); return; }   // 처음 여는 기기(2026-11-30 팀장님 「처음 여는 사람에게 변경 내용은 의미 없어, 두 번째부터」): 새 소식은 띄우지 않고 지금 것까지 본 것으로 — 기록이 없으면 환영 창 welcomeOpen, 다른 기기에서 쓰던 분이면 조용히
   const fresh=NEWS.filter(n=>n.id>seen); let shown=false; try{ shown=sessionStorage.getItem("sj.tipShown")==="1"; sessionStorage.setItem("sj.tipShown","1"); }catch(_){}
   if(tipOn()&&!shown) return tipOpen(fresh);   // 다시 오신 분: 맨 위 팁 + 새 소식(있으면) — 같은 탭에서 새로 고칠 때는 다시 띄우지 않음
@@ -1905,8 +1907,14 @@ function newsOpen(list){ list=(list&&list.length?list:NEWS.slice(0,1)); $("#news
 const FROM_OLD=(()=>{ try{ const q=new URLSearchParams(location.search); if(q.get("from")!=="old") return null; const r={g:q.get("g")==="1",app:q.get("app")==="1"};
   ["from","g","app"].forEach(k=>q.delete(k)); history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); return r; }catch(_){ return null; } })();
 // 주소로 화면 바로 열기(2026-11-14 — 오픈채팅방 아침 7시 알림 링크용): ?go=qt(묵상)·diary(일기)·shelf(책장)·today. 읽은 뒤 주소 줄에서 지움
-const GO_TO=(()=>{ try{ const q=new URLSearchParams(location.search), g=q.get("go"); if(!g) return null; q.delete("go"); history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); return /^(qt|diary|shelf|today|thx|ebook)$/.test(g)?g:null; }catch(_){ return null; } })();
-function goToStart(){ if(!GO_TO||NEED_CONNECT) return; try{ if(GO_TO==="qt") go("write",{track:"bible"}); else if(GO_TO==="thx"){ diaryDate=today(); DIARY_SIDE="r"; go("diary"); } else if(GO_TO==="ebook"){ go("shelf"); ebkShared(); } else if(GO_TO!=="today") go(GO_TO); }catch(_){} }
+// 카톡으로 보낸 매거진 주소(mag-YYYY-MM.html → ?go=mag&m=YYYY-MM)로 들어온 때(2027-01-02 팀장님 「바로 매거진에 집중하도록」): 펼칠 호를 이 기기에 적어 둠(사흘)
+// — 설치하고 구글에 잇고 온 뒤, 새 판으로 새로 고친 뒤에도 그 호로 이어짐. MAG_HUSH 동안은 새 소식·팁·별명 같은 창을 띄우지 않음(매거진을 닫을 때까지)
+const MAG_GK="seojae-gen.magGo"; let MAG_GO=(()=>{ if(!GEN) return ""; try{ const q=new URLSearchParams(location.search), m=q.get("m")||"", ok=/^\d{4}-\d\d$/.test(m);
+  if(q.get("go")==="mag"||ok){ q.delete("go"); q.delete("m"); history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); const v=ok?m:"last"; localStorage.setItem(MAG_GK,JSON.stringify({m:v,at:Date.now()})); return v; }
+  const o=JSON.parse(localStorage.getItem(MAG_GK)||"null"); return o&&Date.now()-o.at<2592e5?o.m:""; }catch(_){ return ""; } })(), MAG_HUSH=!!MAG_GO;
+const magGoDone=()=>{ MAG_GO=""; try{ localStorage.removeItem(MAG_GK); }catch(_){} };
+const GO_TO=(()=>{ try{ const q=new URLSearchParams(location.search), g=q.get("go"); if(!g) return null; q.delete("go");  history.replaceState(history.state,"",location.pathname+(q.toString()?"?"+q:"")+location.hash); return /^(qt|diary|shelf|today|thx|ebook)$/.test(g)?g:null; }catch(_){ return null; } })();
+function goToStart(){ if(MAG_GO&&!NEED_CONNECT) return magGo(); if(!GO_TO||NEED_CONNECT) return; try{ if(GO_TO==="qt") go("write",{track:"bible"}); else if(GO_TO==="thx"){ diaryDate=today(); DIARY_SIDE="r"; go("diary"); } else if(GO_TO==="ebook"){ go("shelf"); ebkShared(); } else if(GO_TO!=="today") go(GO_TO); }catch(_){} }
 function moveWelcome(){ if(!FROM_OLD) return; let seen=""; try{ seen=localStorage.getItem("seojae-gen.movedWelcome")||""; localStorage.setItem("seojae-gen.movedWelcome","1"); localStorage.setItem("seojae-gen.manualShown","1"); }catch(_){} if(seen) return;
   newsMark(); const NEWU="https://morningseojae.github.io/seojae-open/sj7k2/";   // 쓰시던 분이라 새 소식·간단 매뉴얼 창은 띄우지 않음
   const cloud=["☁","구글로 쓰셨다면","「구글로 시작하기」를 한 번만 누르시면 내 구글 드라이브의 기록이 그대로 이어져요.",""],
@@ -4460,7 +4468,7 @@ const SB_ENC=["끊긴 자리는 실패가 아니라 쉼표예요. 오늘 다시 
 const SB_SAY=[["이것이 아침마다 새로우니 주의 성실이 크도소이다","예레미야애가 3:23 (개역한글)"],["대저 의인은 일곱번 넘어질지라도 다시 일어나려니와","잠언 24:16 (개역한글)"],["저녁에는 울음이 기숙할지라도 아침에는 기쁨이 오리로다","시편 30:5 (개역한글)"],["오직 여호와를 앙망하는 자는 새 힘을 얻으리니","이사야 40:31 (개역한글)"],["우리가 선을 행하되 낙심하지 말지니 피곤하지 아니하면 때가 이르매 거두리라","갈라디아서 6:9 (개역한글)"],["오직 한 일 즉 뒤에 있는 것은 잊어버리고 앞에 있는 것을 잡으려고","빌립보서 3:13 (개역한글)"],["천 리 길도 한 걸음부터","우리 속담"],["낙숫물이 댓돌을 뚫는다","우리 속담"],["선 하나 긋지 않고 보내는 날이 없게(Nulla dies sine linea)","화가 아펠레스의 버릇 — 플리니우스 『박물지』"]];
 const SB_SAY_GEN=[["천 리 길도 발아래 한 걸음에서 시작된다.","노자, 『도덕경』 64장"],["넘어질 때마다 일어서는 데 가장 큰 영광이 있다.","올리버 골드스미스"],["배우고 때때로 익히면 또한 기쁘지 아니한가.","공자, 『논어』"],["낙숫물이 댓돌을 뚫는다.","우리 속담"],["우리가 되풀이하는 것이 곧 우리다.","윌 듀랜트"]], SB_SEED_GEN=["쉬는 동안 나는 무엇을 보고 들었나","다시 시작하는 오늘, 나에게 건네고 싶은 한 문장","지난 며칠을 한 낱말로 말하면 …","오늘 수련생에게 꼭 건네고 싶은 말 한마디"];
 const SB_SEED=["요즘 내 마음을 가장 오래 붙든 말씀은 …","쉬는 동안 나는 무엇을 보고 들었나","다시 시작하는 오늘, 하나님께 드리고 싶은 한 문장","지난 며칠을 한 낱말로 말하면 …"];
-function streakBreakCheck(){ if(NEED_CONNECT||AUTH_FAIL) return; if($("#newsview")){ if((streakBreakCheck.n=(streakBreakCheck.n||0)+1)<90) setTimeout(streakBreakCheck,1000); return; }   // 새 소식 창을 닫은 뒤에
+function streakBreakCheck(){ if(MAG_HUSH||NEED_CONNECT||AUTH_FAIL) return; if($("#newsview")){ if((streakBreakCheck.n=(streakBreakCheck.n||0)+1)<90) setTimeout(streakBreakCheck,1000); return; }   // 새 소식 창을 닫은 뒤에
   if(actDay(today())||streak()>0) return;   // 아직 이어지는 중(또는 오늘 이미 시작)
   const last=Object.keys(S.log||{}).filter(k=>k<today()&&actDay(k)).sort().pop(); if(!last) return;
   const sp=streakSpan(last); if(sp.n<2) return;   // 하루만 연 것은 알리지 않음
@@ -10521,7 +10529,7 @@ function agreeSync(sv){ const v=agreeV(); if(!v&&sv){ S.settings.bookAgree={v:sv
 function agreePut(v){ S.settings.bookAgree={v,t:new Date().toISOString()}; save(); if(gOn()&&BOARD_GW()) brdCall("agree",{v}).then(()=>{ try{ const h=helloGet(); if(h) localStorage.setItem(HELLO_K,JSON.stringify({...h,agree:v})); }catch(_){} }).catch(()=>{}); }   // 인터넷이 끊겼으면 다음에 열 때 agreeSync 가 다시 보냄
 let AGREE_T=0;
 async function agreeCheck(n=0){ clearTimeout(AGREE_T); if(!GEN||NEED_CONNECT||AUTH_FAIL||agreeV()) return; const later=()=>{ if(n<500) AGREE_T=setTimeout(()=>agreeCheck(n+1),900); };
-  const busy=()=>{ const a=document.activeElement; return !READY||document.hidden||sjOverlay()||document.querySelector(".newsview,.askview")||document.documentElement.classList.contains("pomo-quiet")||(a&&a!==document.body&&a.matches?.("input,textarea,select,w-ed,[contenteditable]")); };
+  const busy=()=>{ const a=document.activeElement; return MAG_HUSH||!READY||document.hidden||sjOverlay()||document.querySelector(".newsview,.askview")||document.documentElement.classList.contains("pomo-quiet")||(a&&a!==document.body&&a.matches?.("input,textarea,select,w-ed,[contenteditable]")); };
   if(busy()) return later(); await helloLoad(); if(agreeV()) return; if(busy()) return later(); agreeOpen(); }
 function agreeOpen(again){ $("#agview")?.remove(); const ov=document.createElement("div"); ov.id="agview"; ov.className="newsview agview"; const v=agreeV();
   ov.innerHTML=`<article class="newscard agcard" role="dialog" aria-modal="true" aria-labelledby="agh"><p class="newsk">책 수록 동의</p><h3 class="newst" id="agh">「함께」에 올린 내 글을<br>책에 실어도 될까요?</h3>
@@ -10755,7 +10763,7 @@ async function nickSure(){ if(!nickAuto()) return true; if(!confirm(`「${S.sett
 let SETUP_SHOWN=false, SETUP_T=0, SETUP_OUT=0;
 const setupNeed=()=>({g:!gOn(),n:!!BOARD_GW()&&!nickDone()});
 async function setupCheck(n=0){ clearTimeout(SETUP_T); if(!GEN||SETUP_SHOWN||NEED_CONNECT||AUTH_FAIL) return; const later=()=>{ if(n<500) SETUP_T=setTimeout(()=>setupCheck(n+1),900); };
-  const a=document.activeElement; if(!READY||document.hidden||sjOverlay()||document.querySelector(".newsview,.askview")||document.documentElement.classList.contains("pomo-quiet")||(a&&a!==document.body&&a.matches?.("input,textarea,select,w-ed,[contenteditable]"))) return later();
+  const a=document.activeElement; if(MAG_HUSH||!READY||document.hidden||sjOverlay()||document.querySelector(".newsview,.askview")||document.documentElement.classList.contains("pomo-quiet")||(a&&a!==document.body&&a.matches?.("input,textarea,select,w-ed,[contenteditable]"))) return later();
   await nickEnsure(); const x=setupNeed(); if(!x.g&&!x.n) return; if(SETUP_SHOWN||document.querySelector(".newsview,.askview")) return later(); genWelcome(true); }
 document.addEventListener("visibilitychange",()=>{ if(document.hidden){ SETUP_OUT=Date.now(); return; } if(SETUP_OUT&&Date.now()-SETUP_OUT>18e5){ SETUP_SHOWN=false; setTimeout(helloLoad,800); setTimeout(agreeCheck,1400); setTimeout(setupCheck,1500); } });
 // 설정 맨 위 — 게시판 별명 보기·바꾸기(2026-12-08 팀장님 「별명 바꾸기는 설정에 들어가면 상단에」)
@@ -11149,6 +11157,31 @@ function magFzSet(d){ const v=$("#magview"); if(!v||!MAG.S||!MAG.el) return; con
   let m=keep?a.m:null; if(!keep&&h.c>=0){ const p0=MAG.el._vi*per, K=magKids(MAG.el), i=K.findIndex(x=>+x.dataset.k===h.c), pb=i>0?magPageOf(MAG.el,K[i]):0; if(i>0&&pb>=p0+per){ const pa=magPageOf(MAG.el,K[i-1]); m={a:+K[i-1].dataset.k,r:(p0-pa)/(pb-pa)}; } }   // 긴 묶음 한가운데면(이 쪽에서 시작하는 덩어리가 없으면) 그 묶음의 몇째쯤인지로
     // 여러 번 눌러도 처음 읽던 자리를 지킴
   v.dataset.fs=String(n); try{ localStorage.setItem(MAG_F,String(n)); }catch(_){} magFzBtn(v); magRelay(true,h); if(m){ const pa=pg(m.a), pb=pg(h.c); if(pa>=0&&pb>pa){ magAt(MAG.el,Math.min(magViews(MAG.el)-1,Math.floor((pa+m.r*(pb-pa)+.01)/per))); magAfter(); } } MAG.fa={si:MAG.si,vi:MAG.el._vi,h,m}; }
+// 매거진 주소로 들어온 분: ① 새 판이 있으면 먼저 바꾸고 ② 휴대폰인데 설치 전이면 설치를 먼저 권하고 ③ 그 호를 폄. 그동안은 가림막
+function magCur(on){ let c=$("#magcur"); if(!on) return c?.remove(); if(c) return; c=document.createElement("div"); c.id="magcur"; c.className="magcur"; c.setAttribute("role","status"); c.innerHTML="<p>매거진을 펼치는 중이에요</p>"; document.body.appendChild(c); setTimeout(()=>c.remove(),15000); }
+async function magFresh(){ if(APP_BUILD.startsWith("__")||RELOADING) return false; const K="seojae-gen.magFresh";
+  try{ const v=(await (await Promise.race([fetch("version.json?t="+Date.now(),{cache:"no-store"}),new Promise((_,no)=>setTimeout(no,2500))])).json()).build; if(!v||v===APP_BUILD||sessionStorage.getItem(K)===v) return false;
+    sessionStorage.setItem(K,v); if(window.caches) for(const k of await caches.keys()) if(/^seojae-gen/.test(k)) await caches.delete(k); location.reload(); return true; }catch(_){ return false; } }
+const MAG_VP=MAG_GO?magFresh():null;   // 화면을 그리는 동안 함께 물어봄 — 아직 아무것도 쓰기 전이라 바로 새로 고쳐도 됨
+if(MAG_GO&&!NEED_CONNECT) magCur(true);
+async function magGo(){ const stop=t=>{ magCur(false); MAG_HUSH=false; if(t) toast(t); }; MAG_HUSH=true; magCur(true); if(await MAG_VP) return;
+  if(!gOn()) return stop("설정에서 구글에 이으면 매거진을 볼 수 있어요");
+  const L=(magCan()&&magList())||await magLoad(true), m=MAG_GO; if(!magCan()){ const sure=!!HELLO_AT; if(sure) magGoDone(); return stop(sure?"매거진은 강의록을 볼 수 있는 원우께 열려 있어요":"매거진을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요"); }
+  if(!L?.length){ magGoDone(); return stop("매거진을 불러오지 못했어요. 「오늘」의 배너를 눌러 주세요"); }
+  if($("#magview")){ magGoDone(); return stop(); }
+  if(await magInst()){ magGoDone(); const p=magOpen((L.find(x=>x.m===m)||L[0]).m); magCur(false); return p; } stop(); }
+// 설치 전인 휴대폰: 설치를 먼저. 안드로이드는 설치 단추가 있을 때만(이미 설치했으면 없음), 아이폰은 설치 여부를 알 수 없어 둘 다 적음. 「이대로 읽기」를 고르면 다시 묻지 않음
+function magInst(){ const E=installEnv(), K="seojae-gen.magWeb"; try{ if(!E.mobile||isApp()||E.inapp||!(E.ios||INSTALL)||localStorage.getItem(K)) return Promise.resolve(true); }catch(_){ return Promise.resolve(true); }
+  return new Promise(ok=>{ const ov=document.createElement("div"); ov.id="maginst"; ov.className="newsview"; ov.innerHTML=`<article class="newscard" role="dialog" aria-modal="true" aria-labelledby="mgih"><p class="newsk">월간 수신을 읽기 전에</p><h3 class="newst" id="mgih">수신록을 먼저 설치해 주세요</h3>
+    <p class="sub">${E.ios?"홈 화면에 「수신록」이 이미 있으면 이 창을 닫고 그 아이콘으로 열어 주세요. 「오늘」 맨 위에 매거진 배너가 있어요.":"설치한 뒤 홈 화면의 「수신록」으로 열면 매거진이 바로 펼쳐져요."}</p>${E.android?`<button type="button" class="btn ink startbtn" data-i>앱 설치하기</button>`:`<p class="sub"><b>아직 없으면 이렇게 설치해요.</b></p>${instHow(instCur(E))}`}
+    <div class="newsacts"><button type="button" class="btn ghost newsok" data-x>이대로 읽기</button></div></article>`;
+    document.body.appendChild(ov); magCur(false); try{ ovPush(); }catch(_){}
+    ov.onclick=async e=>{ if(e.target.closest("[data-i]")){ let c=null; const I=INSTALL; INSTALL=null; try{ statHit("install"); I.prompt(); c=await I.userChoice; }catch(_){} if(c?.outcome==="accepted"){ ov.querySelector(".newst").textContent="설치하고 있어요"; ov.querySelector(".sub").textContent="1~2분쯤 뒤 홈 화면에 「수신록」이 생겨요. 그 아이콘으로 열면 매거진이 바로 펼쳐져요."; ov.querySelector("[data-i]").remove(); } return; }
+      if(e.target.closest("[data-x]")){ try{ localStorage.setItem(K,"1"); }catch(_){} ov.remove(); ok(true); } };
+    new MutationObserver((_,o)=>{ if(!ov.isConnected){ o.disconnect(); ok(false); } }).observe(document.body,{childList:true}); ov.querySelector(".newsok").focus({preventScroll:true}); }); }
+// 시작 화면 맨 위: 매거진 주소로 처음 오신 분께 차례를 알려 드림
+function magInvite(){ if(!MAG_GO) return ""; const E=installEnv(), ph=E.mobile&&!isApp()&&!E.inapp, y=MAG_GO.slice(0,4), n=+MAG_GO.slice(5);
+  return `<div class="startcard maginv">${n?`<img src="mag-${MAG_GO}.jpg" alt="월간 수신 ${y}년 ${n}월호 표지" onerror="this.remove()">`:""}<p class="sub"><b>월간 수신${n?` ${n}월호를`:"을"} 읽으려면</b></p><ol class="steps sub">${ph?"<li>아래 순서대로 수신록을 먼저 설치해 주세요.</li><li>홈 화면에 생긴 「수신록」을 열어요.</li>":""}<li>「구글로 시작하기」를 눌러요.${ph&&E.ios?" 그다음 「오늘」 맨 위 매거진 배너를 눌러요.":" 매거진이 바로 펼쳐져요."}</li></ol>${ph&&E.ios?`<p class="sub"><b>이미 설치하셨나요?</b> 이 창을 닫고 홈 화면의 「수신록」을 열어 주세요. 「오늘」 맨 위에 매거진 배너가 있어요.</p>`:""}<p class="hint">매거진은 강의록을 볼 수 있는 원우께 열려 있어요.</p></div>`; }
 async function magOpen(m,id){ if(!magCan()) return toast("매거진은 강의록을 볼 수 있는 원우께 열려 있어요"); actHit("mag"); let v=$("#magview");
   if(!v){ v=document.createElement("div"); v.id="magview"; v.className="magview"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","매거진 월간 수신"); v.tabIndex=-1;
     v.innerHTML=`<div class="mg-bar"><button type="button" class="mg-b" data-mg="close"><b aria-hidden="true">‹</b>닫기</button><span class="mg-bt"></span><button type="button" class="mg-tb" data-mg="toc">차례</button><button type="button" class="mg-fs" data-mg="fs-" title="글씨 작게" aria-label="글씨 작게">가<i aria-hidden="true">−</i></button><button type="button" class="mg-fs" data-mg="fs+" title="글씨 크게" aria-label="글씨 크게">가<i aria-hidden="true">＋</i></button><span class="mg-fz" role="status"></span></div>
@@ -11165,7 +11198,7 @@ async function magOpen(m,id){ if(!magCan()) return toast("매거진은 강의록
   if(!v.isConnected||MAG.m!==m) return; const rd=magReadGet(); if(!rd[m]){ rd[m]=[]; try{ localStorage.setItem(MAG_R,JSON.stringify(rd)); }catch(_){} }
   const B=MAG.body[m]; MAG.S=[{k:"cover",id:"cover"},{k:"toc",id:"toc"},...B.arts.map((a,i)=>({k:"art",id:a.id,a,i})),{k:"colo",id:"colo"}]; v.classList.remove("wait"); magGeo();
   const p=id?{s:id,c:-1}:magPosAll()[m], si=Math.max(0,MAG.S.findIndex(x=>x.id===p?.s)); magShow(si,p&&si?p.c:-1); magCount(); v.focus({preventScroll:true}); }
-function magClose(){ const v=$("#magview"); if(!v) return; v.remove(); document.documentElement.classList.remove("lecopen"); removeEventListener("keydown",magKey,true); removeEventListener("resize",magResize); document.fonts?.removeEventListener?.("loadingdone",magFonts); MAG.ct=(MAG.ct||0)+1; MAG.tn=null; MAG.el=null; MAG.S=null; MAG.deep=false; magPaint(); }
+function magClose(){ const v=$("#magview"); if(!v) return; v.remove(); document.documentElement.classList.remove("lecopen"); removeEventListener("keydown",magKey,true); removeEventListener("resize",magResize); document.fonts?.removeEventListener?.("loadingdone",magFonts); MAG.ct=(MAG.ct||0)+1; MAG.tn=null; MAG.el=null; MAG.S=null; MAG.deep=false; MAG_HUSH=false; magPaint(); }
 function magBack(){ if(MAG.skip){ MAG.skip=false; return; } if($(".mg-zoom")) return $(".mg-zoom").remove(); if(MAG.deep&&MAG.S?.[MAG.si]?.k==="art"){ MAG.deep=false; magToc(); return; } magClose(); }   // 크게 본 사진 → 글 → 차례 → 닫기
 const magNav=()=>OV_N>0?history.back():magBack();   // Esc도 휴대폰 뒤로가기와 같은 길(기록 칸을 하나씩 씀)
 const magDeep=()=>{ if(!MAG.deep&&MAG.S?.[MAG.si]?.k==="art"){ MAG.deep=true; ovPush(); } };   // 글로 들어간 누름마다 뒤로 갈 칸 하나(손을 댄 순간에만 부를 것)
@@ -11964,7 +11997,7 @@ function ssCsv(){ const M=ssModel(); if(!M) return; const q=v=>`"${String(v==nul
 // 그래서 설치한 앱으로 열면 기기에 맞는 길을 하루 한 번, 「바뀌었어요」를 누를 때까지(많아야 7번) 보여 줌. 새로 설치한 기기(처음 연 날)에는 안 뜸
 const ICON_NOTE="seojae-gen.iconNote", ICON_VER="20270102";
 function iconNote(){ let st={}; const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), and=/Android/i.test(ua);
-  try{ if(!GEN||!isApp()||NEED_CONNECT||$(".newsview,#magview,#welview")) return; const v=localStorage.getItem(ICON_NOTE)||""; if(v===ICON_VER) return; try{ st=JSON.parse(v)||{}; }catch(_){} if(typeof st!=="object"||st.v!==ICON_VER) st={v:ICON_VER,n:0,d:""}; if(st.n>=7||st.d===today()) return;
+  try{ if(MAG_HUSH||!GEN||!isApp()||NEED_CONNECT||$(".newsview,#magview,#welview")) return; const v=localStorage.getItem(ICON_NOTE)||""; if(v===ICON_VER) return; try{ st=JSON.parse(v)||{}; }catch(_){} if(typeof st!=="object"||st.v!==ICON_VER) st={v:ICON_VER,n:0,d:""}; if(st.n>=7||st.d===today()) return;
     if(!hasRecords()&&!st.n) return localStorage.setItem(ICON_NOTE,ICON_VER); st.n++; st.d=today(); localStorage.setItem(ICON_NOTE,JSON.stringify(st)); }catch(_){ return; }
   const L=ios?(LOCALMODE?["먼저 설정에서 <b>구글로 잇기</b>를 해 주세요. 지금은 글이 이 아이콘 안에만 있어서, 잇기 전에 지우면 글도 사라져요.","이은 다음 이 안내가 다시 뜨면 아이콘을 바꾸는 길을 알려 드릴게요."]
       :["<b>사파리</b>에서 수신록을 열고 아래 <b>공유</b> 단추 → <b>홈 화면에 추가</b>를 눌러 주세요.","새로 생긴 초록 아이콘으로 열어 <b>구글로 잇고</b>, 기록이 모두 보이는지 확인해 주세요.","확인한 다음 예전 아이콘을 길게 눌러 지우시면 돼요."])

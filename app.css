@@ -5038,6 +5038,8 @@ html:has(#ebkview){scrollbar-gutter:auto}#ebkview{position:fixed;inset:0;z-index
 /* 읽는 창 — 책처럼 옆으로 한 장씩(2027-01-02). 코람데오와 같은 디자인 원칙(「프로그램을 본다는 느낌이 아니라 진짜 매거진을 보는 느낌」·「컬러풀하고 완성도 높게, 북 디자인 관점으로」)
    둥근 카드·알약·그림자를 쓰지 않음. 쪽 크기는 app.js magGeo 가 --V(펼침 너비)·--P(쪽 너비)·--H·--mx(옆 여백)·--cw·--ch(글 칸)로 줌 — 지면 안에서는 vw·svh 를 쓰지 말 것(두 쪽 펼침에서 어긋남)
    글머리 꼴 일곱(.ly-*)은 머리 면 .mg-ld 안에서 cqw·cqh 로. 쪽을 넘는 덩어리는 격자·flex 로 묶지 말 것(사파리가 단 사이에서 못 나눔) */
+.magcur{position:fixed;inset:0;z-index:79;display:grid;place-items:center;background:#1b1d47;color:#fff;font-size:17px}.magcur p{margin:0}
+.maginv{text-align:left;margin-bottom:12px}.maginv img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:10px}
 .magview{--c:#b93a22;--pp:#fffdf9;--ik:#1c1917;--sf:#625a52;--hr:#1c191733;--y:#ffd94a;--ca:var(--c);--sr:var(--serif-ui,"Nanum Myeongjo",serif);position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;overflow:hidden;outline:0;background:#e9e2d6;color:var(--ik);font-family:var(--ui-font);animation:lecin .22s ease-out;word-break:keep-all;overflow-wrap:anywhere;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mg-v{--ca:var(--c)}
 :root[data-theme="dark"] .magview,.magview.night{background:#0d0b0a}
