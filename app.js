@@ -67,8 +67,9 @@ const VT={"극기":[["자기존중","자중자애","自重自愛","스스로를 
 const VT_PAST={"2026-12":["협동","십시일반","十匙一飯","열 사람이 한 숟가락씩 보태면 한 사람의 밥이 된다 — 작은 힘도 모으면 큰 도움이 됨.","여럿이 힘을 모아 함께 해내는 거예요."]};
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
- {id:"2027-01-02c",lec:1,date:"2027년 1월 2일",title:"매거진 「월간 수신」이 나왔어요",items:[
-  ["📖","첫 화면에서 바로 펼쳐요","「오늘」의 컬러 배너를 누르면 1월호가 열려요. 사진과 그림이 많아 휴대폰에서도 잡지처럼 넘겨 읽을 수 있어요.","강의록을 볼 수 있는 원우께만 보여요"],
+ {id:"2027-01-02d",lec:1,date:"2027년 1월 2일",title:"매거진 「월간 수신」이 나왔어요",items:[
+  ["📖","첫 화면에서 바로 펼쳐요","「오늘」의 컬러 배너를 누르면 1월호가 열려요. 책처럼 옆으로 밀면 한 장씩 넘어가고, 넓은 화면에서는 두 쪽이 펼쳐져요. 읽던 쪽은 저절로 기억해요.","강의록을 볼 수 있는 원우께만 보여요"],
+  ["🤝","누가 함께 읽는지 보여요","매거진을 읽으면 「함께」의 책읽기에 읽는 분과 진도가 보여요. 나만 보고 싶으면 「도서」의 매거진 서가에서 꺼 주세요.",""],
   ["🎓","모임의 강의를 다시, 더 깊게","지난 모임 강의에서 한 생각을 골라 세상의 지혜, 지도자의 자세, 수련생을 가르치는 법으로 이어 읽어요. 글 끝에서 강의록도 바로 펼 수 있어요.","참석한 모임의 글만 보여요"],
   ["🌏","사회와 문화까지 폭넓게","태권도 소식과 연구에 더해 사회, 기술, 문화, 예술을 다룬 기획 글을 실었어요.",""],
   ["📚","지난 호는 「도서」에","「도서」의 매거진 서가에 달마다 한 권씩 꽂혀요. 다음 달 호는 매달 마지막 날 하루 전에 올라와요.",""]]},
@@ -10487,7 +10488,7 @@ function genWelcome(again){ again=again===true; SETUP_SHOWN=true; $("#wlview")?.
   addEventListener("keydown",k,true); }
 const nickPut=nick=>{ Object.assign(S.settings,{brd:nick,brdOk:nick,nickPend:""}); save(); };   // 스스로 정한(또는 좋다고 한) 별명
 const GEN_GUIDE=`<h4>하루 한 바퀴</h4><ol class="steps"><li><b>아침 — 묵상</b> · 「묵상」에서 이달의 인성 덕목과 오늘의 말을 읽고, 틀(짧게·천천히·틀 없이)을 따라 적어요.</li><li><b>낮 — 플래너</b> · 오늘 화면이나 「다이어리」 왼쪽 쪽에 오늘의 한 가지와 할 일을 적고, 끝낸 일은 체크해요(맨 아래로 내려가요).</li><li><b>밤 — 감사와 일기</b> · 고마운 일 세 가지와 짧은 일기. 쓰는 대로 저절로 간직돼요.</li><li><b>틈틈이 — 책</b> · 「도서」에서 읽는 책의 쪽수와 밑줄을 남겨요.</li></ol>
-  <h4>메뉴 한눈에</h4><ul class="steps"><li><b>오늘</b> — 인사·오늘의 플래너·감사 세 가지·이달의 인성·읽는 책·집중 시간</li><li><b>묵상</b> — 이달의 인성과 오늘의 말, 묵상 노트</li><li><b>매거진 「월간 수신」</b> — 강의록을 볼 수 있는 원우께 「오늘」 맨 위 배너로 보여요. 지난 호는 「도서」의 매거진 서가에 있어요</li><li><b>도서</b> — 이달의 추천 책·읽는 책·밑줄·독후감. <b>「이북 리더기」</b>에 가지고 있는 EPUB·PDF 파일을 끌어다 놓거나 찾아 넣으면 바로 펼쳐 읽어요</li><li><b>다이어리</b> — 왼쪽은 플래너, 오른쪽은 감사·날씨·기분·일기(휴대폰은 위쪽 색 탭으로 넘겨요)</li><li><b>함께</b> — 원우들과 묵상·감사·책 이야기를 나누는 게시판(비밀로 둔 글은 올라가지 않아요)</li><li><b>글방</b> — 원고(수신록·지도 일지·에세이·자기계발서 등)를 부·장·꼭지로. 쓴 글을 모두 모아 보는 「서랍」도 여기에</li><li><b>＋</b> — 어디서든 한 줄 메모</li><li><b>✝ 성경읽기·큐티</b> — 설정 → 아침 → 「기독교 메뉴」를 켠 분만</li></ul>
+  <h4>메뉴 한눈에</h4><ul class="steps"><li><b>오늘</b> — 인사·오늘의 플래너·감사 세 가지·이달의 인성·읽는 책·집중 시간</li><li><b>묵상</b> — 이달의 인성과 오늘의 말, 묵상 노트</li><li><b>매거진 「월간 수신」</b> — 강의록을 볼 수 있는 원우께 「오늘」 맨 위 배너로 보여요. 옆으로 밀어 책처럼 넘기고, 지난 호는 「도서」의 매거진 서가에 있어요. 함께 읽는 분은 「함께」의 책읽기에서 볼 수 있어요</li><li><b>도서</b> — 이달의 추천 책·읽는 책·밑줄·독후감. <b>「이북 리더기」</b>에 가지고 있는 EPUB·PDF 파일을 끌어다 놓거나 찾아 넣으면 바로 펼쳐 읽어요</li><li><b>다이어리</b> — 왼쪽은 플래너, 오른쪽은 감사·날씨·기분·일기(휴대폰은 위쪽 색 탭으로 넘겨요)</li><li><b>함께</b> — 원우들과 묵상·감사·책 이야기를 나누는 게시판(비밀로 둔 글은 올라가지 않아요)</li><li><b>글방</b> — 원고(수신록·지도 일지·에세이·자기계발서 등)를 부·장·꼭지로. 쓴 글을 모두 모아 보는 「서랍」도 여기에</li><li><b>＋</b> — 어디서든 한 줄 메모</li><li><b>✝ 성경읽기·큐티</b> — 설정 → 아침 → 「기독교 메뉴」를 켠 분만</li></ul>
   <h4>쓰고, 간직하고, 나누기</h4><ul class="steps"><li><b>간직</b> — 쓰는 동안 내 기록에 저절로 남아요(「✓ 간직됨」).</li><li><b>나누기</b> — 묵상은 도장(오늘의 낙관)이나 「저장하고 ‘함께’ 올리기」, 감사는 「저장하고 ‘함께’ 올리기」를 누른 것만 「함께」 게시판에 올라가요.</li><li><b>비밀</b>에 체크하면 눌러도 나만 봐요. 일기는 「함께에 올려요」로 바꾼 날만 올라가고, 플래너·감정카드·글방 원고는 늘 나만 봐요.</li><li><b>책</b> — 지금 읽는 책과 진도는 저절로 보여요. 나만 볼 책은 「🔒 비밀」에 체크해요.</li></ul>
   <h4>알림과 별명</h4><ul class="steps"><li>설정 맨 위에서 <b>구글 연결</b>을 살피고 <b>게시판 별명</b>을 바꾸고, 그 아래 <b>하루 세 번 알림</b>(아침 문장·낮 명언·밤 돌아보기)을 켤 수 있어요.</li></ul>
   <h4>기록 지키기</h4><ul class="steps"><li><b>구글로 시작</b>했다면 글은 내 구글 드라이브 「수신록」 폴더에 간직돼요(이 앱이 만든 파일만 볼 수 있는 권한).</li><li><b>이 기기에서만</b> 쓴다면 글은 이 브라우저에만 있어요. 설정 → 기록 지키기에서 가끔 「백업 파일 받기」를 눌러 두세요.</li><li>일기는 AI로 보내지 않아요.</li></ul>`;
@@ -10860,6 +10861,7 @@ function brdWant(){ const m=new Map();
   for(const b of S.books||[]){ if(b.trashed) continue;
     if(bkReadingOk(b)) m.set("rd-"+b.id,{sig:"r"+brdSig(bkProgText(b)+"|"+b.title+"|"+bkCover(b)+"|"+bkAuthor(b)+(b.eb?"|e":"")),p:()=>bkReadPayload(b)});
     if(bkReviewOk(b)) m.set("bk-"+b.id,{sig:"v"+brdSig(b.title+"|"+b.oneLine+"|"+b.review+"|"+bkCover(b)+(b.eb?"|e":"")),p:()=>bkRevPayload(b)}); }
+  for(const [k,x] of magRdShown()) m.set("rd-mag-"+k,{sig:"m"+magRdPct(x)+"|"+(x.r||[]).length,p:()=>magRdPayload(k,x)});   // 매거진 「월간 수신」
   return m; }
 // 올리기(2026-12-07 팀장님 「자동 저장 때마다 올리면 게시판이 느려져 — 글마다 『저장』을 누르면 바로 게시판에」): 자동 간직은 내 기록에만, 게시판에는 「저장」을 누른 글만(올릴 줄 BRD_Q, 이 기기 기억 — 못 올리면 다음에 다시)
 //   읽는 책의 진도는 그대로 저절로. 비밀·휴지통·지운 것·다 읽은 책의 진도는 언제든 바로 내림 — 한 번에 20개까지, 남으면 다음에
@@ -10977,7 +10979,7 @@ function brdDaysHtml(L){ const g=new Map(); for(const p of L){ const d=brdDateOf
 const bkKey=p=>(p.title===SUSIN_BOOK_OLD?SUSIN_BOOK:String(p.title||"")).normalize("NFKC").replace(/[\s\p{P}]/gu,"").toLowerCase();
 function brdBooks(){ const m=new Map(); const add=(p,f)=>{ const k=bkKey(p); if(!k) return; if(!m.has(k)) m.set(k,{key:k,title:p.title===SUSIN_BOOK_OLD?SUSIN_BOOK:p.title,author:brdBkAuthor(p),img:"",readers:[],reviews:[],last:""}); const b=m.get(k); if(!b.img&&p.img) b.img=p.img; if(!b.img){ const c=k===bkKey({title:SUSIN_BOOK})?MO_COVER:bkCovMap()[k]; if(c) b.img=c; } if(!b.author) b.author=brdBkAuthor(p); b[f].push(p); const t=String(p.updated||p.created||""); if(t>b.last) b.last=t; };
   BRD.reading.forEach(p=>add(p,"readers")); BRD.posts.forEach(p=>add(p,"reviews"));
-  for(const b of m.values()){ const A=b.readers.concat(b.reviews); b.eb=A.length>0&&A.every(brdIsEb); b.ebNick=[...new Set(A.filter(brdIsEb).map(p=>p.nick).filter(Boolean))]; }   // 모두 이북 파일로 읽는 책이면 「꽂기」 대신 파일을 부탁하라는 안내(2026-12-10 팀장님)
+  for(const b of m.values()){ const A=b.readers.concat(b.reviews); b.mag=magOfTitle(b.title); if(b.mag) b.img=magCovOf(b.mag); b.eb=A.length>0&&A.every(brdIsEb); b.ebNick=[...new Set(A.filter(brdIsEb).map(p=>p.nick).filter(Boolean))]; }   // 모두 이북 파일로 읽는 책이면 「꽂기」 대신 파일을 부탁하라는 안내(2026-12-10 팀장님)
   for(const b of m.values()) b.readers=rdDedup(b.readers);   // 2026-12-09 팀장님: 같은 별명(다른 계정·다른 기기로 꽂은 같은 책)은 더 많이 읽은 한 줄만
   return [...m.values()].sort((a,b)=>b.readers.length-a.readers.length||b.last.localeCompare(a.last)); }
 function rdDedup(L){ const by=new Map(); for(const p of L){ const k=String(p.nick||"").trim().toLowerCase()||("u:"+(p.uid||p.pid||Math.random())), o=by.get(k);
@@ -10988,13 +10990,13 @@ const rdText=p=>String(p.tag||"").split("|")[1]||"";
 // 이북 파일로 읽는 책 표시: 진도 글은 꼬리표 셋째 칸 "e", 독후감은 지은이 뒤 「 · 이북」
 const brdIsEb=p=>p.kind==="reading"?String(p.tag||"").split("|")[2]==="e":/(^| · )이북$/.test(String(p.tag||""));
 const brdBkAuthor=p=>p.kind==="reading"?p.body:String(p.tag||"").replace(/(^| · )이북$/,"");
-const bkCovHtml=(b,cls)=>b.img?`<img class="${cls}" src="${esc(b.img)}" alt="" loading="lazy">`:`<span class="${cls} blank">${esc(String(b.title||"").slice(0,14))}</span>`;
+const bkCovHtml=(b,cls)=>b.mag?`<span class="${cls} mag">${b.img?`<img src="${esc(b.img)}" alt="" loading="lazy">`:""}<b>월간 수신</b><i>${+b.mag.slice(5)}월호</i></span>`:b.img?`<img class="${cls}" src="${esc(b.img)}" alt="" loading="lazy">`:`<span class="${cls} blank">${esc(String(b.title||"").slice(0,14))}</span>`;
 function brdReadersHtml(b,max=99){ const R=b.readers, more=R.length>max?R.length-max:0; return R.length?`<ul class="bkreaders">${(more?R.slice(0,max):R).map(p=>`<li>${brdBadge(p.nick,p.role,"sm")}<span class="bkbar" role="img" aria-label="${esc(p.nick)} ${rdPct(p)}% 읽음"><i style="width:${rdPct(p)}%"></i></span><small>${rdPct(p)}%</small></li>`).join("")}</ul>${more?`<button type="button" class="bkmore" data-book="${esc(b.key)}">${more}명 더 ›</button>`:""}`:`<p class="muted bknone">지금 읽는 원우는 없어요</p>`; }
-function brdBookCardHtml(b){ return `<li class="bkcard"><button type="button" class="bkcovbtn" data-book="${esc(b.key)}" title="이 책의 독후감 보기">${bkCovHtml(b,"bkcov")}${b.eb?`<span class="bkeb" title="이북 파일로 읽는 책">이북</span>`:""}${(()=>{ const nc=b.reviews.concat(b.readers).reduce((a,p)=>a+(+p.nc||0),0); return b.reviews.length||nc?`<span class="bkbadges">${b.reviews.length?`<span class="bkrvn" title="독후감 ${b.reviews.length}편" aria-label="독후감 ${b.reviews.length}편">${SI("book")}<i class="bkbl">독후감 </i>${b.reviews.length}</span>`:""}${nc?`<span class="bkrvn cheer" title="응원글 ${nc}개" aria-label="응원글 ${nc}개">${SI("heart")}<i class="bkbl">응원글 </i>${nc}</span>`:""}</span>`:""; })()}</button>
+function brdBookCardHtml(b){ return `<li class="bkcard"><button type="button" class="bkcovbtn" data-book="${esc(b.key)}" title="${b.mag?"함께 읽는 분 보기":"이 책의 독후감 보기"}">${bkCovHtml(b,"bkcov")}${b.eb?`<span class="bkeb" title="이북 파일로 읽는 책">이북</span>`:""}${(()=>{ const nc=b.reviews.concat(b.readers).reduce((a,p)=>a+(+p.nc||0),0); return b.reviews.length||nc?`<span class="bkbadges">${b.reviews.length?`<span class="bkrvn" title="독후감 ${b.reviews.length}편" aria-label="독후감 ${b.reviews.length}편">${SI("book")}<i class="bkbl">독후감 </i>${b.reviews.length}</span>`:""}${nc?`<span class="bkrvn cheer" title="응원글 ${nc}개" aria-label="응원글 ${nc}개">${SI("heart")}<i class="bkbl">응원글 </i>${nc}</span>`:""}</span>`:""; })()}</button>
     <div class="bkhd"><button type="button" class="bktitle" data-book="${esc(b.key)}" title="${esc(b.title||"")}">${esc(b.title||"")}</button>${b.author?`<small class="bkau">${esc(b.author)}</small>`:""}</div><div class="bkrd">${brdReadersHtml(b,3)}</div><div class="bkmine-row sm">${bkMineBtn(b,true)}</div></li>`; }
 // 다른 원우가 읽는 책을 내 책장에(2026-12-08 팀장님) — 같은 제목이 이미 있으면 그 책을 엶
 const myBookOf=b=>S.books.find(x=>!x.trashed&&recKey(x.title)===recKey(b.title));
-function bkMineBtn(b,short){ const m=myBookOf(b); if(short){ const t=m?(m.status==="완료"?"다 읽은 책 · 내 서고에서 열기":"내 책장에 있어요 — 눌러서 열기"):"내 책장에 꽂기"; return `<button type="button" class="btn small ${m?"ghost":"ink"} bkmine ${m?"on":""}" data-mybook="${esc(b.key)}" title="${t}" aria-label="『${esc(b.title||"")}』 ${t}">${m?SI("book")+(m.status==="완료"?"내 서고":"내 책장"):"＋ 꽂기"}</button>`; }
+function bkMineBtn(b,short){ if(b.mag) return magCan()&&(magList()||[]).some(x=>x.m===b.mag)?`<button type="button" class="btn small ink bkmine" data-magopen="${esc(b.mag)}">${SI("book")}${short?"펼치기":"매거진 펼치기"}</button>`:""; const m=myBookOf(b); if(short){ const t=m?(m.status==="완료"?"다 읽은 책 · 내 서고에서 열기":"내 책장에 있어요 — 눌러서 열기"):"내 책장에 꽂기"; return `<button type="button" class="btn small ${m?"ghost":"ink"} bkmine ${m?"on":""}" data-mybook="${esc(b.key)}" title="${t}" aria-label="『${esc(b.title||"")}』 ${t}">${m?SI("book")+(m.status==="완료"?"내 서고":"내 책장"):"＋ 꽂기"}</button>`; }
   return m?`<button type="button" class="btn small ghost bkmine on" data-mybook="${esc(b.key)}">${SI("book")}${m.status==="완료"?"다 읽은 책 · 내 서고":"내 책장에 있어요"}</button>`:`<button type="button" class="btn small ink bkmine" data-mybook="${esc(b.key)}">＋ 내 책장에 꽂기</button>`; }
 async function bkAddMine(key){ const b=brdBooks().find(x=>x.key===key); if(!b) return; const m=myBookOf(b); if(m){ go("shelf"); return setTimeout(()=>openBook(m.id),200); }
   if(b.eb) return ebkAskFile(b);   // 이북 파일로만 읽는 책 — 파일을 부탁하라는 안내
@@ -11002,8 +11004,8 @@ async function bkAddMine(key){ const b=brdBooks().find(x=>x.key===key); if(!b) r
   const nb={id:uid(),title:b.title,authors:h?.authors?.length?h.authors:(b.author?[b.author]:[]),publisher:h?.publisher||"",isbn:String(h?.isbn||"").split(" ").pop()||"",cover:String(cov).replace(/^http:/,"https:"),page:0,total:+(h?.pages||0)||0,status:"읽는 중",started:today(),...(h?.description?{description:h.description}:{})};
   S.books.push(nb); if(!S.books.some(x=>x.id===S.settings.currentBook&&bkOpenNow(x))) S.settings.currentBook=nb.id; save(); toast(`『${b.title}』을 내 책장(읽는 중)에 꽂았어요`); brdPaint(); }
 function brdBookView(b){ return `<div class="bkview"><button type="button" class="linkbtn bkback" data-bookback>‹ 책 목록</button>
-  <div class="bkhero">${bkCovHtml(b,"bkcov lg")}<div class="bkinfo"><h3>${esc(b.title||"")}</h3>${b.author?`<small class="bkau">${esc(b.author)}</small>`:""}<p class="bksub">${b.readers.length?`지금 ${b.readers.length}분이 읽고 있어요`:"지금 읽는 원우는 없어요"}</p>${brdReadersHtml(b)}<div class="bkmine-row">${bkMineBtn(b)}</div></div></div>
-  <h4 class="bksech">독후감 <small>${b.reviews.length}편</small></h4>${b.reviews.length?brdDaysHtml(b.reviews):`<p class="muted bknone">아직 이 책의 독후감이 없어요. 다 읽고 첫 독후감을 남겨 보세요.</p>`}</div>`; }
+  <div class="bkhero">${bkCovHtml(b,"bkcov lg")}<div class="bkinfo"><h3>${esc(b.title||"")}</h3>${b.author?`<small class="bkau">${esc(b.author)}</small>`:""}<p class="bksub">${b.readers.length?b.mag?`${b.readers.length}분이 함께 읽어요`:`지금 ${b.readers.length}분이 읽고 있어요`:"지금 읽는 원우는 없어요"}</p>${brdReadersHtml(b)}<div class="bkmine-row">${bkMineBtn(b)}</div></div></div>
+  ${b.mag&&!b.reviews.length?"":`<h4 class="bksech">독후감 <small>${b.reviews.length}편</small></h4>`}${b.mag&&!b.reviews.length?"":b.reviews.length?brdDaysHtml(b.reviews):`<p class="muted bknone">아직 이 책의 독후감이 없어요. 다 읽고 첫 독후감을 남겨 보세요.</p>`}</div>`; }
 function brdErrHtml(){ return BRD_ERR&&brdJoined()?`<div class="brderr" role="alert"><p>${SI("bolt")}<span>내 글을 게시판에 올리지 못했어요 — ${esc(BRD_ERR)}</span></p><button type="button" class="btn small" onclick="BRD_ERR='';brdPaint();brdSync()">다시 올리기</button></div>`:""; }
 function brdListHtml(){ return brdErrHtml()+brdListHtml0(); }
 function brdListHtml0(){
@@ -11087,12 +11089,23 @@ async function lecImgs(id,v){ const F=[...v.querySelectorAll("figure[class*='lx-
 // ═════════ 매거진 「월간 수신(修身)」 (2027-01-02 팀장님 「수신록에 우리 취지에 맞는 매월 매거진을 첫 화면에 … 강의록을 볼 수 있는 원우만 … 도서에 따로 목록」) ═════════
 //  글은 게시판 서버(D1 mags)에만 있고 강의록 자격(brdLecOk)이 있는 원우에게만 줌 — 이 파일에는 화면만. 원고·묶는 법은 비공개 저장소 수신록매거진/
 //  「오늘」 배너 magBan · 「도서」 서가 magShelf · 읽는 창 #magview(표지·차례 → 글). 뒤로가기는 sjOverlay "mag" → magBack
-const MAG_L="seojae-gen.mags", MAG_R="seojae-gen.magRead", MAG_F="seojae-gen.magFs";
+const MAG_L="seojae-gen.mags", MAG_R="seojae-gen.magRead", MAG_F="seojae-gen.magFs", MAG_P="seojae-gen.magPos";
 const MAG_SEC={open:["여는 글","#b93a22"],lec:["강의 다시 읽기","#2b4470"],sp:["특집","#8a1f45"],soc:["세상 읽기","#7a2f6b"],now:["태권도 지금","#1f4e8c"],eye:["전문가의 눈","#4f3f96"],x:["태권도 × 세상","#0f6f68"],do:["도장으로","#a64b0a"],rest:["쉬어 가는 자리","#47652a"]};
-let MAG={list:null,at:0,body:{},m:"",id:"",y:0,busy:null};
+let MAG={list:null,at:0,body:{},m:"",busy:null,S:null,si:0,el:null,geo:null,N:null,tot:0,tn:null,deep:false,ret:null};
 const magCan=()=>GEN&&gOn()&&brdLecOk();
 const magList=()=>{ if(MAG.list) return MAG.list; try{ const o=JSON.parse(localStorage.getItem(MAG_L)||"null"); return o&&(!DRV?.email||o.e===DRV.email)?o.L:null; }catch(_){ return null; } };
-const magReadGet=()=>{ try{ return JSON.parse(localStorage.getItem(MAG_R)||"{}")||{}; }catch(_){ return {}; } };
+const magReadGet=()=>{ let L={}; try{ L=JSON.parse(localStorage.getItem(MAG_R)||"{}")||{}; }catch(_){} for(const [m,x] of Object.entries(magRdAll())) L[m]=[...new Set([...(L[m]||[]),...(x.r||[])])]; return L; };   // 다른 기기에서 읽은 글까지 합침
+// 「함께」 책읽기에 누가 함께 읽는지(2027-01-02 팀장님 「월간 수신을 읽으면 함께, 책읽기에도 누가 함께 읽는지 표기」): 한 호 = 책 한 권. 글 면을 펼치면 기록에 적고(S.settings.magRd = {달:{r:[읽은 글],t:모두,d:마지막 날}}),
+//   게시판에는 읽는 책 진도와 같은 글(wid rd-mag-달 → brdWant)로 저절로 올라감. 다 읽어도 100%로 남고, 마흔닷새 동안 펼치지 않은 호는 내려감. 「도서」의 매거진 서가에서 끌 수 있음(S.settings.magHide)
+function magRdAll(){ return S?.settings?.magRd||{}; }
+const magTitle=m=>`월간 수신 ${magIss(m)}`;
+const magOfTitle=t=>{ const x=/^월간 수신 (\d{4})년 (\d{1,2})월호$/.exec(String(t||"")); return x?`${x[1]}-${x[2].padStart(2,"0")}`:""; };
+const magRdPct=x=>Math.max(1,Math.min(100,Math.round((x.r||[]).length/Math.max(1,x.t||30)*100)));
+function magRdMark(){ const m=MAG.m, t=MAG.body[m]?.arts.length||0, r=magReadGet()[m]||[], o=magRdAll()[m], d=today(); if(o&&o.d===d&&o.t===t&&(o.r||[]).length===r.length) return; S.settings.magRd={...magRdAll(),[m]:{r,t,d}}; save(); }
+const magRdShown=()=>S?.settings?.magHide?[]:Object.entries(magRdAll()).filter(([m,x])=>/^\d{4}-\d{2}$/.test(m)&&x&&Date.now()-Date.parse(x.d)<45*864e5);
+const magRdPayload=(m,x)=>({wid:"rd-mag-"+m,kind:"reading",title:magTitle(m),body:MO_AUTHOR,date:x.d,tag:`${magRdPct(x)}|${(x.r||[]).length}편 읽음`,img:""});
+function magHideSet(hide){ S.settings.magHide=!!hide; save(); if(hide) brdTakeDown(); else brdKick(true); toast(hide?"매거진 읽는 것은 나만 봐요":"「함께」 책읽기에 함께 읽는 분으로 보여요"); magPaint(); }
+const magCovOf=m=>{ const x=magCan()&&(magList()||[]).find(x=>x.m===m); return x?magImg(x.cover?.ph):""; };
 const magIss=m=>`${+m.slice(0,4)}년 ${+m.slice(5)}월호`;
 const magImg=p=>{ const u=safeUrl(p&&p.u); return /^https:/.test(u)?u:""; };
 const magT=s=>esc(String(s||"")).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
@@ -11102,60 +11115,137 @@ async function magLoad(force){ if(!GEN||!gOn()) return null; if(MAG.busy) return
     catch(err){ if(/강의록을 볼 수 있는/.test(err.message||"")){ MAG.list=null; MAG.body={}; try{ localStorage.removeItem(MAG_L); localStorage.setItem(LEC_K,""); }catch(_){} if(BRD.me) BRD.me.lec=false; } MAG.at=Date.now()-54e4; }
     magPaint(); return MAG.list; })();
   try{ return await MAG.busy; }finally{ MAG.busy=null; } }
-function magPaint(){ const b=$("#magban"); if(b) b.innerHTML=magBanIn(); const s=$("#magshelf"); if(s) s.innerHTML=magShelfIn(); }
+function magPaint(){ const b=$("#magban"); if(b) b.innerHTML=magBanIn(); const s=$("#magshelf"); if(s) s.innerHTML=magShelfIn(); if($("#brdlist .bkcov.mag")) brdPaint(); }
 // ── 「오늘」 배너
 function magBan(){ if(!GEN) return ""; setTimeout(()=>magLoad(),0); return `<div id="magban">${magBanIn()}</div>`; }
-function magBanIn(){ const L=magCan()&&magList(); if(!L||!L.length) return ""; const x=L[0], rd=magReadGet()[x.m], done=(rd||[]).length, c=x.cover||{};
+function magBanIn(){ const L=magCan()&&magList(); if(!L||!L.length) return ""; const x=L[0], rd=magReadGet()[x.m], c=x.cover||{};
   return `<button type="button" class="magban" onclick="magOpen('${esc(x.m)}')" aria-label="매거진 월간 수신 ${magIss(x.m)} 열기">
     <span class="mgb-ph"><img src="${esc(magImg(c.ph))}" alt="" decoding="async" style="object-position:${esc(c.ph?.pos||"50% 35%")}"></span>
     <span class="mgb-in"><span class="mgb-k"><b>월간 수신</b><i>修身</i><em>${+x.m.slice(5)}월호</em>${rd?"":`<u>새로 나왔어요</u>`}</span><span class="mgb-t">${esc(c.t||"")}</span><span class="mgb-s">${esc((c.lines||[]).slice(0,2).map(l=>l[0]).join(" · "))}</span>
-    <span class="mgb-go">${done?`이어 읽기 <small>${Math.min(done,x.n||done)}/${x.n||""}</small>`:"펼쳐 보기"} <span aria-hidden="true">›</span></span></span></button>`; }
+    <span class="mgb-go">${magPosAll()[x.m]?.s&&magPosAll()[x.m].s!=="cover"?"이어 읽기":"펼쳐 보기"} <span aria-hidden="true">›</span></span></span></button>`; }
 // ── 「도서」 서가: 지난 호까지 표지로
 function magShelf(){ if(!GEN) return ""; setTimeout(()=>magLoad(),0); return `<div id="magshelf">${magShelfIn()}</div>`; }
 function magShelfIn(){ const L=magCan()&&magList(); if(!L||!L.length) return ""; const R=magReadGet();
-  return `<section class="mgs"><div class="mgs-h"><h3>매거진 <span>월간 수신 修身</span></h3><small>${L.length}권 · 매달 마지막 날 하루 전에 다음 달 호가 꽂혀요</small></div><div class="mgs-r">${L.map((x,i)=>{ const c=x.cover||{}, n=(R[x.m]||[]).length; return `<button type="button" class="mgs-c" onclick="magOpen('${esc(x.m)}')" aria-label="${magIss(x.m)} ${esc(c.t||"")} 열기"><span class="mgs-v"><img src="${esc(magImg(c.ph))}" alt="" loading="lazy" decoding="async" style="object-position:${esc(c.ph?.pos||"50% 35%")}"><span class="mgs-m">월간 수신</span><span class="mgs-n">${+x.m.slice(5)}</span><span class="mgs-t">${esc(c.t||"")}</span>${i?"":`<i>최신호</i>`}</span><b>${magIss(x.m)}</b><small>${esc(x.v?`${x.v} · ${x.id||""}`:"")}</small>${n?`<small class="mgs-p">${Math.min(n,x.n||n)}/${x.n||n}편 읽음</small>`:""}</button>`; }).join("")}</div></section>`; }
-// ── 읽는 창
-async function magOpen(m,id){ if(!magCan()) return toast("매거진은 강의록을 볼 수 있는 원우께 열려 있어요"); actHit("mag"); let v=$("#magview");
-  if(!v){ v=document.createElement("div"); v.id="magview"; v.className="magview"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","매거진 월간 수신"); v.tabIndex=-1; document.body.appendChild(v); document.documentElement.classList.add("lecopen"); ovPush();
-    v.addEventListener("click",magClick); v.addEventListener("scroll",magScroll,{passive:true}); addEventListener("keydown",magKey,true);
-    v.addEventListener("error",e=>{ if(e.target.tagName==="IMG") (e.target.closest(".mg-gi")||e.target.closest("figure")||e.target).classList.add("mg-noimg"); },true); }
-  MAG.m=m; MAG.id=""; MAG.y=0; v.dataset.fs=(()=>{ try{ return localStorage.getItem(MAG_F)||"1"; }catch(_){ return "1"; } })();
-  if(!MAG.body[m]){ v.innerHTML=magBar("",1)+`<p class="mg-wait">${magIss(m)}를 펼치는 중…</p>`; v.focus();
-    try{ const r=await brdCall("mag",{m},{ask:true}); MAG.body[m]=r.body; }catch(err){ if(v.isConnected&&MAG.m===m) v.innerHTML=magBar("",1)+`<p class="mg-wait">${esc(err.message)}<br><button type="button" class="btn small ink" data-mg="again">다시 해 보기</button></p>`; return; } }
-  if(!v.isConnected||MAG.m!==m) return; const rd=magReadGet(); if(!rd[m]){ rd[m]=[]; try{ localStorage.setItem(MAG_R,JSON.stringify(rd)); }catch(_){} }
-  if(id) magArt(id); else magCover(); v.focus({preventScroll:true}); }
-function magClose(){ const v=$("#magview"); if(!v) return; v.remove(); document.documentElement.classList.remove("lecopen"); removeEventListener("keydown",magKey,true); MAG.id=""; magPaint(); }
-function magBack(){ if($(".mg-zoom")) return $(".mg-zoom").remove(); if(MAG.id){ magCover(true); return; } magClose(); }   // 크게 본 사진 → 글 → 표지·차례 → 닫기
-const magNav=()=>OV_N>0?history.back():magBack();   // 화면 안 단추·Esc도 기록 칸을 함께 씀
-const magBar=(t,home)=>`<div class="mg-bar"><button type="button" class="mg-b" data-mg="back" title="${home?"닫기":"차례로"}"><b aria-hidden="true">‹</b>${home?"닫기":"차례"}</button><span class="mg-bt">${t}</span>${home?"":`<button type="button" class="mg-fs" data-mg="fs" title="글자 크기 바꾸기" aria-label="글자 크기 바꾸기">가<b>가</b></button>`}<i class="mg-pg" aria-hidden="true"></i></div>`;
-const magCred=p=>p?`<span class="mg-cr">${p.p?`<a href="${esc(safeUrl(p.p))}" target="_blank" rel="noopener noreferrer">${esc(p.a||"")}${p.l?` · ${esc(p.l)}`:""}</a>`:esc(p.a||"")}</span>`:"";
+  return `<section class="mgs"><div class="mgs-h"><h3>매거진 <span>월간 수신 修身</span></h3><small>${L.length}권 · 매달 마지막 날 하루 전에 다음 달 호가 꽂혀요</small></div><div class="mgs-r">${L.map((x,i)=>{ const c=x.cover||{}, n=(R[x.m]||[]).length; return `<button type="button" class="mgs-c" onclick="magOpen('${esc(x.m)}')" aria-label="${magIss(x.m)} ${esc(c.t||"")} 열기"><span class="mgs-v"><img src="${esc(magImg(c.ph))}" alt="" loading="lazy" decoding="async" style="object-position:${esc(c.ph?.pos||"50% 35%")}"><span class="mgs-m">월간 수신</span><span class="mgs-n">${+x.m.slice(5)}</span><span class="mgs-t">${esc(c.t||"")}</span>${i?"":`<i>최신호</i>`}</span><b>${magIss(x.m)}</b><small>${esc(x.v?`${x.v} · ${x.id||""}`:"")}</small>${n?`<small class="mgs-p">${Math.min(n,x.n||n)}편 읽었어요</small>`:""}</button>`; }).join("")}</div>${brdJoined()?`<label class="mgs-to"><input type="checkbox" ${S.settings.magHide?"":"checked"} onchange="magHideSet(!this.checked)"> 「함께」 책읽기에 내가 읽는 호를 보여 줘요</label>`:""}</section>`; }
+// ── 읽는 창 — 책처럼 옆으로 한 장씩 넘김(2027-01-02 팀장님 「매거진이 보기 힘들게 되어있어. 진짜 책처럼 오른쪽으로 넘기는 형식이면 … 메뉴 숫자가 큰 구분 작은 구분이 헷갈려보여」)
+//  마디(MAG.S) = 표지 → 이달의 덕목·차례 → 글 30편 → 판권. 마디마다 머리 면(.mg-ld) + 단 나눔(.mg-fl, 쪽 너비만큼의 단)으로 저절로 쪽이 나뉨 — 사진은 자료의 가로÷세로(r)로 자리를 먼저 잡아 늦게 와도 쪽이 밀리지 않음
+//  넓은 화면(피씨·펼친 폴드)은 두 쪽 펼침(per 2), 휴대폰은 한 쪽. 넘김은 접히는 종이(magP: 접힌 자리 f, 넘어가는 쪽 가장자리 e) — 손가락·화살표·가장자리 누름·아래 단추
+//  번호는 쪽 번호 하나만: 차례·아래 줄이 같은 번호를 씀(부 번호·글 번호를 다시 넣지 말 것). 기기·글자 크기마다 쪽수가 달라 magCount 가 보이지 않는 곳에서 셈
 const MAG_LY=["full","split","over","frame","tate"];   // 호.json design 에 꼴을 적지 않은 글은 차례로 돌아가게(같은 꼴이 이어지지 않게)
-function magCover(back){ const B=MAG.body[MAG.m], v=$("#magview"); if(!B||!v) return; MAG.id=""; const c=B.cover, P=B.photos[c.ph]||{}, A=B.arts, rd=new Set(magReadGet()[MAG.m]||[]), vi=B.virtue||{}, no=id=>A.findIndex(x=>x.id===id)+1;
-  const min=A.reduce((a,x)=>a+(x.min||3),0), pic=(a,lz)=>{ const q=B.photos[a.ph]; return q&&magImg(q)?`<img src="${esc(magImg(q))}" alt="" ${lz?'loading="lazy"':""} decoding="async" style="object-position:${esc(q.pos||"50% 35%")}">`:""; };
-  v.classList.remove("night"); v.style.cssText="";
-  v.innerHTML=magBar("",1)+`<section class="mg-cover" style="--cb:${/^#[0-9a-f]{6}$/i.test(c.bg||"")?c.bg:"#1a1420"}"><img src="${esc(magImg(P))}" alt="${esc(P.d||"")}" style="object-position:${esc(P.pos||"50% 30%")}"><div class="mg-cin"><div class="mg-mast"><span class="mg-mn"><small>월간</small>수신</span><span class="mg-mi">${+MAG.m.slice(0,4)}<b>${+MAG.m.slice(5)}</b>修身</span></div>
-    <div class="mg-cb"><p class="mg-ck">${esc(vi.v||"")}</p><h1>${esc(c.t)}</h1><p class="mg-cs">${esc(c.s||"")}</p><ul class="mg-cl">${(c.lines||[]).map(l=>{ const a=A.find(x=>x.id===l[1]); return a?`<li><button type="button" data-art="${esc(a.id)}"><small>${esc(MAG_SEC[a.sec][0])}</small>${esc(l[0])}</button></li>`:""; }).join("")}</ul></div></div>${magCred(P)}</section>
-    <div class="mg-vir"><b lang="zh-Hant">${esc(vi.hj||"")}</b><div><strong><span>이달의 덕목</span>${esc(vi.v||"")}</strong><p>${esc(vi.id||"")}. ${esc(vi.mean||"")}</p></div><small>글 ${A.length}편, 모두 읽으면 약 ${min}분</small></div><div class="mg-toc" aria-hidden="true">차례</div>
-    ${B.parts.map((p,i)=>{ const L=p.n.map(id=>A.find(x=>x.id===id)).filter(Boolean); if(!L.length) return ""; const [f,...R]=L, r=x=>rd.has(x.id)?" rd":""; return `<section class="mg-part${R.length?"":" solo"}" style="--c:${f.c||MAG_SEC[f.sec][1]}"><header><h2><i>${i+1}</i>${esc(p.t)}</h2><p>${esc(p.s||"")}</p></header><button type="button" class="mg-lead${r(f)}" data-art="${esc(f.id)}">${pic(f,1)}<span><small>${no(f.id)} · ${esc(f.k)}</small><b>${esc(f.t)}</b><em>${esc(f.s||"")}</em></span></button>${R.length?`<div class="mg-rows">${R.map(x=>`<button type="button" class="mg-row${r(x)}" data-art="${esc(x.id)}"><i>${no(x.id)}</i><span><small>${esc(x.k)}</small><b>${esc(x.t)}</b><em>${esc(x.s||"")}</em></span>${pic(x,1)}</button>`).join("")}</div>`:""}</section>`; }).join("")}
-    ${(B.locked||[]).length?`<p class="mg-lock">🔒 이 호에는 ${B.locked.map(d=>{ const x=/(\d{4})\.(\d\d)\.(\d\d)/.exec(d); return x?`${+x[2]}월 ${+x[3]}일`:esc(d); }).join(", ")} 모임의 강의를 다시 읽는 글이 더 있어요. 그 모임에 참석하신 원우께 보여요.</p>`:""}<footer class="mg-colo"><b>월간 수신</b><p>${esc(B.colophon||"")}</p><p>修身齊道後學會 원우들끼리 보는 매거진이에요. 밖으로 옮기지 말아 주세요.</p></footer>`;
-  v.scrollTop=back?MAG.y:0; magScroll(); }
-function magArt(id){ const B=MAG.body[MAG.m], v=$("#magview"), i=B?B.arts.findIndex(a=>a.id===id):-1; if(i<0||!v) return; if(!MAG.id) MAG.y=v.scrollTop; MAG.id=id; const a=B.arts[i], P=B.photos[a.ph], [sn,sc]=MAG_SEC[a.sec]||MAG_SEC.sp, col=/^#[0-9a-f]{6}$/i.test(a.c||"")?a.c:sc, ly=/^(full|split|type|frame|tate|over|quiet)$/.test(a.lay||"")?a.lay:P?MAG_LY[i%5]:"type", big=a.big||(ly==="type"?String(i+1):"");
-  const nx=B.arts[i+1], pv=B.arts[i-1], nb=(x,l,r)=>x?`<button type="button" class="mg-nx ${r}" data-art="${esc(x.id)}" style="--c:${x.c||MAG_SEC[x.sec][1]}">${r==="r"&&magImg(B.photos[x.ph])?`<img src="${esc(magImg(B.photos[x.ph]))}" alt="" loading="lazy" style="object-position:${esc(B.photos[x.ph].pos||"50% 35%")}">`:""}<span><small>${l}</small><b>${esc(x.t)}</b></span></button>`:"";
-  v.classList.toggle("night",!!a.night); v.style.cssText=`--c:${col}`;
-  v.innerHTML=magBar(`${esc(sn)} ${i+1}/${B.arts.length}`)+`<article class="mg-art ly-${ly}"><header class="mg-hd">${ly==="type"&&big?`<span class="mg-big" aria-hidden="true" style="--n:${[...big].reduce((n,x)=>n+(/[.,:]/.test(x)?.24:/[0-9a-z]/i.test(x)?.5:.92),0).toFixed(2)}">${esc(big)}</span>`:""}${P&&magImg(P)?`<figure class="mg-hp${P.fit==="contain"?" ft":""}"><img src="${esc(magImg(P))}" alt="${esc(P.d||"")}" style="object-position:${esc(P.pos||"50% 35%")}" data-zoom></figure>`:""}<div class="mg-ht"><span class="mg-k">${esc(a.k)}</span><h1>${esc(a.t)}</h1><p>${esc(a.s||"")}</p></div></header>${ly==="tate"?`<p class="mg-sub">${esc(a.s||"")}</p>`:""}${P?`<p class="mg-hc">${esc(P.d||"")} ${magCred(P)}</p>`:""}
-    <div class="mg-body">${a.b.map(x=>magBlock(x,B)).join("")}</div>${(a.src||[]).length?`<details class="mg-src"><summary>읽은 곳 ${a.src.length}</summary><ol>${a.src.map(s=>`<li><a href="${esc(safeUrl(s.u))}" target="_blank" rel="noopener noreferrer">${esc(s.n)}</a></li>`).join("")}</ol></details>`:""}</article>
-    <footer class="mg-nav">${nb(pv,"앞 글","l")}${nb(nx,"다음 글","r")||`<button type="button" class="mg-nx r" data-mg="back" style="--c:#1c1917"><span><small>마지막 글이에요</small><b>차례로 돌아가기</b></span></button>`}</footer>`;
-  v.scrollTop=0; magScroll(); const rd=magReadGet(), L=rd[MAG.m]=rd[MAG.m]||[]; if(!L.includes(id)){ L.push(id); try{ localStorage.setItem(MAG_R,JSON.stringify(rd)); }catch(_){} } }
-function magBlock(x,B){ const ph=k=>B.photos[k]||{}, lk=(u,t)=>/^https?:/.test(u||"")?`<a class="mg-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`:"";
-  if(typeof x==="string") return x.startsWith("## ")?`<h2>${magT(x.slice(3))}</h2>`:x.startsWith("> ")?`<blockquote>${magT(x.slice(2))}</blockquote>`:`<p>${magT(x)}</p>`;
+const magPosAll=()=>{ try{ return JSON.parse(localStorage.getItem(MAG_P)||"{}")||{}; }catch(_){ return {}; } };
+const magCred=p=>p?`<span class="mg-cr">${p.p?`<a href="${esc(safeUrl(p.p))}" target="_blank" rel="noopener noreferrer">${esc(p.a||"")}${p.l?` · ${esc(p.l)}`:""}</a>`:esc(p.a||"")}</span>`:"";
+const magFill=p=>p&&magImg(p)?`<img src="${esc(magImg(p))}" alt="${esc(p.d||"")}" decoding="async" style="object-position:${esc(p.pos||"50% 35%")}">`:"";
+const magPic=(p,cls)=>`<img src="${esc(magImg(p))}" alt="${esc(p.d||"")}" class="${cls||""}" decoding="async" data-zoom style="--r:${+p.r||1.5}">`;
+const magTi=t=>esc(t).replace(/([」』])(?=[가-힣])/g,"$1&#8288;");   // 「완벽해!」가 — 묶음표와 토씨가 줄에서 갈라지지 않게
+const magCol=a=>/^#[0-9a-f]{6}$/i.test(a.c||"")?a.c:(MAG_SEC[a.sec]||MAG_SEC.sp)[1];
+async function magOpen(m,id){ if(!magCan()) return toast("매거진은 강의록을 볼 수 있는 원우께 열려 있어요"); actHit("mag"); let v=$("#magview");
+  if(!v){ v=document.createElement("div"); v.id="magview"; v.className="magview"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","매거진 월간 수신"); v.tabIndex=-1;
+    v.innerHTML=`<div class="mg-bar"><button type="button" class="mg-b" data-mg="close"><b aria-hidden="true">‹</b>닫기</button><span class="mg-bt"></span><button type="button" class="mg-tb" data-mg="toc">차례</button><button type="button" class="mg-fs" data-mg="fs" title="글자 크기 바꾸기" aria-label="글자 크기 바꾸기">가<b>가</b></button></div>
+      <div class="mg-stage"></div><div class="mg-ms" aria-hidden="true" inert></div>
+      <div class="mg-ft"><i class="mg-pg" aria-hidden="true"></i><button type="button" data-mg="prev"><b aria-hidden="true">‹</b>앞 장</button><span class="mg-no" role="status"></span><button type="button" data-mg="next">다음 장<b aria-hidden="true">›</b></button></div>`;
+    document.body.appendChild(v); document.documentElement.classList.add("lecopen"); ovPush(); MAG.deep=false;
+    v.addEventListener("click",magClick); magTouch(v.querySelector(".mg-stage")); addEventListener("keydown",magKey,true); addEventListener("resize",magResize); document.fonts?.addEventListener?.("loadingdone",magFonts);
+    v.addEventListener("focusin",magFocus); v.addEventListener("scroll",e=>{ e.target.scrollLeft=0; e.target.scrollTop=0; },true);
+    v.addEventListener("error",e=>{ const t=e.target, n=+t.dataset.re||0; if(t.tagName!=="IMG"||!t.getAttribute("src")) return; t.classList.add("mg-noimg"); if(n>2) return; t.dataset.re=n+1; setTimeout(()=>{ if(t.isConnected) t.src=t.src; },[1500,5000,15000][n]); },true);   // 사진이 안 오면 조금 있다 다시(세 번까지)
+    v.addEventListener("load",e=>{ if(e.target.tagName==="IMG") e.target.classList.remove("mg-noimg"); },true); }
+  MAG.m=m; MAG.S=null; MAG.N=null; MAG.el=null; MAG.ret=null; v.dataset.fs=(()=>{ try{ return localStorage.getItem(MAG_F)||"1"; }catch(_){ return "1"; } })(); const sg=v.querySelector(".mg-stage"); v.classList.add("wait");
+  if(!MAG.body[m]){ sg.innerHTML=`<p class="mg-wait">${magIss(m)}를 펼치는 중…</p>`; v.focus();
+    try{ const r=await brdCall("mag",{m},{ask:true}); MAG.body[m]=r.body; }catch(err){ if(v.isConnected&&MAG.m===m) sg.innerHTML=`<p class="mg-wait">${esc(err.message)}<br><button type="button" data-mg="again">다시 해 보기</button></p>`; return; } }
+  if(!v.isConnected||MAG.m!==m) return; const rd=magReadGet(); if(!rd[m]){ rd[m]=[]; try{ localStorage.setItem(MAG_R,JSON.stringify(rd)); }catch(_){} }
+  const B=MAG.body[m]; MAG.S=[{k:"cover",id:"cover"},{k:"toc",id:"toc"},...B.arts.map((a,i)=>({k:"art",id:a.id,a,i})),{k:"colo",id:"colo"}]; v.classList.remove("wait"); magGeo();
+  const p=id?{s:id,c:-1}:magPosAll()[m], si=Math.max(0,MAG.S.findIndex(x=>x.id===p?.s)); magShow(si,p&&si?p.c:-1); magCount(); v.focus({preventScroll:true}); }
+function magClose(){ const v=$("#magview"); if(!v) return; v.remove(); document.documentElement.classList.remove("lecopen"); removeEventListener("keydown",magKey,true); removeEventListener("resize",magResize); document.fonts?.removeEventListener?.("loadingdone",magFonts); MAG.ct=(MAG.ct||0)+1; MAG.tn=null; MAG.el=null; MAG.S=null; MAG.deep=false; magPaint(); }
+function magBack(){ if(MAG.skip){ MAG.skip=false; return; } if($(".mg-zoom")) return $(".mg-zoom").remove(); if(MAG.deep&&MAG.S?.[MAG.si]?.k==="art"){ MAG.deep=false; magToc(); return; } magClose(); }   // 크게 본 사진 → 글 → 차례 → 닫기
+const magNav=()=>OV_N>0?history.back():magBack();   // Esc도 휴대폰 뒤로가기와 같은 길(기록 칸을 하나씩 씀)
+const magDeep=()=>{ if(!MAG.deep&&MAG.S?.[MAG.si]?.k==="art"){ MAG.deep=true; ovPush(); } };   // 글로 들어간 누름마다 뒤로 갈 칸 하나(손을 댄 순간에만 부를 것)
+function magToc(){ const s=MAG.S?.[MAG.si]; if(!s||s.k==="toc") return; if(s.k==="art") MAG.ret=magHere(); magFlip(1,0); }
+// 쪽 크기: 두 쪽 펼침은 폭 720 넘고 너무 길쭉하지 않은 화면. 피씨에서 한 쪽이 지나치게 넓어지지 않게 높이에 맞춰 묶음
+function magGeo(){ const v=$("#magview"), sg=v.querySelector(".mg-stage"); sg.style.width=""; const W=v.clientWidth, H=sg.clientHeight, per=W>=720&&W/H>=.9?2:1, V=per===2?Math.min(W,Math.round(H*1.9))&~1:W, P=V/per;
+  const mx=Math.round(P<560?Math.max(20,P*.058):Math.max(44,(P-660)/2)), mt=P<560?24:42, mb=P<560?14:26, ch=H-mt-mb; sg.style.width=V+"px"; v.classList.toggle("sp",per===2); v.classList.toggle("sg",per===1); v.classList.toggle("nar",P<560);
+  for(const [k,x] of Object.entries({"--V":V,"--P":P,"--H":H,"--mx":mx,"--mt":mt,"--cw":P-2*mx,"--ch":ch})) v.style.setProperty(k,x+"px");
+  MAG.geo={per,V,P,H,mx,key:[V,H,per,v.dataset.fs].join()}; return MAG.geo; }
+// 마디 하나의 글
+function magSec(i){ const B=MAG.body[MAG.m], s=MAG.S[i], A=B.arts, vi=B.virtue||{}, c=B.cover;
+  if(s.k==="cover"){ const P=B.photos[c.ph]||{}; return [`--cb:${/^#[0-9a-f]{6}$/i.test(c.bg||"")?c.bg:"#1a1420"}`,"",`<div class="mg-ld"><section class="mg-cover"><img src="${esc(magImg(P))}" alt="${esc(P.d||"")}" style="object-position:${esc(P.pos||"50% 30%")}"><div class="mg-cin"><div class="mg-mast"><span class="mg-mn"><small>월간</small>수신</span><span class="mg-mi">${+MAG.m.slice(0,4)}년<b>${+MAG.m.slice(5)}월</b></span></div>
+    <div class="mg-cb" data-fit><p class="mg-ck">이달의 덕목 ${esc(vi.v||"")}</p><h1>${esc(c.t)}</h1><p class="mg-cs">${esc(c.s||"")}</p><ul class="mg-cl">${(c.lines||[]).map(l=>A.some(x=>x.id===l[1])?`<li><button type="button" data-art="${esc(l[1])}">${magTi(l[0])}</button></li>`:"").join("")}</ul></div></div>${magCred(P)}</section></div>`]; }
+  if(s.k==="toc"){ const rd=new Set(magReadGet()[MAG.m]||[]), min=A.reduce((a,x)=>a+(x.min||3),0); return ["","",`<div class="mg-ld"><section class="mg-vir"><div data-fit><b lang="zh-Hant">${esc(vi.hj||"")}</b><div><small>이달의 덕목</small><strong>${esc(vi.v||"")}</strong><p>${esc(vi.id||"")}. ${esc(vi.mean||"")}</p></div></div></section></div>
+    <div class="mg-fl"><div class="mg-body toc"><h2 class="mg-toch">차례<small>글 ${A.length}편, 모두 읽으면 약 ${min}분</small></h2>${B.parts.map(p=>{ const L=p.n.map(id=>A.find(x=>x.id===id)).filter(Boolean); if(!L.length) return ""; const r=(x)=>{ const q=B.photos[x.ph]; return `<button type="button" class="mg-row" data-art="${esc(x.id)}"><span class="mg-rp">${q?magFill({...q,d:""}):`<b>${esc((x.big||x.t).slice(0,1))}</b>`}</span><span class="mg-rt"><b>${magTi(x.t)}</b><small>${esc(x.k)}${rd.has(x.id)?` <u>읽었어요</u>`:""}</small></span><em data-pg="${esc(x.id)}"></em></button>`; };
+      return `<section class="mg-tp" style="--c:${MAG_SEC[L[0].sec][1]}"><div class="mg-th"><h3>${esc(p.t)}</h3>${r(L[0])}</div>${L.slice(1).map(r).join("")}</section>`; }).join("")}
+    ${(B.locked||[]).length?`<p class="mg-lock">🔒 이 호에는 ${B.locked.map(d=>{ const x=/(\d{4})\.(\d\d)\.(\d\d)/.exec(d); return x?`${+x[2]}월 ${+x[3]}일`:esc(d); }).join(", ")} 모임의 강의를 다시 읽는 글이 더 있어요. 그 모임에 참석하신 원우께 보여요.</p>`:""}</div><i class="mg-end"></i></div>${magTease(i)}`]; }
+  if(s.k==="colo") return ["","",`<div class="mg-ld"><section class="mg-colo"><div data-fit><b>월간 수신</b><p>${esc(B.colophon||"")}</p><p>修身齊道後學會(수신제도후학회) 원우들끼리 보는 매거진이에요. 밖으로 옮기지 말아 주세요.</p><button type="button" data-mg="toc">차례로 돌아가기</button></div></section></div>`];
+  const a=s.a, P=B.photos[a.ph], ok=P&&magImg(P), part=B.parts.find(p=>p.n.filter(id=>A.some(x=>x.id===id))[0]===a.id), ly=/^(full|split|type|frame|tate|over|quiet)$/.test(a.lay||"")?a.lay:P?MAG_LY[s.i%5]:"type", big=a.big||"";
+  return [`--c:${magCol(a)}`,a.night?"night":"",`<div class="mg-ld ly-${ly}"><header class="mg-hd">${ly==="type"&&big?`<span class="mg-big" aria-hidden="true" style="--n:${[...big].reduce((n,x)=>n+(/[.,:]/.test(x)?.24:/[0-9a-z]/i.test(x)?.5:.92),0).toFixed(2)}">${esc(big)}</span>`:""}${ok?`<figure class="mg-hp${P.fit==="contain"?" ft":""}">${magFill(P)}</figure>`:""}<div class="mg-ht" data-fit><span class="mg-k">${esc(a.k)}</span><h1>${magTi(a.t)}</h1><p>${esc(a.s||"")}</p></div></header></div>
+    <div class="mg-fl"><div class="mg-body ly-${ly}">${ok?`<p class="mg-hc">${esc(P.d||"")} ${magCred(P)}</p>`:""}${part?`<p class="mg-pi"><b>${esc(part.t)}</b> ${esc(part.s||"")}</p>`:""}${ly==="tate"?`<p class="mg-sub">${esc(a.s||"")}</p>`:""}${(()=>{ let f=1; return a.b.map(x=>{ const d=f&&typeof x==="string"&&/^[가-힣]/.test(x); f=0; return magBlock(x,B,d?"drop":""); }).join(""); })()}${(a.src||[]).length?`<section class="mg-src"><h3>읽은 곳</h3><p>${a.src.map(x=>`<a href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener noreferrer">${esc(x.n)}</a>`).join(" / ")}</p></section>`:""}</div><i class="mg-end"></i></div>${magTease(i)}`]; }
+// 펼침에서 오른쪽이 비면 다음 글을 미리 보여 주는 면
+function magTease(i){ const B=MAG.body[MAG.m], n=MAG.S[i+1]; if(!n||n.k!=="art") return `<div class="mg-tz" hidden><section class="mg-nx plain"></section></div>`; return `<div class="mg-tz" hidden><button type="button" class="mg-nx" data-art="${esc(n.id)}" style="--c:${magCol(n.a)}">${magFill(B.photos[n.a.ph])}<span><small>다음 글</small><b>${magTi(n.a.t)}</b></span></button></div>`; }
+function magMake(i,bare){ const [st,cls,h]=magSec(i), e=document.createElement("div"); e.className="mg-v k-"+MAG.S[i].k+(cls?" "+cls:""); e.style.cssText=st; e.innerHTML=`<div class="mg-st">${bare?h.replace(/<img src="[^"]*"/g,"<img"):h}</div>`; return e; }
+// 쪽 나누기: 머리 면 다음부터 단을 쪽 너비로 늘어놓고, 끝 표시(.mg-end)가 선 단까지 셈
+function magLay(e,i){ const g=MAG.geo, st=e.firstElementChild, q=s=>st.querySelector(":scope>"+s), ld=q(".mg-ld"), fl=q(".mg-fl"), tz=q(".mg-tz"), lp=ld?(g.per===2&&MAG.S[i].k!=="toc"?2:1):0; let t=lp;
+  if(ld) ld.style.width=lp*g.P+"px"; if(fl){ fl.style.left=lp*g.P+g.mx+"px"; let best=null, now=null; for(const z of MAG_Z){ now=z; const r=magFull(fl,z); if(!best||r.bad<best.bad-.03) best={...r,z}; if(r.bad<.12) break; } t+=(best.z===now?best:magFull(fl,best.z)).n; }
+  if(tz){ tz.hidden=!(g.per===2&&t%2); if(!tz.hidden){ tz.style.left=t*g.P+"px"; t++; } } e._n=t; e._lp=lp; return t; }
+const MAG_Z=[[1,1],[.88,1],[.76,1],[1.14,1],[1,.965],[.88,.965],[1,1.03],[.76,.965],[.64,1],[1.14,1.03]];
+// 쪽이 고르게 차도록 사진 크기(--iz)와 줄 사이(--lz)를 조금씩 바꿔 봄 — 쪽마다 글·사진이 어디까지 찼는지 셈(bad: 거의 빈 쪽 1, 큰 사진이 밀려 반쯤 빈 쪽은 모자란 만큼)
+function magFull(fl,z){ const g=MAG.geo, U=[]; fl.style.setProperty("--iz",z[0]); fl.style.setProperty("--lz",z[1]); magKeep(fl); const b=fl.getBoundingClientRect(), n=Math.max(0,Math.floor((fl.lastElementChild.getBoundingClientRect().left-b.left)/g.P+.05))+1;
+  fl.querySelectorAll("p,h2,h3,li,img,dd,small,blockquote,.mg-br,.mg-row").forEach(x=>{ for(const r of x.getClientRects()){ if(r.height<2) continue; const p=Math.floor((r.left-b.left+g.mx+1)/g.P); U[p]=Math.max(U[p]||0,r.bottom-b.top); } }); let bad=0; for(let p=0;p<n;p++){ const u=(U[p]||0)/b.height; bad+=u<.24?1:p<n-1?Math.max(0,.72-u):0; } return {n,bad}; }
+// 소제목이 쪽 끝에 홀로 남지 않게 — 사파리는 break-after:avoid 를 듣지 않아, 다음 덩어리가 다른 쪽이면 소제목(.mg-brk)부터 새 쪽으로
+function magKeep(fl){ fl.querySelectorAll(".mg-brk").forEach(x=>x.classList.remove("mg-brk")); const P=MAG.geo.P, H=[...fl.querySelectorAll(".mg-body>h2,.mg-steps>h3,.mg-box>h3,.mg-ask>h3,.mg-src>h3,.mg-read>h3")].reverse();
+  for(let k=0;k<3;k++){ let ch=false; for(const h of H){ const nx=h.nextElementSibling, a=h.getClientRects()[0], c=nx&&(nx.querySelector("li,h3,p")||nx).getClientRects()[0]; if(!a||!c||c.left-a.left<P*.5) continue; const top=h.matches("h2")||h.previousElementSibling?h:h.parentElement; if(top.classList.contains("mg-brk")) continue; if(h.matches("h2")) nx.classList.remove("mg-brk"); top.classList.add("mg-brk"); ch=true; } if(!ch) break; } }
+const magAt=(e,vi)=>{ e._vi=vi; e.firstElementChild.style.transform=`translateX(${-vi*MAG.geo.V}px)`; };
+function magFit(e){ e.querySelectorAll("[data-fit]").forEach(x=>{ const box=x.closest(".mg-hd,.mg-cover,.mg-vir,.mg-colo"); let k=1; const over=()=>{ const r=x.getBoundingClientRect(), b=box.getBoundingClientRect(), up=box.querySelector(".mg-mast,.mg-big")?.getBoundingClientRect(); return r.bottom>b.bottom+1||r.top<(up&&up.bottom<b.bottom?up.bottom:b.top)-1||x.scrollWidth>x.clientWidth+2||x.scrollHeight>x.clientHeight+2; }; while(k>.5&&over()){ k-=.06; x.style.setProperty("--k",k.toFixed(2)); } }); }
+const magViews=e=>Math.ceil(e._n/MAG.geo.per);
+// 지금 자리(글 번호 + 쪽 안의 첫 덩어리) — 글자 크기·화면을 돌려도, 닫았다 열어도 그 자리로
+const magKids=e=>[...e.querySelectorAll(".mg-body>*")];
+const magPageOf=(e,x)=>Math.floor((x.getBoundingClientRect().left-e.firstElementChild.getBoundingClientRect().left)/MAG.geo.P+.02);
+function magHere(){ const e=MAG.el, s=MAG.S[MAG.si], p0=e._vi*MAG.geo.per; if(p0<e._lp) return {s:s.id,c:-1}; const K=magKids(e); let c=K.findIndex(x=>magPageOf(e,x)>=p0); return {s:s.id,c:c<0?K.length-1:c}; }
+function magShow(si,c){ const sg=$("#magview .mg-stage"); MAG.tn=null; sg.innerHTML=""; const e=magMake(si); sg.appendChild(e); magLay(e,si); magFit(e); let vi=0; if(c>=0){ const k=magKids(e)[c]; if(k) vi=Math.floor(magPageOf(e,k)/MAG.geo.per); } magAt(e,Math.min(vi,magViews(e)-1)); MAG.el=e; MAG.si=si; magAfter(); }
+function magResize(){ clearTimeout(MAG.rz); MAG.rz=setTimeout(()=>magRelay(),160); }
+function magRelay(force){ if(!$("#magview")||!MAG.S||!MAG.el) return; const k=MAG.geo.key; MAG.tn?.end?.(); const h=magHere(); magGeo(); if(!force&&k===MAG.geo.key) return; magShow(MAG.si,h.c); magCount(); }
+function magFonts(){ clearTimeout(MAG.fn); MAG.fn=setTimeout(()=>{ if(!MAG.el||!MAG.S) return; if(MAG.tn) return magFonts(); const e=MAG.el, n=e._n; const h=magHere(); if(magLay(e,MAG.si)!==n) magShow(MAG.si,h.c); magCount(); },350); }   // 명조가 늦게 오면 줄이 달라짐 → 다시 셈
+async function magCount(){ const v=$("#magview"), ms=v?.querySelector(".mg-ms"); if(!ms||!MAG.S) return; const t=MAG.ct=(MAG.ct||0)+1, N=[]; let t0=performance.now();
+  for(let i=0;i<MAG.S.length;i++){ const e=magMake(i,1); ms.replaceChildren(e); N[i]=magLay(e,i); if(performance.now()-t0>14){ await new Promise(r=>setTimeout(r,0)); if(t!==MAG.ct||!v.isConnected) return; t0=performance.now(); } }
+  ms.replaceChildren(); let o=0; MAG.N=N.map(n=>{ const x=o; o+=n; return x; }); MAG.tot=o; magNums(v); magFoot(); }
+function magNums(r){ if(MAG.N) r.querySelectorAll("[data-pg]").forEach(x=>{ const i=MAG.S.findIndex(s=>s.id===x.dataset.pg); if(i>=0) x.textContent=MAG.N[i]+1; }); }
+function magFoot(){ const v=$("#magview"); if(!v||!MAG.S) return; const g=MAG.geo, s=MAG.S[MAG.si], e=MAG.el, no=v.querySelector(".mg-no"), last=MAG.si===MAG.S.length-1&&e._vi>=magViews(e)-1;
+  v.querySelector(".mg-bt").textContent=s.k==="art"?MAG_SEC[s.a.sec][0]:`월간 수신 ${magIss(MAG.m)}`; v.classList.toggle("night",!!s.a?.night);
+  const tb=v.querySelector(".mg-tb"); tb.dataset.mg=s.k==="toc"&&MAG.ret?"ret":"toc"; tb.textContent=s.k==="toc"&&MAG.ret?"읽던 곳":"차례"; tb.style.visibility=s.k==="toc"&&!MAG.ret?"hidden":"";
+  v.querySelector('[data-mg="prev"]').style.visibility=MAG.si||e._vi?"":"hidden"; v.querySelector('[data-mg="next"]').style.visibility=last?"hidden":"";
+  if(MAG.N){ const p=MAG.N[MAG.si]+e._vi*g.per+1; no.textContent=`${p}${g.per===2?`–${p+1}`:""} / ${MAG.tot}쪽`; v.querySelector(".mg-pg").style.transform=`scaleX(${Math.min(1,(p+g.per-1)/MAG.tot)})`; } else no.textContent=""; }
+function magAfter(){ const e=MAG.el, s=MAG.S[MAG.si], v=$("#magview"); magNums(v); magFoot(); const P=magPosAll(); P[MAG.m]=magHere(); try{ localStorage.setItem(MAG_P,JSON.stringify(P)); }catch(_){}
+  if(s.k==="art") setTimeout(()=>{ try{ if(MAG.S) magRdMark(); }catch(_){} },0);
+  if(s.k==="art"&&e._vi>=magViews(e)-1){ const rd=magReadGet(), L=rd[MAG.m]=rd[MAG.m]||[]; if(!L.includes(s.id)){ L.push(s.id); try{ localStorage.setItem(MAG_R,JSON.stringify(rd)); }catch(_){} } }   // 끝까지 넘긴 글 = 읽은 글
+  const n=MAG.S[MAG.si+1]?.a, q=n&&MAG.body[MAG.m].photos[n.ph]; if(q&&magImg(q)){ const im=new Image(); im.src=magImg(q); } }   // 다음 글 큰 사진 미리 받기
+// ── 넘기기: 아래 깔린 면(뒤쪽) + 접히는 면(앞쪽) + 넘어가는 종이 뒷면(펼침이면 다음 펼침의 왼쪽, 한 쪽이면 빈 종이). p 0 = 앞쪽이 덮임, 1 = 다 넘어감
+function magPrep(si,vi){ if(MAG.tn||!MAG.el) return null; const g=MAG.geo, sg=$("#magview .mg-stage"), cur=MAG.el; let to; if(si===MAG.si){ to=cur.cloneNode(true); to._n=cur._n; to._lp=cur._lp; sg.appendChild(to); } else { to=magMake(si); sg.appendChild(to); magLay(to,si); magFit(to); magNums(to); }
+  if(vi==="last") vi=magViews(to)-1; magAt(to,vi); const d=si>MAG.si||(si===MAG.si&&vi>cur._vi)?1:-1, lo=d>0?to:cur, up=d>0?cur:to, fl=document.createElement("div"); fl.className="mg-flap"; fl.style.setProperty("--pp",getComputedStyle(up).getPropertyValue("--pp")); if(g.per===2) fl.appendChild(lo.cloneNode(true)); const sh=document.createElement("i"); sh.className="mg-shade"; const ed=document.createElement("i"); ed.className="mg-crease"; fl.appendChild(ed);
+  lo.style.zIndex=1; sh.style.zIndex=2; up.style.zIndex=3; fl.style.zIndex=6; sg.append(sh,fl); const T={si,vi,d,cur,to,lo,up,fl,sh,ed,p:d>0?0:1}; MAG.tn=T; magP(T,T.p); return T; }
+function magP(T,p){ const g=MAG.geo, S=g.V-g.P, f=g.P*(1-p), e=g.P-2*g.P*p, w=g.P*p; T.p=p; T.up.style.clipPath=`inset(0 ${g.V-S-f}px 0 0)`; T.fl.style.transform=`translateX(${S+e}px)`; T.fl.style.clipPath=`inset(0 ${g.V-w}px 0 0)`; T.ed.style.width=w+"px"; const k=Math.sin(Math.PI*Math.min(1,Math.max(0,p))); T.sh.style.transform=`translateX(${S+f}px)`; T.sh.style.opacity=k.toFixed(3); T.ed.style.opacity=(g.per===1?1:Math.min(1,k*1.2)).toFixed(3); }
+function magEnd(T,ok){ if(MAG.tn!==T) return; MAG.tn=null; cancelAnimationFrame(T.raf); T.fl.remove(); T.sh.remove(); const keep=ok?T.to:T.cur, drop=ok?T.cur:T.to; drop.remove(); keep.style.zIndex=""; keep.style.clipPath=""; if(ok){ MAG.el=keep; MAG.si=T.si; magAfter(); } }
+function magRun(T,ok){ const a=T.p, b=(T.d>0)===ok?1:0, ms=Math.max(120,(MAG.geo.per===2?560:420)*Math.abs(b-a)), t0=performance.now(); T.end=()=>magEnd(T,ok); if(document.hidden||matchMedia("(prefers-reduced-motion:reduce)").matches) return T.end();
+  const step=t=>{ if(MAG.tn!==T) return; const x=Math.min(1,(t-t0)/ms), y=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; magP(T,a+(b-a)*y); if(x<1) T.raf=requestAnimationFrame(step); else T.end(); }; T.raf=requestAnimationFrame(step); clearTimeout(MAG.gd); MAG.gd=setTimeout(()=>T.end(),ms+700); }
+function magFlip(si,vi){ MAG.tn?.end?.(); const T=magPrep(si,vi); if(T) magRun(T,true); }
+function magWhere(d){ const e=MAG.el; if(!e) return null; const vi=e._vi+d; if(vi>=0&&vi<magViews(e)) return [MAG.si,vi]; const si=MAG.si+d; return si<0||si>=MAG.S.length?null:[si,d>0?0:"last"]; }
+function magTurn(d){ MAG.tn?.end?.(); const w=magWhere(d); if(!w) return; magFlip(...w); if(MAG.S[w[0]].k==="art"&&!MAG.deep){ MAG.deep=true; ovPush(); } }
+function magJump(id){ const i=MAG.S.findIndex(s=>s.id===id); if(i<0) return; MAG.tn?.end?.(); if(i!==MAG.si) magFlip(i,0); if(!MAG.deep){ MAG.deep=true; ovPush(); } }
+// 손가락·마우스로 끌기, 바퀴
+function magTouch(sg){ let D=null, wt=0, wl=0; const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+  sg.addEventListener("pointerdown",e=>{ MAG.drag=false; if(e.button||!e.isPrimary||!MAG.el||(ios&&e.clientX<28)) { D=null; return; } D={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,T:null}; });
+  sg.addEventListener("pointermove",e=>{ if(!D||e.pointerId!==D.id) return; const dx=e.clientX-D.x, dy=e.clientY-D.y;
+    if(!D.T){ if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)) return; MAG.tn?.end?.(); MAG.drag=true; D.dir=dx<0?1:-1; const w=magWhere(D.dir); if(!w){ D=null; return; } D.T=magPrep(...w); D.x=e.clientX; try{ sg.setPointerCapture(e.pointerId); }catch(_){} if(!D.T){ D=null; return; } return; }
+    const q=Math.max(0,Math.min(1,-dx*D.dir/(MAG.geo.P*.95))); D.v=(e.clientX-(D.lx??e.clientX))/Math.max(1,e.timeStamp-(D.lt||e.timeStamp)); D.lx=e.clientX; D.lt=e.timeStamp; if(MAG.tn===D.T) magP(D.T,D.dir>0?q:1-q); });
+  const up=e=>{ if(!D||e.pointerId!==D.id) return; const q=D; D=null; if(!q.T||MAG.tn!==q.T) return; const go=q.dir>0?q.T.p:1-q.T.p, fast=-(q.v||0)*q.dir>.25, ok=e.type==="pointerup"&&(go>.28||fast||(performance.now()-q.t<260&&go>.06)); magRun(q.T,ok); if(ok&&MAG.S[q.T.si].k==="art"&&!MAG.deep){ MAG.deep=true; ovPush(); } setTimeout(()=>{ MAG.drag=false; },60); };
+  sg.addEventListener("pointerup",up); sg.addEventListener("pointercancel",up); sg.addEventListener("dragstart",e=>e.preventDefault());
+  sg.addEventListener("wheel",e=>{ if(e.ctrlKey) return; e.preventDefault(); const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY, n=performance.now(), gap=n-wl; wl=n; if(Math.abs(d)<12||(n-wt<1400&&gap<140)||n-wt<480) return; wt=n; magTurn(d>0?1:-1); },{passive:false}); }
+function magFocus(e){ const el=MAG.el; if(!el||MAG.tn||!el.contains(e.target)||!e.target.matches(":focus-visible")) return; const vi=Math.floor(magPageOf(el,e.target)/MAG.geo.per); if(vi!==el._vi&&vi>=0&&vi<magViews(el)){ magAt(el,vi); magAfter(); } }   // Tab 으로 옮기면 그 쪽으로
+function magBlock(x,B,cls){ const ph=k=>B.photos[k]||{}, lk=(u,t)=>/^https?:/.test(u||"")?`<a class="mg-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`:"";
+  if(typeof x==="string") return x.startsWith("## ")?`<h2>${magT(x.slice(3))}</h2>`:x.startsWith("> ")?`<blockquote>${magT(x.slice(2))}</blockquote>`:`<p${cls?` class="${cls}"`:""}>${magT(x)}</p>`;
   const it=x.it||[], tt=x.t?`<h3>${esc(x.t)}</h3>`:"";
   switch(x.b){
-    case "img": { const p=ph(x.ph); return magImg(p)?`<figure class="mg-fig ${x.w==="full"?"full":""}"><img src="${esc(magImg(p))}" alt="${esc(p.d||"")}" loading="lazy" decoding="async" data-zoom><figcaption>${esc(x.c||p.d||"")} ${magCred(p)}</figcaption></figure>`:""; }
-    case "gal": return `<div class="mg-gal" tabindex="0" role="group" aria-label="사진 ${x.ph.length}장 — 옆으로 넘겨 보세요">${x.ph.map((k,i)=>{ const p=ph(k); return `<figure class="mg-gi"><img src="${esc(magImg(p))}" alt="${esc(p.d||"")}" loading="lazy" decoding="async" data-zoom><figcaption><b>${i+1}/${x.ph.length}</b> ${esc(p.d||"")} ${magCred(p)}</figcaption></figure>`; }).join("")}</div>${x.c?`<p class="mg-gc">${esc(x.c)}</p>`:""}`;
+    case "img": { const p=ph(x.ph); return magImg(p)?`<figure class="mg-fig ${x.w==="full"?"full":""}">${magPic(p)}<figcaption>${esc(x.c||p.d||"")} ${magCred(p)}</figcaption></figure>`:""; }
+    case "gal": return `<div class="mg-gal">${x.ph.map(k=>{ const p=ph(k); return magImg(p)?`<figure class="mg-gi">${magPic(p)}<figcaption>${esc(p.d||"")} ${magCred(p)}</figcaption></figure>`:""; }).join("")}${x.c?`<p class="mg-gc">${esc(x.c)}</p>`:""}</div>`;
     case "nums": return `<dl class="mg-nums">${it.map(n=>`<div><dt style="--n:${[...String(n[0])].reduce((a,c)=>a+(/[가-힣%]/.test(c)?.95:/[\s.,]/.test(c)?.28:.56),0).toFixed(2)}">${esc(n[0])}</dt><dd>${esc(n[1])}</dd></div>`).join("")}</dl>`;
     case "bars": { const mx=Math.max(...it.map(n=>+n[1]),1e-9); return `<figure class="mg-bars">${tt}${it.map((n,i)=>`<div class="mg-br"><span>${esc(n[0])}</span><i><u style="width:${Math.max(1.5,+n[1]/mx*100).toFixed(1)}%"></u></i><b>${(+n[1]).toLocaleString()}${esc(x.u||"")}</b></div>`).join("")}<figcaption>${esc(x.n||"")}</figcaption></figure>`; }
     case "time": return `<ol class="mg-time">${it.map(n=>`<li><time>${esc(n[0])}</time><b>${esc(n[1])}</b><p>${magT(n[2])}</p></li>`).join("")}</ol>`;
-    case "cards": return `<div class="mg-cards">${it.map(n=>{ const p=n.ph&&ph(n.ph); return `<section>${p&&magImg(p)?`<figure><img src="${esc(magImg(p))}" alt="${esc(p.d||"")}" loading="lazy" decoding="async" data-zoom style="object-position:${esc(p.pos||"50% 35%")}">${magCred(p)}</figure>`:""}<div>${n.d?`<small>${esc(n.d)}</small>`:""}<h3>${esc(n.t)}</h3><p>${magT(n.s)}</p>${n.u?lk(n.u,n.src||"원문"):n.src?`<small>${esc(n.src)}</small>`:""}</div></section>`; }).join("")}</div>`;
+    case "cards": return `<div class="mg-cards">${it.map(n=>{ const p=n.ph&&ph(n.ph); return `<section>${p&&magImg(p)?`<figure>${magPic(p)}${magCred(p)}</figure>`:""}<div>${n.d?`<small>${esc(n.d)}</small>`:""}<h3>${esc(n.t)}</h3><p>${magT(n.s)}</p>${n.u?lk(n.u,n.src||"원문"):n.src?`<small>${esc(n.src)}</small>`:""}</div></section>`; }).join("")}</div>`;
     case "steps": return `<section class="mg-steps">${tt}<ol>${it.map((n,i)=>`<li><i>${i+1}</i><div><b>${esc(n[0])}</b>${n[2]?`<small>${esc(n[2])}</small>`:""}<p>${magT(n[1])}</p></div></li>`).join("")}</ol></section>`;
     case "vs": return `<div class="mg-vs">${it.map(n=>`<section><h3>${esc(n[0])}</h3><p>${magT(n[1])}</p></section>`).join("")}</div>`;
     case "quote": return `<figure class="mg-q"><blockquote>${esc(x.t)}</blockquote>${x.o?`<p lang="und">${esc(x.o)}</p>`:""}<figcaption>${esc(x.who||"")}</figcaption></figure>`;
@@ -11165,18 +11255,21 @@ function magBlock(x,B){ const ph=k=>B.photos[k]||{}, lk=(u,t)=>/^https?:/.test(u
     case "read": return it.map(n=>`<section class="mg-read"><small>${esc([n.j,n.d].filter(Boolean).join(" · "))}</small><h3>${esc(n.t)}</h3>${n.e?`<em lang="en">${esc(n.e)}</em>`:""}<p>${magT(n.s)}</p>${n.q?`<blockquote><b>${esc(n.q[1])}</b><span lang="en">${esc(n.q[0])}</span></blockquote>`:""}${n.w?`<p class="mg-w"><b>우리 도장에서는</b> ${magT(n.w)}</p>`:""}${lk(n.u,"원문")}</section>`).join("");
     case "cal": return `<ul class="mg-cal">${it.map(n=>{ const d=/^(\d{4})-(\d\d)-(\d\d)/.exec(n[0]); return `<li><time>${d?`<small>${+d[2]}월</small>${+d[3]}<i>${"일월화수목금토"[new Date(+d[1],d[2]-1,+d[3]).getDay()]}</i>`:esc(n[0])}</time><div><b>${esc(n[1])}</b><p>${esc(n[2])}</p>${lk(n[3],"알아보기")}</div></li>`; }).join("")}</ul>`;
     case "lec": return `<aside class="mg-lec"><h3>강의록 다시 펴기</h3>${it.map(n=>`<button type="button" data-mglec="${esc(n.id)}">${esc(n.t)} <span aria-hidden="true">›</span></button>`).join("")}</aside>`;
-    case "svg": { const g=(B.svg||{})[x.id]; return g?`<figure class="mg-fig mg-svg"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(g)}" alt="${esc(x.c||"도해")}" data-zoom><figcaption>${esc(x.c||"")} <span class="mg-cr">그림 수신록</span></figcaption></figure>`:""; }
+    case "svg": { const g=(B.svg||{})[x.id]; return g?`<figure class="mg-fig mg-svg"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(g)}" alt="${esc(x.c||"도해")}" data-zoom style="--r:${(m=>m?(m[1]/m[2]).toFixed(3):1.6)(/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(g))}"><figcaption>${esc(x.c||"")} <span class="mg-cr">그림 수신록</span></figcaption></figure>`:""; }
   } return ""; }
-function magClick(e){ const k=e.target.closest("[data-mg]")?.dataset.mg; if(k==="back"){ magNav(); return; }   // 단추도 휴대폰 뒤로가기와 같은 길(기록 칸을 하나씩 씀)
-  if(k==="again") return magOpen(MAG.m); if(k==="fs"){ const v=$("#magview"), n=String((+v.dataset.fs||1)%3+1); v.dataset.fs=n; try{ localStorage.setItem(MAG_F,n); }catch(_){} return; }
+function magClick(e){ if(MAG.drag){ MAG.drag=false; return; } const k=e.target.closest("[data-mg]")?.dataset.mg;
+  if(k==="close") return $(".mg-zoom")?magNav():magClose(); if(k==="again") return magOpen(MAG.m); if(!MAG.S) return; if(k==="toc") return magToc(); if(k==="prev") return magTurn(-1); if(k==="next") return magTurn(1);
+  if(k==="ret"){ const r=MAG.ret, i=MAG.S.findIndex(s=>s.id===r?.s); MAG.ret=null; if(i>=0){ magShow(i,r.c); magDeep(); } return; }
+  if(k==="fs"){ const v=$("#magview"), n=String((+v.dataset.fs||1)%3+1); v.dataset.fs=n; try{ localStorage.setItem(MAG_F,n); }catch(_){} magRelay(true); return; }
   const lc=e.target.closest("[data-mglec]"); if(lc) return magLec(lc.dataset.mglec,lc);
-  const a=e.target.closest("[data-art]"); if(a){ if(!MAG.id) ovPush(); magArt(a.dataset.art); return; }
-  const z=e.target.closest("img[data-zoom]"); if(z){ const d=document.createElement("div"); d.className="mg-zoom"; d.innerHTML=`<img src="${esc(z.src)}" alt="${esc(z.alt)}"><p>${esc(z.alt)}</p>`; d.onclick=ev=>{ ev.stopPropagation(); magNav(); }; $("#magview").appendChild(d); ovPush(); } }
+  const a=e.target.closest("[data-art]"); if(a) return magJump(a.dataset.art); if(e.target.closest("a,button")) return;
+  const sg=e.target.closest(".mg-stage"); if(!sg) return; const b=sg.getBoundingClientRect(), x=(e.clientX-b.left)/b.width, z=e.target.closest("img[data-zoom]");
+  if(x>.76) return magTurn(1); if(x<.24) return magTurn(-1);   // 책장 가장자리를 누르면 넘어감
+  if(z){ const d=document.createElement("div"); d.className="mg-zoom"; d.innerHTML=`<img src="${esc(z.src)}" alt="${esc(z.alt)}"><p>${esc(z.alt)}</p>`; d.onclick=ev=>{ ev.stopPropagation(); magNav(); }; $("#magview").appendChild(d); ovPush(); } }
 async function magLec(id,b){ ovPush(); b.disabled=true;   // 글에서 바로 그 강의록으로 — 뒤로가기면 읽던 글로
-  try{ if(!LEC.items){ const r=await brdCall("lectures",{},{ask:true}); LEC.items=r.items||[]; LEC.locked=r.locked||[]; LEC.role=r.role||""; LEC.err=""; LEC.at=Date.now(); } if(!LEC.items.some(x=>x.id===id)) throw new Error("이 강의록은 지금 열 수 없어요"); lecOpen(id); }catch(err){ toast(err.message); } b.disabled=false; }
-function magKey(e){ if(!$("#magview")) return; if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); magNav(); } else if(MAG.id&&!$(".mg-zoom")&&(e.key==="ArrowRight"||e.key==="ArrowLeft")&&!e.target.closest?.(".mg-gal")){ const L=[...document.querySelectorAll(".mg-nav [data-art]")], b=L.find(x=>x.classList.contains(e.key==="ArrowRight"?"r":"l")); if(b){ e.preventDefault(); magArt(b.dataset.art); } } }
-let MAG_RAF=0;
-function magScroll(){ if(MAG_RAF) return; MAG_RAF=requestAnimationFrame(()=>{ MAG_RAF=0; const v=$("#magview"), b=v?.querySelector(".mg-pg"); if(!b) return; const h=v.scrollHeight-v.clientHeight; b.style.transform=`scaleX(${MAG.id&&h>0?Math.min(1,v.scrollTop/h):0})`; v.classList.toggle("down",v.scrollTop>80); }); }
+  try{ if(!LEC.items){ const r=await brdCall("lectures",{},{ask:true}); LEC.items=r.items||[]; LEC.locked=r.locked||[]; LEC.role=r.role||""; LEC.err=""; LEC.at=Date.now(); } if(!LEC.items.some(x=>x.id===id)) throw new Error("이 강의록은 지금 열 수 없어요"); lecOpen(id); }catch(err){ toast(err.message); if(OV_N>0){ MAG.skip=true; history.back(); } } b.disabled=false; }   // 못 열었으면 미리 남긴 기록 한 칸을 도로 씀
+function magKey(e){ if(!$("#magview")||$(".lecview")) return; if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); return magNav(); } if(!MAG.S||$(".mg-zoom")||e.metaKey||e.ctrlKey||e.altKey) return;
+  const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key]||(e.key===" "&&!e.target.closest?.("button,a")?(e.shiftKey?-1:1):0); if(d){ e.preventDefault(); e.stopPropagation(); if(!e.repeat||!MAG.tn) magTurn(d); } }
 
 // 강의록 그림 크게 보기(폰에서 글씨가 작은 도표용): 누르면 화면 가득 · 가로로 밀어 보기 · 다시 누르거나 Esc로 닫기
 function lecZoom(im){ const ov=document.createElement("div"); ov.className="leczoom"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","그림 크게 보기");
@@ -11256,15 +11349,16 @@ async function brdLoad(fresh,ask){ if(!BOARD_GW()||BRD.board==="lec") return; if
 // 표지가 없는 책은 책 찾기로 표지를 찾아 이 기기에 기억(seojae-gen.bkcov) — 한 번에 6권까지
 const BK_COV="seojae-gen.bkcov"; let BK_COV_BUSY=false;
 const bkCovMap=()=>{ try{ return JSON.parse(localStorage.getItem(BK_COV)||"{}")||{}; }catch(_){ return {}; } };
-async function bkCovFill(){ if(BK_COV_BUSY||BRD.board!=="book") return; const m=bkCovMap(), need=brdBooks().filter(b=>!b.img&&!(b.key in m)).slice(0,6); if(!need.length) return; BK_COV_BUSY=true;
+async function bkCovFill(){ if(BK_COV_BUSY||BRD.board!=="book") return; const m=bkCovMap(), need=brdBooks().filter(b=>!b.mag&&!b.img&&!(b.key in m)).slice(0,6); if(!need.length) return; BK_COV_BUSY=true;
   try{ for(const b of need){ let url=""; try{ const r=await apiGet("/api/books",{q:b.title+(b.author?" "+b.author.split(/[,·]/)[0]:"")}); const R=(r.results||[]).filter(x=>/^https?:\/\//.test(x.cover||"")), hit=R.find(x=>bkKey(x)===b.key)||R.find(x=>bkKey(x).includes(b.key))||R[0]; url=hit&&/^https?:\/\//.test(hit.cover||"")?String(hit.cover).replace(/^http:/,"https:"):""; }catch(_){ break; } m[b.key]=url; }
     try{ localStorage.setItem(BK_COV,JSON.stringify(m)); }catch(_){} }finally{ BK_COV_BUSY=false; } if(BRD.board==="book") brdPaint(); }
-function brdPaint(){ const b=$("#brdlist"); if(!b) return; setTimeout(brdBackPaint,0); const ht=$(".brdht"); if(ht&&brdJoined()&&brdAdmin()&&!ht.querySelector(".brdadmbtn")){ ht.insertAdjacentHTML("beforeend",`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()" title="관리자: 회원 등급·신고·가린 글">${SI("lock")}관리</button>`); setTimeout(brdAdminHello,400); } b.innerHTML=brdListHtml(); if(BRD.board==="book") setTimeout(bkCovFill,50); const m=$("#brdmore"); if(m) m.hidden=!BRD.more||!!BRD.book;
+function brdPaint(){ const b=$("#brdlist"); if(!b) return; setTimeout(brdBackPaint,0); const ht=$(".brdht"); if(ht&&brdJoined()&&brdAdmin()&&!ht.querySelector(".brdadmbtn")){ ht.insertAdjacentHTML("beforeend",`<button type="button" class="btn small ghost brdadmbtn" onclick="brdAdminOpen()" title="관리자: 회원 등급·신고·가린 글">${SI("lock")}관리</button>`); setTimeout(brdAdminHello,400); } b.innerHTML=brdListHtml(); if(BRD.board==="book"){ setTimeout(bkCovFill,50); if(!MAG.list&&Date.now()-(MAG.bt||0)>6e4){ MAG.bt=Date.now(); setTimeout(()=>magLoad(),60); } } const m=$("#brdmore"); if(m) m.hidden=!BRD.more||!!BRD.book;
   const o=BRD.open&&b.querySelector(`.brow[data-pid="${CSS.escape(BRD.open)}"] .bcmts`); if(o) brdCmts(BRD.open,o); }
 const brdFind=pid=>BRD.posts.find(x=>x.pid===pid)||BRD.reading.find(x=>x.pid===pid);
 document.addEventListener("click",async e=>{ const brd=e.target.closest(".brd"); if(!brd) return;
   const bk=e.target.closest("[data-book]"); if(bk){ if(BRD.book!==bk.dataset.book) ovPush(); BRD.book=bk.dataset.book; BRD.open=""; brdPaint(); $("#brdlist")?.scrollIntoView({block:"start",behavior:"smooth"}); return; }
   if(e.target.closest("[data-bookback]")){ BRD.book=""; BRD.open=""; brdPaint(); return; }
+  const mo=e.target.closest("[data-magopen]"); if(mo){ e.preventDefault(); magOpen(mo.dataset.magopen); return; }
   const mb=e.target.closest("[data-mybook]"); if(mb){ e.preventDefault(); bkAddMine(mb.dataset.mybook); return; }
   const row=e.target.closest(".brow"); if(!row) return; const pid=row.dataset.pid, p=brdFind(pid); if(!p) return;
   if(e.target.closest("[data-open]")){ if(!BRD.open) ovPush(); BRD.open=BRD.open===pid?"":pid; row.outerHTML=brdRowHtml(p); setTimeout(brdBackPaint,0); if(BRD.open){ const nr=$(`.brow[data-pid="${CSS.escape(pid)}"]`); brdCmts(pid,nr.querySelector(".bcmts")); } return; }
@@ -11556,7 +11650,7 @@ function bgmPick(){ try{ actHit("bgm"); }catch(_){}   // 악기 단추: 다른 �
 }
 // 「악기 그림을 누르면 곡이 바뀐다는 걸 모르는 분이 있어요」(팀장님 2026-12-08) → 단추에 테두리·곡 차례 점 셋, 처음 몇 번은 단추가 살짝 흔들리고 아래에 말풍선(눌러 보면 다시 안 뜸)
 const BGM_HINT="seojae-gen.bgmHint";
-function bgmHintShow(){ const k=$("#bgmpick"); if(!k||k.offsetParent===null) return; let n=0; try{ n=+localStorage.getItem(BGM_HINT)||0; }catch(_){} if(n>=3) return;
+function bgmHintShow(){ const k=$("#bgmpick"); if(!k||k.offsetParent===null||$("#magview,.lecview")) return; let n=0; try{ n=+localStorage.getItem(BGM_HINT)||0; }catch(_){} if(n>=3) return;
   try{ localStorage.setItem(BGM_HINT,String(n+1)); }catch(_){} if(document.querySelector(".newsview,.askview,#manview,#sbview")) return;
   k.classList.add("hinting"); const r=k.getBoundingClientRect(), b=document.createElement("div"); b.id="bgmhint"; b.className="bgmhint"; b.setAttribute("role","status");
   b.innerHTML=`<b>♪ 눌러서 음악을 바꿔요</b><span>피아노 1 → 첼로 → 피아노 2</span>`; b.onclick=()=>bgmPick();

@@ -162,7 +162,7 @@ def b_call(req):
                 "my": [x["r"] for x in B["reacts"] if me and x["pid"] == p["pid"] and x["uid"] == me["uid"]],
                 "nc": sum(1 for c in B["comments"] if c["pid"] == p["pid"]),
                 "cm": [{"cid": c["cid"], "nick": c["nick"], "role": B["users"].get(c["uid"], {}).get("role", ""), "text": c["text"], "at": c["at"], "author": c["uid"] == p["uid"], "demo": c["uid"].startswith("demo-"), "mine": bool(me and c["uid"] == me["uid"])} for c in B["comments"] if c["pid"] == p["pid"]] if a.get("cm") else None}
-        return {"ok": True, "result": {"posts": [view(p) for p in page], "more": len(P) > lim, "me": {"nick": me["nick"], "admin": me["admin"]} if me else None}}
+        return {"ok": True, "result": {"posts": [view(p) for p in page], "more": len(P) > lim, "me": {"nick": me["nick"], "admin": me["admin"], "lec": me["uid"] != "local-b"} if me else None}}
     if fn == "upsert":
         if not me["nick"]: return {"ok": False, "error": "먼저 별명을 정해 주세요"}
         if not str(a.get("body", "")).strip(): return {"ok": False, "error": "빈 글은 올리지 않아요"}
