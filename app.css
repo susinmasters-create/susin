@@ -5007,9 +5007,19 @@ html:has(#ebkview){scrollbar-gutter:auto}#ebkview{position:fixed;inset:0;z-index
 .mgb-k b{font:700 17px/1.2 var(--serif-ui,serif);letter-spacing:.02em}.mgb-k i{font:500 12px/1 var(--serif-ui,serif);opacity:.85}.mgb-k em{font-style:normal;font-weight:700}
 .mgb-k u{text-decoration:none;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:#ffd94a;color:#5a2408}
 .mgb-t{margin:10px 0 4px;font:700 clamp(20px,3vw,27px)/1.32 var(--serif-ui,serif);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance;text-shadow:0 1px 10px rgba(90,20,0,.35)}
-.mgb-s{font-size:13.5px;line-height:1.5;word-break:keep-all;text-shadow:0 1px 8px rgba(90,20,0,.45)}
+.mgb-s{margin-bottom:12px;font-size:13.5px;line-height:1.5;word-break:keep-all;text-shadow:0 1px 8px rgba(90,20,0,.45)}
 .mgb-go{margin-top:auto;padding:8px 14px;border-radius:99px;background:#fff;color:#8f2a12;font-size:13.5px;font-weight:700}.mgb-go small{font-weight:600}
-@media (min-width:601px){.mgb-ph img{object-position:50% var(--wy,19%)!important}}
+.mgb-l{display:none}
+/* 넓은 배너(2027-01-02 팀장님 「긴 배너들을 정렬해서 잘 보이게」): 아래 카드 칸(.grid — 290px·사이 26px)과 같은 선에 맞춰 두 칸(제목|그림)·세 칸(제목|이 호에서|그림). 그림 칸은 가로 5:세로 3쯤이라 얼굴이 잘리지 않음, 세로 자리는 표지마다 cover.ph.wy(없으면 38%) */
+#magban{container-type:inline-size}
+@container (min-width:606px){.magban{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px;min-height:212px;background:linear-gradient(105deg,#b02a16,#c63d18)}
+  .mgb-ph{position:relative;inset:auto;z-index:0;order:3;overflow:hidden;-webkit-mask-image:none;mask-image:none}.mgb-ph img{position:absolute;inset:0;object-position:50% var(--wy,38%)!important}
+  .mgb-in{width:auto;min-height:212px;padding:22px 0 22px 24px}.mgb-t{font-size:26px}}
+@container (min-width:922px){.magban{grid-template-columns:repeat(3,minmax(0,1fr))}.mgb-s{display:none}
+  .mgb-l{display:flex;flex-direction:column;justify-content:center;order:2;padding:18px 0 18px 24px;min-width:0;text-align:left}.mgb-l small{font-size:12px;font-weight:700;color:#ffd94a;padding-bottom:7px}
+  .mgb-l>span{padding:7px 0;border-top:1px solid rgba(255,255,255,.28);font-size:14.5px;line-height:1.45;word-break:keep-all}}
+/* 「오늘」의 긴 띠(인사·배너·이달의 인성)는 모서리·안쪽 시작선·사이 간격을 같게 */
+@media (min-width:640px){.tgreet,.magban,.vmtoday{border-radius:20px!important}.tgreet{padding-left:24px!important;padding-right:24px!important;margin-bottom:16px!important}.troute{margin-bottom:16px!important}.magban{margin-bottom:16px}.vmtoday{padding:15px 24px!important;margin-bottom:0!important}}
 @media (max-width:600px){.magban,.mgb-in{min-height:196px}.mgb-in{width:74%;padding:16px 0 16px 18px}.mgb-ph{inset:0 0 0 30%}.mgb-s{max-width:13em}.mgb-ph{-webkit-mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.45) 52%,#000 88%);mask-image:linear-gradient(90deg,transparent 12%,rgba(0,0,0,.45) 52%,#000 88%)}}
 @media (prefers-reduced-motion:reduce){.mgb-ph img{transition:none}}
 /* 도서 서가 */

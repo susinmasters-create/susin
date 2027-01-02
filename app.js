@@ -11120,9 +11120,9 @@ function magPaint(){ const b=$("#magban"); if(b) b.innerHTML=magBanIn(); const s
 function magBan(){ if(!GEN) return ""; setTimeout(()=>magLoad(),0); return `<div id="magban">${magBanIn()}</div>`; }
 function magBanIn(){ const L=magCan()&&magList(); if(!L||!L.length) return ""; const x=L[0], rd=magReadGet()[x.m], c=x.cover||{};
   return `<button type="button" class="magban" onclick="magOpen('${esc(x.m)}')" aria-label="매거진 월간 수신 ${magIss(x.m)} 열기">
-    <span class="mgb-ph"><img src="${esc(magImg(c.ph))}" alt="" decoding="async" style="object-position:${esc(c.ph?.pos||"50% 35%")}"></span>
+    <span class="mgb-ph"><img src="${esc(magImg(c.ph))}" alt="" decoding="async" style="object-position:${esc(c.ph?.pos||"50% 35%")}${c.ph?.wy?`;--wy:${esc(c.ph.wy)}`:""}"></span>
     <span class="mgb-in"><span class="mgb-k"><b>월간 수신</b><i>修身</i><em>${+x.m.slice(5)}월호</em>${rd?"":`<u>새로 나왔어요</u>`}</span><span class="mgb-t">${esc(c.t||"")}</span><span class="mgb-s">${esc((c.lines||[]).slice(0,2).map(l=>l[0]).join(" · "))}</span>
-    <span class="mgb-go">${magPosAll()[x.m]?.s&&magPosAll()[x.m].s!=="cover"?"이어 읽기":"펼쳐 보기"} <span aria-hidden="true">›</span></span></span></button>`; }
+    <span class="mgb-go">${magPosAll()[x.m]?.s&&magPosAll()[x.m].s!=="cover"?"이어 읽기":"펼쳐 보기"} <span aria-hidden="true">›</span></span></span>${(c.lines||[]).length?`<span class="mgb-l"><small>이 호에서</small>${c.lines.slice(0,4).map(l=>`<span>${esc(l[0])}</span>`).join("")}</span>`:""}</button>`; }
 // ── 「도서」 서가: 지난 호까지 표지로
 function magShelf(){ if(!GEN) return ""; setTimeout(()=>magLoad(),0); return `<div id="magshelf">${magShelfIn()}</div>`; }
 function magShelfIn(){ const L=magCan()&&magList(); if(!L||!L.length) return ""; const R=magReadGet();
