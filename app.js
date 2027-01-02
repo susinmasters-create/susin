@@ -69,6 +69,7 @@ const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵�
 const GEN_NEWS=[
  {id:"2027-01-02d",lec:1,date:"2027년 1월 2일",title:"매거진 「월간 수신」이 나왔어요",items:[
   ["📖","첫 화면에서 바로 펼쳐요","「오늘」의 컬러 배너를 누르면 1월호가 열려요. 책처럼 옆으로 밀면 한 장씩 넘어가고, 넓은 화면에서는 두 쪽이 펼쳐져요. 읽던 쪽은 저절로 기억해요.","강의록을 볼 수 있는 원우께만 보여요"],
+  ["🔎","글씨를 다섯 단계로","읽는 창 오른쪽 위의 「가−」·「가＋」로 글씨 크기를 바꿔요. 표지와 차례, 사진 설명까지 함께 커지고, 고른 크기는 저절로 기억해요.",""],
   ["🤝","누가 함께 읽는지 보여요","매거진을 읽으면 「함께」의 책읽기에 읽는 분과 진도가 보여요. 나만 보고 싶으면 「도서」의 매거진 서가에서 꺼 주세요.",""],
   ["🎓","모임의 강의를 다시, 더 깊게","지난 모임 강의에서 한 생각을 골라 세상의 지혜, 지도자의 자세, 수련생을 가르치는 법으로 이어 읽어요. 글 끝에서 강의록도 바로 펼 수 있어요.","참석한 모임의 글만 보여요"],
   ["🌏","사회와 문화까지 폭넓게","태권도 소식과 연구에 더해 사회, 기술, 문화, 예술을 다룬 기획 글을 실었어요.",""],
@@ -10488,7 +10489,7 @@ function genWelcome(again){ again=again===true; SETUP_SHOWN=true; $("#wlview")?.
   addEventListener("keydown",k,true); }
 const nickPut=nick=>{ Object.assign(S.settings,{brd:nick,brdOk:nick,nickPend:""}); save(); };   // 스스로 정한(또는 좋다고 한) 별명
 const GEN_GUIDE=`<h4>하루 한 바퀴</h4><ol class="steps"><li><b>아침 — 묵상</b> · 「묵상」에서 이달의 인성 덕목과 오늘의 말을 읽고, 틀(짧게·천천히·틀 없이)을 따라 적어요.</li><li><b>낮 — 플래너</b> · 오늘 화면이나 「다이어리」 왼쪽 쪽에 오늘의 한 가지와 할 일을 적고, 끝낸 일은 체크해요(맨 아래로 내려가요).</li><li><b>밤 — 감사와 일기</b> · 고마운 일 세 가지와 짧은 일기. 쓰는 대로 저절로 간직돼요.</li><li><b>틈틈이 — 책</b> · 「도서」에서 읽는 책의 쪽수와 밑줄을 남겨요.</li></ol>
-  <h4>메뉴 한눈에</h4><ul class="steps"><li><b>오늘</b> — 인사·오늘의 플래너·감사 세 가지·이달의 인성·읽는 책·집중 시간</li><li><b>묵상</b> — 이달의 인성과 오늘의 말, 묵상 노트</li><li><b>매거진 「월간 수신」</b> — 강의록을 볼 수 있는 원우께 「오늘」 맨 위 배너로 보여요. 옆으로 밀어 책처럼 넘기고, 지난 호는 「도서」의 매거진 서가에 있어요. 함께 읽는 분은 「함께」의 책읽기에서 볼 수 있어요</li><li><b>도서</b> — 이달의 추천 책·읽는 책·밑줄·독후감. <b>「이북 리더기」</b>에 가지고 있는 EPUB·PDF 파일을 끌어다 놓거나 찾아 넣으면 바로 펼쳐 읽어요</li><li><b>다이어리</b> — 왼쪽은 플래너, 오른쪽은 감사·날씨·기분·일기(휴대폰은 위쪽 색 탭으로 넘겨요)</li><li><b>함께</b> — 원우들과 묵상·감사·책 이야기를 나누는 게시판(비밀로 둔 글은 올라가지 않아요)</li><li><b>글방</b> — 원고(수신록·지도 일지·에세이·자기계발서 등)를 부·장·꼭지로. 쓴 글을 모두 모아 보는 「서랍」도 여기에</li><li><b>＋</b> — 어디서든 한 줄 메모</li><li><b>✝ 성경읽기·큐티</b> — 설정 → 아침 → 「기독교 메뉴」를 켠 분만</li></ul>
+  <h4>메뉴 한눈에</h4><ul class="steps"><li><b>오늘</b> — 인사·오늘의 플래너·감사 세 가지·이달의 인성·읽는 책·집중 시간</li><li><b>묵상</b> — 이달의 인성과 오늘의 말, 묵상 노트</li><li><b>매거진 「월간 수신」</b> — 강의록을 볼 수 있는 원우께 「오늘」 맨 위 배너로 보여요. 옆으로 밀어 책처럼 넘기고, 글씨 크기는 오른쪽 위 「가−」·「가＋」로 바꿔요. 지난 호는 「도서」의 매거진 서가에 있어요. 함께 읽는 분은 「함께」의 책읽기에서 볼 수 있어요</li><li><b>도서</b> — 이달의 추천 책·읽는 책·밑줄·독후감. <b>「이북 리더기」</b>에 가지고 있는 EPUB·PDF 파일을 끌어다 놓거나 찾아 넣으면 바로 펼쳐 읽어요</li><li><b>다이어리</b> — 왼쪽은 플래너, 오른쪽은 감사·날씨·기분·일기(휴대폰은 위쪽 색 탭으로 넘겨요)</li><li><b>함께</b> — 원우들과 묵상·감사·책 이야기를 나누는 게시판(비밀로 둔 글은 올라가지 않아요)</li><li><b>글방</b> — 원고(수신록·지도 일지·에세이·자기계발서 등)를 부·장·꼭지로. 쓴 글을 모두 모아 보는 「서랍」도 여기에</li><li><b>＋</b> — 어디서든 한 줄 메모</li><li><b>✝ 성경읽기·큐티</b> — 설정 → 아침 → 「기독교 메뉴」를 켠 분만</li></ul>
   <h4>쓰고, 간직하고, 나누기</h4><ul class="steps"><li><b>간직</b> — 쓰는 동안 내 기록에 저절로 남아요(「✓ 간직됨」).</li><li><b>나누기</b> — 묵상은 도장(오늘의 낙관)이나 「저장하고 ‘함께’ 올리기」, 감사는 「저장하고 ‘함께’ 올리기」를 누른 것만 「함께」 게시판에 올라가요.</li><li><b>비밀</b>에 체크하면 눌러도 나만 봐요. 일기는 「함께에 올려요」로 바꾼 날만 올라가고, 플래너·감정카드·글방 원고는 늘 나만 봐요.</li><li><b>책</b> — 지금 읽는 책과 진도는 저절로 보여요. 나만 볼 책은 「🔒 비밀」에 체크해요.</li></ul>
   <h4>알림과 별명</h4><ul class="steps"><li>설정 맨 위에서 <b>구글 연결</b>을 살피고 <b>게시판 별명</b>을 바꾸고, 그 아래 <b>하루 세 번 알림</b>(아침 문장·낮 명언·밤 돌아보기)을 켤 수 있어요.</li></ul>
   <h4>기록 지키기</h4><ul class="steps"><li><b>구글로 시작</b>했다면 글은 내 구글 드라이브 「수신록」 폴더에 간직돼요(이 앱이 만든 파일만 볼 수 있는 권한).</li><li><b>이 기기에서만</b> 쓴다면 글은 이 브라우저에만 있어요. 설정 → 기록 지키기에서 가끔 「백업 파일 받기」를 눌러 두세요.</li><li>일기는 AI로 보내지 않아요.</li></ul>`;
@@ -11089,7 +11090,7 @@ async function lecImgs(id,v){ const F=[...v.querySelectorAll("figure[class*='lx-
 // ═════════ 매거진 「월간 수신(修身)」 (2027-01-02 팀장님 「수신록에 우리 취지에 맞는 매월 매거진을 첫 화면에 … 강의록을 볼 수 있는 원우만 … 도서에 따로 목록」) ═════════
 //  글은 게시판 서버(D1 mags)에만 있고 강의록 자격(brdLecOk)이 있는 원우에게만 줌 — 이 파일에는 화면만. 원고·묶는 법은 비공개 저장소 수신록매거진/
 //  「오늘」 배너 magBan · 「도서」 서가 magShelf · 읽는 창 #magview(표지·차례 → 글). 뒤로가기는 sjOverlay "mag" → magBack
-const MAG_L="seojae-gen.mags", MAG_R="seojae-gen.magRead", MAG_F="seojae-gen.magFs", MAG_P="seojae-gen.magPos";
+const MAG_L="seojae-gen.mags", MAG_R="seojae-gen.magRead", MAG_F="seojae-gen.magFz", MAG_P="seojae-gen.magPos";
 const MAG_SEC={open:["여는 글","#b93a22"],lec:["강의 다시 읽기","#2b4470"],sp:["특집","#8a1f45"],soc:["세상 읽기","#7a2f6b"],now:["태권도 지금","#1f4e8c"],eye:["전문가의 눈","#4f3f96"],x:["태권도 × 세상","#0f6f68"],do:["도장으로","#a64b0a"],rest:["쉬어 가는 자리","#47652a"]};
 let MAG={list:null,at:0,body:{},m:"",busy:null,S:null,si:0,el:null,geo:null,N:null,tot:0,tn:null,deep:false,ret:null};
 const magCan=()=>GEN&&gOn()&&brdLecOk();
@@ -11138,9 +11139,19 @@ const magFill=p=>p&&magImg(p)?`<img src="${esc(magImg(p))}" alt="${esc(p.d||"")}
 const magPic=(p,cls)=>`<img src="${esc(magImg(p))}" alt="${esc(p.d||"")}" class="${cls||""}" decoding="async" data-zoom style="--r:${+p.r||1.5}">`;
 const magTi=t=>esc(t).replace(/([」』])(?=[가-힣])/g,"$1&#8288;");   // 「완벽해!」가 — 묶음표와 토씨가 줄에서 갈라지지 않게
 const magCol=a=>/^#[0-9a-f]{6}$/i.test(a.c||"")?a.c:(MAG_SEC[a.sec]||MAG_SEC.sp)[1];
+// 글씨 크기 다섯 단계(1 작게 … 2 보통 … 5 가장 크게) — 표지·차례까지 모든 글이 따라 커짐(app.css --z·--zs·--zh). 예전 세 단계(magFs 1~3)는 한 칸씩 올려 이어받음
+const MAG_FN=["","작게","보통","조금 크게","크게","가장 크게"], MAG_FZ=[0,.88,1,1.18,1.36,1.6];
+function magFz(){ try{ const x=localStorage.getItem(MAG_F)||"", o=localStorage.getItem("seojae-gen.magFs")||""; return /^[1-5]$/.test(x)?x:/^[23]$/.test(o)?String(+o+1):"2"; }catch(_){ return "2"; } }
+function magFzBtn(v){ for(const [k,end] of [["fs-","1"],["fs+","5"]]) v.querySelector(`[data-mg="${k}"]`).setAttribute("aria-disabled",String(v.dataset.fs===end)); }
+function magFzSet(d){ const v=$("#magview"); if(!v||!MAG.S||!MAG.el) return; const n=d?Math.min(5,Math.max(1,+v.dataset.fs+d)):2, same=String(n)===v.dataset.fs, t=v.querySelector(".mg-fz");
+  t.textContent=`글씨 ${MAG_FN[n]} ${n}/5`; t.classList.add("on"); clearTimeout(MAG.ft); MAG.ft=setTimeout(()=>t.classList.remove("on"),1500); if(same) return;
+  MAG.tn?.end?.(); const a=MAG.fa, keep=a&&a.si===MAG.si&&a.vi===MAG.el._vi, h=keep?a.h:magHere(), per=MAG.geo.per, pg=c=>{ const x=magKids(MAG.el).find(x=>+x.dataset.k===c); return x?magPageOf(MAG.el,x):-1; };
+  let m=keep?a.m:null; if(!keep&&h.c>=0){ const p0=MAG.el._vi*per, K=magKids(MAG.el), i=K.findIndex(x=>+x.dataset.k===h.c), pb=i>0?magPageOf(MAG.el,K[i]):0; if(i>0&&pb>=p0+per){ const pa=magPageOf(MAG.el,K[i-1]); m={a:+K[i-1].dataset.k,r:(p0-pa)/(pb-pa)}; } }   // 긴 묶음 한가운데면(이 쪽에서 시작하는 덩어리가 없으면) 그 묶음의 몇째쯤인지로
+    // 여러 번 눌러도 처음 읽던 자리를 지킴
+  v.dataset.fs=String(n); try{ localStorage.setItem(MAG_F,String(n)); }catch(_){} magFzBtn(v); magRelay(true,h); if(m){ const pa=pg(m.a), pb=pg(h.c); if(pa>=0&&pb>pa){ magAt(MAG.el,Math.min(magViews(MAG.el)-1,Math.floor((pa+m.r*(pb-pa)+.01)/per))); magAfter(); } } MAG.fa={si:MAG.si,vi:MAG.el._vi,h,m}; }
 async function magOpen(m,id){ if(!magCan()) return toast("매거진은 강의록을 볼 수 있는 원우께 열려 있어요"); actHit("mag"); let v=$("#magview");
   if(!v){ v=document.createElement("div"); v.id="magview"; v.className="magview"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","매거진 월간 수신"); v.tabIndex=-1;
-    v.innerHTML=`<div class="mg-bar"><button type="button" class="mg-b" data-mg="close"><b aria-hidden="true">‹</b>닫기</button><span class="mg-bt"></span><button type="button" class="mg-tb" data-mg="toc">차례</button><button type="button" class="mg-fs" data-mg="fs" title="글자 크기 바꾸기" aria-label="글자 크기 바꾸기">가<b>가</b></button></div>
+    v.innerHTML=`<div class="mg-bar"><button type="button" class="mg-b" data-mg="close"><b aria-hidden="true">‹</b>닫기</button><span class="mg-bt"></span><button type="button" class="mg-tb" data-mg="toc">차례</button><button type="button" class="mg-fs" data-mg="fs-" title="글씨 작게" aria-label="글씨 작게">가<i aria-hidden="true">−</i></button><button type="button" class="mg-fs" data-mg="fs+" title="글씨 크게" aria-label="글씨 크게">가<i aria-hidden="true">＋</i></button><span class="mg-fz" role="status"></span></div>
       <div class="mg-stage"></div><div class="mg-ms" aria-hidden="true" inert></div>
       <div class="mg-ft"><i class="mg-pg" aria-hidden="true"></i><button type="button" data-mg="prev"><b aria-hidden="true">‹</b>앞 장</button><span class="mg-no" role="status"></span><button type="button" data-mg="next">다음 장<b aria-hidden="true">›</b></button></div>`;
     document.body.appendChild(v); document.documentElement.classList.add("lecopen"); ovPush(); MAG.deep=false;
@@ -11148,7 +11159,7 @@ async function magOpen(m,id){ if(!magCan()) return toast("매거진은 강의록
     v.addEventListener("focusin",magFocus); v.addEventListener("scroll",e=>{ e.target.scrollLeft=0; e.target.scrollTop=0; },true);
     v.addEventListener("error",e=>{ const t=e.target, n=+t.dataset.re||0; if(t.tagName!=="IMG"||!t.getAttribute("src")) return; t.classList.add("mg-noimg"); if(n>2) return; t.dataset.re=n+1; setTimeout(()=>{ if(t.isConnected) t.src=t.src; },[1500,5000,15000][n]); },true);   // 사진이 안 오면 조금 있다 다시(세 번까지)
     v.addEventListener("load",e=>{ if(e.target.tagName==="IMG") e.target.classList.remove("mg-noimg"); },true); }
-  MAG.m=m; MAG.S=null; MAG.N=null; MAG.rc=null; MAG.el=null; MAG.ret=null; v.dataset.fs=(()=>{ try{ return localStorage.getItem(MAG_F)||"1"; }catch(_){ return "1"; } })(); const sg=v.querySelector(".mg-stage"); v.classList.add("wait");
+  MAG.m=m; MAG.S=null; MAG.N=null; MAG.rc=null; MAG.el=null; MAG.ret=null; v.dataset.fs=magFz(); magFzBtn(v); MAG.fa=null; const sg=v.querySelector(".mg-stage"); v.classList.add("wait");
   if(!MAG.body[m]){ sg.innerHTML=`<p class="mg-wait">${magIss(m)}를 펼치는 중…</p>`; v.focus();
     try{ const r=await brdCall("mag",{m},{ask:true}); MAG.body[m]=r.body; }catch(err){ if(v.isConnected&&MAG.m===m) sg.innerHTML=`<p class="mg-wait">${esc(err.message)}<br><button type="button" data-mg="again">다시 해 보기</button></p>`; return; } }
   if(!v.isConnected||MAG.m!==m) return; const rd=magReadGet(); if(!rd[m]){ rd[m]=[]; try{ localStorage.setItem(MAG_R,JSON.stringify(rd)); }catch(_){} }
@@ -11163,7 +11174,7 @@ function magToc(){ const s=MAG.S?.[MAG.si]; if(!s||s.k==="toc") return; if(s.k==
 function magGeo(){ const v=$("#magview"), sg=v.querySelector(".mg-stage"); sg.style.width=""; const W=v.clientWidth, H=sg.clientHeight, per=W>=720&&W/H>=.9?2:1, V=per===2?Math.min(W,Math.round(H*1.9))&~1:W, P=V/per;
   const mx=Math.round(P<560?Math.max(20,P*.058):Math.max(44,(P-660)/2)), mt=P<560?24:42, mb=P<560?14:26, ch=H-mt-mb; sg.style.width=V+"px"; v.classList.toggle("sp",per===2); v.classList.toggle("sg",per===1); v.classList.toggle("nar",P<560);
   for(const [k,x] of Object.entries({"--V":V,"--P":P,"--H":H,"--mx":mx,"--mt":mt,"--cw":P-2*mx,"--ch":ch})) v.style.setProperty(k,x+"px");
-  MAG.geo={per,V,P,H,mx,key:[V,H,per,v.dataset.fs].join()}; return MAG.geo; }
+  MAG.geo={per,V,P,H,mx,z:MAG_FZ[+v.dataset.fs]||1,key:[V,H,per,v.dataset.fs].join()}; return MAG.geo; }
 // 마디 하나의 글
 function magSec(i){ const B=MAG.body[MAG.m], s=MAG.S[i], A=B.arts, vi=B.virtue||{}, c=B.cover;
   if(s.k==="cover"){ const P=B.photos[c.ph]||{}; return [`--cb:${/^#[0-9a-f]{6}$/i.test(c.bg||"")?c.bg:"#1a1420"}`,"",`<div class="mg-ld"><section class="mg-cover"><img src="${esc(magImg(P))}" alt="${esc(P.d||"")}" style="object-position:${esc(P.pos||"50% 30%")}"><div class="mg-cin"><div class="mg-mast"><span class="mg-mn"><small>월간</small>수신</span><span class="mg-mi">${+MAG.m.slice(0,4)}년<b>${+MAG.m.slice(5)}월</b></span></div>
@@ -11214,7 +11225,7 @@ function magSnug(fl,bd){ const g=MAG.geo, H=fl.clientHeight, cw=fl.clientWidth, 
   // 사진을 남은 자리에 맞게 줄임 — 많이 작아질 땐(side) 설명을 사진 옆에. 소제목 뒤 사진이면 소제목 자리도 뺌
   const small=(m,h2,N,min,side)=>()=>{ const f=h2?(N?.matches(".mg-fig")?N:N?.matches(".mg-gal")?N.querySelector(".mg-gi"):null):m.x.closest(".mg-fig,.mg-gi"), im=f?.querySelector("img"); if(!im) return null; const a=im.getBoundingClientRect(), hd=h2?h2.getBoundingClientRect().height+css(h2,"marginTop"):0;
     const pv=(h2||f).previousElementSibling||(h2?null:f.parentNode.previousElementSibling), pr=pv&&[...pv.getClientRects()].pop(), ex=pr?Math.min(60,Math.max(0,pr.bottom-fl.getBoundingClientRect().top-m.u)):0;   // 앞 칸의 아래 여백
-    const h=m.gap-hd-ex-Math.max(css(f,"marginTop"),f.matches(".mg-gi")&&!f.previousElementSibling?css(f.parentNode,"marginTop"):0,h2?css(h2,"marginBottom"):0,pv&&!h2?css(pv,"marginBottom"):0)-3-(side?0:f.getBoundingClientRect().height-a.height); let k=h/a.height; if(k<min||k>=1) return null; const w=Math.min(a.width*k,side?Math.min(cw*.64,cw-132):cw); if(w*a.height/a.width<H*.2) return null; return size(im,w,side); };
+    const h=m.gap-hd-ex-Math.max(css(f,"marginTop"),f.matches(".mg-gi")&&!f.previousElementSibling?css(f.parentNode,"marginTop"):0,h2?css(h2,"marginBottom"):0,pv&&!h2?css(pv,"marginBottom"):0)-3-(side?0:f.getBoundingClientRect().height-a.height); let k=h/a.height; if(k<min||k>=1) return null; const w=Math.min(a.width*k,side?Math.min(cw*.64,cw-132*Math.max(1,MAG.geo.z)):cw); if(w*a.height/a.width<H*.2) return null; return size(im,w,side); };
   const SPL=".mg-cards section,.mg-books section,.mg-vs section,.mg-box li,.mg-ask li,.mg-read blockquote";
   let p=0; for(;p<80;p++){ let m=M(p); if(p>=m.n-1) break;
     for(let k=0;k<7&&m.gap>H*.1&&m.x;k++){ let C=m.x; while(C.parentNode!==bd) C=C.parentNode; const h2=C.matches("h2")?C:null, N=h2?C.nextElementSibling:C, Q=N?.nextElementSibling, fig=N?.matches("figure,.mg-gal"); let S=m.x.closest(SPL)||(h2&&N?.querySelector(SPL));
@@ -11237,7 +11248,8 @@ function magEven(fl,bd,p,m,M,size,css,cw,H){ const g=MAG.geo, b=fl.getBoundingCl
 // 글이 끝난 쪽의 색 면: 그 글에서 뽑은 한 줄(「> 」 문장 → 인용 → 머리글 첫 문장)
 function magTail(a){ const q=a.b.find(x=>typeof x==="string"&&x.startsWith("> ")), k=!q&&a.b.find(x=>x.b==="quote"), t=q?q.slice(2):k?k.t:(/^.{20,}?[.?!](?=\s|$)/.exec(a.s||"")||[a.s||a.t])[0]; return `<aside class="mg-tail" aria-hidden="true" hidden><div><p>${magT(t)}</p>${k?`<small>${esc(k.who||"")}</small>`:""}</div></aside>`; }
 const magAt=(e,vi)=>{ e._vi=vi; e.firstElementChild.style.transform=`translateX(${-vi*MAG.geo.V}px)`; };
-function magFit(e){ e.querySelectorAll("[data-fit]").forEach(x=>{ const box=x.closest(".mg-hd,.mg-cover,.mg-vir,.mg-colo"); let k=1; const over=()=>{ const r=x.getBoundingClientRect(), b=box.getBoundingClientRect(), up=box.querySelector(".mg-mast,.mg-big")?.getBoundingClientRect(); return r.bottom>b.bottom+1||r.top<(up&&up.bottom<b.bottom?up.bottom:b.top)-1||x.scrollWidth>x.clientWidth+2||x.scrollHeight>x.clientHeight+2; }; while(k>.5&&over()){ k-=.06; x.style.setProperty("--k",k.toFixed(2)); } }); }
+function magFit(e){ e.querySelectorAll("[data-fit]").forEach(x=>{ const box=x.closest(".mg-hd,.mg-cover,.mg-vir,.mg-colo"); let k=1; const over=()=>{ const r=x.getBoundingClientRect(), b=box.getBoundingClientRect(), up=box.querySelector(".mg-mast,.mg-big")?.getBoundingClientRect(); return r.bottom>b.bottom+1||r.top<(up&&up.bottom<b.bottom?up.bottom:b.top)-1||x.scrollWidth>x.clientWidth+2||x.scrollHeight>x.clientHeight+2; }; while(k>.5&&over()){ k-=.06; x.style.setProperty("--k",k.toFixed(2)); }
+  const r=x.getBoundingClientRect(), b=box.getBoundingClientRect(); if(b.height>1) box.style.setProperty("--th",Math.min(92,(b.bottom-r.top)/b.height*100).toFixed(1)+"%"); }); }   // --th = 글이 차지한 높이 → 사진 위 어두운 바탕이 글 높이를 따라감
 const magViews=e=>Math.ceil(e._n/MAG.geo.per);
 // 지금 자리(글 번호 + 쪽 안의 첫 덩어리) — 글자 크기·화면을 돌려도, 닫았다 열어도 그 자리로
 const magKids=e=>[...e.querySelectorAll(".mg-body>*")];
@@ -11245,7 +11257,7 @@ const magPageOf=(e,x)=>Math.floor((x.getBoundingClientRect().left-e.firstElement
 function magHere(){ const e=MAG.el, s=MAG.S[MAG.si], p0=e._vi*MAG.geo.per; if(p0<e._lp) return {s:s.id,c:-1}; const K=magKids(e); const x=K.find(x=>magPageOf(e,x)>=p0)||K[K.length-1]; return {s:s.id,c:x?+x.dataset.k:-1}; }
 function magShow(si,c){ const sg=$("#magview .mg-stage"); MAG.tn=null; sg.innerHTML=""; const e=magMake(si); sg.appendChild(e); magLay(e,si); magFit(e); let vi=0; if(c>=0){ const k=magKids(e).find(x=>+x.dataset.k===c); if(k) vi=Math.floor(magPageOf(e,k)/MAG.geo.per); } magAt(e,Math.min(vi,magViews(e)-1)); MAG.el=e; MAG.si=si; magAfter(); }
 function magResize(){ clearTimeout(MAG.rz); MAG.rz=setTimeout(()=>magRelay(),160); }
-function magRelay(force){ if(!$("#magview")||!MAG.S||!MAG.el) return; const k=MAG.geo.key; MAG.tn?.end?.(); const h=magHere(); magGeo(); if(!force&&k===MAG.geo.key) return; magShow(MAG.si,h.c); magCount(); }
+function magRelay(force,at){ if(!$("#magview")||!MAG.S||!MAG.el) return; const k=MAG.geo.key; MAG.tn?.end?.(); const h=at||magHere(); magGeo(); if(!force&&k===MAG.geo.key) return; magShow(MAG.si,h.c); magCount(); }
 function magFonts(){ clearTimeout(MAG.fn); MAG.fn=setTimeout(()=>{ if(!MAG.el||!MAG.S) return; if(MAG.tn) return magFonts(); const e=MAG.el, h=magHere(), ms=$("#magview .mg-ms"); if(MAG.rs) return magFit(e); MAG.ct=(MAG.ct||0)+1; MAG.rc={}; MAG.rg=MAG.geo.key; const t=magMake(MAG.si,1); ms.replaceChildren(t); magLay(t,MAG.si); if(t._n!==e._n||t._rc!==e._rc) magShow(MAG.si,h.c); magCount(); },350); }   // 명조가 늦게 오면 줄이 달라짐 → 다시 셈
 async function magCount(){ const v=$("#magview"), ms=v?.querySelector(".mg-ms"); if(!ms||!MAG.S) return; const t=MAG.ct=(MAG.ct||0)+1, N=[]; let t0=performance.now();
   for(let i=0;i<MAG.S.length;i++){ const e=magMake(i,1); ms.replaceChildren(e); N[i]=magLay(e,i); if(performance.now()-t0>14){ await new Promise(r=>setTimeout(r,0)); if(t!==MAG.ct||!v.isConnected) return; t0=performance.now(); } }
@@ -11306,7 +11318,7 @@ function magBlock(x,B,cls){ const ph=k=>B.photos[k]||{}, lk=(u,t)=>/^https?:/.te
 function magClick(e){ if(MAG.drag){ MAG.drag=false; return; } const k=e.target.closest("[data-mg]")?.dataset.mg;
   if(k==="close") return $(".mg-zoom")?magNav():magClose(); if(k==="again") return magOpen(MAG.m); if(!MAG.S) return; if(k==="toc") return magToc(); if(k==="prev") return magTurn(-1); if(k==="next") return magTurn(1);
   if(k==="ret"){ const r=MAG.ret, i=MAG.S.findIndex(s=>s.id===r?.s); MAG.ret=null; if(i>=0){ magShow(i,r.c); magDeep(); } return; }
-  if(k==="fs"){ const v=$("#magview"), n=String((+v.dataset.fs||1)%3+1); v.dataset.fs=n; try{ localStorage.setItem(MAG_F,n); }catch(_){} magRelay(true); return; }
+  if(k==="fs-"||k==="fs+") return magFzSet(k==="fs+"?1:-1);
   const lc=e.target.closest("[data-mglec]"); if(lc) return magLec(lc.dataset.mglec,lc);
   const a=e.target.closest("[data-art]"); if(a) return magJump(a.dataset.art); if(e.target.closest("a,button")) return;
   const sg=e.target.closest(".mg-stage"); if(!sg) return; const b=sg.getBoundingClientRect(), x=(e.clientX-b.left)/b.width, z=e.target.closest("img[data-zoom]");
@@ -11314,7 +11326,7 @@ function magClick(e){ if(MAG.drag){ MAG.drag=false; return; } const k=e.target.c
   if(z){ const d=document.createElement("div"); d.className="mg-zoom"; d.innerHTML=`<img src="${esc(z.src)}" alt="${esc(z.alt)}"><p>${esc(z.alt)}</p>`; d.onclick=ev=>{ ev.stopPropagation(); magNav(); }; $("#magview").appendChild(d); ovPush(); } }
 async function magLec(id,b){ ovPush(); b.disabled=true;   // 글에서 바로 그 강의록으로 — 뒤로가기면 읽던 글로
   try{ if(!LEC.items){ const r=await brdCall("lectures",{},{ask:true}); LEC.items=r.items||[]; LEC.locked=r.locked||[]; LEC.role=r.role||""; LEC.err=""; LEC.at=Date.now(); } if(!LEC.items.some(x=>x.id===id)) throw new Error("이 강의록은 지금 열 수 없어요"); lecOpen(id); }catch(err){ toast(err.message); if(OV_N>0){ MAG.skip=true; history.back(); } } b.disabled=false; }   // 못 열었으면 미리 남긴 기록 한 칸을 도로 씀
-function magKey(e){ if(!$("#magview")||$(".lecview")) return; if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); return magNav(); } if(!MAG.S||$(".mg-zoom")||e.metaKey||e.ctrlKey||e.altKey) return;
+function magKey(e){ if(!$("#magview")||$(".lecview")) return; if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); return magNav(); } if(!MAG.S||$(".mg-zoom")||e.metaKey||e.ctrlKey||e.altKey) return; if(/^[-_+=]$/.test(e.key)){ e.preventDefault(); return magFzSet(/[+=]/.test(e.key)?1:-1); }
   const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key]||(e.key===" "&&!e.target.closest?.("button,a")?(e.shiftKey?-1:1):0); if(d){ e.preventDefault(); e.stopPropagation(); if(!e.repeat||!MAG.tn) magTurn(d); } }
 
 // 강의록 그림 크게 보기(폰에서 글씨가 작은 도표용): 누르면 화면 가득 · 가로로 밀어 보기 · 다시 누르거나 Esc로 닫기
