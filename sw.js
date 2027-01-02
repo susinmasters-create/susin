@@ -31,7 +31,7 @@ self.addEventListener("fetch", e => {
   }
   if (r.method !== "GET" || u.origin !== location.origin) return;
   // 2026-11-14 빠르게 열기: 인터넷을 먼저 기다리되 2초가 넘으면 이 기기에 둔 판으로 먼저 열고, 받는 것은 뒤에서 마저 받아 다음에 씀
-  // (version.json 은 늘 인터넷 — 새 판 알림이 늦지 않게)
+  // (version.json·manifest 는 늘 인터넷 — 새 판 알림과 새 아이콘이 늦지 않게)
   const net = fetch(r).then(res => {
     if (res.ok && !u.pathname.endsWith("version.json") && !/\/manual\/.*\.(pdf|epub)(\.enc)?$/.test(u.pathname)) { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp).then(() => APPF.test(u.pathname) && u.search ? tidy(c) : 0)); }
     return res;
@@ -40,7 +40,7 @@ self.addEventListener("fetch", e => {
   const fromCache = loose => caches.match(r, { ignoreSearch: r.mode === "navigate" }).then(m => m || (r.mode === "navigate" ? caches.match("index.html", { ignoreSearch: true }) : loose && APPF.test(u.pathname) ? caches.match(r, { ignoreSearch: true }) : null));
   // 같은 이름의 옛 판(app.js?v=옛 지문)은 새 판을 둔 뒤 지움 — 배포마다 기기 저장이 쌓이지 않게
   const tidy = c => c.keys().then(ks => ks.forEach(k => { const ku = new URL(k.url); if (ku.pathname === u.pathname && ku.search !== u.search) c.delete(k); }));
-  if (u.pathname.endsWith("version.json")) { e.respondWith(net.catch(() => fromCache())); return; }
+  if (/(version\.json|manifest\.webmanifest)$/.test(u.pathname)) { e.respondWith(net.catch(() => fromCache())); return; }
   e.waitUntil(net.catch(() => {}));
   e.respondWith(new Promise(done => {
     let settled = false; const give = x => { if (!settled && x) { settled = true; done(x); } };
@@ -52,7 +52,7 @@ self.addEventListener("fetch", e => {
 // 하루 세 번 알림(2026-12-08) — 게시판 일꾼이 보낸 것을 띄우고, 누르면 그 글을 쓰는 곳으로(이미 열린 수신록이 있으면 그 창으로)
 self.addEventListener("push", e => {
   let m = {}; try { m = e.data ? e.data.json() : {}; } catch (_) { m = { title: "수신록", body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(m.title || "수신록", { body: m.body || "", icon: "icon-192.png", badge: "icon-maskable-192.png", tag: "susin-" + (m.slot || "x"), renotify: true, data: { url: m.url || "./" } }));
+  e.waitUntil(self.registration.showNotification(m.title || "수신록", { body: m.body || "", icon: "icon-192.png", badge: "badge-96.png", tag: "susin-" + (m.slot || "x"), renotify: true, data: { url: m.url || "./" } }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();

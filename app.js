@@ -67,6 +67,10 @@ const VT={"극기":[["자기존중","자중자애","自重自愛","스스로를 
 const VT_PAST={"2026-12":["협동","십시일반","十匙一飯","열 사람이 한 숟가락씩 보태면 한 사람의 밥이 된다 — 작은 힘도 모으면 큰 도움이 됨.","여럿이 힘을 모아 함께 해내는 거예요."]};
 const GEN_TERMS=[[1,5,"소한","작은 추위 — 한 해 가장 추운 무렵이 시작돼요"],[1,20,"대한","큰 추위 — 겨울의 끝자락, 봄이 멀지 않아요"],[2,4,"입춘","봄의 문턱 — 새 마음으로 시작하기 좋은 때"],[2,19,"우수","눈이 비로 바뀌고 언 땅이 풀리는 때"],[3,5,"경칩","겨울잠에서 깨어나는 때 — 몸을 깨워 걸어 봐요"],[3,20,"춘분","낮과 밤의 길이가 같아요 — 마음의 균형을 살펴봐요"],[4,5,"청명","하늘이 맑고 밝아지는 때"],[4,20,"곡우","봄비가 곡식을 깨우는 때"],[5,5,"입하","여름의 문턱"],[5,21,"소만","햇볕이 넉넉해 모든 것이 자라 차오르는 때"],[6,6,"망종","씨를 뿌리는 때 — 작은 시작을 심어 봐요"],[6,21,"하지","낮이 가장 긴 날"],[7,7,"소서","작은 더위 — 장마가 이어지는 때"],[7,23,"대서","큰 더위 — 쉼표를 잊지 말아요"],[8,7,"입추","가을의 문턱"],[8,23,"처서","더위가 한풀 꺾이는 때"],[9,7,"백로","풀잎에 흰 이슬이 맺히는 때"],[9,23,"추분","낮과 밤이 다시 같아지는 때"],[10,8,"한로","찬 이슬이 내리는 때"],[10,23,"상강","서리가 내리기 시작하는 때"],[11,7,"입동","겨울의 문턱"],[11,22,"소설","첫눈이 내릴 무렵"],[12,7,"대설","눈이 많이 내린다는 때 — 따뜻한 차 한 잔과 함께"],[12,22,"동지","밤이 가장 긴 날 — 이제 해가 조금씩 길어져요"]];
 const GEN_NEWS=[
+ {id:"2027-01-02b",date:"2027년 1월 2일",title:"수신록의 새 얼굴",items:[
+  ["🎋","깊은 옻칠에 금박 대나무","앱 아이콘이 바뀌었어요. 펼친 책에서 세 마디 대나무가 곧게 자라는 모습이에요. 휴대폰과 컴퓨터가 모두 같은 얼굴이에요.",""],
+  ["📱","안드로이드와 컴퓨터는 저절로","홈 화면에 설치해 두셨다면 하루 이틀 안에 새 아이콘으로 바뀌어요. 「앱 아이콘이 바뀌었어요」 창이 뜨면 「업데이트」를 눌러 주세요.",""],
+  ["🍎","아이폰은 그대로 쓰셔도 괜찮아요","새 아이콘을 원하시면 사파리에서 수신록을 열고 「공유 → 홈 화면에 추가」를 눌러 주세요. 새로 생긴 수신록에서 구글을 다시 잇고 기록이 모두 보이는지 확인한 다음, 예전 아이콘을 지우시면 돼요.","확인하기 전에는 예전 아이콘을 지우지 마세요"]]},
  {id:"2026-12-26",date:"2026년 12월 26일",title:"날짜를 누르면 달력, 더 깊어진 길잡이",items:[
   ["🗓️","날짜를 누르면 달력이 열려요","큐티 카드의 날짜를 눌러 보세요. 달력에서 원하는 날을 고르면 그날 본문과 노트로 바로 가요.","노란 칠은 큐티 쓴 날, 점은 길잡이를 미리 볼 수 있는 날이에요"],
   ["🌅","길잡이를 열흘 앞까지","매일성경과 생명의 삶 묵상 길잡이가 날마다 오늘부터 열흘 뒤 것까지 미리 올라와요.","새벽예배나 나눔을 앞당겨 준비하기 좋아요"],
@@ -1543,7 +1547,7 @@ const MANUALS=[["quick","간단 매뉴얼","읽자마자 바로 써 보는 한 �
 // ───────── 새 소식 (공개판, 2026-10-31 팀장님): 중요한 고침은 앱을 열 때 한 번만 쉬운 말로 알림 ─────────
 // 새 소식을 더할 때: NEWS 맨 앞에 넣고 id 는 날짜(같은 날 둘째는 2026-11-02b 처럼 — 글자 순서로 새것이 뒤). 본 소식 id 는 이 기기에만(seojae-gen.newsSeen)
 // 새 소식 — 후원하기는 무엇을 바꿔도 여기에 넣지 않음(2026-11-24 팀장님 「팝업 알림으로 가지 않도록」)
-const NEWS=GEN?GEN_NEWS:[
+const NEWS=GEN?GEN_NEWS.filter(n=>!n.lec||(()=>{ try{ return localStorage.getItem("seojae-gen.lec")==="1"; }catch(_){ return false; } })()):[
  {id:"2026-11-30z",date:"2026년 11월 30일",title:"묵상이 더 편해졌어요",items:[
   ["🎬","그날 해설 영상을 앱 안에서","매일성경 「🎧 해설 듣기」, 생명의 삶 「🎬 해설 영상」을 누르면 유튜브에 올라온 그날 해설이 앱 안 작은 창에서 나와요. 영상 아래 「보통」·「크게」로 키워 볼 수 있어요.",""],
   ["⚡","길잡이와 해설이 바로","묵상 화면에 들어오면 그날 묵상 길잡이와 해설 영상을 미리 받아 두어, 누르자마자 바로 열려요.",""],
@@ -2944,7 +2948,7 @@ let OV_N=0;
 let BOOK_Y=0, BOOK_OV=0;
 function ovPush(){ try{ history.pushState({...(SJ_CUR||{sj:++SJ,tab,o:{}}),ov:Date.now()},""); OV_N++; }catch(_){} }
 ["click","keyup"].forEach(ev=>addEventListener(ev,()=>setTimeout(()=>{ try{ if(OV_N===0&&sjOverlay()) ovPush(); }catch(_){} },0),true));
-function sjOverlay(){ const b=document.body.classList; if(document.querySelector(".askview")&&$("#ebkview")) return "esc"; if($("#ebkview")) return "ebk";
+function sjOverlay(){ const b=document.body.classList; if(document.querySelector(".askview")&&$("#ebkview")) return "esc"; if($("#ebkview")) return "ebk"; if($("#magview")&&!$(".lecview")) return "mag";
   if(document.querySelector(".askview,.newsview,#sucalpop,#vspop,#tippop,#dictpop,#rfcard,#sugcard,#qksheet")) return "esc";
   if($("#bsview")) return "bs";
   if(GEN&&tab==="shelf"&&$("#bookdetail")?.firstElementChild) return "book";   // 도서: 펼친 책 정보 → 뒤로 = 책장으로(2026-12-08 팀장님)
@@ -2953,8 +2957,9 @@ function sjOverlay(){ const b=document.body.classList; if(document.querySelector
 function sjCloseOverlay(k){
   if(k==="ebk"){ try{ ebkBack(); }catch(_){} return; }
   if(k==="bs"){ try{ bsBack(); }catch(_){} return; }
+  if(k==="mag"){ try{ magBack(); }catch(_){} return; }   // 매거진: 사진 → 글 → 차례 → 닫기
   if(k==="book"){ BOOK_OV=0; const d=$("#bookdetail"); if(d) d.innerHTML=""; try{ REVIEW_OPEN=null; }catch(_){} scrollTo({top:BOOK_Y||0,behavior:"instant"}); return; }
-  if(k==="brd"){ try{ brdStepBack(); }catch(_){} return; }
+  if(k==="brd"){ try{ brdStepBack(); }catch(_){} if($("#magview")) document.documentElement.classList.add("lecopen"); return; }
   if(k==="focus"){ try{ toggleFocus(); }catch(_){} return; } if(k==="dfull"){ try{ dFull(false); }catch(_){} return; } if(k==="ai"){ try{ aiClose(); }catch(_){} return; }
   if(k==="menu"){ document.querySelectorAll("details.tgrp[open],details.stmore[open],details.stmenu[open]").forEach(d=>d.open=false); return; }
   const top=[...document.querySelectorAll(".askview,.newsview,#sucalpop,#vspop,#tippop,#dictpop,#rfcard,#sugcard,#qksheet")].pop();
@@ -4164,6 +4169,7 @@ today(){
   <div class="tgpomo" id="tgpomo" ${TG_POMO?"":"hidden"}><section class="sheet pomocard" id="pomocard" data-sz="${innerWidth<=700?92:128}">${TG_POMO?pomoCardHtml(innerWidth<=700?92:128):""}</section></div>
   <div class="troute">${(()=>{ const L=S.log[t]||{}; const PC=plansAlso().length?planDoneCount():null, items=GEN?[["감사·일기",thxDone(t)||!!(S.diary?.[t]?.line||"").trim(),"thxFocus()","오늘의 감사로"],["묵상",tw.some(w=>w.track==="bible"&&w.type!==THX_T&&w.type!=="큐티"&&!wEmpty(w)),"go('write',{track:'bible'})","묵상 쓰기로"],["책 읽기",!!(L.book||Object.keys(L.books||{}).length),"go('shelf')","책장으로"],...(XN()?[["큐티",tw.some(w=>w.type==="큐티"&&!wEmpty(w)),"go('write',{track:'bible',qt:1})","큐티 쓰기로"]]:[])]:[[PC&&PC.n&&PC.n<PC.all?`성경 읽기 ${PC.n}/${PC.all}`:"성경 읽기",PC?PC.n===PC.all:!!(L.read||(L.bible||[]).length),"rtGoBible()","오늘의 말씀으로"],["묵상",tw.some(w=>w.track==="bible"&&!wEmpty(w)),"go('write',{track:'bible'})","묵상 쓰기로"],["책 읽기",!!(L.book||Object.keys(L.books||{}).length),"go('shelf')","책장으로"],["일기",!!(S.diary?.[t]?.line||"").trim(),"diaryDate=today();go('diary')","오늘 일기로"]];
       return `<span class="routine">${items.map(([n,on,fn,dest])=>`<button type="button" class="${on?"on":""}" onclick="${fn}" title="${on?"오늘 했어요":"아직이에요"} — 누르면 ${dest}" aria-label="${n} ${on?"했음":"아직"} — ${dest} 가기">${tickSvg(on)}${n}<span class="rt-go" aria-hidden="true">›</span></button>`).join("")}</span>`; })()}</div>
+  ${GEN?magBan():""}
   <div class="grid tgrid1">
     ${GEN?vmTodayHtml()+planTodayHtml()+thxCard():todayBibleCard()}
     <section class="sheet tape b ${b?"":"isempty"}">
@@ -4350,6 +4356,7 @@ shelf(){
     <div id="bresults"></div>
   </section>
   <div id="bookdetail"></div>
+  ${GEN?magShelf():""}
   ${bar}
   <div id="shelves">
   <p class="label book">읽는 중 ${reading.length>1?`<small class="hint" style="display:inline">· 여러 권을 같이 읽을 때는 「이 책 펴기」로 기준 책을 바꿔요</small>`:""}</p>${readingHtml}
@@ -10494,7 +10501,7 @@ function bookOk(){ if(!GEN) return true; const h=helloGet(); try{ return !!(h&&h
 async function helloLoad(ask){ if(!GEN||!BOARD_GW()||!gOn()) return null; if(HELLO_P) return HELLO_P; if(!ask&&Date.now()-HELLO_AT<6e4) return helloGet();
   HELLO_P=(async()=>{ const was=bookOk(); let h; try{ h=await brdCall("hello",{},{ask:!!ask}); }catch(_){ return helloGet(); } HELLO_AT=Date.now();
     try{ localStorage.setItem(HELLO_K,JSON.stringify({e:DRV?.email||"",role:h.role||"",book:!!h.book,agree:h.agree||""})); h.book&&h.key?localStorage.setItem(BOOK_K,h.key):localStorage.removeItem(BOOK_K); localStorage.setItem(LEC_K,h.lec?"1":""); }catch(_){}
-    agreeSync(h.agree||""); if(was!==bookOk()){ if(!bookOk()) $("#sbkview")?.remove(); if(tab==="settings") renderSettingsKeep(); else if(["today","shelf"].includes(tab)&&!document.activeElement?.matches?.("input,textarea,select,w-ed,[contenteditable]")) render(); } return helloGet(); })();
+    agreeSync(h.agree||""); magPaint();  if(was!==bookOk()){ if(!bookOk()) $("#sbkview")?.remove(); if(tab==="settings") renderSettingsKeep(); else if(["today","shelf"].includes(tab)&&!document.activeElement?.matches?.("input,textarea,select,w-ed,[contenteditable]")) render(); } return helloGet(); })();
   try{ return await HELLO_P; }finally{ HELLO_P=null; } }
 // 책을 열 수 없을 때 — 왜 그런지 알려 주고, 할 수 있는 것(구글 잇기)만 건넴
 function bookNo(){ const g=gOn(); toast(g?`『${SUSIN_BOOK}』은 대사범·정예원우께 열려 있는 책이에요`:`『${SUSIN_BOOK}』은 구글에 이은 대사범·정예원우께 열려요 — 설정 맨 위에서 이어 주세요`); }
@@ -11072,6 +11079,100 @@ async function lecImgs(id,v){ const F=[...v.querySelectorAll("figure[class*='lx-
     try{ if(!LEC_IMG[k]){ const r=await brdCall("lecImg",{id,n}); if(!/^image\/(png|jpeg|webp|gif)$/.test(r.mime||"")) throw 0; LEC_IMG[k]=`data:${r.mime};base64,${r.data}`; }
       if(!f.isConnected) return; const im=document.createElement("img"); im.src=LEC_IMG[k]; im.alt=f.querySelector("figcaption")?.textContent||"그림"; im.loading="lazy"; im.title="눌러서 크게 보기"; im.onclick=()=>lecZoom(im); f.querySelector(".lx-ph")?.replaceWith(im); }
     catch(_){ const p=f.querySelector(".lx-ph"); if(p) p.textContent="그림을 불러오지 못했어요"; } })); }
+// ═════════ 매거진 「월간 수신(修身)」 (2027-01-02 팀장님 「수신록에 우리 취지에 맞는 매월 매거진을 첫 화면에 … 강의록을 볼 수 있는 원우만 … 도서에 따로 목록」) ═════════
+//  글은 게시판 서버(D1 mags)에만 있고 강의록 자격(brdLecOk)이 있는 원우에게만 줌 — 이 파일에는 화면만. 원고·묶는 법은 비공개 저장소 수신록매거진/
+//  「오늘」 배너 magBan · 「도서」 서가 magShelf · 읽는 창 #magview(표지·차례 → 글). 뒤로가기는 sjOverlay "mag" → magBack
+const MAG_L="seojae-gen.mags", MAG_R="seojae-gen.magRead", MAG_F="seojae-gen.magFs";
+const MAG_SEC={open:["여는 글","#b93a22"],lec:["강의 다시 읽기","#2b4470"],sp:["특집","#8a1f45"],soc:["세상 읽기","#7a2f6b"],now:["태권도 지금","#1f4e8c"],eye:["전문가의 눈","#4f3f96"],x:["태권도 × 세상","#0f6f68"],do:["도장으로","#a64b0a"],rest:["쉬어 가는 자리","#47652a"]};
+let MAG={list:null,at:0,body:{},m:"",id:"",y:0,busy:null};
+const magCan=()=>GEN&&gOn()&&brdLecOk();
+const magList=()=>{ if(MAG.list) return MAG.list; try{ const o=JSON.parse(localStorage.getItem(MAG_L)||"null"); return o&&(!DRV?.email||o.e===DRV.email)?o.L:null; }catch(_){ return null; } };
+const magReadGet=()=>{ try{ return JSON.parse(localStorage.getItem(MAG_R)||"{}")||{}; }catch(_){ return {}; } };
+const magIss=m=>`${+m.slice(0,4)}년 ${+m.slice(5)}월호`;
+const magImg=p=>{ const u=safeUrl(p&&p.u); return /^https:/.test(u)?u:""; };
+const magT=s=>esc(String(s||"")).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
+// 호 차례 받기 — 10분에 한 번, 자격이 없어졌으면 이 기기에 적어 둔 차례도 지움
+async function magLoad(force){ if(!GEN||!gOn()) return null; if(MAG.busy) return MAG.busy; if(!force&&MAG.list&&Date.now()-MAG.at<6e5) return MAG.list;
+  MAG.busy=(async()=>{ try{ if(!brdLecOk()){ await helloLoad(); if(!brdLecOk()) return null; } const r=await brdCall("mags",{}); MAG.list=r.items||[]; MAG.at=Date.now(); try{ localStorage.setItem(MAG_L,JSON.stringify({e:DRV?.email||"",L:MAG.list})); }catch(_){} }
+    catch(err){ if(/강의록을 볼 수 있는/.test(err.message||"")){ MAG.list=null; MAG.body={}; try{ localStorage.removeItem(MAG_L); localStorage.setItem(LEC_K,""); }catch(_){} if(BRD.me) BRD.me.lec=false; } MAG.at=Date.now()-54e4; }
+    magPaint(); return MAG.list; })();
+  try{ return await MAG.busy; }finally{ MAG.busy=null; } }
+function magPaint(){ const b=$("#magban"); if(b) b.innerHTML=magBanIn(); const s=$("#magshelf"); if(s) s.innerHTML=magShelfIn(); }
+// ── 「오늘」 배너
+function magBan(){ if(!GEN) return ""; setTimeout(()=>magLoad(),0); return `<div id="magban">${magBanIn()}</div>`; }
+function magBanIn(){ const L=magCan()&&magList(); if(!L||!L.length) return ""; const x=L[0], rd=magReadGet()[x.m], done=(rd||[]).length, c=x.cover||{};
+  return `<button type="button" class="magban" onclick="magOpen('${esc(x.m)}')" aria-label="매거진 월간 수신 ${magIss(x.m)} 열기">
+    <span class="mgb-ph"><img src="${esc(magImg(c.ph))}" alt="" decoding="async" style="object-position:${esc(c.ph?.pos||"50% 35%")}"></span>
+    <span class="mgb-in"><span class="mgb-k"><b>월간 수신</b><i>修身</i><em>${+x.m.slice(5)}월호</em>${rd?"":`<u>새로 나왔어요</u>`}</span><span class="mgb-t">${esc(c.t||"")}</span><span class="mgb-s">${esc((c.lines||[]).slice(0,2).map(l=>l[0]).join(" · "))}</span>
+    <span class="mgb-go">${done?`이어 읽기 <small>${Math.min(done,x.n||done)}/${x.n||""}</small>`:"펼쳐 보기"} <span aria-hidden="true">›</span></span></span></button>`; }
+// ── 「도서」 서가: 지난 호까지 표지로
+function magShelf(){ if(!GEN) return ""; setTimeout(()=>magLoad(),0); return `<div id="magshelf">${magShelfIn()}</div>`; }
+function magShelfIn(){ const L=magCan()&&magList(); if(!L||!L.length) return ""; const R=magReadGet();
+  return `<section class="mgs"><div class="mgs-h"><h3>매거진 <span>월간 수신 修身</span></h3><small>${L.length}권 · 매달 마지막 날 하루 전에 다음 달 호가 꽂혀요</small></div><div class="mgs-r">${L.map((x,i)=>{ const c=x.cover||{}, n=(R[x.m]||[]).length; return `<button type="button" class="mgs-c" onclick="magOpen('${esc(x.m)}')" aria-label="${magIss(x.m)} ${esc(c.t||"")} 열기"><span class="mgs-v"><img src="${esc(magImg(c.ph))}" alt="" loading="lazy" decoding="async" style="object-position:${esc(c.ph?.pos||"50% 35%")}"><span class="mgs-m">월간 수신</span><span class="mgs-n">${+x.m.slice(5)}</span><span class="mgs-t">${esc(c.t||"")}</span>${i?"":`<i>최신호</i>`}</span><b>${magIss(x.m)}</b><small>${esc(x.v?`${x.v} · ${x.id||""}`:"")}</small>${n?`<small class="mgs-p">${Math.min(n,x.n||n)}/${x.n||n}편 읽음</small>`:""}</button>`; }).join("")}</div></section>`; }
+// ── 읽는 창
+async function magOpen(m,id){ if(!magCan()) return toast("매거진은 강의록을 볼 수 있는 원우께 열려 있어요"); actHit("mag"); let v=$("#magview");
+  if(!v){ v=document.createElement("div"); v.id="magview"; v.className="magview"; v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label","매거진 월간 수신"); v.tabIndex=-1; document.body.appendChild(v); document.documentElement.classList.add("lecopen"); ovPush();
+    v.addEventListener("click",magClick); v.addEventListener("scroll",magScroll,{passive:true}); addEventListener("keydown",magKey,true);
+    v.addEventListener("error",e=>{ if(e.target.tagName==="IMG") (e.target.closest(".mg-gi")||e.target.closest("figure")||e.target).classList.add("mg-noimg"); },true); }
+  MAG.m=m; MAG.id=""; MAG.y=0; v.dataset.fs=(()=>{ try{ return localStorage.getItem(MAG_F)||"1"; }catch(_){ return "1"; } })();
+  if(!MAG.body[m]){ v.innerHTML=magBar("",1)+`<p class="mg-wait">${magIss(m)}를 펼치는 중…</p>`; v.focus();
+    try{ const r=await brdCall("mag",{m},{ask:true}); MAG.body[m]=r.body; }catch(err){ if(v.isConnected&&MAG.m===m) v.innerHTML=magBar("",1)+`<p class="mg-wait">${esc(err.message)}<br><button type="button" class="btn small ink" data-mg="again">다시 해 보기</button></p>`; return; } }
+  if(!v.isConnected||MAG.m!==m) return; const rd=magReadGet(); if(!rd[m]){ rd[m]=[]; try{ localStorage.setItem(MAG_R,JSON.stringify(rd)); }catch(_){} }
+  if(id) magArt(id); else magCover(); v.focus({preventScroll:true}); }
+function magClose(){ const v=$("#magview"); if(!v) return; v.remove(); document.documentElement.classList.remove("lecopen"); removeEventListener("keydown",magKey,true); MAG.id=""; magPaint(); }
+function magBack(){ if($(".mg-zoom")) return $(".mg-zoom").remove(); if(MAG.id){ magCover(true); return; } magClose(); }   // 크게 본 사진 → 글 → 표지·차례 → 닫기
+const magNav=()=>OV_N>0?history.back():magBack();   // 화면 안 단추·Esc도 기록 칸을 함께 씀
+const magBar=(t,home)=>`<div class="mg-bar"><button type="button" class="mg-b" data-mg="back" title="${home?"닫기":"차례로"}"><b aria-hidden="true">‹</b>${home?"닫기":"차례"}</button><span class="mg-bt">${t}</span>${home?"":`<button type="button" class="mg-fs" data-mg="fs" title="글자 크기 바꾸기" aria-label="글자 크기 바꾸기">가<b>가</b></button>`}<i class="mg-pg" aria-hidden="true"></i></div>`;
+const magCred=p=>p?`<span class="mg-cr">${p.p?`<a href="${esc(safeUrl(p.p))}" target="_blank" rel="noopener noreferrer">${esc(p.a||"")}${p.l?` · ${esc(p.l)}`:""}</a>`:esc(p.a||"")}</span>`:"";
+const MAG_LY=["full","split","over","frame","tate"];   // 호.json design 에 꼴을 적지 않은 글은 차례로 돌아가게(같은 꼴이 이어지지 않게)
+function magCover(back){ const B=MAG.body[MAG.m], v=$("#magview"); if(!B||!v) return; MAG.id=""; const c=B.cover, P=B.photos[c.ph]||{}, A=B.arts, rd=new Set(magReadGet()[MAG.m]||[]), vi=B.virtue||{}, no=id=>A.findIndex(x=>x.id===id)+1;
+  const min=A.reduce((a,x)=>a+(x.min||3),0), pic=(a,lz)=>{ const q=B.photos[a.ph]; return q&&magImg(q)?`<img src="${esc(magImg(q))}" alt="" ${lz?'loading="lazy"':""} decoding="async" style="object-position:${esc(q.pos||"50% 35%")}">`:""; };
+  v.classList.remove("night"); v.style.cssText="";
+  v.innerHTML=magBar("",1)+`<section class="mg-cover"><img src="${esc(magImg(P))}" alt="${esc(P.d||"")}" style="object-position:${esc(P.pos||"50% 30%")}"><div class="mg-cin"><div class="mg-mast"><span class="mg-mn"><small>월간</small>수신</span><span class="mg-mi">${+MAG.m.slice(0,4)}<b>${+MAG.m.slice(5)}</b>修身</span></div>
+    <div class="mg-cb"><p class="mg-ck">${esc(vi.v||"")}</p><h1>${esc(c.t)}</h1><p class="mg-cs">${esc(c.s||"")}</p><ul class="mg-cl">${(c.lines||[]).map(l=>{ const a=A.find(x=>x.id===l[1]); return a?`<li><button type="button" data-art="${esc(a.id)}"><small>${esc(MAG_SEC[a.sec][0])}</small>${esc(l[0])}</button></li>`:""; }).join("")}</ul></div></div>${magCred(P)}</section>
+    <div class="mg-vir"><b lang="zh-Hant">${esc(vi.hj||"")}</b><div><strong><span>이달의 덕목</span>${esc(vi.v||"")}</strong><p>${esc(vi.id||"")}. ${esc(vi.mean||"")}</p></div><small>글 ${A.length}편, 모두 읽으면 약 ${min}분</small></div><div class="mg-toc" aria-hidden="true">차례</div>
+    ${B.parts.map((p,i)=>{ const L=p.n.map(id=>A.find(x=>x.id===id)).filter(Boolean); if(!L.length) return ""; const [f,...R]=L, r=x=>rd.has(x.id)?" rd":""; return `<section class="mg-part${R.length?"":" solo"}" style="--c:${f.c||MAG_SEC[f.sec][1]}"><header><h2><i>${i+1}</i>${esc(p.t)}</h2><p>${esc(p.s||"")}</p></header><button type="button" class="mg-lead${r(f)}" data-art="${esc(f.id)}">${pic(f,1)}<span><small>${no(f.id)} · ${esc(f.k)}</small><b>${esc(f.t)}</b><em>${esc(f.s||"")}</em></span></button>${R.length?`<div class="mg-rows">${R.map(x=>`<button type="button" class="mg-row${r(x)}" data-art="${esc(x.id)}"><i>${no(x.id)}</i><span><small>${esc(x.k)}</small><b>${esc(x.t)}</b><em>${esc(x.s||"")}</em></span>${pic(x,1)}</button>`).join("")}</div>`:""}</section>`; }).join("")}
+    ${(B.locked||[]).length?`<p class="mg-lock">🔒 이 호에는 ${B.locked.map(d=>{ const x=/(\d{4})\.(\d\d)\.(\d\d)/.exec(d); return x?`${+x[2]}월 ${+x[3]}일`:esc(d); }).join(", ")} 모임의 강의를 다시 읽는 글이 더 있어요. 그 모임에 참석하신 원우께 보여요.</p>`:""}<footer class="mg-colo"><b>월간 수신</b><p>${esc(B.colophon||"")}</p><p>修身齊道後學會 원우들끼리 보는 매거진이에요. 밖으로 옮기지 말아 주세요.</p></footer>`;
+  v.scrollTop=back?MAG.y:0; magScroll(); }
+function magArt(id){ const B=MAG.body[MAG.m], v=$("#magview"), i=B?B.arts.findIndex(a=>a.id===id):-1; if(i<0||!v) return; if(!MAG.id) MAG.y=v.scrollTop; MAG.id=id; const a=B.arts[i], P=B.photos[a.ph], [sn,sc]=MAG_SEC[a.sec]||MAG_SEC.sp, col=/^#[0-9a-f]{6}$/i.test(a.c||"")?a.c:sc, ly=/^(full|split|type|frame|tate|over|quiet)$/.test(a.lay||"")?a.lay:P?MAG_LY[i%5]:"type", big=a.big||(ly==="type"?String(i+1):"");
+  const nx=B.arts[i+1], pv=B.arts[i-1], nb=(x,l,r)=>x?`<button type="button" class="mg-nx ${r}" data-art="${esc(x.id)}" style="--c:${x.c||MAG_SEC[x.sec][1]}">${r==="r"&&magImg(B.photos[x.ph])?`<img src="${esc(magImg(B.photos[x.ph]))}" alt="" loading="lazy" style="object-position:${esc(B.photos[x.ph].pos||"50% 35%")}">`:""}<span><small>${l}</small><b>${esc(x.t)}</b></span></button>`:"";
+  v.classList.toggle("night",!!a.night); v.style.cssText=`--c:${col}`;
+  v.innerHTML=magBar(`${esc(sn)} ${i+1}/${B.arts.length}`)+`<article class="mg-art ly-${ly}"><header class="mg-hd">${ly==="type"&&big?`<span class="mg-big" aria-hidden="true" style="--n:${[...big].length}">${esc(big)}</span>`:""}${P&&magImg(P)?`<figure class="mg-hp"><img src="${esc(magImg(P))}" alt="${esc(P.d||"")}" style="object-position:${esc(P.pos||"50% 35%")}" data-zoom></figure>`:""}<div class="mg-ht"><span class="mg-k">${esc(a.k)}</span><h1>${esc(a.t)}</h1><p>${esc(a.s||"")}</p></div></header>${ly==="tate"?`<p class="mg-sub">${esc(a.s||"")}</p>`:""}${P?`<p class="mg-hc">${esc(P.d||"")} ${magCred(P)}</p>`:""}
+    <div class="mg-body">${a.b.map(x=>magBlock(x,B)).join("")}</div>${(a.src||[]).length?`<details class="mg-src"><summary>읽은 곳 ${a.src.length}</summary><ol>${a.src.map(s=>`<li><a href="${esc(safeUrl(s.u))}" target="_blank" rel="noopener noreferrer">${esc(s.n)}</a></li>`).join("")}</ol></details>`:""}</article>
+    <footer class="mg-nav">${nb(pv,"앞 글","l")}${nb(nx,"다음 글","r")||`<button type="button" class="mg-nx r" data-mg="back" style="--c:#1c1917"><span><small>마지막 글이에요</small><b>차례로 돌아가기</b></span></button>`}</footer>`;
+  v.scrollTop=0; magScroll(); const rd=magReadGet(), L=rd[MAG.m]=rd[MAG.m]||[]; if(!L.includes(id)){ L.push(id); try{ localStorage.setItem(MAG_R,JSON.stringify(rd)); }catch(_){} } }
+function magBlock(x,B){ const ph=k=>B.photos[k]||{}, lk=(u,t)=>/^https?:/.test(u||"")?`<a class="mg-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`:"";
+  if(typeof x==="string") return x.startsWith("## ")?`<h2>${magT(x.slice(3))}</h2>`:x.startsWith("> ")?`<blockquote>${magT(x.slice(2))}</blockquote>`:`<p>${magT(x)}</p>`;
+  const it=x.it||[], tt=x.t?`<h3>${esc(x.t)}</h3>`:"";
+  switch(x.b){
+    case "img": { const p=ph(x.ph); return magImg(p)?`<figure class="mg-fig ${x.w==="full"?"full":""}"><img src="${esc(magImg(p))}" alt="${esc(p.d||"")}" loading="lazy" decoding="async" data-zoom><figcaption>${esc(x.c||p.d||"")} ${magCred(p)}</figcaption></figure>`:""; }
+    case "gal": return `<div class="mg-gal" tabindex="0" role="group" aria-label="사진 ${x.ph.length}장 — 옆으로 넘겨 보세요">${x.ph.map((k,i)=>{ const p=ph(k); return `<figure class="mg-gi"><img src="${esc(magImg(p))}" alt="${esc(p.d||"")}" loading="lazy" decoding="async" data-zoom><figcaption><b>${i+1}/${x.ph.length}</b> ${esc(p.d||"")} ${magCred(p)}</figcaption></figure>`; }).join("")}</div>${x.c?`<p class="mg-gc">${esc(x.c)}</p>`:""}`;
+    case "nums": return `<dl class="mg-nums">${it.map(n=>`<div><dt>${esc(n[0])}</dt><dd>${esc(n[1])}</dd></div>`).join("")}</dl>`;
+    case "bars": { const mx=Math.max(...it.map(n=>+n[1]),1e-9); return `<figure class="mg-bars">${tt}${it.map((n,i)=>`<div class="mg-br"><span>${esc(n[0])}</span><i><u style="width:${Math.max(1.5,+n[1]/mx*100).toFixed(1)}%"></u></i><b>${(+n[1]).toLocaleString()}${esc(x.u||"")}</b></div>`).join("")}<figcaption>${esc(x.n||"")}</figcaption></figure>`; }
+    case "time": return `<ol class="mg-time">${it.map(n=>`<li><time>${esc(n[0])}</time><b>${esc(n[1])}</b><p>${magT(n[2])}</p></li>`).join("")}</ol>`;
+    case "cards": return `<div class="mg-cards">${it.map(n=>{ const p=n.ph&&ph(n.ph); return `<section>${p&&magImg(p)?`<figure><img src="${esc(magImg(p))}" alt="${esc(p.d||"")}" loading="lazy" decoding="async" data-zoom style="object-position:${esc(p.pos||"50% 35%")}">${magCred(p)}</figure>`:""}<div>${n.d?`<small>${esc(n.d)}</small>`:""}<h3>${esc(n.t)}</h3><p>${magT(n.s)}</p>${n.u?lk(n.u,n.src||"원문"):n.src?`<small>${esc(n.src)}</small>`:""}</div></section>`; }).join("")}</div>`;
+    case "steps": return `<section class="mg-steps">${tt}<ol>${it.map((n,i)=>`<li><i>${i+1}</i><div><b>${esc(n[0])}</b>${n[2]?`<small>${esc(n[2])}</small>`:""}<p>${magT(n[1])}</p></div></li>`).join("")}</ol></section>`;
+    case "vs": return `<div class="mg-vs">${it.map(n=>`<section><h3>${esc(n[0])}</h3><p>${magT(n[1])}</p></section>`).join("")}</div>`;
+    case "quote": return `<figure class="mg-q"><blockquote>${esc(x.t)}</blockquote>${x.o?`<p lang="und">${esc(x.o)}</p>`:""}<figcaption>${esc(x.who||"")}</figcaption></figure>`;
+    case "box": return `<aside class="mg-box">${tt}<ul>${it.map(n=>`<li>${magT(n)}</li>`).join("")}</ul></aside>`;
+    case "ask": return `<aside class="mg-ask"><h3>사범회의에서 함께 나눌 물음</h3><ol>${it.map(n=>`<li>${magT(n)}</li>`).join("")}</ol></aside>`;
+    case "books": return `<div class="mg-books">${it.map(n=>`<section><span aria-hidden="true"><b>${esc(n.t)}</b><small>${esc(n.a||"")}</small></span><div><h3>${esc(n.t)}</h3><small>${esc([n.a,n.p,n.d].filter(Boolean).join(" · "))}</small><p>${magT(n.s)}</p>${lk(n.u,"책 보기")}</div></section>`).join("")}</div>`;
+    case "read": return it.map(n=>`<section class="mg-read"><small>${esc([n.j,n.d].filter(Boolean).join(" · "))}</small><h3>${esc(n.t)}</h3>${n.e?`<em lang="en">${esc(n.e)}</em>`:""}<p>${magT(n.s)}</p>${n.q?`<blockquote><b>${esc(n.q[1])}</b><span lang="en">${esc(n.q[0])}</span></blockquote>`:""}${n.w?`<p class="mg-w"><b>우리 도장에서는</b> ${magT(n.w)}</p>`:""}${lk(n.u,"원문")}</section>`).join("");
+    case "cal": return `<ul class="mg-cal">${it.map(n=>{ const d=/^(\d{4})-(\d\d)-(\d\d)/.exec(n[0]); return `<li><time>${d?`<small>${+d[2]}월</small>${+d[3]}<i>${"일월화수목금토"[new Date(+d[1],d[2]-1,+d[3]).getDay()]}</i>`:esc(n[0])}</time><div><b>${esc(n[1])}</b><p>${esc(n[2])}</p>${lk(n[3],"알아보기")}</div></li>`; }).join("")}</ul>`;
+    case "lec": return `<aside class="mg-lec"><h3>강의록 다시 펴기</h3>${it.map(n=>`<button type="button" data-mglec="${esc(n.id)}">${esc(n.t)} <span aria-hidden="true">›</span></button>`).join("")}</aside>`;
+    case "svg": { const g=(B.svg||{})[x.id]; return g?`<figure class="mg-fig mg-svg"><img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(g)}" alt="${esc(x.c||"도해")}" data-zoom><figcaption>${esc(x.c||"")} <span class="mg-cr">그림 수신록</span></figcaption></figure>`:""; }
+  } return ""; }
+function magClick(e){ const k=e.target.closest("[data-mg]")?.dataset.mg; if(k==="back"){ magNav(); return; }   // 단추도 휴대폰 뒤로가기와 같은 길(기록 칸을 하나씩 씀)
+  if(k==="again") return magOpen(MAG.m); if(k==="fs"){ const v=$("#magview"), n=String((+v.dataset.fs||1)%3+1); v.dataset.fs=n; try{ localStorage.setItem(MAG_F,n); }catch(_){} return; }
+  const lc=e.target.closest("[data-mglec]"); if(lc) return magLec(lc.dataset.mglec,lc);
+  const a=e.target.closest("[data-art]"); if(a){ if(!MAG.id) ovPush(); magArt(a.dataset.art); return; }
+  const z=e.target.closest("img[data-zoom]"); if(z){ const d=document.createElement("div"); d.className="mg-zoom"; d.innerHTML=`<img src="${esc(z.src)}" alt="${esc(z.alt)}"><p>${esc(z.alt)}</p>`; d.onclick=ev=>{ ev.stopPropagation(); magNav(); }; $("#magview").appendChild(d); ovPush(); } }
+async function magLec(id,b){ ovPush(); b.disabled=true;   // 글에서 바로 그 강의록으로 — 뒤로가기면 읽던 글로
+  try{ if(!LEC.items){ const r=await brdCall("lectures",{},{ask:true}); LEC.items=r.items||[]; LEC.locked=r.locked||[]; LEC.role=r.role||""; LEC.err=""; LEC.at=Date.now(); } if(!LEC.items.some(x=>x.id===id)) throw new Error("이 강의록은 지금 열 수 없어요"); lecOpen(id); }catch(err){ toast(err.message); } b.disabled=false; }
+function magKey(e){ if(!$("#magview")) return; if(e.key==="Escape"){ e.preventDefault(); e.stopImmediatePropagation(); magNav(); } else if(MAG.id&&!$(".mg-zoom")&&(e.key==="ArrowRight"||e.key==="ArrowLeft")&&!e.target.closest?.(".mg-gal")){ const L=[...document.querySelectorAll(".mg-nav [data-art]")], b=L.find(x=>x.classList.contains(e.key==="ArrowRight"?"r":"l")); if(b){ e.preventDefault(); magArt(b.dataset.art); } } }
+let MAG_RAF=0;
+function magScroll(){ if(MAG_RAF) return; MAG_RAF=requestAnimationFrame(()=>{ MAG_RAF=0; const v=$("#magview"), b=v?.querySelector(".mg-pg"); if(!b) return; const h=v.scrollHeight-v.clientHeight; b.style.transform=`scaleX(${MAG.id&&h>0?Math.min(1,v.scrollTop/h):0})`; v.classList.toggle("down",v.scrollTop>80); }); }
+
 // 강의록 그림 크게 보기(폰에서 글씨가 작은 도표용): 누르면 화면 가득 · 가로로 밀어 보기 · 다시 누르거나 Esc로 닫기
 function lecZoom(im){ const ov=document.createElement("div"); ov.className="leczoom"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","그림 크게 보기");
   ov.innerHTML=`<button type="button" class="leczx" aria-label="닫기">✕</button><div class="leczin"><img alt=""></div>${im.alt&&im.alt!=="그림"?`<p class="leczc">${esc(im.alt)}</p>`:""}`;
@@ -11507,7 +11608,7 @@ if(GEN){
 }
 
 // 스튜디오 화면 — 설정 맨 위 단추(관리자만) → 화면 가득. 숫자는 일꾼 studio(관리자 확인)에서 받아 이 기기 안에서만 셈
-const SS_FN={ebook:"이북 리더기",today:"오늘",qt:"묵상",shelf:"도서",diary:"다이어리",board:"함께",drawer:"서랍",write:"글방",room:"원고",settings:"설정",save:"간직",read:"읽음",rt:"읽기표",rtcheck:"읽기 체크",ai:"AI",also:"함께 읽기",install:"설치",guide:"길잡이",listen:"듣기",hymn:"찬송가",qk:"빠른 메모",bs:"책장",book:"매뉴얼 책",fb:"의견",donate:"후원",join:"함께하기",open:"열기",tip:"팁",post:"저장·올림",pomo:"집중 시작",bgm:"음악 바꿈",bgmplay:"음악 틀기",thx:"감사 저장",review:"독후감",med:"묵상 날짜",feel:"감정카드"};
+const SS_FN={ebook:"이북 리더기",today:"오늘",qt:"묵상",shelf:"도서",diary:"다이어리",board:"함께",drawer:"서랍",write:"글방",room:"원고",settings:"설정",save:"간직",read:"읽음",rt:"읽기표",rtcheck:"읽기 체크",ai:"AI",also:"함께 읽기",install:"설치",guide:"길잡이",listen:"듣기",hymn:"찬송가",qk:"빠른 메모",bs:"책장",book:"매뉴얼 책",fb:"의견",donate:"후원",join:"함께하기",open:"열기",tip:"팁",post:"저장·올림",pomo:"집중 시작",bgm:"음악 바꿈",bgmplay:"음악 틀기",thx:"감사 저장",review:"독후감",med:"묵상 날짜",feel:"감정카드",mag:"매거진"};
 const SS_DO={med:"묵상",thx:"감사·일기",book:"책 읽기"}, ssIsDo=k=>/^do_/.test(k);
 const SS_KIND={thanks:"감사",med:"묵상",review:"책",reading:"읽는 책",diary:"일기"}, SS_REACT={cheer:"응원",thanks:"고마워요",with:"함께해요"};
 let SS={days:30,tab:"todo",mine:true,who:null,sort:"score",data:null,err:"",busy:false,feat:""};
@@ -11701,14 +11802,20 @@ function ssCsv(){ const M=ssModel(); if(!M) return; const q=v=>`"${String(v==nul
   const rows=[["별명","메일","등급","관리자","책 수록 동의","점수","쓴 날","앱 연 횟수","머문 분","게시글","댓글","반응","연속","마지막","처음","묵상 한 날","감사·일기 한 날","책 읽은 날","판","많이 쓴 기능"]].concat(M.L.map(x=>[x.nick||"",x.email||(x.dev?"(기기)":""),x.role||"",x.admin?"예":"",({y:"동의",n:"동의 안 함"})[x.agree]||"",x.score,x.ad,x.o,Math.round(x.s/60),x.pn,x.cm,x.rc,x.streak,x.lastDay,x.firstDay,x.dn.med,x.dn.thx,x.dn.book,x.ver||"",Object.entries(x.f).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>(SS_FN[k]||k)+" "+v).join(" / ")]));
   const blob=new Blob(["﻿"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}), a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`수신록_스튜디오_${M.D.today}_${SS.days===400?"전체":SS.days+"일"}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }
 
-// 새 얼굴(2026-12-08) — 예전에 홈 화면에 설치한 안드로이드 앱: 아이콘·시작 화면은 크롬이 앱 정보(manifest)를 다시 읽을 때(앱을 연 뒤 하루 안쯤) 바꿈
-// 웹이 직접 바꿀 수는 없어서, 설치한 안드로이드 앱으로 열면 한 번 알려 드림(크롬이 「앱 아이콘이 바뀌었어요」 창을 띄우면 「업데이트」/「허용」)
-const ICON_NOTE="seojae-gen.iconNote", ICON_VER="20261208";
-function iconNote(){ try{ if(!GEN||!isApp()||!/Android/i.test(navigator.userAgent)||localStorage.getItem(ICON_NOTE)===ICON_VER||$(".newsview")) return; }catch(_){ return; }
-  const ov=document.createElement("div"); ov.className="newsview iconnote"; ov.innerHTML=`<article class="newscard" role="dialog" aria-modal="true" aria-labelledby="icnh"><img src="icon-192.png?v=${ICON_VER}" alt="" width="64" height="64" style="display:block;margin:0 auto 10px;border-radius:16px;box-shadow:var(--shadow)"><p class="newsk">새 얼굴 「대나무와 책」</p><h3 class="newst" id="icnh">홈 화면 아이콘도 곧 바뀌어요</h3>
-  <p class="sub">휴대폰 홈 화면의 아이콘과 처음 뜨는 화면은 <b>크롬이 앱 정보를 다시 읽을 때</b> 새 모습으로 바뀌어요. 보통 오늘·내일 사이 앱을 열면 바뀌고, 크롬이 <b>「앱 아이콘이 바뀌었어요」</b> 창을 띄우면 <b>「업데이트」(또는 「허용」)</b>를 눌러 주세요.</p>
-  <p class="hint">하루가 지나도 그대로면 아이콘을 길게 눌러 지운 뒤, 크롬에서 수신록을 열어 「홈 화면에 추가」(앱 설치)로 다시 깔아 주세요. 쓰신 기록은 그대로예요.</p>
-  <div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn ink" data-x>알겠어요</button></div></article>`;
+// 새 얼굴(2027-01-02 옻칠과 금박, 팀장님 「미리 설치했던 원우들 프로그램도 강제로 아이콘이 변경되어 보이도록」) — 이미 설치한 앱의 홈 화면 아이콘은 웹이 직접 바꿀 수 없음:
+// 안드로이드·피씨 = 크롬이 앱 정보(manifest)를 하루 한 번쯤 다시 읽을 때(그림 주소 ?v= 가 달라져야 함), 아이폰 = 홈 화면에 다시 추가해야만
+// 그래서 설치한 앱으로 열면 기기에 맞는 길을 하루 한 번, 「바뀌었어요」를 누를 때까지(많아야 7번) 보여 줌. 새로 설치한 기기(처음 연 날)에는 안 뜸
+const ICON_NOTE="seojae-gen.iconNote", ICON_VER="20270102";
+function iconNote(){ let st={}; const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), and=/Android/i.test(ua);
+  try{ if(!GEN||!isApp()||NEED_CONNECT||$(".newsview,#magview,#welview")) return; const v=localStorage.getItem(ICON_NOTE)||""; if(v===ICON_VER) return; try{ st=JSON.parse(v)||{}; }catch(_){} if(typeof st!=="object"||st.v!==ICON_VER) st={v:ICON_VER,n:0,d:""}; if(st.n>=7||st.d===today()) return;
+    if(!hasRecords()&&!st.n) return localStorage.setItem(ICON_NOTE,ICON_VER); st.n++; st.d=today(); localStorage.setItem(ICON_NOTE,JSON.stringify(st)); }catch(_){ return; }
+  const L=ios?(LOCALMODE?["먼저 설정에서 <b>구글로 잇기</b>를 해 주세요. 지금은 글이 이 아이콘 안에만 있어서, 잇기 전에 지우면 글도 사라져요.","이은 다음 이 안내가 다시 뜨면 아이콘을 바꾸는 길을 알려 드릴게요."]
+      :["<b>사파리</b>에서 수신록을 열고 아래 <b>공유</b> 단추 → <b>홈 화면에 추가</b>를 눌러 주세요.","새로 생긴 초록 아이콘으로 열어 <b>구글로 잇고</b>, 기록이 모두 보이는지 확인해 주세요.","확인한 다음 예전 아이콘을 길게 눌러 지우시면 돼요."])
+    :and?["앱을 닫았다가 다시 열면 크롬이 새 아이콘을 받아요. 보통 <b>하루 이틀</b> 안에 저절로 바뀌어요.","「앱 아이콘이 바뀌었어요」 창이 뜨면 <b>업데이트</b>를 눌러 주세요.","사흘이 지나도 그대로면 아이콘을 길게 눌러 지우고, 크롬에서 수신록을 열어 <b>홈 화면에 추가</b>로 다시 깔아 주세요."+(LOCALMODE?" <b>그 전에 설정에서 구글로 먼저 이어 주세요.</b>":"")]
+    :["앱 창을 닫았다가 다시 열면 크롬이나 엣지가 새 아이콘을 받아요. 보통 <b>하루 이틀</b> 안에 바뀌어요.","창 위쪽에 <b>앱 업데이트</b>를 묻는 말이 보이면 눌러 주세요.","바탕 화면이나 작업 표시줄에 예전 그림이 남아 있으면, 고정을 풀고 다시 고정해 주세요."];
+  const ov=document.createElement("div"); ov.className="newsview iconnote"; ov.innerHTML=`<article class="newscard" role="dialog" aria-modal="true" aria-labelledby="icnh"><img src="icon-192.png?v=${ICON_VER}" alt="새 아이콘: 깊은 초록 바탕에 금빛 대나무와 책" width="104" height="104" style="display:block;margin:4px auto 14px"><h3 class="newst" id="icnh" style="text-align:center">홈 화면의 수신록도 이 얼굴인가요?</h3>
+  <p class="sub" style="text-align:center">아직 예전 아이콘이라면 이렇게 바꿔 주세요.</p><ol style="margin:12px 0 0;padding-left:1.4em;line-height:1.75">${L.map(x=>`<li style="margin:6px 0">${x}</li>`).join("")}</ol>
+  <div class="row" style="justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap"><button type="button" class="btn ink" data-done>새 아이콘이에요</button><button type="button" class="btn" data-x>나중에 할게요</button></div></article>`;
   document.body.appendChild(ov); try{ ovPush(); }catch(_){}
-  ov.onclick=e=>{ if(e.target===ov||e.target.closest("[data-x]")){ try{ localStorage.setItem(ICON_NOTE,ICON_VER); }catch(_){} ov.remove(); } }; }
+  ov.onclick=e=>{ const done=e.target.closest("[data-done]"); if(done){ try{ localStorage.setItem(ICON_NOTE,ICON_VER); }catch(_){} } if(done||e.target===ov||e.target.closest("[data-x]")) ov.remove(); }; }
 if(GEN) setTimeout(iconNote,5000);

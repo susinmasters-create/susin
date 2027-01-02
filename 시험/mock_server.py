@@ -129,6 +129,15 @@ def b_call(req):
     me = None
     if tok.startswith("local-"):
         uid = tok; u = B["users"].get(uid); me = {"uid": uid, "nick": u["nick"] if u else "", "admin": uid == "local-a"}
+    if fn in ("hello", "mags", "mag"):   # 매거진 시험(2027-01-02): 비공개 저장소 수신록매거진/묶은것/<달>.json 을 그대로 읽음. tok local-b = 자격 없는 사람
+        ok = tok == "local-a"
+        if fn == "hello": return {"ok": True, "result": {"nick": "시험", "role": "대사범" if ok else "", "admin": ok, "lec": ok, "book": False, "key": "", "agree": "y"}}
+        if not ok: return {"ok": False, "lec": False, "error": "매거진은 강의록을 볼 수 있는 원우께 열려 있어요"}
+        import glob
+        L = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(ROOT, "..", "수신록매거진", "묶은것", "20??-??.json")), reverse=True)]
+        if fn == "mags": return {"ok": True, "result": {"items": [{**j["head"], "m": j["body"]["m"], "at": j["at"]} for j in L]}}
+        j = next((j for j in L if j["body"]["m"] == a.get("m")), None)
+        return {"ok": True, "result": {"m": a.get("m"), "at": j["at"], "body": j["body"]}} if j else {"ok": False, "error": "없는 호예요"}
     if fn not in ("list", "comments") and not me: return {"ok": False, "auth": False, "error": "구글 연결이 필요해요"}
     R = ["cheer", "thanks", "with"]
     if fn == "join":

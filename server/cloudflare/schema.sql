@@ -32,3 +32,7 @@ CREATE TABLE IF NOT EXISTS uacc (uid TEXT PRIMARY KEY, email TEXT DEFAULT '', fi
 CREATE TABLE IF NOT EXISTS uroles (uid TEXT NOT NULL, y INTEGER NOT NULL, role TEXT DEFAULT '', PRIMARY KEY (uid, y));
 CREATE TABLE IF NOT EXISTS lecgrant (uid TEXT NOT NULL, k TEXT NOT NULL, at TEXT DEFAULT '', PRIMARY KEY (uid, k));
 CREATE TABLE IF NOT EXISTS agree (uid TEXT PRIMARY KEY, book TEXT DEFAULT '', at TEXT DEFAULT '');
+-- 매거진 「월간 수신」(2027-01-02): 달마다 한 줄. head = 표지·제목(목록용 JSON), body = 글 전부(JSON). 강의록 자격이 있는 회원만 읽음. 원고는 비공개 저장소 수신록매거진/
+CREATE TABLE IF NOT EXISTS mags (m TEXT PRIMARY KEY, at TEXT DEFAULT '', head TEXT DEFAULT '', body TEXT DEFAULT '', hidden TEXT DEFAULT '');
+-- 매거진 그림(직접 만든 것만, 2027-01-02): k = 그림 내용에서 낸 32자, data = base64
+CREATE TABLE IF NOT EXISTS magimgs (k TEXT PRIMARY KEY, mime TEXT DEFAULT 'image/webp', data TEXT DEFAULT '');

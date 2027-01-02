@@ -158,6 +158,7 @@ const PUSH_F = { pushKey: async env => ({ key: (await vapid(env)).pub }), pushSu
 export default {
   async fetch(req, env, ctx) {
     const org = req.headers.get("Origin") || "";
+    { const g = req.method === "GET" && /^\/magimg\/([0-9a-f]{32})$/.exec(new URL(req.url).pathname); if (g) return magImg(env, ctx, g[1]); }   // 매거진 그림(<img>는 Origin 을 안 보냄) — 짐작할 수 없는 32자 주소로만
     if (!okOrigin(org, env)) return deny();
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsOf(org) });
     if ((req.method === "GET" || req.method === "HEAD") && new URL(req.url).pathname === "/bgm") return bgm(req, env, ctx, org);   // 배경 음악(2026-12-08) — 앱 주소에서 온 것만
@@ -173,7 +174,7 @@ export default {
       if (fn === "gTok") return out1({ ok: true, result: await gTok(env, a) });
       if (PUSH_F[fn]) return out1({ ok: true, result: await PUSH_F[fn](env, a) });
       if (fn === "act") return out1({ ok: true, result: await act(env, a, tok, ctx) });   // 관리자 스튜디오 쓰임 기록(2026-12-08) — 구글 열쇠가 없어도 기기 번호로   // 알림(2026-12-08) — 구글 연결 없이도, 앱 주소에서 온 것만   // 구글 자동 잇기(2026-12-08 앱스 스크립트에서 옮김) — 회원 열쇠 없이, 앱 주소에서 온 것만
-      const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg, studio, wipe, hello, agree, grades, lecGrant };
+      const F = { list, comments, join, upsert, remove, react, comment, uncomment, report, hide, leave, members, reports, mine, setRole, lectures, lecture, lecImg, mags, mag, studio, wipe, hello, agree, grades, lecGrant };
       if (!F[fn]) return out1({ ok: false, error: "모르는 요청: " + fn });
       await ensure(env);
       const me = await who(env, tok, ctx, q.ts);   // 열쇠 없이 볼 수 있는 것은 없음
@@ -507,6 +508,38 @@ async function lecImg(env, a, me) {   // 강의록 속 그림 한 장(노션에�
   const l = await env.DB.prepare("SELECT grp, date FROM lectures WHERE id=? AND hidden=''").bind(clean(a.id, 64)).first(); if (!l) throw new E("그림이 없어요"); if (!P.can(l)) throw new E(LEC_ONE);
   const r = await env.DB.prepare("SELECT mime, data FROM lecimgs WHERE lid=? AND n=?").bind(clean(a.id, 64), Number(a.n) | 0).first();
   if (!r) throw new E("그림이 없어요"); return { mime: r.mime, data: r.data };
+}
+
+// ── 매거진 「월간 수신」(2027-01-02 팀장님 「강의록을 볼 수 있는 자격을 가진 원우만」) — 글은 D1 mags 에만(공개 저장소·앱 파일에는 없음)
+//    자격 = 강의록과 같음(lecPerm().any: 대사범·정예원우·참석한 모임이 있는 초청원우·관리자). 목록도 글도 열 때마다 확인
+const MAG_NO = "매거진은 강의록을 볼 수 있는 원우께 열려 있어요";
+//    「강의 다시 읽기」 글(lec = 기댄 모임 날짜)은 그 모임의 강의록을 볼 수 있는 원우에게만 — 글·표지 글귀·그 글의 사진과 도해까지 빼고 보냄, locked = 못 보는 모임 날짜만
+const magSee = (P, L) => L.filter(x => !(x.lec || []).length || x.lec.every(d => P.can({ date: d })));
+function magCut(P, B) {
+  const all = B.arts, A = magSee(P, all); B.cover.lines = magSee(P, (B.cover.lines || []).map(l => ({ l, lec: l.slice(2) }))).map(x => x.l.slice(0, 2)); if (A.length === all.length) return B;
+  const ids = new Set(A.map(x => x.id)), keep = new Set([B.cover.ph]), svg = new Set();
+  const see = v => { if (Array.isArray(v)) v.forEach(see); else if (v && typeof v === "object") { [].concat(v.ph || []).forEach(k => keep.add(k)); if (v.b === "svg") svg.add(v.id); Object.values(v).forEach(see); } }; see(A);
+  B.arts = A; B.parts = B.parts.map(p => ({ ...p, n: p.n.filter(i => ids.has(i)) })).filter(p => p.n.length);
+  B.photos = Object.fromEntries(Object.entries(B.photos || {}).filter(([k]) => keep.has(k))); B.svg = Object.fromEntries(Object.entries(B.svg || {}).filter(([k]) => svg.has(k)));
+  B.locked = [...new Set(all.filter(x => !ids.has(x.id)).flatMap(x => x.lec))]; return B;
+}
+async function magImg(env, ctx, k) {   // 매거진 그림 한 장(글은 없음) — 주소는 자격을 확인하고 준 글 안에만 들어 있음. 목록 보기는 없음
+  const ck = new Request("https://magimg.cache/" + k), cache = caches.default, hit = await cache.match(ck); if (hit) return hit;
+  await ensure(env); const r = await env.DB.prepare("SELECT mime, data FROM magimgs WHERE k=?").bind(k).first(); if (!r || !/^image\/(webp|jpeg|png)$/.test(r.mime)) return new Response("", { status: 404 });
+  const res = new Response(Uint8Array.from(atob(r.data), c => c.charCodeAt(0)), { headers: { "Content-Type": r.mime, "Cache-Control": "public, max-age=31536000, immutable", "Cross-Origin-Resource-Policy": "cross-origin", "X-Content-Type-Options": "nosniff" } });
+  ctx.waitUntil(cache.put(ck, res.clone())); return res;
+}
+async function mags(env, a, me) {
+  const P = await lecPerm(env, me); if (!P.any) throw new E(MAG_NO, { lec: false });
+  const R = (await env.DB.prepare("SELECT m, at, head FROM mags WHERE hidden='' ORDER BY m DESC LIMIT 60").all()).results;
+  return { items: R.map(r => { let h = {}; try { h = JSON.parse(r.head || "{}"); } catch (_) {} const lecs = h.lecs || []; delete h.lecs;
+    if (h.cover && h.cover.lines) h.cover.lines = magSee(P, h.cover.lines.map(l => ({ l, lec: l.slice(2) }))).map(x => x.l.slice(0, 2));
+    return { ...h, n: (h.n || 0) - lecs.filter(x => !magSee(P, [{ lec: x }]).length).length, m: r.m, at: r.at }; }) };
+}
+async function mag(env, a, me) {
+  const P = await lecPerm(env, me); if (!P.any) throw new E(MAG_NO, { lec: false });
+  const r = await env.DB.prepare("SELECT m, at, body FROM mags WHERE m=? AND hidden=''").bind(clean(a.m, 7)).first();
+  if (!r) throw new E("없는 호예요"); return { m: r.m, at: r.at, body: magCut(P, JSON.parse(r.body)) };
 }
 
 // ── 배경 음악(2026-12-08 팀장님 「수신록을 열면 배경 음악」): 앱이 <audio crossorigin>으로 조금씩(Range) 받아 감
